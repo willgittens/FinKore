@@ -650,11 +650,21 @@ identity and target clauses. This selection publishes observations only; it does
 not make an ineligible comparison eligible for interpretation cards. Changed
 results require renewed selection review, never automatic fingerprint refresh.
 The generated `conformance_results` entries retain X/Y scores, English result
-paragraphs, selected case IDs and pinned source links. The reader adds a compact,
-closed “Conformance assessment: X/Y selected cases matched” disclosure inside an
-already selected finding card. The source repository, version, commit, record,
-selected function locations and current target clause must agree. Expanding it
-shows the result paragraphs and scope. The finding-level selection may assess
+paragraphs, selected case IDs and pinned source links. Full-width finding cards
+display a visible “Conformance assessment” X/Y selected-case count and a
+proportional meter. The remaining count is labelled “other outcomes”, not failed
+tests: it can include mismatches, unsupported cases or conditional observations.
+Outcome paragraphs remain inside a closed “How this assessment was made” disclosure.
+The rule card keeps its evidence count and aggregate assessment visible above
+the closed evidence and implementation disclosures. Its aggregate sums matched
+and selected case applications once per current, selected finding assessment;
+reused cases across findings remain separate applications, not distinct case
+designs or a rule-level conformance rate. Unsupported and other outcomes remain
+in the denominator. Stale, unselected and differently linked results are excluded;
+an absent assessment has no fabricated 0/0 score.
+The source repository, version, commit, record,
+selected function locations and current target clause must agree. Expanding the
+assessment shows the result paragraphs and scope. The finding-level selection may assess
 several properties; its score is not a rule-level pass rate. Execution observations
 do not create additional cards, groups or sections. Results without a selected
 finding card or current CoreDoc binding remain in the snapshot and source records.

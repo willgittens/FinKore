@@ -737,7 +737,7 @@
         "conformance/money/rounded-division.json": "bc125c19e56e6192b7983616aeedc4ea27f426cf0919ba0d923d61070de5ed73",
         "conformance/money/rounding.json": "fc28b9c779043ac4c33f343235628c285a555b16dc80c84e8fee07edd983331c",
         "conformance/shared/timestamps.json": "b08cafdbca7abad35829850221719cbd442747ddefae69c344c0b142efb393b2",
-        "conformance/traceability.md": "bd15f4a3f33f112ff0c5d551778e295331b8c5addac2ba42bbdec12b1c36cd4f",
+        "conformance/traceability.md": "4bd5e7e626bf959bde1e7aa6af949ab90b0c3c82fcd0e95b31187421a134a6c9",
         "conformance/workflow/construction-evaluation-regressions.json": "2dc3c20eef3fbeebe641d330fe317d47307363ef22fa235db82f0b6fa64c1013",
         "conformance/workflow/corrections-098.json": "d1ac2c76baa4d05904a235c65ef4f245b1944a4e36cc307914ab6cc0b4da8094",
         "conformance/workflow/discovery-regressions.json": "668b3da39f10e13caa3e9adb137cb3a0c960205fe5c6f4059fa8ac0dcd7a1aa1",
@@ -3846,7 +3846,7 @@
     "inputs": {
       "experts/legacy/interviews/001-elaine-richardson.md": "7320e3f457f31a6c7a67c285dda9399d184b2325b144ad513045c19592897d46",
       "experts/legacy/interviews/002-otilia-borges.md": "bcc27cced4b94883d64514784a9bec37fc3163c3ce0af23f2b144a7010dee192",
-      "experts/research/traceability.json": "1eb65aab48a54dcb04f1cd44c77bd17c14a4c37e638c8b772661c05ea345b79a"
+      "experts/research/traceability.json": "2601a566150afdf59d9ebe7739aa64aef57a7e0a4e6a1d7b2dc834ad93abb6cb"
     },
     "interviews": [
       {

@@ -16,7 +16,7 @@ vectors remain the primary machine-readable mapping through each vector's
 | Entities | 98 | 93 | 3 | 2 | 84 | 2 | 0 | 12 | 0 | 0 |
 | **Total** | 447 | 416 | 15 | 16 | 363 | 5 | 0 | 79 | 0 | 0 |
 
-The suite contains 1874 vectors, including 51 unreleased existing-behavior cases. They are schema-valid, manifest-listed cases
+The suite contains 1874 vectors, including 51 existing-behavior cases added in 2.0.5. They are schema-valid, manifest-listed cases
 covering 35 operation identifiers. The repository currently validates artifact structure,
 stable identifiers, specification topics, requirement mappings, and Agentic
 alignment. It does not contain an implementation or execute financial behavior.

@@ -98,6 +98,23 @@ test('stale code publications, missing symbols and changed rules cannot keep com
   assert.match(renderRelatedEvidence('CORE-001.4', { ...clause, sha256: 'b'.repeat(64) }, loadLearnEvidence(root)), /needs review/)
 })
 
+test('rule statistics count distinct libraries and exclude stale finding selections', t => {
+  const {root, clause} = codeFixture(t)
+  const index = loadLearnEvidence(root)
+  const second = {...index.sources.get('CE-FINDING-0001'), id:'CE-FINDING-0002'}
+  index.sources.set(second.id, second)
+  const bindings = index.byTarget.get('CORE-001.4')
+  bindings.push({...bindings[0], source_id:second.id})
+  const html = renderRelatedEvidence('CORE-001.4', clause, index)
+  assert.match(html, /<dt>library<\/dt><dd>1<\/dd>/)
+  assert.match(html, /<dt>findings<\/dt><dd>2<\/dd>/)
+  assert.match(html, /<dt>selected assessments<\/dt><dd>0<\/dd>/)
+  second.current = false
+  const current = renderRelatedEvidence('CORE-001.4', clause, index)
+  assert.match(current, /<dt>finding<\/dt><dd>1<\/dd>/)
+  assert.doesNotMatch(current, /data-finding="CE-FINDING-0002"/)
+})
+
 test('code metadata rejects unpinned or cross-repository functions and fabricated alignment', t => {
   const { root, data, save } = codeFixture(t)
   const original = structuredClone(data)
@@ -241,7 +258,7 @@ test('CoreDoc evidence is separate from every original obligation and governance
   assert.equal(html.replace(/\n\s*<aside class="rule-evidence"[\s\S]*?<\/aside>/g, ''), baseline)
 })
 
-test('conformance stays collapsed inside existing finding cards without creating cards or groups', () => {
+test('conformance scores stay inside existing finding cards with outcome details collapsed', () => {
   const root = new URL('../../../', import.meta.url).pathname
   const index = loadLearnEvidence(root)
   const markdown = readFileSync(new URL('docs/coreDoc/core-doc.md', repository), 'utf8')
@@ -263,7 +280,10 @@ test('conformance stays collapsed inside existing finding cards without creating
       assert.equal(resultCards.length, selected ? 1 : 0, report.id)
       if (!selected) { omitted++; continue }
       assert.ok(resultCards[0][1].includes(`data-finding="${report.finding_id}"`))
-      assert.match(resultCards[0][2], /<details class="rule-evidence-limits finding-conformance"><summary>Conformance assessment: <strong>\d+\/\d+<\/strong> selected cases matched<\/summary>/)
+      assert.match(resultCards[0][2], /Conformance assessment/)
+      assert.match(resultCards[0][2], /<strong>\d+\/\d+<\/strong> <span>selected cases matched<\/span>/)
+      assert.match(resultCards[0][2], /<details class="rule-evidence-limits finding-conformance"><summary>How this assessment was made<\/summary>/)
+      assert.match(resultCards[0][2], new RegExp(`max="${report.conformance.total}" value="${report.conformance.passed}"`))
       assert.doesNotMatch(resultCards[0][2], /finding-conformance" open|Selected cases:<|Recorded source functions/)
       assert.match(resultCards[0][2], /Functions, source &amp; scope/)
       scored++

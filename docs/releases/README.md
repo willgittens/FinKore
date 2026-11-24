@@ -9,6 +9,19 @@ artifacts, and their verification results. Those records are preserved as
 history and are not claims about the current repository's supported surface or
 current execution evidence.
 
+## Unreleased
+
+Learn presents selected evidence in full-width cards with visible rule-local
+evidence counts and aggregate selected-case assessments. Evidence and
+implementation disclosures start closed; finding scores and details remain
+inside their cards when expanded.
+Source selection, result denominators, financial behavior and the 2.0.5 tag
+are unchanged.
+
+Correct conformance traceability prose that still described the 51 cases added
+in 2.0.5 as unreleased. Published cases, coverage classifications and financial
+requirements are unchanged.
+
 ## FinKore Core 2.0.5 — 2026-11-24
 
 Compatible evidence, documentation and maintenance patch, with the bounded scope

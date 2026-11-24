@@ -198,11 +198,11 @@ test('execution selection publishes bounded scores without accepting ineligible 
   assert.doesNotMatch(renderRelatedEvidence('CORE-001.1',f.clause,loadLearnEvidence(f.root)),/data-conformance=|Who does it this way/)
   selectFinding(f);buildLearnEvidence(f.root)
   const index=loadLearnEvidence(f.root),html=renderRelatedEvidence('CORE-001.1',f.clause,index)
-  assert.match(html,/1\/2<\/strong> selected cases matched/)
+  assert.match(html,/1\/2<\/strong> <span>selected cases matched<\/span>/)
   assert.match(html,/&lt;unsafe&gt; &amp;/)
   assert.doesNotMatch(html,/<unsafe>/)
   assert.doesNotMatch(html,/Selected cases:<|Recorded conformance results/)
-  assert.match(html,/<details class="rule-evidence-limits finding-conformance"><summary>Conformance assessment:/)
+  assert.match(html,/<details class="rule-evidence-limits finding-conformance"><summary>How this assessment was made/)
   assert.match(html,/conditional cases remain in the denominator/)
   assert.equal(codeEvidenceDestinations(index).has(f.execution.source.details.functions[0].href),true)
   assert.match(html, /class="rule-implementations"[\s\S]*Who does it this way\?[\s\S]*data-conformance=/)
@@ -241,6 +241,27 @@ test('finding cards suppress a score from a different pinned source or function 
   }
 })
 
+test('closed rule disclosures retain visible aggregate case applications without hidden or duplicate results', t => {
+  const f=executionFixture(t);selectFinding(f);buildLearnEvidence(f.root)
+  const index=loadLearnEvidence(f.root), report=index.conformanceByTarget.get('CORE-001.1')[0]
+  const source=index.sources.get(report.finding_id)
+  const secondSource={...source,id:'CE-FINDING-0999'}
+  index.sources.set(secondSource.id,secondSource)
+  index.byTarget.get('CORE-001.1').push({...index.byTarget.get('CORE-001.1').find(b=>b.source_id===source.id),source_id:secondSource.id})
+  const second={...report,id:'CE-COMPARISON-0999',finding_id:secondSource.id}
+  const unselected={...report,id:'CE-COMPARISON-0998',finding_id:'CE-FINDING-0998'}
+  index.conformanceByTarget.get('CORE-001.1').push(second,{...report,id:'CE-COMPARISON-0997'},unselected)
+  const html=renderRelatedEvidence('CORE-001.1',f.clause,index)
+  assert.match(html,/class="rule-implementations">/)
+  assert.doesNotMatch(html,/<details class="rule-implementations" open/)
+  assert.match(html,/data-evidence-count="3" data-assessment-passed="2" data-assessment-total="4"/)
+  assert.match(html,/2 of 4 case applications matched across 2 selected finding assessments/)
+  assert.ok(html.indexOf('data-assessment-total=')<html.indexOf('<details'))
+  second.current=false
+  const current=renderRelatedEvidence('CORE-001.1',f.clause,index)
+  assert.match(current,/data-evidence-count="3" data-assessment-passed="1" data-assessment-total="2"/)
+})
+
 test('zero-match unsupported assessments do not imply native execution or financial rejection', t => {
   const f=executionFixture(t)
   f.rule.evidence[0].conformance.passed=0
@@ -248,7 +269,9 @@ test('zero-match unsupported assessments do not imply native execution or financ
   f.execution.source.details.conformance=structuredClone(f.rule.evidence[0].conformance)
   f.saveRule();f.select();selectFinding(f);buildLearnEvidence(f.root)
   const html=renderRelatedEvidence('CORE-001.1',f.clause,loadLearnEvidence(f.root))
-  assert.match(html,/Conformance assessment: <strong>0\/2<\/strong> selected cases matched/)
+  assert.match(html,/<strong>0\/2<\/strong> <span>selected cases matched<\/span>/)
+  assert.match(html,/<meter[^>]*max="2" value="0"/)
+  assert.match(html,/2 other outcomes/)
   assert.match(html,/unsupported; zero native comparisons/)
   assert.match(html,/Finding-level selection/)
   assert.doesNotMatch(html,/selected cases passed|tests failed|Not executed|finding-conformance" open/)
