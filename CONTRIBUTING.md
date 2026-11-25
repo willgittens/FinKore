@@ -30,7 +30,7 @@ an ordinary defect, evidence correction or bounded proposal. Existing routes sup
 | Historical experience | [Legacy Archive](experts/legacy/README.md#share-your-story): use the existing interview invitation; keep confidential details private and review the proposed publication. |
 | Specialist perspective | [Reviews](experts/reviews/README.md): identify the question, relevant domain/context, expertise and limits of the contribution. An invitation does not constitute a review engagement. |
 | Contradictory evidence or correction | Link the exact claim/source ID and locator, explain missing context or disagreement, and provide public-safe counterevidence. |
-| Methodological criticism | Refer to [current practices and proposed methodology](docs/institutional/research-methodology/README.md); distinguish a demonstrated problem from a suggested new process. |
+| Methodological criticism | Refer to [current practices and accepted methodology](docs/institutional/research-methodology/README.md); distinguish a demonstrated problem from a suggested new process. |
 | Documentation or financial contract work | Follow the technical workflow below; behavior proposals need existing specification-first review. |
 
 Distinguish original statements, direct observations and your interpretation.
@@ -48,9 +48,9 @@ selection remain separate. No response time, specialist availability or new
 community program is promised. For exploitable findings, use
 [the Security Policy](SECURITY.md), rather than a public template.
 
-The [proposed common correction protocol](docs/institutional/research-methodology/governance-and-review.md#criticism-and-correction)
+The [accepted common correction protocol](docs/institutional/research-methodology/governance-and-review.md#criticism-and-correction)
 explains how objections and dependent claims can be tracked while preserving
-history; its institutional adoption remains pending. Existing collection review
+history; methodology 0.1.0 is accepted for prospective adoption. Existing collection review
 and maintainer authority continue to apply.
 
 ## Make your first contribution

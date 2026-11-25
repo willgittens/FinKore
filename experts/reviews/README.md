@@ -17,7 +17,7 @@ These are scoped specialist perspectives, not a whole-Core audit or endorsement.
 Participant statements, editorial translation and analyst comparisons retain their
 separate attribution and limitations. See
 [the review methodology](../../docs/institutional/research-methodology/source-and-collection-methods.md#expert-review-profile)
-for existing practices and proposed common additions. To offer expertise or
+for existing practices and accepted common additions. To offer expertise or
 challenge an interpretation, use
 [the contribution routes](../../CONTRIBUTING.md#contribute-knowledge).
 

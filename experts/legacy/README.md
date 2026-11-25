@@ -45,7 +45,7 @@ The [methodology demonstration](../../docs/institutional/research-methodology/ca
 shows why historical knowledge can be valuable without becoming a Core requirement.
 For source-context and extraction guidance, see the
 [Legacy methodology profile](../../docs/institutional/research-methodology/source-and-collection-methods.md#legacy-archive-profile),
-whose common additions remain proposed.
+whose common additions are accepted for prospective adoption.
 
 ## The five questions
 

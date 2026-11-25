@@ -1,5 +1,11 @@
 # Current practices and methodological gaps
 
+This assessment records demonstrated practice at the original investigation
+baseline, before [consolidated maintainer acceptance](../decision-log.md#consolidated-maintainer-acceptance).
+METH-D001–003 are now accepted as methodology 0.1.0, effective 2026-11-25.
+Historical mechanism labels below do not claim retrospective compliance; operational
+implementation and source validation remain separate from method adoption.
+
 This is a repository assessment at the [baseline](README.md#baseline-and-dependencies),
 not an independent audit. **Established** means a mechanism and concrete records
 were found; it does not mean every record satisfies an ideal method.

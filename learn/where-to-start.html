@@ -65,7 +65,8 @@
 <a class="core-nav-intro" href="#pick-one-domain-that-matches-your-problem">Pick one domain that matches your problem</a>
 <a class="core-nav-intro" href="#build-your-first-slice">Build your first slice</a>
 <a class="core-nav-intro" href="#when-a-rule-is-unclear">When a rule is unclear</a>
-<a class="core-nav-intro" href="#continue-reading">Continue reading</a></nav></aside>
+<a class="core-nav-intro" href="#continue-reading">Continue reading</a>
+<a class="core-nav-intro" href="#verify-repository-changes">Verify repository changes</a></nav></aside>
       <div class="core-reader-content">
         <details class="learn-document-index"><summary>On this page</summary><nav aria-label="Mobile table of contents"><a class="core-nav-intro" href="#understand-what-you-are-adopting">Understand what you are adopting</a>
 <a class="core-nav-intro" href="#choose-your-starting-point">Choose your starting point</a>
@@ -74,14 +75,17 @@
 <a class="core-nav-intro" href="#pick-one-domain-that-matches-your-problem">Pick one domain that matches your problem</a>
 <a class="core-nav-intro" href="#build-your-first-slice">Build your first slice</a>
 <a class="core-nav-intro" href="#when-a-rule-is-unclear">When a rule is unclear</a>
-<a class="core-nav-intro" href="#continue-reading">Continue reading</a></nav></details>
+<a class="core-nav-intro" href="#continue-reading">Continue reading</a>
+<a class="core-nav-intro" href="#verify-repository-changes">Verify repository changes</a></nav></details>
         <article class="core-prose learn-document-prose" aria-label="Where to start">
-<p>FinKore makes recurring financial behavior explicit so you can understand a rule, implement it in your own stack, and evaluate the result against a shared contract. Start with the financial question your product needs to answer.</p>
+<p>This is the technical adoption route for <strong>FinKore Core</strong>. For research, interviews and specialist perspectives, start with <a href="https://github.com/willgittens/FinKore/blob/main/experts/README.md" target="_blank" rel="noopener noreferrer">FinKore Experts</a>. For the broader initiative, use the <a href="about.html">project introduction</a>.</p>
+<p>FinKore Core makes recurring financial behavior explicit so you can understand a rule, implement it in your own stack, and evaluate the result against a shared contract. Start with the financial question your product needs to answer.</p>
 <p>You can begin with one domain. You do not need to adopt every part of FinKore at once.</p>
 <h2 id="understand-what-you-are-adopting">Understand what you are adopting</h2>
 <p>FinKore publishes a specification, portable acceptance cases, and an Agentic Contract for machine clients. Your team owns the implementation and its integration into your product.</p>
 <p>The repository provides the contract and tools that validate its published artifacts. Financial implementations and execution of acceptance cases belong to consumers. There is no financial package to install or hosted service to connect to here.</p>
 <p>For more context, read <a href="about.html">About the project</a>.</p>
+<p>Maintenance contributors can jump directly to <a href="#verify-repository-changes">repository verification</a>. Evaluating a financial implementation follows the <a href="https://github.com/willgittens/FinKore/blob/main/conformance/consumer-guide.md" target="_blank" rel="noopener noreferrer">consumer guide</a>, using consumer-owned execution tooling.</p>
 <h2 id="choose-your-starting-point">Choose your starting point</h2>
 <div class="core-table"><table><thead><tr><th scope="col">Your goal</th><th scope="col">Start here</th></tr></thead><tbody><tr><td>Understand the reasons behind the financial rules</td><td><a href="coredoc.html">CoreDoc</a></td></tr><tr><td>Build a FinKore implementation in your own codebase</td><td><a href="implementation-guide.html">Implementation guide</a></td></tr><tr><td>Integrate an agent or another machine client</td><td><a href="https://github.com/willgittens/FinKore/blob/main/agentic/README.md" target="_blank" rel="noopener noreferrer">Agentic Contract</a></td></tr><tr><td>Propose a correction or contribute to the project</td><td><a href="contributing.html">Contributing</a></td></tr><tr><td>Understand the terms for adopting repository materials</td><td><a href="licensing.html">Licensing</a></td></tr></tbody></table></div>
 <h2 id="follow-the-contract-from-principle-to-evidence">Follow the contract from principle to evidence</h2>
@@ -147,6 +151,12 @@
 <p>Do not infer financial behavior from a fixture, a language default, or a past implementation. Describe the observable result that is undefined, the artifacts you reviewed, plausible interpretations, and their financial or control impact. Follow <a href="contributing.html">Contributing</a> to raise the gap for specification-first review.</p>
 <h2 id="continue-reading">Continue reading</h2>
 <p>Start with the <a href="coredoc.html">CoreDoc</a> to understand the foundations, then use the <a href="implementation-guide.html">implementation guide</a> to work through your first domain slice. Consult <a href="releases.html">release notes</a> when reviewing published changes and migration context.</p>
+<h2 id="verify-repository-changes">Verify repository changes</h2>
+<p>The maintenance tools require <strong>Node <code>&gt;=24.11.0 &lt;25</code></strong>. Check the runtime with <code>node --version</code> and <code>npm --version</code>. If needed, follow <a href="https://github.com/willgittens/FinKore/blob/main/docs/tools/README.md#supported-node-setup" target="_blank" rel="noopener noreferrer">supported Node setup</a>, including the local <code>.tools</code> option. From the repository root:</p>
+<pre><code class="language-bash">npm ci --no-audit
+npm run verify</code></pre>
+<p>The same command runs locally and in GitHub Actions. It validates schemas, vector structure, requirement traceability, Agentic consistency, repository architecture, maintenance-tool tests, documentation links and licenses. It does not execute financial operations against an implementation. There is no financial package or maintained conformance runner to install here.</p>
+<p>For individual checks, source-to-reader synchronization, the separate network-backed <code>npm run dependencies:audit</code> and stable publication checks, use <a href="https://github.com/willgittens/FinKore/blob/main/docs/tools/README.md" target="_blank" rel="noopener noreferrer">Developer Tools</a>. Preserve exact release/manifest identity and coverage limits when reporting consumer execution; see <a href="https://github.com/willgittens/FinKore/blob/main/conformance/consumer-guide.md#making-a-conformance-claim" target="_blank" rel="noopener noreferrer">the conformance claim guidance</a>.</p>
         </article>
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>

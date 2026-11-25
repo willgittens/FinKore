@@ -14,7 +14,7 @@ function fixture() {
   for (const directory of ['.agents', '.github', 'spec', 'conformance', 'agentic', 'docs', 'learn', 'experts']) {
     cpSync(resolve(directory), join(root, directory), { recursive: true })
   }
-  for (const file of ['AGENTS.md', 'BRANDING.md', 'CONTRIBUTING.md', 'FOR_DESIGNERS.md', 'LICENSE', 'LICENSING.md', 'NOTICE.md', 'README.md', 'SECURITY.md', 'THIRD_PARTY_LICENSES.md', 'TRADEMARKS.md']) {
+  for (const file of ['AGENTS.md', 'BRANDING.md', 'CONTRIBUTING.md', 'FOR_DESIGNERS.md', 'LICENSE', 'LICENSING.md', 'NOTICE.md', 'README.md', 'SECURITY.md', 'THIRD_PARTY_LICENSES.md', 'TRADEMARKS.md', 'package.json']) {
     cpSync(resolve(file), join(root, file))
   }
   return root

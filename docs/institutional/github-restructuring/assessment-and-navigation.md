@@ -21,9 +21,9 @@ flagship assets, hidden knowledge, relationship map, editorial briefs, audience
 journeys, founder portfolio, gaps and metric definitions supply discovery inputs.
 M03's [methodology](../research-methodology/README.md), collection profiles,
 assessment model, cases, public assets, review/AI/correction proposals and limits
-supply the methodological explanation. Both milestones remain ready for founder
-review. Their factual source references can be reused; inferred relationships,
-proposed policies and consequential decisions are not silently accepted.
+supply the methodological explanation. Both were awaiting review at this assessment baseline; all four milestones
+now have [maintainer acceptance](../decision-log.md#consolidated-maintainer-acceptance). Their factual source references can be reused; inferred relationships,
+source limits remain unchanged by institutional acceptance of policies and decisions.
 
 ## Baseline experience and resulting presentation
 

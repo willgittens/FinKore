@@ -1,12 +1,12 @@
 # Research methodology
 
-**Status:** Ready for founder review. Methodology `0.1.0-proposed`, prepared
-2026-11-25 (Europe/Berlin); effective date not assigned. The consequential
-[decisions](decisions-and-improvements.md#methodology-decisions) remain proposed.
+**Status:** Accepted by the maintainer. Methodology `0.1.0`, effective
+2026-11-25 (Europe/Berlin); [approval record](../decision-log.md#consolidated-maintainer-acceptance).
+[METH-D001–METH-D005](decisions-and-improvements.md#methodology-decisions) are accepted.
 
 FinKore investigates financial software knowledge to make assumptions inspectable,
 preserve experience and develop explicit technical foundations where justified.
-This package documents demonstrated practices and recommends a common lifecycle.
+This package documents demonstrated practices and the accepted common lifecycle.
 It does not certify sources, accept financial rules or authorize publication.
 
 ## Reading routes
@@ -34,11 +34,11 @@ methodology version. No maintained financial implementation or runner exists.
 
 [Milestone 01](../README.md) is accepted under its
 [2026-11-25 approval](../decision-log.md#approval-record).
-[Milestone 02](../knowledge-inventory/README.md) is committed at the baseline but
-still ready for founder review. Its source routes, taxonomy, flagship assets,
+[Milestone 02](../knowledge-inventory/README.md) was awaiting review at the
+investigation baseline and is now accepted. Its source routes, taxonomy, flagship assets,
 relationships, editorial briefs, founder attribution, gaps and metric definitions
-are inputs; proposed classifications and inferred relationships retain their
-status. Its acceptance is not a prerequisite for documenting observed practices.
+are inputs; source assessments and inferred relationships retain their evidentiary
+meaning. Acceptance does not independently validate the source material.
 
 Since Milestone 02's source baseline `c6441e7cc34e0d6b1592b5d906e2c4e403a53260`,
 the intervening commit adds the inventory and its institutional index entry.
@@ -54,9 +54,10 @@ The financial source order remains [CoreDoc](../../coreDoc/core-doc.md),
 [conformance](../../../conformance/README.md), then
 [Agentic Contract](../../../agentic/README.md).
 [CONTRIBUTING](../../../CONTRIBUTING.md), root and collection `AGENTS.md` files,
-and existing source-specific schemas govern current work. This proposed package
-does not replace them. Descriptive **Established** mechanisms below remain
-existing practice; a **Proposed** addition is not an operational requirement yet.
+and existing source-specific schemas govern current work. This accepted package
+does not replace them. Descriptive **Established** mechanisms record demonstrated
+practice. Adoption is prospective; proposals for tooling, migration and other
+backlog work are not automatically implemented by acceptance.
 
 Agents can enter through the existing root `AGENTS.md` institutional-index link.
 Read the status here before using templates. Reuse original source IDs, schema

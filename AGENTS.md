@@ -39,10 +39,21 @@ sources of truth or authorize changes to public communication.
 The root README and Experts landing pages serve human discovery; use
 [technical getting started](docs/where-to-start.md) for adoption and verification,
 and [CONTRIBUTING](CONTRIBUTING.md) for participation and maintainer authority.
-Preserve the separate pending status of the knowledge inventory and proposed
-research methodology. Update dated public counts from their canonical sources,
+Milestones 01–04, including the knowledge inventory and methodology 0.1.0, have
+[maintainer acceptance](docs/institutional/decision-log.md#consolidated-maintainer-acceptance).
+Preserve source validation and publication permissions separately from this approval.
+Update dated public counts from their canonical sources,
 with units and limitations, when changing the claims. Do not silently accept a
 method, refresh source review dates or infer publication permission from navigation.
+
+Public metrics are derived in [the metrics layer](docs/institutional/metrics/README.md)
+from versioned definitions and canonical records. Use `npm run metrics:build` and
+`npm run metrics:check`; never edit generated numbers or infer units from labels.
+The separate metrics CI job validates evidence metadata, including the existing
+Python collection validators. Core verification must remain independent of it.
+Milestone 05 definitions, public selections and explicit snapshot policy have
+[maintainer acceptance](docs/institutional/decision-log.md#m05-acceptance);
+source assessments and financial validation remain separate.
 
 ## Repository responsibilities
 
@@ -329,9 +340,11 @@ Before running Node commands, check the machine environment. If a suitable
 use its Node binary. If neither exists, bootstrap the supported Node toolchain
 under `.tools` according to `docs/tools/README.md`.
 
-Python, Java, Maven, language-package builds, native unit tests, implementation
-coverage, financial conformance execution, and implementation mutation testing
-are not repository-maintained verification gates.
+Financial implementation builds in Python or Java, Maven, language-package builds,
+native implementation tests, coverage, financial conformance execution and mutation
+testing are not repository-maintained verification gates. The separate metadata
+metrics workflow reuses existing Python 3.10+ collection validators; it
+does not add Python or evidence catalogs to the Core verification command.
 
 For a meaningful repository change, run:
 

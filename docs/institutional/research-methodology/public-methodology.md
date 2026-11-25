@@ -1,8 +1,10 @@
 # Public methodology assets
 
-**Prepared for later reviewed communication; not published or approved as an
-effective method in M03.** Descriptions of existing practice below are bounded by
-the [assessment](current-practices.md); new common mechanisms remain proposals.
+**Accepted methodology assets:** Version 0.1.0, effective 2026-11-25;
+[maintainer approval](../decision-log.md#consolidated-maintainer-acceptance).
+Descriptions of demonstrated practice remain bounded by the
+[assessment](current-practices.md); adoption is prospective and publication rights
+remain specific to the material and intended use.
 
 ## Short description
 
@@ -29,7 +31,7 @@ are separate actions. AI assists parts of this work; its outputs need source che
 and accountable human judgment for consequential use. Independent validation is
 not implied by an AI review or a generated index.
 
-The proposed common method makes questions, selection choices, evidence limits,
+The accepted common method makes questions, selection choices, evidence limits,
 contradictions and corrections easier to inspect across collections. Inconclusive
 results and rejected hypotheses can be useful outcomes. Preserving historical
 knowledge does not require turning every lesson into a financial requirement.
@@ -51,7 +53,7 @@ For an inspectable account, use the [baseline and mechanism comparison](current-
 [AI and ethics controls](ai-and-ethics.md),
 [actual cases](cases.md) and [reusable worksheets](templates.md).
 The [decision log](decisions-and-improvements.md#methodology-decisions) identifies
-what remains proposed; original collection schemas and instructions remain canonical.
+accepted decisions and future improvement proposals; original collection schemas and instructions remain canonical.
 
 ## Frequently asked questions
 
@@ -91,12 +93,12 @@ are different. A bibliography or `evidence_ready` label is not academic endorsem
 ### What happens when software implementations disagree?
 
 Comparisons retain edition, units, configuration and observation method. Existing
-records preserve alternative policies and deferred questions. The proposed common
+records preserve alternative policies and deferred questions. The accepted common
 protocol checks context and counterexamples before judging a defect or Core gap.
 
 ### What happens when specialists disagree?
 
-Keep their positions, scope, assumptions and objections attributable. The proposed
+Keep their positions, scope, assumptions and objections attributable. The accepted
 protocol seeks narrower questions and relevant evidence; neither seniority nor
 majority vote establishes truth. Existing maintainer authority remains unchanged.
 
@@ -108,7 +110,7 @@ questions can remain valuable without a normative destination.
 ### How does FinKore use artificial intelligence?
 
 Existing workflows use AI for investigation assistance, extraction, comparison,
-critical analysis and drafting. The proposed common controls improve role disclosure,
+critical analysis and drafting. The accepted common controls improve role disclosure,
 source checking and human accountability without claiming independent AI validation.
 
 ### Can AI-generated findings be trusted?
@@ -142,7 +144,7 @@ does not contact anyone or promise a new review service.
 ### How are errors corrected?
 
 Existing collection mechanisms preserve versions and detect changed evidence.
-The proposed common protocol records the objection, affected claims, reviewer,
+The accepted common protocol records the objection, affected claims, reviewer,
 reasoned correction and dependent updates while preserving history. Financial
 changes follow existing compatibility governance.
 

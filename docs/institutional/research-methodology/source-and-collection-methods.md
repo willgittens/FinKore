@@ -1,7 +1,7 @@
 # Source governance and collection methods
 
 The profiles below preserve existing collection rules. Common additions such as
-selection rationales and dependence notes are **proposed** under METH-D001; use
+selection rationales and dependence notes are **accepted** under METH-D001; use
 compatible notes or linked worksheets, not unrecognized JSON fields or a new
 source catalog. Canonical formats remain owned by their collection schemas.
 

@@ -1,6 +1,6 @@
 # Evidence, claims and uncertainty
 
-This qualitative assessment framework is **proposed** under METH-D001/003.
+This qualitative assessment framework is **accepted** under METH-D001/003.
 It explains a claim without assigning universal evidence scores or unsupported
 confidence percentages. Existing collection statuses remain canonical.
 
@@ -67,7 +67,7 @@ links both support and opposition. See [cases](cases.md) for filled examples.
 
 ## Claim assessment vocabulary
 
-These proposed claim states apply to a bounded statement, not all sources or a
+These claim states apply to a bounded statement, not all sources or a
 whole institution. They are deliberately not written into existing catalog enums.
 
 | State | Criterion |

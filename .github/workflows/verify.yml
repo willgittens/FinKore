@@ -40,3 +40,62 @@ jobs:
 
       - name: Verify repository artifacts
         run: npm run verify
+
+  metrics:
+    name: Metrics transparency
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Detect metrics input or output changes
+        id: metrics_scope
+        env:
+          METRICS_EVENT: ${{ github.event_name }}
+          METRICS_BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          metrics_required=true
+          metrics_base="$METRICS_BEFORE"
+          if [ "$METRICS_EVENT" = pull_request ]; then
+            metrics_base=$(git rev-parse HEAD^ 2>/dev/null || true)
+          fi
+          if [ "$METRICS_EVENT" != workflow_dispatch ] &&
+             [[ "$metrics_base" =~ ^[0-9a-f]{40}$ ]] &&
+             git cat-file -e "$metrics_base^{commit}" 2>/dev/null; then
+            metrics_changed=$(git diff --name-only "$metrics_base" HEAD --)
+            metrics_required=false
+            while IFS= read -r metrics_path; do
+              case "$metrics_path" in
+                README.md|AGENTS.md|package.json|package-lock.json|experts/*|spec/*|conformance/*|agentic/*|docs/coreDoc/*|docs/tools/*|docs/institutional/metrics/*|learn/data/*|.github/workflows/verify.yml)
+                  metrics_required=true
+                  break
+                  ;;
+              esac
+            done <<< "$metrics_changed"
+          fi
+          echo "required=$metrics_required" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js 24
+        if: steps.metrics_scope.outputs.required == 'true'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked maintenance dependencies
+        if: steps.metrics_scope.outputs.required == 'true'
+        run: npm ci --no-audit
+
+      - name: Test and check public metrics without writing
+        if: steps.metrics_scope.outputs.required == 'true'
+        run: |
+          python3 --version
+          npm run metrics:test
+          npm run metrics:check

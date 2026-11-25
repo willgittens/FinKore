@@ -1,9 +1,12 @@
 # GitHub metadata change manifest
 
-**Prepared:** 2026-11-25 (Europe/Berlin). **Status:** Recommendations only;
-remote configuration not changed or approved. Local documentation changes do not
-change GitHub settings. Any execution below requires explicit founder authorization
-and suitable authenticated access. The GitHub CLI is not installed in this session.
+**Prepared and approved:** 2026-11-25 (Europe/Berlin);
+[maintainer acceptance](../decision-log.md#consolidated-maintainer-acceptance).
+The exact description, topic set and retained homepage below are approved. Remote
+configuration is unchanged: this session has no GitHub connector, CLI, API environment
+credential or Git credential helper. Execution awaits authenticated access, not
+additional approval. Future social artwork and access-setting changes require their
+own concrete review; no such change was prepared or executed here.
 
 ## Observation scope
 
@@ -41,7 +44,7 @@ command below before changing it.
 This is the accepted [M01 one-line description](../messaging.md#one-line-description),
 at 110 characters. It includes inquiry and preservation, fits the conservative
 160-character editorial budget and avoids an unsupported service/assurance claim.
-Metadata deployment authorization is still pending even though the copy is accepted.
+Metadata execution is approved; authenticated access and post-execution verification remain required.
 
 ### Topics
 
@@ -109,8 +112,8 @@ Ruleset change is recommended without that verification and explicit authorizati
 
 ## Founder execution instructions
 
-These commands are prepared for later execution, **not run in M04**. Re-read
-current metadata and approvals first; cached observations may have changed. Use an
+These commands are approved for execution, **not run in M04**. Re-read
+current metadata first; cached observations may have changed. Use an
 authenticated GitHub CLI with repository-setting permissions. The description and
 homepage flags are documented in [the CLI manual](https://cli.github.com/manual/gh_repo_edit).
 
@@ -120,13 +123,13 @@ Inspect current state without exposing tokens:
 gh api repos/willgittens/FinKore --jq '{description, homepage, topics, has_issues, has_discussions}'
 ```
 
-After explicit authorization, apply the accepted description and retained homepage:
+Using the recorded authorization, apply the accepted description and retained homepage:
 
 ```bash
 gh repo edit willgittens/FinKore --description 'FinKore investigates and preserves financial software knowledge and develops explicit, verifiable foundations.' --homepage 'https://finkore.dev'
 ```
 
-After approval of the exact topic set, replace topics deliberately:
+Using the approved exact topic set, replace topics deliberately:
 
 ```bash
 gh api --method PUT repos/willgittens/FinKore/topics --input - <<'JSON'

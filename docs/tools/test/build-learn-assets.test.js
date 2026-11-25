@@ -104,7 +104,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   // destinations, keeping optional catalogs out of normative verification.
   for (const path of ['LICENSE', 'SECURITY.md', 'TRADEMARKS.md', 'THIRD_PARTY_LICENSES.md',
     'docs', 'spec', 'conformance', 'agentic', '.github', '.agents', 'experts',
-    'learn/css', 'learn/fonts', 'learn/img', 'learn/js']) {
+    'learn/css', 'learn/fonts', 'learn/img', 'learn/js', 'learn/data']) {
     cpSync(new URL(path, repository), join(root, path), { recursive: true,
       // Stage publication content independently of active development plans.
       // The publication gate still rejects plans in the actual proposed tree.

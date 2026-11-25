@@ -66,13 +66,18 @@ meaning behind old code.
 bounded specialist accounts. Vandeir Silva's banking-operations report connects
 reconciliation and accounting adjustments to identity, approval and preserved evidence.
 
-As of **2026-11-25**, the repository records
-[403 code observations](./experts/code-evidence/README.md#maintenance),
-[38 current research considerations](./experts/research/allFindings.md#reviewed-considerations)
-and [two approved interviews](./experts/legacy/README.md#interviews).
-These are different counting units, not independent confirmations or quality scores.
+<!-- BEGIN GENERATED FINKORE METRICS -->
+Source snapshot `ce759a2d3ae2` (content fingerprint; no financial execution).
+
+**38 / 115 (33.04%)** [completed scoped readings among registered editions](docs/institutional/metrics/metric-definitions.md#code-scoped-reading-ratio) · **403** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **38** [current critical research considerations](docs/institutional/metrics/metric-definitions.md#research-current-considerations) · **2** [approved public interviews](docs/institutional/metrics/metric-definitions.md#legacy-interviews) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
+
+[Definitions and interpretation](docs/institutional/metrics/README.md) · [Public data](learn/data/metrics.json).
+These units are separate: recorded activity and published cases do not establish
+independence, financial correctness, completed audits or implementation conformance.
+<!-- END GENERATED FINKORE METRICS -->
+
 The [knowledge inventory](./docs/institutional/knowledge-inventory/README.md)
-provides a wider discovery map; its selected assets and relationships remain under review.
+provides an accepted discovery map; its relationships retain their stated evidence limits.
 
 ## Selected discoveries
 
@@ -107,8 +112,8 @@ behavior is not automatically correct, and several citations can share one origi
 AI assists parts of the work; an AI review is not independent financial validation.
 
 The [research methodology](./docs/institutional/research-methodology/README.md)
-documents current practices and a **proposed common lifecycle**, still awaiting
-founder acceptance. It connects discovery, investigation, evidence assessment,
+documents current practices and the **accepted common lifecycle** (methodology 0.1.0).
+It connects discovery, investigation, evidence assessment,
 comparison and review, with correction and reopening when new evidence appears.
 The [five practical demonstrations](./docs/institutional/research-methodology/cases.md)
 show useful conclusions and unresolved gaps.

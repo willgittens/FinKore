@@ -30,6 +30,22 @@ or [suggest a source or correction](../../CONTRIBUTING.md#contribute-knowledge).
 
 ## Cumulative research memory
 
+<!-- BEGIN GENERATED FINKORE METRICS -->
+Source snapshot `ce759a2d3ae2` (content fingerprint; no financial execution).
+
+- **876** — [Cataloged publication identities](../../docs/institutional/metrics/metric-definitions.md#research-publications).
+- **462** — [Works with abstract-only reading](../../docs/institutional/metrics/metric-definitions.md#research-abstract-reviewed).
+- **126** — [Works with partial-text reading](../../docs/institutional/metrics/metric-definitions.md#research-partial-text).
+- **1** — [Works with reported full-text reading](../../docs/institutional/metrics/metric-definitions.md#research-full-text).
+- **168** — [Works with metadata only](../../docs/institutional/metrics/metric-definitions.md#research-metadata-only).
+- **119** — [Works with inaccessible reading attempts](../../docs/institutional/metrics/metric-definitions.md#research-inaccessible).
+- **38** — [Current critical research considerations](../../docs/institutional/metrics/metric-definitions.md#research-current-considerations).
+
+[Definitions and interpretation](../../docs/institutional/metrics/README.md) · [Public data](../../learn/data/metrics.json).
+These units are separate: recorded activity and published cases do not establish
+independence, financial correctness, completed audits or implementation conformance.
+<!-- END GENERATED FINKORE METRICS -->
+
 `manifests/` is the staging area for new sessions. After import, the unified
 catalog and its snapshots become the permanent reference; the original session
 files are no longer required. The catalogs below let you recognize works already

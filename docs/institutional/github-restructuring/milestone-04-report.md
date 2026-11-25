@@ -1,15 +1,15 @@
 # Milestone 04 report
 
-**Status:** Ready for founder review, with website-reader synchronization pending
-an explicit scope decision. Founder acceptance not recorded. Current-tree CI is
-not passing; this is not a merge-ready or publication-ready status.
+**Status:** Accepted by the maintainer on 2026-11-25, including GH-D001–GH-D003;
+[approval record](../decision-log.md#consolidated-maintainer-acceptance).
+The authorized reader synchronization and final verification are recorded below.
 **Prepared:** 2026-11-25 (Europe/Berlin).
 **Baseline:** `feature/finkore-reposition` at
 `477a7d956ece48a71abfe157a8eca99ddd8ac420`, initially clean; Core 2.0.5 stable,
 conformance formats 0.1, private maintenance package 0.1.0.
-M01 remains accepted. M02 and M03 remain ready for founder review; M03 common
-methodology is proposed and has no effective date. M04 introduces no new approval
-of those milestones.
+Milestones 01–04 are accepted. Methodology 0.1.0 takes effect on 2026-11-25.
+The assessment and original command results retain their pre-acceptance context;
+acceptance does not imply independent financial validation or completion of future work.
 
 ## Executive result
 
@@ -25,12 +25,12 @@ the primary routes, and collection entry pages sometimes led with maintenance ru
 The new navigation reuses existing landing pages and guides without moving
 canonical artifacts or rebuilding the M02 inventory.
 
-There is one material integration limitation: the request prohibits website changes,
-while README, CONTRIBUTING, getting-started and Legacy Markdown feed Learn readers.
-The four derived HTML files were prepared in a disposable tree, but the working
-repository's `learn/` remains byte-for-byte unchanged. Its ordinary verification
-therefore still reports reader staleness. No check was weakened to hide this conflict.
-The package is reviewable; merging/deployment needs an explicit scope decision.
+At delivery, the no-website-change restriction prevented four required reader
+updates and left verification failing. Consolidated maintainer acceptance now
+authorizes GH-D003, resolving that scope decision. The existing builder synchronizes
+the four derived readers; no homepage, Network editorial content or visual identity
+redesign is included. No check is weakened. Remote metadata execution is separately
+approved but awaits authenticated GitHub access.
 
 ## Investigation and before/after assessment
 
@@ -215,7 +215,31 @@ Maintainer ownership and prospective documentation responsibilities are in the
 
 ## Validation results
 
-All checks below were performed on 2026-11-25. No reported check establishes
+### Accepted integration
+
+The maintainer's 2026-11-25 consolidated acceptance fulfills GH-D001–GH-D003.
+The four authorized readers were regenerated through the existing Learn-page
+builder on the actual working tree. The existing CSS cache version was preserved;
+homepage, Network editorial content, visual assets and all other readers are
+unchanged. Approval-state wording now reflects accepted M02 and methodology 0.1.0.
+
+`npm ci --no-audit --cache /tmp/finkore-acceptance-npm-cache` passed on Node
+24.15.0/npm 11.12.1. `npm run verify` then passed on the actual tree: all 130
+maintenance-tool tests, architecture, conformance and Agentic artifacts, requirement
+traceability, Markdown links, all 59 Learn-reader checks and licensing. The previous
+reader-staleness failure is resolved. No financial behavior was executed and no
+validator, dependency manifest, workflow, financial requirement or source finding
+was changed. Final protected-source and whitespace checks passed.
+
+The approved remote metadata changes await authenticated GitHub access; execution
+is not represented as completed. The optional inventory baseline and inherited
+Experts-index maintenance limitations remain distinct from acceptance and the
+passing ordinary verification suite. No historical baseline was silently renewed.
+
+### Original pre-acceptance checks
+
+The original pre-acceptance checks below were performed on 2026-11-25.
+Current results after authorized synchronization are recorded separately below. No reported check establishes
 financial execution, source truth, independent review or publication permission.
 
 | Command / check | Actual result and limit |
@@ -254,6 +278,10 @@ final tree before integration after GH-D003 is resolved.
 
 ## Outstanding decisions
 
+All delivered decisions GH-D001–GH-D003 are accepted. The options below preserve
+the original decision context; authenticated access remains an execution dependency
+for remote metadata, not an approval dependency.
+
 ### GH-D001: Local editorial acceptance
 
 **Context/evidence:** M01 identity is accepted; the assessment/migration register
@@ -261,8 +289,8 @@ shows the implemented public structure and preserved technical routes.
 **Recommendation:** Accept the bounded M04 documentation/navigation change after
 review. **Alternative:** Revise section emphasis or selected examples while
 preserving approved identity. **Consequence:** Establishes the repository-facing
-presentation, without accepting M02/M03 proposals. **Approval:** Pending founder
-milestone acceptance; routine reversible edits were implemented under the request.
+presentation. **Approval:** Accepted on 2026-11-25 together with M02/M03 in the
+consolidated maintainer confirmation; no further approval is pending.
 
 ### GH-D002: Remote metadata execution
 
@@ -271,8 +299,10 @@ accepted copy and actual topic relevance. **Recommendation:** Approve the listed
 description/topic set, retain the homepage, separately inspect social preview
 and effective participation permissions. **Alternative:** Keep current metadata
 or revise topic emphasis. **Consequence:** Changes remote discovery/settings and
-must be verified afterward. **Approval:** Explicit scoped authorization required;
-no remote mutation performed. Local documentation readiness does not authorize it.
+must be verified afterward. **Approval:** The prepared description/topic set and
+retained homepage are approved on 2026-11-25. Execution is not complete: no GitHub
+connector, CLI, API environment credential or Git credential helper is available.
+No remote mutation is claimed, and approval need not be requested again.
 
 ### GH-D003: Four generated website readers
 
@@ -287,13 +317,14 @@ or design changes; then run ordinary verification on the actual tree.
 accepting that CI remains red and the source change cannot yet be integrated as
 a verified publication tree. **Supporting evidence:** The current-tree check and
 concrete disposable-tree reader proposal, not an assumed list.
-**Consequence:** This crosses the explicit website-content restriction, so M04
-does not apply the proposal automatically. **Approval:** Pending explicit founder
-scope decision. The candidate reader delta is prepared outside the repository
-for review; it is not committed, deployed or a normative source.
+**Consequence:** The maintainer has accepted this narrow exception to the original
+website-content restriction. **Approval:** Accepted on 2026-11-25 under the
+consolidated approval. **Execution:** The four readers are synchronized and
+ordinary verification passed on the actual tree. No commit, deployment or broader
+website redesign was performed.
 
-M02/M03 acceptance, future social artwork, full founder biography, public metrics,
-new programs, outreach and website redesign remain separate decisions/work.
+M02/M03 acceptance is recorded. Future social artwork, full founder biography,
+public metrics, new programs, outreach and website redesign remain future work.
 
 ## Subsequent milestone handoff
 

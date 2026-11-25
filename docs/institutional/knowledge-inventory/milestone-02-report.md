@@ -1,6 +1,8 @@
 # Milestone 02 — Knowledge and content inventory
 
-**Execution status:** Ready for founder review.
+**Execution status:** Accepted by the maintainer on 2026-11-25;
+[approval record](../decision-log.md#consolidated-maintainer-acceptance).
+The investigation and validation results below retain their original baseline.
 
 **Review status:** Not accepted; founder review is separate from the accepted
 Milestone 01 institutional baseline.

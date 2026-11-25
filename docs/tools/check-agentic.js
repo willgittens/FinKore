@@ -160,7 +160,7 @@ function isDirectExecution() {
 export function runAgenticCli(repositoryRoot = process.cwd(), output = console) {
   try {
     const result = validateAgenticConsistency(repositoryRoot)
-    output.log(`Agentic consistency passed: ${result.operationCount} canonical operations, ${result.requirementReferenceCount} requirement references, ${result.portableErrorReferenceCount} portable errors.`)
+    output.log(`Agentic consistency passed: ${result.operationCount} canonical operations, ${result.requirementReferenceCount} requirement references, ${result.portableErrorReferenceCount} unique portable error references.`)
     return 0
   } catch (error) {
     output.error(error instanceof Error ? error.message : String(error))

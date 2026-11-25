@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "snapshots": [
+    {
+      "date": "2026-11-25",
+      "definition_version": "1.0.0",
+      "id": "m05-2026-11-25",
+      "kind": "contemporaneous",
+      "path": "m05-2026-11-25.json",
+      "sha256": "a5ee9c5fe1730fafaf00fa8422b02a19caf5d0064f182b5664639fae4f2cb424",
+      "source_fingerprint": "4c09a2446fa40f2c01f9d00e2af11a2e4c00f1bdceddcf3ab3e1aadf0ca7e45c"
+    }
+  ]
+}

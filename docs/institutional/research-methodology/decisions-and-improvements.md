@@ -1,8 +1,12 @@
 # Methodology decisions and improvement backlog
 
 **Decision date:** 2026-11-25. IDs below identify non-normative methodology decisions,
-not financial requirements or source findings. No founder acceptance of M03 is
-recorded. Existing accepted institutional and financial governance remains in force.
+not financial requirements or source findings. M03 and METH-D001–METH-D005 are
+accepted by the maintainer on 2026-11-25 under the
+[consolidated acceptance](../decision-log.md#consolidated-maintainer-acceptance).
+Existing financial governance remains in force. Original alternatives and
+rationales below are preserved; method adoption is prospective. Approval requirements
+listed for the delivered decisions have been fulfilled by that confirmation.
 
 ## Methodology decisions
 
@@ -10,7 +14,7 @@ recorded. Existing accepted institutional and financial governance remains in fo
 
 - **Context:** Four collections already have useful distinct procedures, but no
   demonstrated common question-to-outcome lifecycle across all records.
-- **Proposal:** Adopt the [federated framework](framework.md) and
+- **Decision:** Adopt the [federated framework](framework.md) and
   [qualitative evidence/claim model](evidence-and-uncertainty.md), preserving
   canonical local schemas, IDs, statuses and source-specific meaning.
 - **Existing practice / evidence:** Pinned CE functions and explicit comparisons,
@@ -23,16 +27,17 @@ recorded. Existing accepted institutional and financial governance remains in fo
 - **Consequences:** Common worksheets are optional aids, not required catalog
   migrations; claim states are not source enums. Missing historical metadata stays
   missing. No staffing, pipeline or normative changes are implied.
-- **Status:** Proposed; pending founder review.
+- **Status:** Accepted by the maintainer on 2026-11-25; consolidated acceptance above.
 - **Required approval:** Founder, because adoption establishes an institutional
   account of how FinKore evaluates knowledge. Approval does not retrospectively
-  certify records or accept pending M02 judgments.
+  certify source records. M02's institutional/editorial acceptance is separately
+  included in the same consolidated approval.
 
 ### METH-D002
 
 - **Context:** AI participation and analyst review are demonstrated, while
   independent human validation, full model provenance and review capacity are uneven.
-- **Proposal:** Adopt [proportionate review levels](governance-and-review.md#review-levels)
+- **Decision:** Adopt [proportionate review levels](governance-and-review.md#review-levels)
   and [AI/ethics disclosure principles](ai-and-ethics.md): accountable human judgment
   for consequential use, explicit actual review extent, material conflicts and
   permission uncertainty. Hold or narrow only the unsupported claim.
@@ -46,7 +51,7 @@ recorded. Existing accepted institutional and financial governance remains in fo
 - **Consequences:** Future consequential claims need identified accountable review;
   missing expertise is a stated limitation or claim-specific hold. Existing ongoing
   consultation is not a new blanket release gate. Disclosure is not proof of independence.
-- **Status:** Proposed; pending founder review.
+- **Status:** Accepted by the maintainer on 2026-11-25; consolidated acceptance above.
 - **Required approval:** Founder, because this sets institutional accountability
   and future review effort. No specialist commitment, contact or funding is implied.
 
@@ -54,7 +59,7 @@ recorded. Existing accepted institutional and financial governance remains in fo
 
 - **Context:** Source/version freshness is checked locally, but question closure,
   common contradiction/correction handling and method adoption are not uniformly documented.
-- **Proposal:** Adopt the [negative-finding/reopening protocol](evidence-and-uncertainty.md#contradictions-negative-findings-and-reopening),
+- **Decision:** Adopt the [negative-finding/reopening protocol](evidence-and-uncertainty.md#contradictions-negative-findings-and-reopening),
   [correction protocol](governance-and-review.md#criticism-and-correction) and
   [version policy](#methodology-versioning), retaining original evidence and
   making later rationale support distinct from causal provenance.
@@ -68,7 +73,7 @@ recorded. Existing accepted institutional and financial governance remains in fo
 - **Consequences:** Future substantive corrections link original, trigger, decision
   and successor; routine typos stay routine. No automated notifications, migration
   engine, new normative gate or retrospective approval is introduced.
-- **Status:** Proposed; pending founder review.
+- **Status:** Accepted by the maintainer on 2026-11-25; consolidated acceptance above.
 - **Required approval:** Founder, because this establishes continuing methodological
   commitments and how effective versions are recorded. Acceptance must name scope.
 
@@ -85,8 +90,8 @@ recorded. Existing accepted institutional and financial governance remains in fo
 - **Rationale / consequences:** Fewer moving parts, links to canonical procedures,
   no new dependency or tool. Root AGENTS already points to the institutional index;
   one index row provides agent discovery without competing agent instructions.
-- **Status:** Executed documentation choice under the user's milestone authorization;
-  not founder acceptance of METH-D001–003.
+- **Status:** Executed documentation choice, included in maintainer acceptance
+  on 2026-11-25 together with METH-D001–003.
 - **Required approval:** Ordinary milestone review; no separate prior permission.
 
 ### METH-D005
@@ -101,30 +106,31 @@ recorded. Existing accepted institutional and financial governance remains in fo
 - **Rationale / consequences:** Satisfy the user's explicit deliverables while
   keeping the ordinary repository rule for other work. Temporary execution notes
   remain outside the repository.
-- **Status:** Executed documentation choice under explicit user instructions.
+- **Status:** Executed documentation choice under explicit user instructions;
+  included in maintainer acceptance on 2026-11-25.
 - **Required approval:** No separate permission; founder reviews the milestone result.
 
 ## Methodology versioning
 
-Current package version: **0.1.0-proposed**; preparation date 2026-11-25;
-**effective date: unassigned**; approval reference: none. This identifies the
-proposal, not a claim that all historical work followed it. It is unrelated to
-Core, conformance formats, catalog schemas and maintenance package versions.
+Current package version: **0.1.0**; preparation and effective date: **2026-11-25**.
+The maintainer's consolidated approval accepts METH-D001–METH-D005 and applies
+the shared method prospectively across the four collections. The earlier
+`0.1.0-proposed` label identifies the pre-acceptance draft; historical evidence
+is not relabeled as having followed the method. Core, conformance formats,
+catalog schemas and maintenance package versions remain unrelated version axes.
 
-On explicit founder adoption, record the actual approval text/reference, date,
-scope, accepted/rejected/deferred decisions, effective version/date and affected
-collections here and synchronize the index/report status. Never infer acceptance
-from a commit, checklist completion, generated output or passing checks. Partial
-approval retains the remaining proposals as pending. M01 and M02 approval states
-remain separate.
+For future adoption decisions, record the actual approval text/reference, date,
+scope, effective version and affected collections, and synchronize the index/report
+status. Never infer acceptance from a commit, checklist, generation or passing
+check. Partial approvals leave unaccepted changes pending.
 
 For later changes record version, actual effective date, change description,
 source rationale, affected collections, compatibility, reviewer/approval scope,
 historical applicability and migration needs. Editorial corrections use a patch;
 compatible procedural additions use a minor version; consequential incompatible
 method changes require explicit founder review and an appropriate version change.
-Before initial adoption, revisions remain proposed. Existing contribution and
-financial compatibility policy always own financial changes.
+Unaccepted future revisions remain proposed. Existing contribution and financial
+compatibility policy always own financial changes.
 
 Apply accepted new practices prospectively and proportionately. Historical records
 keep original dates, scope and statuses. If migration is useful, propose a bounded
@@ -141,7 +147,7 @@ automation opportunities never decide meaning, consent or financial acceptance.
 
 | ID / priority | Source and gap; risk | Action type and recommended next step | Dependencies / complexity / human responsibility / approval |
 | --- | --- | --- | --- |
-| METH-G001 / H | Current practices: common lifecycle not uniformly established; polished copy could overstate compliance. | Documentation clarification delivered; proposed method adoption pending. Keep state labels on reuse. | METH-D001; small; maintainer/founder approves effective method. |
+| METH-G001 / H | Current practices: common lifecycle not uniformly demonstrated historically; polished copy could overstate compliance. | Method accepted for prospective adoption; do not imply historical compliance or automatic implementation. | METH-D001 accepted; small; maintainer reviews actual adoption. |
 | METH-G002 / H | Code/Research selection rationales uneven; open-source/popularity/language bias. | Method proposal delivered; future per-investigation selection notes, contrasting sources and exclusions. | Question scope; medium; investigator judgment, maintainer review; no bulk backfill. |
 | METH-G003 / H | Shared indexes group identities but do not establish source independence. | Method proposal delivered; document ancestry/dependencies/common studies when material. Optional detection tooling is future implementation. | Original sources; medium; reviewer determines dependence; tooling separately reviewed. |
 | METH-G004 / H | Case A retains bounded execution summaries, without a newly inspected full harness/run archive. | Documentation clarification delivered; future execution records should identify inputs/profile/environment/results and reproducibility limits. | Consumer-owned harness/rights; medium; technical reviewer; no maintained runner proposed. |
@@ -156,7 +162,7 @@ automation opportunities never decide meaning, consent or financial acceptance.
 | METH-G013 / M | M02 KI-GAP-0016: optional Experts check has stale generated contract-revision metadata. | Future source-aware maintenance check/rebuild and diff review; do not renew curated fingerprints to silence failure. | Existing builders and unchanged clauses; small/medium; maintainer reviews generated-only repair separately. |
 | METH-G014 / M | M02 distinguishes 32 spec error codes from 24 Agentic-referenced codes; unqualified counts can mislead. | Carry denominators and source units into M05 metrics; no release-history rewrite or new count service. | M02 definitions; small; maintainer/editorial review; later metrics implementation separately scoped. |
 | METH-G015 / H | Conflict/sponsorship/recruitment disclosures not uniformly recorded; independence claims could overreach. | Proposed prospective material-interest notes; broader sponsorship policy requires separate governance work. | METH-D002 / M06; medium; contributor disclosure and founder decision; no sponsor audit claimed. |
-| METH-G016 / M | Review capacity limited and M02/M03 acceptance pending. | Incremental use on next routine/public/consequential investigation; evaluate effort before tooling or historical migration. | Founder review and available contributors; medium; maintainer priority; no promise of staffed roles. |
+| METH-G016 / M | Review capacity limited; M02/M03 institutional acceptance now recorded. | Incremental use on next routine/public/consequential investigation; evaluate effort before tooling or historical migration. | Available contributors and accepted methodology; medium; maintainer priority; no promise of staffed roles. |
 
 No backlog item implements a pipeline change, historical migration, consent store,
 public metrics system, new source finding or financial requirement in M03. Source

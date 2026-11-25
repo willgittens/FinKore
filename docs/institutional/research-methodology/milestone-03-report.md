@@ -1,11 +1,13 @@
 # Milestone 03 report
 
-**Status:** Ready for founder review. Not accepted; proposed mechanisms not yet effective.
-**Date:** 2026-11-25 (Europe/Berlin). **Method:** 0.1.0-proposed, no effective date.
+**Status:** Accepted by the maintainer on 2026-11-25;
+[approval record](../decision-log.md#consolidated-maintainer-acceptance).
+**Date:** 2026-11-25 (Europe/Berlin). **Method:** 0.1.0, effective 2026-11-25.
 **Baseline:** `feature/finkore-reposition` at
 `3a9fb707641f3971170a1f1bf7e32b1a635f5b03`, initially clean; Core 2.0.5.
-**Acceptance:** No founder approval of Milestone 03 or METH-D001–003 recorded.
-Milestone 01 remains accepted; Milestone 02 remains ready for founder review.
+**Acceptance:** Milestones 01–04 and METH-D001–005 are accepted.
+Assessments and command results below retain their original investigation scope;
+method adoption adds no independent validation or automatic backlog implementation.
 
 ## Executive result
 
@@ -19,7 +21,8 @@ Methodological credibility rests on inspectable sources, bounded claims,
 preserved uncertainty and accountable decisions. It does not follow from source,
 test or participant counts, AI fluency, founder authority or transparency alone.
 No independent audit, academic endorsement, certification or regulatory validation
-was established. The package's operational additions remain proposed.
+was established. The common method is accepted prospectively; operational
+implementation and migration proposals remain backlog work.
 
 ## Current methodology assessment
 
@@ -201,18 +204,13 @@ documented inherited failure. No separate dependency review was required by scop
 
 ## Outstanding founder decisions
 
-Review [METH-D001–003](decisions-and-improvements.md#methodology-decisions): adopt
-the federated lifecycle/assessment model; adopt proportionate review and accountable
-AI/ethics disclosure; adopt correction/reopening and method versioning. Each entry
-states context, recommendation, alternatives, evidence, consequences and why founder
-authority is needed. The recommended package preserves current financial governance,
-uses prospective adoption and avoids bulk migration. METH-D004/005 are authorized
-documentation execution choices, not pending strategic blockers.
-
-M02 acceptance remains separate. Current facts can support this milestone while
-its proposed inventory classifications remain provisional. No pending choice
-requires changing financial behavior, contacting a specialist or publishing material
-to make this package reviewable. Operational changes remain in the backlog.
+No approval remains pending for METH-D001–005 or the delivered M02 inventory.
+The [consolidated maintainer acceptance](../decision-log.md#consolidated-maintainer-acceptance)
+adopts the lifecycle/assessment model, proportionate review and AI/ethics disclosure,
+correction/reopening and methodology versioning. Existing financial governance
+remains authoritative; adoption is prospective and does not bulk-migrate records.
+Inferred relationships retain their evidentiary status. Future implementation,
+source validation, publication rights and specialist work remain distinct activities.
 
 ## Handoff
 

@@ -222,3 +222,56 @@ substantiate career credentials, change Core behavior, launch Network programs,
 or authorize a public rewrite, deployment, announcement, commit, push, merge or
 release. Later milestone work retains its stated scope and authorization needs.
 Any future revision records its actual approval separately and preserves these IDs.
+
+## Consolidated maintainer acceptance
+
+**Approver:** Project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> Leve em consideracao que tudo até esse momento foi aprovado pelo mantenedor
+
+**Accepted scope:** All delivered work through Milestones 01–04, including the
+Milestone 02 inventory and editorial judgments, METH-D001–METH-D005, and
+GH-D001–GH-D003. Methodology version 0.1.0 takes effect on 2026-11-25 with
+prospective, proportionate adoption. The four generated Learn readers identified
+in GH-D003 are authorized for synchronization. The prepared description, topic
+set and retained homepage in GH-D002 are approved for execution when authenticated
+GitHub access is available; approval and actual remote execution remain distinct.
+
+**Limits:** Source assessments, inferred relationships, independent validation,
+participant consent and financial acceptance keep their original meanings. This
+acceptance does not fabricate missing evidence, implement backlog proposals,
+launch programs, authorize unrelated website redesign or outreach, or authorize
+commits, pushes, merges, releases or announcements. Future work retains its own
+scope. No further approval is needed for the accepted decisions themselves.
+
+## M05 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> Aceito M05
+
+**Accepted scope:** The delivered Milestone 05 metrics and knowledge transparency
+system, including M05-D001 (definitions, availability and disclosure boundaries),
+M05-D002 (root displays, primary flags and detailed public selection) and M05-D003
+as implemented (explicit immutable snapshots on maintainer request). The registry,
+public manifest, generated audit and README sections, static website interface,
+source provenance, separate metrics CI validation, tests, documentation and handoff
+are accepted. No further approval is needed for this delivered scope.
+
+**Operational meaning:** No calendar cadence was selected or scheduled. Historical
+reconstruction remains a future, source-verified activity rather than accepted
+historical data. The existing snapshot remains immutable; current approval
+metadata and generated source fingerprints are refreshed without changing values,
+counting semantics or definition versions.
+
+**Limits:** This approval does not promote source assessments, imply independent
+financial validation, establish implementation conformance, supply missing data,
+or waive participant consent and publication restrictions. It does not authorize
+unrelated website work, outreach, commits, pushes, merges, releases, deployments
+or announcements. Earlier approvals remain effective with their original scope.

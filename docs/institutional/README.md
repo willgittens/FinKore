@@ -38,9 +38,15 @@ reviewing a financial principle without implementing the Core. Start with
 | [Evidence register](evidence-register.md) | Investigation scope, actual repository map, historical evolution, communication assessment and claim-to-source register. | Dated repository assessment; not an independent audit. |
 | [Decision log](decision-log.md) | Stable institutional decisions, alternatives and explicit approval states. | Strategic decisions accepted; approval and scope recorded. |
 | [Milestone 01 report](milestone-01-report.md) | Requested delivery record, checklist, validation limits, founder acceptance and milestone handoff. | Completed and accepted on 2026-11-25. |
-| [Knowledge and content inventory](knowledge-inventory/README.md) | Milestone 02 discovery routes, selected assets, relationships, editorial briefs, audience journeys, attribution and metric definitions. | Milestone 02 ready for founder review; separate from accepted Milestone 01. |
-| [Research methodology](research-methodology/README.md) | Milestone 03 current-practice assessment, proposed shared lifecycle, collection methods, evidence/claim assessment, practical cases, review, AI controls and improvement decisions. | Milestone 03 ready for founder review; methodology 0.1.0-proposed, not yet effective. |
-| [GitHub and README restructuring](github-restructuring/milestone-04-report.md) | Milestone 04 public entry points, navigation assessment, technical preservation and remote metadata recommendations. | Ready for founder review; current-tree CI awaits the separate website-reader scope decision. |
+| [Knowledge and content inventory](knowledge-inventory/README.md) | Milestone 02 discovery routes, selected assets, relationships, editorial briefs, audience journeys, attribution and metric definitions. | Accepted by the maintainer on 2026-11-25; source validation remains separate. |
+| [Research methodology](research-methodology/README.md) | Milestone 03 current-practice assessment, shared lifecycle, collection methods, evidence/claim assessment, practical cases, review, AI controls and improvement decisions. | Accepted methodology 0.1.0, effective 2026-11-25; prospective adoption. |
+| [GitHub and README restructuring](github-restructuring/milestone-04-report.md) | Milestone 04 public entry points, navigation assessment, technical preservation and approved metadata changes. | Accepted on 2026-11-25, including the four-reader synchronization; remote execution tracked separately. |
+| [Metrics and knowledge transparency](metrics/README.md) | Milestone 05 canonical definitions, derived public values, provenance, history, README automation and static website interface. | Accepted on 2026-11-25; definitions, delivered selections and explicit snapshot policy approved. |
+
+All work delivered through Milestone 04 has
+[consolidated maintainer acceptance](decision-log.md#consolidated-maintainer-acceptance).
+Milestone 05 has [separate explicit acceptance](decision-log.md#m05-acceptance).
+This does not promote source validation or turn planned programs into active ones.
 
 ## Authority and existing communication
 
@@ -50,15 +56,15 @@ The financial source-of-truth order remains
 [Agentic Contract](../../agentic/README.md). Institutional text cannot amend
 their meaning. Evidence remains non-normative under its collection's instructions.
 
-This package owns the **accepted institutional direction**. Existing
-[brand guidance](../../BRANDING.md), [designer brief](../../FOR_DESIGNERS.md),
-[README](../../README.md) and [website source](../../learn/index.html) remain
-unchanged. Their narrower positioning and architecture differences are recorded
-in the [assessment](evidence-register.md#communication-assessment). The accepted
-baseline guides future institutional work; the relevant later milestones should
-synchronize public surfaces and their source-of-truth statements in reviewed,
-separately authorized changes. Visual guidance remains with
-BRANDING.md and its referenced manual.
+This package owns the **accepted institutional direction**. Milestone 04
+synchronized the [root README](../../README.md), Experts entry points and their
+affected Learn readers; Milestone 05 adds derived metric sections. The
+[brand guidance](../../BRANDING.md), [designer brief](../../FOR_DESIGNERS.md) and
+[website home source](../../learn/index.html) retain their established scope.
+The [dated assessment](evidence-register.md#communication-assessment) records
+earlier communication differences. Subsequent milestones should consume the
+accepted direction and their applicable publication decisions. Visual guidance
+remains with BRANDING.md and its referenced manual.
 
 ## How to consume and change this baseline
 

@@ -66,7 +66,7 @@ neither approximate float tolerances nor host defaults resolve uncertainty.
 
 ## Review levels
 
-The following proportionate review recommendations are **proposed** under
+The following proportionate review levels are **accepted** under
 METH-D002, not an assertion of available staffing or a new universal expert gate.
 
 | Intended use | Minimum record/review | Decision and handling of missing review |
@@ -113,7 +113,7 @@ context and counterevidence. Use [SECURITY](../../../SECURITY.md) for private se
 reports and keep confidential participant information out of public threads.
 Do not promise response times or contact external people without authorization.
 
-The common correction protocol is **proposed** under METH-D003: acknowledge the
+The common correction protocol is **accepted** under METH-D003: acknowledge the
 specific claim challenged; preserve the original and evidence; classify factual,
 interpretive, attribution, translation, rights, normative or presentation issue;
 assess impact and suspend only materially unsupported use; assign a reviewer;

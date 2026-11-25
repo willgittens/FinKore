@@ -37,7 +37,7 @@ preserves that distinction.
 
 These collections are non-normative. The
 [methodology](../docs/institutional/research-methodology/README.md) explains existing
-controls and a proposed common framework awaiting acceptance. Scope, uncertainty,
+controls and the accepted common framework, version 0.1.0. Scope, uncertainty,
 negative findings and attribution remain attached to the original records.
 To suggest a source, share experience or challenge a finding, use
 [knowledge contribution routes](../CONTRIBUTING.md#contribute-knowledge).

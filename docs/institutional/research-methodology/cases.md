@@ -4,7 +4,7 @@ These five retrospective demonstrations inspect existing repository records at
 the [M03 baseline](README.md#baseline-and-dependencies). They are not new upstream
 investigations, reproduced financial executions, independent expert reviews or
 changes to source assessments. Case labels METH-CASE-A–E are navigation labels,
-not source or requirement IDs. Proposed claim statuses describe this demonstration
+not source or requirement IDs. Claim statuses used here describe this demonstration
 only; original local statuses, dates, approvals and unknowns remain unchanged.
 
 ## Case A: Financial behavior

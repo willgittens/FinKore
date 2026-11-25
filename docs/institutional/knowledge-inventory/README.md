@@ -1,12 +1,14 @@
 # Knowledge and content inventory
 
-**Milestone 02 status:** Ready for founder review; not accepted.
+**Milestone 02 status:** Accepted by the maintainer on 2026-11-25;
+[consolidated acceptance](../decision-log.md#consolidated-maintainer-acceptance).
 
 This discovery layer connects FinKore's existing knowledge without becoming a
 second financial specification or evidence catalog. It consumes the
 [accepted institutional baseline](../README.md) at commit
 `c6441e7cc34e0d6b1592b5d906e2c4e403a53260`. Milestone 01 has no pending strategic
-decisions; Milestone 02 has its own review status.
+decisions. Milestone 02 is accepted as a discovery/editorial layer; source
+validation, inferred relationships and publication permissions remain separate.
 
 ## Find something useful
 

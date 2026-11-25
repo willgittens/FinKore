@@ -17,6 +17,7 @@ execute financial-domain behavior.
 | `build-learn-evidence.js` | Export explicitly selected comparisons from the saved unified Experts index into the independent Learn publication snapshot, without approving changed evidence. | `npm run learn:build`, `npm run learn:evidence:check` |
 | `build-learn-assets.js` | Refresh the shared CSS cache version in the home page before generating the Learn readers. | `npm run learn:build` |
 | `check-release-content.js` | Inspect a proposed stable publication tree for obsolete artifacts, coherent Core status, and static HTML content and links. | `npm run release:check` |
+| `metrics.js` | Derive public metadata, bounded README sections, audit and explicit snapshots from canonical records; non-writing check remains independent of Core verification. | `npm run metrics:build`, `npm run metrics:check`, `npm run metrics:test`, `npm run metrics:snapshot`, `npm run metrics:compare` |
 
 ## Supported Node setup
 
@@ -41,8 +42,10 @@ If no compatible runtime exists, download an official Node 24 archive whose
 version satisfies the declared range, verify it against the publisher's
 `SHASUMS256.txt`, and extract or link it so that `.tools/node/bin/node` and its
 bundled npm are present. The ignored `.tools/` directory is local bootstrap
-state and must not be committed. The repository does not require Python, Java,
-Maven, or language-package toolchains.
+state and must not be committed. Core verification does not require Python, Java,
+Maven, or language-package toolchains. The separate
+[metrics workflow](../institutional/metrics/maintenance.md) uses Python 3.10+
+for the existing Research Catalog metadata validator, without financial execution.
 
 ## Verification and dependency review
 

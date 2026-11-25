@@ -1,6 +1,6 @@
 # Reusable research worksheets
 
-These **proposed** worksheets fill identified gaps without replacing canonical
+These **accepted** worksheets fill identified gaps without replacing canonical
 schemas. Choose only what improves the investigation; one existing compact record
 can satisfy several worksheets. Copy relevant fields into the existing collection
 note, issue, Discussion or working analysis. Do not create a parallel registry,

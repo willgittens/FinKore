@@ -34,6 +34,11 @@
     "learn:check": "node docs/tools/build-learn-coredoc.js --check && node docs/tools/build-learn-pages.js --check",
     "experts:build": "python3 experts/tools/build_expert_traceability.py",
     "experts:check": "python3 experts/tools/build_expert_traceability.py --check",
-    "experts:test": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s experts/tools/tests -v"
+    "experts:test": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s experts/tools/tests -v",
+    "metrics:build": "node docs/tools/metrics.js --write",
+    "metrics:check": "node docs/tools/metrics.js --check",
+    "metrics:test": "node --test --test-isolation=none docs/institutional/metrics/test/*.test.js",
+    "metrics:snapshot": "node docs/tools/metrics.js",
+    "metrics:compare": "node docs/tools/metrics.js"
   }
 }

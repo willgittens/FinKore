@@ -17,12 +17,15 @@ cached public Discussion retrieval, document drafting and artifact checks. The
 internal adversarial assessment is the same assistant's structured self-review.
 No external specialist was consulted and no independent human reviewer has approved
 this methodology. The run did not expose a reliable exact model build; it remains
-unrecorded. Founder review is pending. These disclosures describe actual activity,
+unrecorded. Maintainer acceptance is recorded for the methodology; it does not
+constitute independent financial validation. These disclosures describe actual activity,
 not a new finding or approval in the source collections.
 
-## Proposed safeguards
+<a id="proposed-safeguards"></a>
 
-These common additions are **proposed** under METH-D002. Existing authorization,
+## Safeguards
+
+These common additions are **accepted** under METH-D002. Existing authorization,
 source and financial rules remain applicable now.
 
 | Risk | Required judgment for the intended claim; practical control |

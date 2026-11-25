@@ -271,12 +271,24 @@ branch `codex/code-evidence-before-compact`, commit
 The completed Round 1 working plan is preserved in ordinary local Git history
 at branch `codex/code-evidence-round1-completion`, commit
 `99a08302ccfc19f35bf75eb0a8ca9cb6939ac4bb`.
-The active tree retains 403 findings across 43 families, 356 collection-local
-comparisons and 18 selected publication comparisons. The generated shared
-Experts index includes those comparisons alongside the other collections;
-its total is not the Code Evidence cohort denominator. Of 115 library editions,
-38 have a completed scoped reading; the other 77 remain for a future investigation
-round. Its unstarted plan is preserved in local Git history at branch
+<!-- BEGIN GENERATED FINKORE METRICS -->
+Source snapshot `ce759a2d3ae2` (content fingerprint; no financial execution).
+
+- **115** — [Cataloged software projects](../../docs/institutional/metrics/metric-definitions.md#code-projects).
+- **115** — [Registered pinned software editions](../../docs/institutional/metrics/metric-definitions.md#code-editions).
+- **38** — [Completed scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-complete).
+- **17** — [Partial scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-partial).
+- **60** — [Unstarted registered code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-pending).
+- **403** — [Recorded implementation observations](../../docs/institutional/metrics/metric-definitions.md#code-observations).
+- **356** — [Collection-local code comparisons](../../docs/institutional/metrics/metric-definitions.md#code-comparisons).
+- **18** — [Selected historical code interpretations](../../docs/institutional/metrics/metric-definitions.md#code-selected-comparisons).
+
+[Definitions and interpretation](../../docs/institutional/metrics/README.md) · [Public data](../../learn/data/metrics.json).
+These units are separate: recorded activity and published cases do not establish
+independence, financial correctness, completed audits or implementation conformance.
+<!-- END GENERATED FINKORE METRICS -->
+
+The unstarted next-round plan is preserved in local Git history at branch
 `codex/code-evidence-next-round-before-2.0.5`, commit
 `d2f7b41c066cd07ed6c2ccb2947396d4536d87e0`.
 The compact format alone is a retention model, not evidence of a new source audit.

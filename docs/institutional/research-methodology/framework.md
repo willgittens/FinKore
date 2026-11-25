@@ -1,6 +1,6 @@
 # Shared research framework
 
-This common lifecycle is **proposed** under METH-D001. Collection procedures and
+This common lifecycle is **accepted** under METH-D001, effective 2026-11-25. Collection procedures and
 financial governance remain established as described in [current practices](current-practices.md).
 The method aims to make a useful conclusion inspectable, including an inconclusive
 or non-normative conclusion. It does not reward finding support for the existing Core.
@@ -109,5 +109,5 @@ review scope and accountable publication decision. For a consequential financial
 claim, additionally resolve material applicability and obtain the appropriate
 human assessment or explicitly hold that claim. For a normative candidate, use
 the existing coordinated CoreDoc/spec/conformance/Agentic process and compatibility
-policy. Detailed [review levels](governance-and-review.md#review-levels) are proposed
+policy. Detailed [review levels](governance-and-review.md#review-levels) are accepted
 under METH-D002; they do not retroactively invalidate accepted requirements.
