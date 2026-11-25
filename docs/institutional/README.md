@@ -39,6 +39,7 @@ reviewing a financial principle without implementing the Core. Start with
 | [Decision log](decision-log.md) | Stable institutional decisions, alternatives and explicit approval states. | Strategic decisions accepted; approval and scope recorded. |
 | [Milestone 01 report](milestone-01-report.md) | Requested delivery record, checklist, validation limits, founder acceptance and milestone handoff. | Completed and accepted on 2026-11-25. |
 | [Knowledge and content inventory](knowledge-inventory/README.md) | Milestone 02 discovery routes, selected assets, relationships, editorial briefs, audience journeys, attribution and metric definitions. | Milestone 02 ready for founder review; separate from accepted Milestone 01. |
+| [Research methodology](research-methodology/README.md) | Milestone 03 current-practice assessment, proposed shared lifecycle, collection methods, evidence/claim assessment, practical cases, review, AI controls and improvement decisions. | Milestone 03 ready for founder review; methodology 0.1.0-proposed, not yet effective. |
 
 ## Authority and existing communication
 
