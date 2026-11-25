@@ -46,11 +46,14 @@ function fixture(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean)
   const wanted = tracked.filter(p => /^(?:experts|spec|conformance|agentic|docs|learn)\//.test(p) || ['README.md', 'AGENTS.md', 'package.json', 'package-lock.json'].includes(p))
-  wanted.push('docs/tools/metrics.js', ...readdirSync(join(ROOT, METRICS_DIR)).filter(n => n.endsWith('.json')).map(n => `${METRICS_DIR}/${n}`))
+  wanted.push('docs/tools/metrics.js', 'docs/tools/learn-portal-pages.js', ...readdirSync(join(ROOT, METRICS_DIR)).filter(n => n.endsWith('.json')).map(n => `${METRICS_DIR}/${n}`))
   for (const p of new Set(wanted)) {
     if (!existsSync(join(ROOT, p))) continue
     mkdirSync(dirname(join(root, p)), { recursive: true }); copyFileSync(join(ROOT, p), join(root, p))
   }
+  // Negative-write tests start with no generated manifest, even when the real
+  // repository now tracks its public output. Other fixtures retain canonical inputs.
+  rmSync(join(root, MANIFEST), { force: true })
   return root
 }
 const mutateRegistry = (root, fn) => { const d = json(root, `${METRICS_DIR}/metric-registry.json`); fn(d); put(root, `${METRICS_DIR}/metric-registry.json`, d) }

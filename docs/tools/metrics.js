@@ -350,7 +350,7 @@ export function collectMetrics(root = ROOT) {
   validateHumanCuration(root, r)
   for (const path of [
     'docs/tools/metrics.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js',
-    'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/build-learn-assets.js',
+    'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-assets.js',
     'docs/tools/learn-specifications.js', 'docs/tools/validate-conformance.js', 'docs/tools/check-traceability.js',
     'docs/tools/check-agentic.js', 'docs/tools/check-architecture.js', 'experts/code-evidence/tools/evidence.js',
     'experts/research/tools/consolidate_research.py',

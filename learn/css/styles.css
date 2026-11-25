@@ -22,14 +22,14 @@ body, h1, h2, h3, p, ul, ol, figure {
 
 :root {
   color-scheme: light;
-  --black: #1e1e1e;
+  --black: #1d1d1d;
   --black-soft: #4d4d4d;
-  --blue: #2020ff;
+  --blue: #1925fe;
   --blue-hover: #4b4bff;
   --blue-tint: #f0f0ff;
-  --orange: #ff3b1f;
+  --orange: #fe3919;
   --orange-light: #ff9e91;
-  --gray: #959595;
+  --gray: #969797;
   --gray-light: #d9d9d9;
   --white: #ffffff;
   --paper: var(--white);
@@ -1122,3 +1122,19 @@ code {
     transform: none;
   }
 }
+
+/* M07: brand-consistent editorial chrome shared by existing readers and portal. */
+h1,h2,h3 { font-weight:800; }
+.site-header { box-shadow:none; border-bottom:1px solid var(--line); }
+.header-layout { min-height:5.75rem; gap:2rem; }
+.brand-logo { height:auto; width:10.5rem; max-width:100%; }
+.nav-desktop { gap:1.6rem; }
+.nav-desktop a { font-size:.9rem; box-shadow:none; }
+.nav-desktop a[aria-current="page"] { color:var(--accent); text-decoration:underline; }
+.nav-toggle { box-shadow:none; font-size:1rem; min-height:2.75rem; }
+.button,.principle-card,.expert-card,.core-principle,.core-rule,.core-index-item { box-shadow:none; }
+.core-reader-content { line-height:1.8; }
+.core-rule { border-color:var(--line); }
+.core-rule blockquote { border-color:var(--accent); }
+.core-table { scrollbar-width:thin; }
+@media (max-width:1050px) { .nav-desktop { display:none; } .nav-mobile { display:block; } .header-layout { min-height:4.75rem; } }

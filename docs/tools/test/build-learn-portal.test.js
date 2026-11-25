@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: MPL-2.0
+// Tests explicit publication, rendering, containment and browser-local search
+// metadata in disposable fixtures; no financial behavior is defined or executed.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSync,existsSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join,resolve} from 'node:path'
+import vm from 'node:vm'
+import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION} from '../build-learn-portal.js'
+import {PORTAL_PAGES} from '../learn-portal-pages.js'
+import {previewServer} from '../preview-learn.js'
+import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
+const ROOT=resolve(import.meta.dirname,'../../..')
+const read=(root,path)=>readFileSync(join(root,path),'utf8'),json=(root,path)=>JSON.parse(read(root,path))
+function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-portal-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});return root}
+function mutate(root,path,fn){const data=json(root,path);fn(data);writeFileSync(join(root,path),JSON.stringify(data))}
+test('complete public projection excludes review reuse and preserves selected historical code interpretation',()=>{
+ const result=createPublicProjection(ROOT),source=result.sources.find(s=>s.id==='CE-FINDING-0001')
+ assert.equal(result.sources.some(s=>s.kind==='review'),false)
+ const rule=json(ROOT,source.source_path),historical=rule.historical_publications.find(p=>p.id===source.id),current=rule.evidence.find(p=>p.id===source.id)
+ assert.deepEqual(source.paragraphs,historical.explanation)
+ assert.notDeepEqual(source.paragraphs,current.explanation)
+ assert.equal(source.execution_status,'not_executed')
+ assert.equal(result.projects.some(p=>Object.hasOwn(p,'github_id')),false)
+})
+test('normal rendering is deterministic and works without optional research/code catalogs',t=>{
+ const root=fixture(t);assert.equal(existsSync(join(root,'experts')),false)
+ const a=buildPortal(root),b=buildPortal(root);assert.deepEqual(b.changed,[]);buildPortal(root,{check:true})
+ assert.equal(a.outputs.get('learn/founder.html').includes('Selected content'),false)
+ for(const page of PORTAL_PAGES){const html=a.outputs.get(page.path);assert.equal((html.match(/<h1\b/g)??[]).length,1,page.path);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,page.path)}
+})
+test('changed mandatory publication input fails before writes and stale outputs remain unchanged in check mode',t=>{
+ const root=fixture(t),path='learn/founder.html',before=read(root,path)
+ writeFileSync(join(root,'learn/research.md'),read(root,'learn/research.md')+'\nChanged source.\n')
+ assert.throws(()=>buildPortal(root),/Public portal input changed/);assert.equal(read(root,path),before)
+ writeFileSync(join(root,'learn/research.md'),read(ROOT,'learn/research.md'))
+ writeFileSync(join(root,path),before+'tampered');assert.throws(()=>buildPortal(root,{check:true}),/outputs are stale/);assert.equal(read(root,path),before+'tampered')
+})
+test('unselected private founder drafts never enter public HTML or search and unaccepted selected biography fails',t=>{
+ const root=fixture(t),path='docs/institutional/founder/communication-assets.md'
+ writeFileSync(join(root,path),read(root,path)+'\n## BIO-PRIVATE — Not selected\n\nPRIVATE_UNAPPROVED_VALUE\n')
+ writeFileSync(join(root,'docs/institutional/founder/private.md'),'# Private\nPRIVATE_UNAPPROVED_VALUE\n')
+ const result=buildPortal(root);for(const output of result.outputs.values())assert.doesNotMatch(output,/PRIVATE_UNAPPROVED_VALUE/)
+ writeFileSync(join(root,path),read(ROOT,path).replace('**Status: Accepted','**Status: Ready for review'))
+ assert.throws(()=>buildPortal(root),/lacks accepted approval/)
+})
+test('projection rejects unauthorized kinds, unknown private fields, duplicate identities and changed selected code text',t=>{
+ const root=fixture(t),original=read(root,PROJECTION)
+ for(const change of [p=>{p.sources[0].kind='review'},p=>{p.sources[0].private_notes='PRIVATE'},p=>p.sources.push(p.sources[0]),p=>{p.projects[0].private_contact='PRIVATE'}]){const p=JSON.parse(original);change(p);assert.throws(()=>validateProjection(p),/Restricted|Unexpected|unexpected|Duplicate|Invalid/)}
+ mutate(root,PROJECTION,p=>{const s=p.sources.find(s=>s.kind==='code');s.publication.explanation[0]='Changed interpretation';s.paragraphs=s.publication.explanation})
+ assert.throws(()=>buildPortal(root),/differs from selected historical/)
+})
+test('saved public profiles cannot silently change source scope, execution or membership',t=>{
+ const root=fixture(t),original=read(root,PROJECTION)
+ for(const change of [p=>{p.sources.find(s=>s.kind==='code').commit_sha='b'.repeat(40)},p=>{p.sources.find(s=>s.kind==='code').execution_status='complete'},p=>{p.sources.find(s=>s.kind==='research').reading_extent='full_text_reviewed'},p=>{p.sources.pop()}]){writeFileSync(join(root,PROJECTION),original);mutate(root,PROJECTION,change);assert.throws(()=>buildPortal(root),/differs from|membership/)}
+ const invalid=JSON.parse(original);invalid.source_inputs.push({path:'private/notes.md',sha256:'a'.repeat(64)});assert.throws(()=>validateProjection(invalid),/Unexpected public input/)
+})
+test('zero maintained implementations and unavailable execution/participation stay distinct',t=>{
+ const root=fixture(t),html=buildPortal(root).outputs.get('learn/transparency.html')
+ assert.match(html,/id="metric-implementations-maintained"><strong>0<\/strong>/)
+ assert.match(html,/id="metric-execution-current_financial_cases"><strong>Unavailable · not executed<\/strong>/)
+ assert.match(html,/id="metric-institutional-independent_validations"><strong>Unavailable · unavailable<\/strong>/)
+ assert.doesNotMatch(html,/growth chart[^<]*<svg/)
+})
+test('all previous routes and original editorial anchors survive; canonical generated metadata and sitemap agree',t=>{
+ const root=fixture(t),result=buildPortal(root),migration=json(root,'docs/institutional/website/url-migration.json')
+ for(const route of migration.routes){const html=result.outputs.get(route.path)??read(root,route.path);for(const id of route.anchors)assert.ok(html.includes(`id="${id}"`),`${route.path}#${id}`);assert.ok(result.outputs.get('learn/sitemap.xml').includes(route.path==='learn/index.html'?'https://finkore.dev/':`https://finkore.dev/${route.path.split('/').at(-1)}`))}
+ for(const page of PORTAL_PAGES){const html=result.outputs.get(page.path);assert.equal((html.match(/rel="canonical"/g)??[]).length,1);assert.match(html,/<meta name="description" content="[^"\n]+"/);assert.doesNotMatch(html,/<script(?! src="js\/search.js" defer)/)}
+})
+test('search covers later catalog records and academic findings with their actual collection',t=>{
+ const root=fixture(t),result=buildPortal(root),index=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries,projection=json(root,PROJECTION)
+ for(const p of projection.projects)assert.ok(index.some(e=>e.title.includes(p.name)&&e.collection==='Code Evidence'))
+ for(const s of projection.sources.filter(s=>s.kind==='research'))assert.ok(index.some(e=>e.href===s.href&&e.collection==='Academic Research'))
+ assert.equal(index.find(e=>e.href==='finding-precision.html').collection,'Academic Research')
+ for(const path of ['agentic.html','conformance.html'])assert.equal(index.find(e=>e.href===path).collection,'Core')
+})
+test('dangling file/directory symlinks and traversal cannot supply or receive portal content',t=>{
+ const root=fixture(t),outside=mkdtempSync(join(tmpdir(),'finkore-portal-outside-'));t.after(()=>rmSync(outside,{recursive:true,force:true}))
+ assert.throws(()=>contained(root,'../outside'),/Invalid/)
+ const target=join(outside,'not-created.json'),link=join(root,'learn/data/escape.json');symlinkSync(target,link)
+ assert.throws(()=>contained(root,'learn/data/escape.json',{missing:true}),/symlink/);assert.equal(existsSync(target),false)
+ symlinkSync(join(outside,'absent'),join(root,'external'))
+ assert.throws(()=>contained(root,'external/file.json',{missing:true}),/symlink/)
+})
+function browser(){
+ class Element{constructor(tag='div'){this.tagName=tag;this.children=[];this.events={};this.value='';this.options=[];this.textContent=''}append(...children){this.children.push(...children)}replaceChildren(...children){this.children=children}addEventListener(event,fn){this.events[event]=fn}set innerHTML(_){throw new Error('Unsafe HTML assignment')}}
+ const ids=Object.fromEntries(['search-form','search-query','search-collection','search-results','search-status'].map(id=>[id,new Element()]));ids['search-collection'].options=[{value:''},{value:'Core'}]
+ let resolveFetch,rejectFetch;const promise=new Promise((resolve,reject)=>{resolveFetch=resolve;rejectFetch=reject})
+ const context={URLSearchParams,location:{search:''},document:{getElementById:id=>ids[id],createElement:tag=>new Element(tag)},fetch:()=>promise}
+ vm.runInNewContext(read(ROOT,'learn/js/search.js'),context)
+ return {ids,load:data=>resolveFetch({ok:true,json:async()=>data}),fail:()=>rejectFetch(new Error('Unavailable'))}
+}
+const flush=()=>new Promise(resolve=>setImmediate(resolve))
+test('search loading and failed fetch states cannot become a misleading zero-result count',async()=>{
+ const b=browser();b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/loading/)
+ b.fail();await flush();b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/unavailable/);assert.doesNotMatch(b.ids['search-status'].textContent,/0 matching/)
+})
+test('search renders text safely, supports identifiers/filtering/empty states and rejects escaping links',async()=>{
+ const b=browser();b.load({schema_version:'1.0.0',entries:[{title:'<img src=x onerror=bad>',excerpt:'Rounding reference',collection:'Core',keywords:'MONEY-ROUNDING-003',href:'spec-money-rounding.html'},{title:'Legacy interview',excerpt:'Mainframes',collection:'Legacy Archive',keywords:'Elaine Richardson',href:'legacy.html'}]});await flush()
+ b.ids['search-query'].value='MONEY-ROUNDING-003';b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/1 matching/)
+ const article=b.ids['search-results'].children[0];assert.equal(article.children[1].children[0].textContent,'<img src=x onerror=bad>')
+ b.ids['search-query'].value='no-such-term';b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/0 matching/);assert.match(b.ids['search-results'].children[0].textContent,/No matching/)
+ b.ids['search-query'].value='';b.ids['search-collection'].value='Core';b.ids['search-collection'].events.change();assert.match(b.ids['search-status'].textContent,/1 matching/)
+ const unsafe=browser();unsafe.load({schema_version:'1.0.0',entries:[{title:'bad',excerpt:'bad',collection:'Core',keywords:'bad',href:'../private.html'}]});await flush();assert.match(unsafe.ids['search-status'].textContent,/unavailable/)
+})
+
+test('release interaction profile permits only the exact search page, script, targets and controls',()=>{
+ const html=read(ROOT,'learn/search.html')
+ assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html),false)
+ const invalid=[html.replace(' defer></script>','></script>'),html.replace('js/search.js','js/other.js'),html.replace('</head>','<script>unsafe()</script></head>'),html.replace('id="search-status"','id="missing-status"'),html.replace('name="q"','name="q" onfocus="bad()"'),html.replace('</main>','<input type="password" /></main>'),html.replace('action="search.html"','action="https://example.org/"')]
+ for(const source of invalid)assert.equal(hasUnsupportedLearnInteraction('learn/search.html',source),true)
+ assert.equal(hasUnsupportedLearnInteraction('learn/founder.html',html),true)
+ assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html.replace('<script src="js/search.js" defer></script>','')),true)
+})
+
+test('publication metadata derives the canonical release and does not invent finding dates',t=>{
+ const root=fixture(t),result=buildPortal(root),manifest=JSON.parse(result.outputs.get('learn/data/publications.json'))
+ assert.equal(manifest.schema_version,'1.0.0')
+ const findings=manifest.entries.filter(e=>e.category!=='project_release')
+ assert.equal(findings.length,3);for(const entry of findings){assert.equal(entry.publication_date,null);assert.deepEqual(entry.source_authors,json(root,PROJECTION).sources.find(s=>s.id===entry.id).authors);assert.equal(entry.review_status,'pending_validation')}
+ const release=manifest.entries.find(e=>e.category==='project_release')
+ assert.ok(read(root,'docs/releases/README.md').includes(`${release.title} — ${release.publication_date}`))
+ assert.match(result.outputs.get('learn/feed.xml'),new RegExp(release.id.replace('core-','finkore-core-')))
+ assert.doesNotMatch(result.outputs.get('learn/feed.xml'),/<pubDate>/)
+})
+test('local preview serves static files only and rejects outside symlinks and unsupported methods',async t=>{
+ const root=mkdtempSync(join(tmpdir(),'finkore-preview-')),outside=mkdtempSync(join(tmpdir(),'finkore-preview-outside-'))
+ t.after(()=>{rmSync(root,{recursive:true,force:true});rmSync(outside,{recursive:true,force:true})})
+ writeFileSync(join(root,'index.html'),'<h1>Local review</h1>');writeFileSync(join(outside,'secret.txt'),'PRIVATE_VALUE');symlinkSync(join(outside,'secret.txt'),join(root,'outside.txt'))
+ const server=previewServer(root);await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});t.after(()=>new Promise(resolve=>server.close(resolve)))
+ const base=`http://127.0.0.1:${server.address().port}`
+ const home=await fetch(base+'/');assert.equal(home.status,200);assert.match(home.headers.get('content-type'),/text\/html/);assert.equal(home.headers.get('x-content-type-options'),'nosniff');assert.match(await home.text(),/Local review/)
+ assert.equal((await fetch(base+'/',{method:'HEAD'})).status,200)
+ assert.equal((await fetch(base+'/',{method:'POST'})).status,405)
+ const escaped=await fetch(base+'/outside.txt');assert.equal(escaped.status,404);assert.doesNotMatch(await escaped.text(),/PRIVATE_VALUE/)
+ assert.equal((await fetch(base+'/%00')).status,404)
+})

@@ -13,6 +13,7 @@ import { gunzipSync } from 'node:zlib'
 import { markdownAnchors } from './check-doc-links.js'
 import { buildLearnCoreDoc } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
+import { PORTAL_PATHS } from './learn-portal-pages.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
 import { readLearnAssetVersion } from './build-learn-assets.js'
 
@@ -165,12 +166,15 @@ function htmlAttributes(text, names) {
   return attributes
 }
 
-const navigationPages = new Set([...LEARN_EDITORIAL_PAGES, 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
+const navigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
 
 function isAllowedExternalLink(path, tag, href, codeLinks) {
   const destinations = {
     'learn/index.html': ['https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
     'learn/about.html': ['https://finkore.dev', 'https://savoiabarker.com/'],
+    'learn/founder.html': ['https://www.linkedin.com/in/will-gittens/'],
+    'learn/finding-precision.html': ['https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf'],
+    'learn/finding-freshness.html': ['https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf'],
     'learn/licensing.html': ['https://www.mozilla.org/en-US/MPL/2.0/FAQ/'],
     'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
@@ -210,7 +214,7 @@ function isAllowedExternalLink(path, tag, href, codeLinks) {
     /^[^?#]+(?:#[^?]*)?$/.test(href.slice(GITHUB_FILE_BASE_URL.length))
   const discussionLink = ['learn/network.html', 'learn/reviews.html'].includes(path) && href.startsWith(`${GITHUB_PROJECT_URL}/discussions/`) &&
     /^[1-9]\d*$/.test(href.slice(`${GITHUB_PROJECT_URL}/discussions/`.length))
-  const codeLink = path === 'learn/coredoc.html' && codeLinks?.has(href)
+  const codeLink = ['learn/coredoc.html', 'learn/finding-allocation.html'].includes(path) && codeLinks?.has(href)
   if (!/^<a\b/i.test(tag) || !(projectLink || fileLink || discussionLink || codeLink || destinations[path]?.includes(href))) return false
   const targets = htmlAttributes(tag, new Set(['target']))
   const relationships = htmlAttributes(tag, new Set(['rel']))
@@ -221,18 +225,28 @@ function isAllowedExternalLink(path, tag, href, codeLinks) {
     tokens.includes('noopener') && tokens.includes('noreferrer')
 }
 
-function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks } = {}) {
-  // Only the declared mobile CoreDoc disclosure script is allowed.
-  // Keep inline/other scripts and unrelated controls outside this profile.
+export function hasUnsupportedLearnInteraction(path,text) {
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
   const readerScript = '<script src="js/coredoc.js" defer></script>'
   const readerEnabled = path === 'learn/coredoc.html' && scripts.length === 1 &&
     scripts[0][0] === readerScript && htmlAttributes(markup, new Set(['id'])).includes('core-mobile-index')
-  const unsupported = readerEnabled ? markup.replace(readerScript, '') : markup
-  if (/<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)) {
-    errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
-  }
+  const searchScript = '<script src="js/search.js" defer></script>'
+  const searchControls = [...markup.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
+  const searchEnabled = path === 'learn/search.html' && scripts.length === 1 && scripts[0][0] === searchScript &&
+    searchControls.length === 4 && searchControls[0] === '<form id="search-form" role="search" action="search.html" method="get">' &&
+    searchControls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding, mainframes or MONEY-ROUNDING-003" />' &&
+    searchControls[2] === '<select id="search-collection" name="collection">' && searchControls[3] === '<button type="submit">' &&
+    ['search-form','search-query','search-collection','search-status','search-results'].every(id => htmlAttributes(markup,new Set(['id'])).includes(id))
+  const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') : markup
+  return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
+}
+
+function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks } = {}) {
+  // Only the declared CoreDoc and search interaction profiles are allowed.
+  // Keep inline/other scripts and unrelated controls outside these profiles.
+  const markup = text.replace(/<!--[\s\S]*?-->/g, '')
+  if (hasUnsupportedLearnInteraction(path,text)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
   // A cited study's version is bibliographic data, not the site's release status.
   // This narrow exclusion applies only to the version field of the exactly
   // synchronized Research reader; placeholders elsewhere still fail.
@@ -247,7 +261,10 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
     htmlAttributes(tag, new Set(['href', 'src'])).map(href => ({ tag, href })))
   for (const { tag, href } of links) {
     count += 1
-    const allowedExternal = isAllowedExternalLink(path, tag, href, codeLinks)
+    const canonicalUrl = 'https://finkore.dev/' + (path === 'learn/index.html' ? '' : path.slice('learn/'.length))
+    const allowedCanonical = navigationPages.has(path) && /^<link\b/i.test(tag) && href === canonicalUrl &&
+      htmlAttributes(tag,new Set(['rel'])).join('') === 'canonical' && htmlAttributes(tag,new Set(['href'])).length === 1 && htmlAttributes(tag,new Set(['src'])).length === 0
+    const allowedExternal = allowedCanonical || isAllowedExternalLink(path, tag, href, codeLinks)
     if (allowedExternal && !href.startsWith(GITHUB_FILE_BASE_URL)) continue
     // Validate GitHub file paths and fragments against the local release
     // tree, keeping this publication check deterministic and offline.

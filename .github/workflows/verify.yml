@@ -72,7 +72,7 @@ jobs:
             metrics_required=false
             while IFS= read -r metrics_path; do
               case "$metrics_path" in
-                README.md|AGENTS.md|package.json|package-lock.json|experts/*|spec/*|conformance/*|agentic/*|docs/coreDoc/*|docs/tools/*|docs/institutional/metrics/*|learn/data/*|.github/workflows/verify.yml)
+                README.md|AGENTS.md|package.json|package-lock.json|experts/*|spec/*|conformance/*|agentic/*|docs/coreDoc/*|docs/tools/*|docs/institutional/*|docs/governance/*|learn/data/*|learn/research.md|learn/related-evidence.json|.github/workflows/verify.yml)
                   metrics_required=true
                   break
                   ;;
@@ -99,3 +99,4 @@ jobs:
           python3 --version
           npm run metrics:test
           npm run metrics:check
+          npm run website:content:check

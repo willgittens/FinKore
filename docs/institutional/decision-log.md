@@ -275,3 +275,122 @@ financial validation, establish implementation conformance, supply missing data,
 or waive participant consent and publication restrictions. It does not authorize
 unrelated website work, outreach, commits, pushes, merges, releases, deployments
 or announcements. Earlier approvals remain effective with their original scope.
+
+## Founder and governance review items
+
+**Prepared and accepted:** 2026-11-25 for M06. **Status:** FOUNDER-D001–004 and
+GOV-D001–002 are accepted as delivered; see [M06 acceptance](#m06-acceptance).
+The table preserves the recommendations, alternatives and original reasons for
+founder review. Earlier INST, METH, GH and M05 approvals retain their scope.
+Current Founder and Lead Maintainer role and final integration authority are
+already established; these items concern new wording or bounded refinements,
+not a request to reapprove existing authority. No new role or permission is created.
+
+| Decision / context | Recommended option and evidence | Alternatives / consequences | Review and approval reason |
+| --- | --- | --- | --- |
+| FOUNDER-D001 — Professional role and positioning | Retain Founder and Lead Maintainer; accept the work-based positioning/dimensions and recommended headline in [canonical positioning](founder-positioning.md). Existing role sources plus the contribution portfolio support the scope. | Founder alone is shorter but omits maintenance; Technical/Research Lead variants add ambiguity about staffing or academic authority. No new credential. | Proposed by the working agent; founder owns personal/consequential positioning. Existing role itself remains accepted. |
+| FOUNDER-D002 — New professional biographies and introductions | Approve the role-and-work BIO/AUD/HEAD assets in [communication assets](founder/communication-assets.md), selected portfolio/case wording and corresponding M07 content; omit unsubstantiated duration, employer and credential claims. | Add a separately confirmed career supplement later, or retain only BIO-ONE/SHORT. Lack of a private employment dossier need not block narrower copy. | New professional wording needs actual founder approval. Existing self-description is not independently verified employment history. |
+| FOUNDER-D003 — First-person motivation | Review BIO-FIRST as a proposed narrative derived from documented project aims, with no private memories or invented events. | Edit personally; keep only objective project-origin copy; omit the first-person module. | Only the founder can adopt new autobiographical wording. Draft presence is not a quote or testimony. |
+| FOUNDER-D004 — Personal investment and funding disclosure | Make no new personal funding/payment claim. Existing sources do not establish amounts, self-funding, paid participation or complete financial independence. | Later approve a minimal, specific public-safe relationship disclosure when useful and supported; no amounts required. | Personal/financial information and intended publication need explicit scope. This recommendation requests no private facts and creates no funding narrative. |
+| GOV-D001 — Consolidated governance explanation and proportional continuity refinement | Adopt the sourced [governance overview](../governance/README.md), responsibility matrix and the proposed existing-record relationship/continuity notes in [companion guidance](../governance/independence-and-continuity.md). Keep current contributor, financial, research and release policies authoritative. | Keep governance dispersed; add committees or independent sign-offs. The latter is unsupported and disproportionate. No new bureaucracy, authority transfer or universal specialist veto. | New explanatory/refinement baseline needs founder review; existing responsibilities are descriptive, not pending permission. |
+| GOV-D002 — Independence and professional separation | Accept public wording that distinguishes project direction, employment, commercial relevance, funding and review independence; make no new affiliation, offer or blanket no-conflict claim. | Broader personal/commercial narrative only with concrete evidence, permissions and a separately approved use. | Consequential institutional/professional representation and privacy require explicit review; no external action is authorized. |
+
+**Responsible decision-maker:** Founder / lead maintainer. **Actual review:**
+repository artifact/history inspection, attribution checks and an internal
+nine-perspective simulation by the working agent, not outside professional review.
+Evidence and limitations are in the [founder register](founder/evidence-register.md)
+and [M06 report](milestone-06-report.md). The founder supplied explicit M06
+acceptance. This wording and bounded governance guidance take effect prospectively
+on 2026-11-25; underlying financial, research and metric versions are unchanged.
+
+The approval statement and scope are recorded below; owning asset statuses and
+affected readers are synchronized while source/participant review states remain
+unchanged. No repeat approval is required for the accepted delivered wording.
+Reopen relevant items when the founder corrects a fact or intention, a source or
+permission changes, new evidence challenges attribution, professional scope changes,
+or actual governance participation justifies a different model. Future remote access,
+public profiles, deployments, releases, outreach or commercial commitments still
+need their own applicable authorization. This log does not execute them.
+
+## M06 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> Aceito M06
+
+**Accepted scope:** Delivered Milestone 06, including FOUNDER-D001–004 and
+GOV-D001–002: retained Founder and Lead Maintainer designation and primary
+professional headline; work-based positioning; portfolio and six cases; BIO,
+AUD and HEAD communication assets; BIO-FIRST as the founder-adopted narrative;
+M07 module wording and content architecture; professional relevance boundaries;
+and the governance overview, responsibility matrix, independence and proportionate
+continuity refinements. The recommendation to make no new personal funding/payment
+disclosure is accepted. Earlier milestone approvals remain effective.
+
+**Effect:** The communication wording and bounded refinements are accepted as of
+2026-11-25, prospectively. No additional approval is needed to consume that accepted
+copy within the documented scope. New career supplements, changed autobiographical
+wording, specific personal disclosures and concrete future governance transfers
+retain their own review requirements. Accepted first-person wording is not a quote
+from a statement made before this acceptance or independent verification of career
+history. Existing unknowns, source assessments and participant permissions remain
+unchanged. No new role or access permission is created.
+
+**Limits:** Copy acceptance is separate from actual website implementation/deployment,
+profile edits, external submission/publication actions, outreach, commits, pushes,
+merges and releases. Those actions were not performed or authorized by this record.
+Acceptance supplies no independent financial validation, professional credential,
+external recognition, employment verification, funding fact, service offer or
+expanded third-party consent. Immutable history and source attribution are preserved.
+
+## M07 website review items
+
+### WEBSITE-D001 — Architecture, design and editorial selection
+
+**Status:** Accepted by the founder on 2026-11-25; see [M07 acceptance](#m07-acceptance).
+
+The accepted scope includes the implemented [M07 portal](website/README.md), its
+[design direction](website/design-direction.md), selected finding titles and
+public founder presentation. Existing M01–M06 acceptance is preserved; this
+acceptance supplies no specialist validation. Static generation
+and existing `.html` routes avoid an infrastructure migration. Source selection
+continues to separate historical publication, current curation and execution.
+
+### WEBSITE-D002 — Public deployment
+
+**Status:** Pending explicit deployment authorization.
+
+No push, merge, public deployment or hosting configuration change was performed
+for M07. The existing Learn deployment workflow remains unchanged. Publication
+requires the final source/output checks, an authorized main-branch delivery and
+the production Environment controls described in existing deployment guidance.
+Existing specialist reports may stay accessible; no additional participant
+profiles, excerpts or source reuse is authorized by this milestone.
+
+## M07 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> M07 Approvado
+
+**Accepted scope:** Delivered Milestone 07 and WEBSITE-D001: the implemented
+static portal, editorial direction, information architecture, selected findings,
+canonical content and metrics integration, approved founder/governance
+presentation, search, publication foundation, URL preservation, maintenance
+guidance, visual review and documented validation. M01–M06 acceptance remains
+effective. The delivered limitations and source assessment states remain explicit.
+
+**Effect:** M07 is accepted. Its report, checklist and website guidance now record
+this status. No additional approval is needed to consume the accepted architecture
+and presentation within their documented scope.
+
+**Limits:** WEBSITE-D002 remains pending. This acceptance does not authorize a
+push, merge, public deployment, hosting change or new third-party content reuse.
+No such remote action was performed. It supplies no independent source validation,
+financial conformance execution, external user testing or accessibility certification.

@@ -10,9 +10,11 @@ import { posix, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readLearnAssetVersion, versionLearnStylesheets } from './build-learn-assets.js'
 import { SPECIFICATION_PAGES } from './learn-specifications.js'
+import { PORTAL_DOCUMENTS } from './learn-portal-pages.js'
 import { decorateSpecification, loadLearnEvidence } from './learn-evidence.js'
 
 export const LEARN_PAGES = [
+  ...PORTAL_DOCUMENTS,
   { source: 'docs/where-to-start.md', output: 'learn/where-to-start.html', label: 'Where to start', title: 'Start with FinKore: from a financial rule to its cases', description: 'Choose a reading path and follow one rounding example from its financial principle to the specification and portable acceptance cases.' },
   { source: 'README.md', output: 'learn/about.html', label: 'About the project', title: 'About FinKore: a shared contract for financial software', description: 'Learn what FinKore defines, who it serves and how specifications, acceptance cases and machine-client contracts fit into your own product.' },
   { source: 'LICENSING.md', output: 'learn/licensing.html', label: 'Licensing', title: 'Licensing: using FinKore materials in your project', description: 'Read the MPL-2.0 policy, practical examples of using repository materials and the distinction between covered files and your own implementation.' },
@@ -35,40 +37,32 @@ export const LEARN_PAGES = [
   { source: 'experts/legacy/interviews/002-otilia-borges.md', output: 'learn/legacy-002-otilia-borges.html', label: 'Otilia Borges — Interview #002', title: 'Otilia Borges: COBOL and preserving banking rules', description: 'Otilia Borges recalls banking systems, the Collor Plan and mainframe modernization, sharing lessons on preserving business behavior during migrations.', presentation: 'legacy-interview', documentNavigation: false,
     interview: { name: 'Otilia Borges', number: '002', portrait: 'img/bio-Otilia-Borges.jpg', quote: "When we migrate a system to a modern technology, we must make sure we don't accidentally change its business behavior or compromise the integrity of its rules.", featureQuote: "When we migrate a system to a modern technology, we must make sure we don't accidentally change its business behavior or compromise the integrity of its rules.", introduction: 'From COBOL and Assembler at Banco Bradesco to the Collor Plan and mainframe modernization. Otilia reflects on preserving business rules, operational lessons, and a lifetime of learning.', topics: ['COBOL', 'Mainframes', 'Collor Plan', 'Business rules', 'Legacy modernization', 'Generative AI'], chapters: ['Starting young at Bradesco', 'A weekend during the Collor Plan', 'A counter and a thousand pages', 'Preserving business knowledge', 'Learning how to learn'] } },
 ]
-// Editorial HTML keeps its own content; the build shares navigation and CSS versions.
+// Portal generation owns editorial bodies; this stage shares navigation and CSS versions.
 export const LEARN_EDITORIAL_PAGES = ['learn/index.html', 'learn/network.html']
 const destinations = new Map(LEARN_PAGES.map(page => [page.source, page.output]))
 destinations.set('docs/coreDoc/core-doc.md', 'learn/coredoc.html')
 export const GITHUB_PROJECT_URL = 'https://github.com/willgittens/FinKore'
 export const GITHUB_FILE_BASE_URL = `${GITHUB_PROJECT_URL}/blob/main/`
 
-export function renderLearnNavigation({ home = false, current } = {}) {
-  const links = `
-          <li><a href="where-to-start.html"${current === 'start' ? ' aria-current="page"' : ''}>Where to start</a></li>
-          <li><a href="${home ? '#core-explorer' : 'coredoc.html'}"${current === 'coredoc' ? ' aria-current="page"' : ''}>CoreDoc</a></li>
-          <li><a href="specification.html"${current === 'specification' ? ' aria-current="page"' : ''}>Specifications</a></li>
-          <li><a href="network.html"${current === 'network' ? ' aria-current="page"' : ''}>Join the Network</a></li>
-          <li><a class="nav-start" href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">Github Project <span aria-hidden="true">↗</span></a></li>`
-  return `<nav aria-label="Primary navigation">
-        <ul class="nav-list nav-desktop">${links}
-        </ul>
-        <details class="nav-mobile">
-          <summary class="nav-toggle"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-label">Menu</span></summary>
-          <ul class="nav-list">${links}
-          </ul>
-        </details>
-      </nav>`
+export function renderLearnNavigation({ current } = {}) {
+  const items = [['evidence','evidence.html','Research & Evidence'],['core','core.html','Core'],['publications','publications.html','Publications'],['about','initiative.html','About'],['network','network.html','Network'],['search','search.html','Search']]
+  const links = items.map(([id,href,label]) => `<li><a href="${href}"${current === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') + `<li><a href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`
+  return `<nav aria-label="Primary navigation"><ul class="nav-list nav-desktop">${links}</ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list">${links}</ul></details></nav>`
 }
 
 export function renderExpertsNavigation(current) {
-  return `<nav class="experts-navigation" aria-label="Experts navigation">${[['research', 'Research'], ['legacy', 'Legacy'], ['reviews', 'Reviews']].map(([path, label]) => `<a href="${path}.html"${current === path ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`
+  return `<nav class="experts-navigation" aria-label="Experts navigation">${[['evidence', 'Research & Evidence'], ['code-evidence', 'Code Evidence'], ['academic', 'Academic catalog'], ['research','Research'], ['legacy', 'Legacy'], ['reviews', 'Reviews']].map(([path, label]) => `<a href="${path}.html"${current === path ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`
 }
 
 const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 
 export function renderLearnOpenGraph({ title, description, path }) {
   const url = new URL(path, 'https://finkore.dev/').href
-  return `<meta property="og:type" content="website" />
+  return `<link rel="canonical" href="${escapeHtml(url)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FinKore" />
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />

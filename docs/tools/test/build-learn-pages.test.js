@@ -33,8 +33,8 @@ test('keeps site readers and assets local and routes repository files to GitHub'
   assert.equal(learnLink('experts/legacy/README.md', './interviews/001-elaine-richardson.md'), 'legacy-001-elaine-richardson.html')
   assert.equal(learnLink('experts/legacy/interviews/001-elaine-richardson.md', '../README.md#interviews'), 'legacy.html#interviews')
   assert.equal(learnLink('README.md', './spec/money/README.md#scope'), 'spec-money.html#scope')
-  assert.equal(learnLink('README.md', './conformance/README.md'), GITHUB_FILE_BASE_URL + 'conformance/README.md')
-  assert.equal(learnLink('README.md', './agentic/README.md'), GITHUB_FILE_BASE_URL + 'agentic/README.md')
+  assert.equal(learnLink('README.md', './conformance/README.md'), 'conformance.html')
+  assert.equal(learnLink('README.md', './agentic/README.md'), 'agentic.html')
   assert.equal(learnLink('docs/coreDoc/core-doc.md', '../../spec/money/rounding.md'), 'spec-money-rounding.html')
   assert.equal(learnLink('README.md', './conformance/manifest.json'), GITHUB_FILE_BASE_URL + 'conformance/manifest.json')
   assert.equal(learnLink('README.md', './LICENSE'), GITHUB_FILE_BASE_URL + 'LICENSE')
@@ -215,8 +215,8 @@ test('Experts groups three independent collections and Reviews preserves the exi
   const root = fixture(t)
   buildLearnPages(root)
   const network = readFileSync(join(root, 'learn/network.html'), 'utf8')
-  const collections = network.match(/<article class="network-card network-experts"[\s\S]*?<\/article>/)[0]
-  for (const path of ['research', 'legacy', 'reviews']) assert.ok(collections.includes(`href="${path}.html"`))
+  const collections = network
+  for (const path of ['academic', 'legacy', 'reviews']) assert.ok(collections.includes(`href="${path}.html"`))
   assert.match(collections, /id="contributors"/)
   assert.match(collections, /id="legacy"/)
   assert.match(collections, /id="expert-review"/)
@@ -255,11 +255,11 @@ test('generates registered canonical documents deterministically and checks drif
   assert.deepEqual(buildLearnPages(root), { pages: LEARN_PAGES.length })
   const home = readFileSync(join(root, 'learn/index.html'), 'utf8')
   assert.match(home, /Keep this content/)
-  assert.match(home, /Where to start<\/a>[\s\S]*?CoreDoc<\/a>[\s\S]*?Github Project/)
-  assert.match(home, /href="network.html">Join the Network<\/a>/)
+  assert.match(home, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
+  assert.match(home, /href="network.html">Network<\/a>/)
   assert.match(home, /href="licensing.html"/)
   assert.ok(home.includes('href="specification.html#status"'))
-  assert.ok(home.includes(`href="${GITHUB_FILE_BASE_URL}conformance/README.md" target="_blank" rel="noopener noreferrer"`))
+  assert.ok(home.includes('href="conformance.html"'))
   assert.ok(home.includes(`href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer"`))
   assert.doesNotMatch(home, /(?:href|src)="\.\.\//)
   for (const page of LEARN_PAGES) {
@@ -277,7 +277,7 @@ test('generates registered canonical documents deterministically and checks drif
     assert.ok(html.includes(`href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer"`))
     assert.doesNotMatch(html, /(?:href|src)="\.\.\//)
     assert.doesNotMatch(html, /<script|<button|<form/)
-    assert.match(html, /Where to start<\/a>[\s\S]*?CoreDoc<\/a>[\s\S]*?Github Project/)
+    assert.match(html, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
     buildLearnPages(root)
     assert.equal(readFileSync(join(root, page.output), 'utf8'), html)
     for (const [path, original, changed] of [[page.output, html, html + '\n'], [page.source, source, source + '\nAn editorial addition.\n']]) {
@@ -290,10 +290,10 @@ test('generates registered canonical documents deterministically and checks drif
   buildLearnPages(root, { check: true })
   const networkPath = join(root, 'learn/network.html')
   const network = readFileSync(networkPath, 'utf8')
-  assert.match(network, /href="network.html" aria-current="page">Join the Network<\/a>/)
+  assert.match(network, /href="network.html" aria-current="page">Network<\/a>/)
   const originalNetwork = readFileSync(new URL('learn/network.html', repository), 'utf8')
   assert.equal(network.match(/<main\b[\s\S]*?<\/main>/)[0], originalNetwork.match(/<main\b[\s\S]*?<\/main>/)[0])
-  for (const staleNetwork of [network.replace('aria-current="page"', ''), network.replace(/network.css\?v=[^"]+/, 'network.css?v=invalid')]) {
+  for (const staleNetwork of [network.replace('aria-current="page"', ''), network.replace(/portal.css\?v=[^"]+/, 'portal.css?v=invalid')]) {
     writeFileSync(networkPath, staleNetwork)
     assert.throws(() => buildLearnPages(root, { check: true }), /learn\/network.html/)
     assert.equal(readFileSync(networkPath, 'utf8'), staleNetwork)

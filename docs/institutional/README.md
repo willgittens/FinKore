@@ -32,7 +32,7 @@ reviewing a financial principle without implementing the Core. Start with
 | [Institutional architecture](institutional-architecture.md) | Core, Experts and Network responsibilities; knowledge lifecycle and diagram. | Accepted; INST-D002. |
 | [Audiences](audiences.md) | Readers, implementers, contributors, value propositions and participation routes. | Accepted audience strategy; INST-D001. |
 | [Messaging](messaging.md) | Reusable descriptions, audience adaptations and tagline evaluation. | Accepted copy; primary tagline accepted under INST-D003. |
-| [Founder positioning](founder-positioning.md) | Attribution, leadership principles and limits of professional claims. | Accepted principles; INST-D004. Existing roles are sourced facts. |
+| [Founder positioning](founder-positioning.md) | Attribution, leadership principles, professional dimensions and role alternatives. | M01 principles accepted under INST-D004; M06 wording accepted on 2026-11-25. |
 | [Terminology](terminology.md) | Institutional vocabulary and pointers to authoritative technical definitions. | Accepted editorial baseline; INST-D005. |
 | [Communication governance](communication-governance.md) | Claims, maturity, review and maintenance rules. | Accepted institutional policy; existing technical governance preserved. |
 | [Evidence register](evidence-register.md) | Investigation scope, actual repository map, historical evolution, communication assessment and claim-to-source register. | Dated repository assessment; not an independent audit. |
@@ -42,10 +42,18 @@ reviewing a financial principle without implementing the Core. Start with
 | [Research methodology](research-methodology/README.md) | Milestone 03 current-practice assessment, shared lifecycle, collection methods, evidence/claim assessment, practical cases, review, AI controls and improvement decisions. | Accepted methodology 0.1.0, effective 2026-11-25; prospective adoption. |
 | [GitHub and README restructuring](github-restructuring/milestone-04-report.md) | Milestone 04 public entry points, navigation assessment, technical preservation and approved metadata changes. | Accepted on 2026-11-25, including the four-reader synchronization; remote execution tracked separately. |
 | [Metrics and knowledge transparency](metrics/README.md) | Milestone 05 canonical definitions, derived public values, provenance, history, README automation and static website interface. | Accepted on 2026-11-25; definitions, delivered selections and explicit snapshot policy approved. |
+| [Founder portfolio and communication](founder/README.md) | M06 claim register, extended M02 portfolio, six case studies, biographies and future-page content. | Accepted on 2026-11-25, including delivered founder communication assets and portfolio. |
+| [Governance overview](../governance/README.md) | Existing responsibilities, decision authority, attribution, independence and continuity. | Existing policies preserved; M06 consolidation/refinements accepted on 2026-11-25. |
+| [Website architecture and redesign](website/README.md) | M07 static portal, source selection, editorial design, URL preservation and maintenance. | Accepted on 2026-11-25; public deployment remains pending. |
+| [Milestone 06 report](milestone-06-report.md) | M06 investigation, simulations, validation, decisions, checklist and handoff. | Accepted on 2026-11-25; exact scope and statement recorded. |
 
 All work delivered through Milestone 04 has
 [consolidated maintainer acceptance](decision-log.md#consolidated-maintainer-acceptance).
 Milestone 05 has [separate explicit acceptance](decision-log.md#m05-acceptance).
+Milestone 06 has [founder acceptance](decision-log.md#m06-acceptance), including
+its delivered communication assets and bounded governance refinements.
+Milestone 07 has [founder acceptance](decision-log.md#m07-acceptance) of the
+implemented website and its delivered scope; deployment remains separate.
 This does not promote source validation or turn planned programs into active ones.
 
 ## Authority and existing communication

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "findings": [
+    {"id":"CE-FINDING-0001","path":"finding-allocation.html","title":"Who receives the remaining cent?","topic":"Allocation","question":"Conserving an amount is one obligation. Choosing who receives its remainder is another."},
+    {"id":"MAP-0001","path":"finding-precision.html","title":"Calculation scale is a policy, not a display setting","topic":"Monetary precision","question":"Does exact monetary meaning require the same calculation scale everywhere?"},
+    {"id":"MAP-0035","path":"finding-freshness.html","title":"A coherent snapshot can still be old","topic":"Financial state","question":"When a view is internally consistent, what does that tell us about how current it is?"}
+  ],
+  "headline_metrics":["code.scoped_reading_ratio","code.observations","research.current_considerations","legacy.interviews"],
+  "founder_contributions":["KI-FOUNDER-0003","KI-FOUNDER-0002","KI-FOUNDER-0005","KI-FOUNDER-0007","KI-FOUNDER-0006","KI-FOUNDER-0012"]
+}

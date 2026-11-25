@@ -157,6 +157,15 @@ Anyone may fork FinKore, open Issues, participate in Discussions, propose
 modifications, review and challenge specifications, and submit Pull Requests.
 Lead maintainer `@willgittens` retains final integration authority.
 
+The [governance overview](docs/governance/README.md) consolidates current decision
+responsibilities, review limits and correction routes; this contributor policy
+and the owning financial/research documents remain authoritative. M06 refinements
+and founder communication assets have [explicit founder acceptance](docs/institutional/decision-log.md#m06-acceptance);
+source/participant permissions and external actions remain separate.
+Contributor preparation, specialist advice, participant permission and maintainer
+acceptance are distinct. Preserve source, translation, editorial and documented
+AI attribution rather than assigning all integrated work to one person.
+
 [CODEOWNERS](.github/CODEOWNERS) assigns repository-wide review ownership to
 `@willgittens`. It documents responsibility and requests reviews; it does not
 grant or restrict merge permissions. Potentially exploitable technical or

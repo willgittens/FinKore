@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 /* Editorial archive and interview reading layouts; shared branding stays in styles.css. */
-.legacy-page { --legacy-paper: #f9f7f2; --legacy-line: #dcd8cf; background: var(--legacy-paper); }
+.legacy-page { --legacy-paper: #ffffff; --legacy-line: #d9d9d9; background: var(--legacy-paper); }
 .legacy-page h1 { max-width: none; }
 .legacy-page .eyebrow { color: var(--accent); }
 .legacy-breadcrumb { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; color: var(--muted); font-size: 0.75rem; }
@@ -19,7 +19,7 @@
 .legacy-section-heading h2 { margin-top: 0.75rem; }
 .legacy-section-heading > p { color: var(--muted); font-size: 0.8125rem; }
 .legacy-catalogue { padding-top: 0; }
-.legacy-feature { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); border: 1px solid var(--dark); background: var(--paper); box-shadow: 7px 7px 0 var(--dark); }
+.legacy-feature { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); border: 1px solid var(--dark); background: var(--paper); box-shadow: none; }
 .legacy-feature + .legacy-feature { margin-top: 2rem; }
 .legacy-feature-art { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 30rem; padding: clamp(1.5rem, 4vw, 3rem); overflow: hidden; background: var(--blue); color: var(--white); font-family: var(--mono); font-size: 0.75rem; line-height: 1.5; }
 .legacy-feature-art::after { position: absolute; bottom: 5rem; left: 0; width: 100%; border-top: 1px solid #8181ff; content: ""; }
@@ -31,7 +31,7 @@
 .legacy-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin-top: 1.5rem; list-style: none; }
 .legacy-tags li { padding: 0.2rem 0.65rem; border: 1px solid var(--legacy-line); color: var(--muted); font-size: 0.6875rem; }
 .legacy-feature-copy blockquote { margin: 2rem 0; padding-top: 1.5rem; border-top: 1px solid var(--legacy-line); }
-.legacy-feature-copy blockquote p { max-width: 32ch; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.3rem, 2vw, 1.625rem); line-height: 1.5; }
+.legacy-feature-copy blockquote p { max-width: 32ch; font-family: var(--font-sans); font-size: clamp(1.3rem, 2vw, 1.625rem); line-height: 1.5; }
 .legacy-feature-copy cite { display: block; margin-top: 0.75rem; color: var(--muted); font-size: 0.75rem; font-style: normal; }
 .legacy-catalogue > .container > p { margin-top: 1.5rem; color: var(--muted); font-size: 0.75rem; }
 .legacy-purpose { border-block: 1px solid var(--legacy-line); background: var(--paper); }
@@ -69,7 +69,7 @@
 .legacy-source { padding-bottom: 2rem; color: var(--muted); font-size: 0.75rem; }
 .legacy-source summary { cursor: pointer; }
 .legacy-source p { margin-top: 0.75rem; }
-.legacy-welcome { padding-block: 3rem; border-block: 1px solid var(--legacy-line); background: #eeebe4; }
+.legacy-welcome { padding-block: 3rem; border-block: 1px solid var(--legacy-line); background: #f4f5f8; }
 .legacy-welcome-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
 .legacy-welcome h2 { max-width: 22ch; margin-top: 1rem; font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .legacy-welcome-layout > div > p:not(.eyebrow) { color: var(--muted); font-size: 0.875rem; }
@@ -90,8 +90,8 @@
 .legacy-interview-heading .text-link { margin-top: 1.5rem; }
 .legacy-portrait { display: block; width: clamp(7rem, 12vw, 10rem); max-width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--legacy-line); background: var(--white); }
 .legacy-pullquote { padding: 1rem 0 1rem 2rem; border-left: 1px solid var(--legacy-line); }
-.legacy-pullquote > span { display: block; height: 4rem; color: var(--accent); font-family: Georgia, 'Times New Roman', serif; font-size: 7rem; line-height: 1; }
-.legacy-pullquote blockquote { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.5; }
+.legacy-pullquote > span { display: block; height: 4rem; color: var(--accent); font-family: var(--font-sans); font-size: 7rem; line-height: 1; }
+.legacy-pullquote blockquote { margin: 0; font-family: var(--font-sans); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.5; }
 .legacy-pullquote figcaption { margin-top: 1.5rem; font-size: 0.75rem; font-weight: 650; }
 .legacy-pullquote figcaption span { display: block; color: var(--muted); font-weight: 400; }
 .legacy-reading-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: start; gap: clamp(2rem, 6vw, 6rem); padding-block: 3rem 4rem; }
@@ -108,7 +108,7 @@
 .legacy-record > div { padding-bottom: 1.5rem; }
 .legacy-record p + p { margin-top: 1rem; }
 .legacy-record blockquote { margin: 1rem 0 0; padding-left: 1rem; border-left: 2px solid var(--accent); }
-.legacy-story { font-family: Georgia, 'Times New Roman', serif; font-size: 1.125rem; line-height: 1.9; overflow-wrap: anywhere; }
+.legacy-story { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.9; overflow-wrap: anywhere; }
 .legacy-story h2, .legacy-story h3 { font-family: var(--font-sans); }
 .legacy-story h2 { margin-bottom: 2rem; color: var(--muted); font-size: 0.75rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; }
 .legacy-story h3 { margin-bottom: 1.5rem; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.5; letter-spacing: -0.025em; text-wrap: wrap; }
@@ -118,7 +118,7 @@
 .legacy-conversation + .legacy-conversation { margin-top: 4rem; }
 .legacy-story hr { margin-block: 3rem; border: 0; border-top: 1px solid var(--legacy-line); }
 .legacy-story em { color: var(--muted); }
-.legacy-conversation:last-child { padding: 1.5rem; border-left: 3px solid var(--accent); background: #eeebe4; font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1.8; }
+.legacy-conversation:last-child { padding: 1.5rem; border-left: 3px solid var(--accent); background: #f4f5f8; font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1.8; }
 .legacy-conversation:last-child h2 { margin-bottom: 1rem; color: var(--ink); }
 .legacy-reading-end { margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--dark); }
 .legacy-reading-end h2 { max-width: 25ch; margin-top: 1rem; font-size: 2rem; }
@@ -156,3 +156,9 @@
   .legacy-reading-layout { display: block; }
   .legacy-story { font-size: 11pt; }
 }
+
+/* M07: quiet archive surfaces preserve voice and reading hierarchy. */
+.legacy-feature { border-color:var(--legacy-line); }
+.legacy-feature-art { min-height:24rem; }
+.legacy-story { font-size:1.0625rem; line-height:1.85; }
+.legacy-page .legacy-breadcrumb,.legacy-page .legacy-section-heading>p { font-size:.875rem; }

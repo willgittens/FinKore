@@ -17,6 +17,8 @@ execute financial-domain behavior.
 | `build-learn-evidence.js` | Export explicitly selected comparisons from the saved unified Experts index into the independent Learn publication snapshot, without approving changed evidence. | `npm run learn:build`, `npm run learn:evidence:check` |
 | `build-learn-assets.js` | Refresh the shared CSS cache version in the home page before generating the Learn readers. | `npm run learn:build` |
 | `check-release-content.js` | Inspect a proposed stable publication tree for obsolete artifacts, coherent Core status, and static HTML content and links. | `npm run release:check` |
+| `build-learn-portal.js`, `learn-portal-pages.js` | Generate selected institutional discovery, search, metadata and saved public projection; no financial execution or publication approval. | `npm run website:build`, `npm run website:content:build`, `npm run website:content:check` |
+| `preview-learn.js` | Serve the existing public tree on loopback for local review. | `npm run website:preview` |
 | `metrics.js` | Derive public metadata, bounded README sections, audit and explicit snapshots from canonical records; non-writing check remains independent of Core verification. | `npm run metrics:build`, `npm run metrics:check`, `npm run metrics:test`, `npm run metrics:snapshot`, `npm run metrics:compare` |
 
 ## Supported Node setup
@@ -349,67 +351,35 @@ After maintainer acceptance of the release scope, finalize the real version/stat
 and release entry, remove the last working plan, and repeat the applicable gates
 on the actual final tree before tagging. The rehearsal does not waive that check.
 
-The retained Learn profile includes the home and Network editorial pages,
-the CoreDoc reader, 47 specification readers, Research, the Legacy archive and
-approved interviews, Reviews and explicitly registered specialist reports,
-plus the introductory and maintenance document readers.
-The home index pairs its introductory text with the local `learn/img/Finkore.png`
-logo directly over the hero background. It loads no scripts. Scripted
-presentation is limited to closing the mobile CoreDoc index after selecting a
-link. Native `details` elements provide the CoreDoc index, mobile navigation and
-rule history. The other document readers use native `details` for their mobile
-indexes and load no scripts. The gate checks local HTML destinations, Markdown
-and HTML fragments, placeholders, duplicate anchors, and unsupported interactive controls.
-CoreDoc rule headings retain their source Markdown fragments alongside the
-reader's shorter rule permalinks.
-Inline handlers, home-page scripts, playback buttons, and forms remain outside
-this reviewed profile. Remote resources are rejected. External links are limited
-to the homepage founder CTA to `https://www.linkedin.com/in/will-gittens/`, the homepage and
-project overview partner link to `https://savoiabarker.com/`, the project
-overview link to `https://finkore.dev`, and the licensing reader link to the
-official Mozilla FAQ at `https://www.mozilla.org/en-US/MPL/2.0/FAQ/`. The Network
-and Reviews pages additionally permit the official discussion destination
-`https://github.com/willgittens/FinKore/discussions` and individual discussions
-under that URL with a positive integer ID, including the Expert Review areas.
-Discussion creation routes, query strings, fragments and other repositories
-remain outside this allowance. Published discussion titles and destinations
-must be verified when editing the page; the offline checker does not establish
-that a discussion exists or matches an area.
-Research permits its explicitly registered study destinations. Legacy interview
-readers permit their registered profile links. Cited study versions remain
-bibliographic data only in the exactly synchronized Research reader; this does
-not exempt site placeholders or other unfinished content.
-All must use
-`target="_blank"` and
-`rel="noopener noreferrer"`. The checker validates these destinations and their
-attributes without contacting those websites. The dark Partners section follows
-the README's acknowledgments and links, displaying transparent local logos
-directly on the dark background.
-The founder section uses a light palette and responsive grid, with a local
-portrait of Will Gittens. All Learn pages share the header's local FinKore logo
-and navigation, and the dark footer's project resource links. The header keeps
-the logo visible at every width. At widths up to 68rem, the links collapse into
-a native `details` menu with a hamburger summary and a scrollable dropdown.
-The mobile header stays the same compact height across editorial and reader
-pages; the dropdown overlays the content without moving it. Desktop and mobile
-link lists come from the same renderer, and only the matching layout is shown.
-The disclosure works with touch and keyboard without JavaScript. The footer uses
-the local `learn/img/Finkore_White.png` logo on its dark background. The primary
-navigation follows this order: Where to start, CoreDoc, Specifications, Join the Network, Github Project. The last
-link retains the highlighted button style and opens the official repository at
-`https://github.com/willgittens/FinKore` in a new tab with
-`rel="noopener noreferrer"`. The release checker permits this exact external
-destination only on the known Learn pages.
+The retained Learn profile includes the institutional portal, the CoreDoc reader,
+47 specification readers, Research, Legacy and its approved interviews, Reviews
+and explicitly registered specialist reports, plus registered documentation
+readers. See the [website architecture](../institutional/website/README.md) for
+routes, source ownership and publication boundaries.
 
-Page titles and descriptions briefly explain what the reader will find, and are
-shared by the HTML head and Open Graph tags. Generated readers declare `title`
-and `description` in `build-learn-pages.js` or `learn-specifications.js`; their
-short navigation `label` stays separate. CoreDoc metadata lives in
-`build-learn-coredoc.js`. Home and Network metadata is maintained directly in
-their editorial HTML. Interview titles highlight the person and topics; interview
-numbers remain in the page content and navigation. All pages retain the shared
-institutional Open Graph image. Review metadata when a page's subject changes,
-then regenerate the readers with `npm run learn:build`.
+All pages share local FinKore artwork, a native mobile disclosure and navigation
+through Research & Evidence, Core, Publications, About, Network, Search and the
+GitHub project. Portal layouts use `learn/css/portal.css`; document and archive
+readers retain their own reading components. The mobile header collapses at
+1050px. Metadata is owned by `learn-portal-pages.js`, `build-learn-pages.js`,
+`learn-specifications.js` or `build-learn-coredoc.js`, according to the route.
+Canonical URLs, Open Graph and Twitter metadata are generated from that registry.
+
+The release gate checks source synchronization, local destinations and fragments,
+duplicate anchors, placeholders, unsafe links and unsupported controls. External
+destinations remain restricted to exact registered pages and source URLs; adding
+a link requires checking the existing destination profile. It does not fetch
+external websites or establish their availability. Original portraits and
+attribution remain intact. The former partner presentation is now a restrained
+visual-identity acknowledgment.
+
+Only two pages load JavaScript. CoreDoc permits its exact deferred
+`js/coredoc.js` disclosure helper. Search permits its exact deferred
+`js/search.js`, registered same-page GET form, labeled query and collection
+controls, submit button and result/status targets. Other pages cannot inherit
+this exception. Inline scripts and event handlers, remote resources, tracking,
+additional forms and playback controls remain rejected. Search uses a public
+same-site index and safe DOM text, with explicit loading and unavailable states.
 
 Repository file links on these pages use
 `https://github.com/willgittens/FinKore/blob/main/` with the repository-relative
@@ -439,20 +409,23 @@ git diff
 npm run verify
 ```
 
-`learn/index.html` has editorial content maintained directly in HTML, alongside
-a marked generated CoreDoc index. Edit that index through CoreDoc or its renderer;
-do not edit the generated block directly. `learn/network.html` also has editorial
-content maintained directly in HTML, with page-specific styles in
-`learn/css/network.css`.
-The page leads with Experts, grouping Research, Legacy and Reviews, followed by
-Club, Contests and Angel. It labels proposed activities and funding status
-explicitly. Reviews retains the eight discussion areas on its independent page;
-the existing Network anchors remain entry points to the collections. Expert
-participation does not imply normative approval or certification. The build
-synchronizes navigation and stylesheet versions on both editorial pages
-while preserving their content. Interviews remain personal accounts, not
-normative requirements or technical endorsements. The document
-readers listed below are generated in full from their Markdown sources and renderers.
+Home, Network and the new portal pages are generated by
+`build-learn-portal.js`; edit its bounded presentation templates, route metadata
+and explicitly selected canonical sources, never the generated HTML. The home
+page retains its marked CoreDoc index. Older Home and Network fragments remain
+available through compatibility navigation. Native disclosures provide progressive
+access to definitions, source profiles and program status. Planned Club, Contests
+and Angel offerings remain labeled as such.
+
+`npm run website:build` regenerates all readers and the portal using the existing
+CSS identifier, without refreshing optional evidence or granting publication
+permission. It is deterministic for the same saved public inputs. The separate
+`npm run website:content:build` refreshes the narrow public projection after
+source curation; `npm run website:content:check` compares it without writing and
+runs in the separate metadata CI job. Normal `npm run verify` uses the saved
+projection and its mandatory public-source hashes, without requiring optional
+Experts catalogs. Review [website maintenance](../institutional/website/maintenance.md)
+for the ordered workflow, content permissions and local preview command.
 
 Each `npm run learn:build` creates a fresh CSS cache identifier, even when the
 CSS content has not changed. Every stylesheet URL on the home page, Network,
@@ -497,6 +470,9 @@ The additional readers are generated by `build-learn-pages.js`:
 
 | Canonical Markdown | Learn reader |
 | --- | --- |
+| `conformance/README.md` | [Conformance](../../learn/conformance.html) |
+| `agentic/README.md` | [Agentic Contract](../../learn/agentic.html) |
+| `docs/institutional/founder/case-studies.md` | [Founder cases](../../learn/founder-cases.html) |
 | `docs/where-to-start.md` | [Where to start](../../learn/where-to-start.html) |
 | `README.md` | [About the project](../../learn/about.html) |
 | `LICENSING.md` | [Licensing](../../learn/licensing.html) |
@@ -548,8 +524,8 @@ page-specific destinations in `check-release-content.js`.
 
 ### Experts: Research, Legacy and Reviews
 
-Network groups three collections under FinKore Experts, with independent entry
-points at `research.html`, `legacy.html` and `reviews.html`. Existing Network
+Research & Evidence groups Code Evidence, Academic Research, Legacy and Reviews,
+with independent discovery and reading pages. Existing Network
 anchors `#contributors`, `#legacy` and `#expert-review` remain navigation targets.
 `reviews.html` is generated from `learn/reviews.md`, retaining the existing review
 areas and discussion destinations. The build shares primary navigation, Experts
@@ -723,8 +699,7 @@ or conformance execution stage.
 The source documents remain canonical. Links between converted documents point
 to their HTML readers, including from the home page and CoreDoc; each reader
 also offers its Markdown source on GitHub. Markdown destinations without a
-local HTML reader, including conformance guidance, Agentic
-documentation, governance, and tool guidance, link to the corresponding file on
+local HTML reader, including detailed governance and tool guidance, link to the corresponding file on
 GitHub's `main` branch. Other repository files outside `learn/` also use GitHub
 links so the site does not depend on parent directories being published. The readers cover the introductory guide and the
 documents linked directly by the home page, CoreDoc and the Legacy Archive; they do not recursively

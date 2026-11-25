@@ -3,11 +3,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES } from '../build-learn-pages.js'
+import { PORTAL_PATHS } from '../learn-portal-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from '../build-learn-assets.js'
 import { comparisonFingerprint } from '../build-learn-evidence.js'
 
@@ -18,10 +19,15 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['package.json', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', ...LEARN_PAGES.map(page => page.source),
-    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js']
+    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
+  }
+  // Public portal rendering uses explicitly selected documents and a saved public
+  // projection. Raw optional catalogs remain outside normative verification.
+  for (const path of ['docs/institutional','docs/governance','learn/data']) {
+    cpSync(new URL(path, repository), join(root,path), {recursive:true})
   }
   return root
 }
@@ -89,7 +95,7 @@ test('checks reject absent, malformed and mixed CSS versions without modifying o
     writeFileSync(join(root, pages[i]), before)
   }
   for (const replacement of ['invalid', '00000000-0000-4000-8000-000000000001']) {
-    const changed = built[0].replace(`coredoc.css?v=${version}`, `coredoc.css?v=${replacement}`)
+    const changed = built[0].replace(`portal.css?v=${version}`, `portal.css?v=${replacement}`)
     writeFileSync(join(root, pages[0]), changed)
     assert.throws(() => run(root, 'learn:check'), /out of date/)
     assert.equal(readFileSync(join(root, pages[0]), 'utf8'), changed)
@@ -117,7 +123,26 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
           !source.endsWith('.json'))) })
   }
   publicationEvidenceFixture(root)
+  // This isolated publication fixture intentionally replaces the public evidence
+  // snapshot with one report. Portal publication integrity is tested separately
+  // against a complete selected snapshot, including its no-catalog control.
+  for (const page of [...new Set(PORTAL_PATHS.concat('learn/privacy.html'))]) {
+    if (['learn/index.html','learn/network.html'].includes(page)) continue
+    // Minimal destinations keep this single-report fixture isolated from other
+    // publication selections. Complete portal rendering has its own tests.
+    writeFileSync(join(root,page), '<!doctype html><html lang="en"><head><title>Fixture destination</title></head><body><h1>Public reading destination</h1></body></html>')
+  }
+  for (const asset of ['learn/feed.xml','learn/robots.txt','learn/sitemap.xml']) cpSync(new URL(asset,repository),join(root,asset))
+  const fixturePackage=join(root,'package.json'), fixtureMetadata=JSON.parse(readFileSync(fixturePackage,'utf8'))
+  fixtureMetadata.scripts['learn:build']=fixtureMetadata.scripts['learn:build'].replace(' && node docs/tools/build-learn-portal.js --write','')
+  fixtureMetadata.scripts['learn:check']=fixtureMetadata.scripts['learn:check'].replace(' && node docs/tools/build-learn-portal.js --check','')
+  writeFileSync(fixturePackage,JSON.stringify(fixtureMetadata))
   run(root, 'learn:build')
+  // Public readers now link explicit canonical JSON artifacts. Copy real link
+  // targets without loading their optional catalog pipelines into this check.
+  const referenced=new Set()
+  for (const path of pages) for (const match of readFileSync(join(root,path),'utf8').matchAll(/href="https:\/\/github\.com\/willgittens\/FinKore\/blob\/main\/([^"#]+\.json)(?:#[^"]*)?"/g)) referenced.add(match[1])
+  for (const path of referenced) if(!existsSync(join(root,path))) {mkdirSync(dirname(join(root,path)),{recursive:true});cpSync(new URL(path,repository),join(root,path))}
   const built = snapshot(root)
   const version = readLearnAssetVersion(root)
   const workflow = readFileSync(new URL('.github/workflows/deploy-learn.yml', repository), 'utf8')

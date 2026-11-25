@@ -1,0 +1,63 @@
+{
+  "entries": [
+    {
+      "category": "implementation_comparison",
+      "editorial_attribution": "FinKore publication; source authorship and analyst interpretation remain distinct",
+      "href": "finding-allocation.html",
+      "id": "CE-FINDING-0001",
+      "publication_date": null,
+      "review_status": "pending_validation",
+      "source_authors": [],
+      "source_path": "experts/code-evidence/rules/CE-RULE-0001.json",
+      "title": "Who receives the remaining cent?",
+      "topic": "Allocation"
+    },
+    {
+      "category": "research_finding",
+      "editorial_attribution": "FinKore publication; source authorship and analyst interpretation remain distinct",
+      "href": "finding-precision.html",
+      "id": "MAP-0001",
+      "publication_date": null,
+      "review_status": "pending_validation",
+      "source_authors": [
+        "Mikhaylov Bogdan",
+        "Omorov Akzholbek",
+        "Izripov Iusup"
+      ],
+      "source_path": "learn/research.md",
+      "title": "Calculation scale is a policy, not a display setting",
+      "topic": "Monetary precision"
+    },
+    {
+      "category": "research_finding",
+      "editorial_attribution": "FinKore publication; source authorship and analyst interpretation remain distinct",
+      "href": "finding-freshness.html",
+      "id": "MAP-0035",
+      "publication_date": null,
+      "review_status": "pending_validation",
+      "source_authors": [
+        "Dan R. K. Ports",
+        "Austin T. Clements",
+        "Irene Zhang",
+        "Samuel Madden",
+        "Barbara Liskov"
+      ],
+      "source_path": "learn/research.md",
+      "title": "A coherent snapshot can still be old",
+      "topic": "Financial state"
+    },
+    {
+      "category": "project_release",
+      "editorial_attribution": "FinKore project release",
+      "href": "releases.html#finkore-core-205-2026-11-24",
+      "id": "core-2.0.5",
+      "publication_date": "2026-11-24",
+      "review_status": "published",
+      "source_authors": [],
+      "source_path": "docs/releases/README.md",
+      "title": "FinKore Core 2.0.5",
+      "topic": "Core"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

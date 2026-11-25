@@ -67,7 +67,7 @@ bounded specialist accounts. Vandeir Silva's banking-operations report connects
 reconciliation and accounting adjustments to identity, approval and preserved evidence.
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `ce759a2d3ae2` (content fingerprint; no financial execution).
+Source snapshot `143663df92b7` (content fingerprint; no financial execution).
 
 **38 / 115 (33.04%)** [completed scoped readings among registered editions](docs/institutional/metrics/metric-definitions.md#code-scoped-reading-ratio) · **403** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **38** [current critical research considerations](docs/institutional/metrics/metric-definitions.md#research-current-considerations) · **2** [approved public interviews](docs/institutional/metrics/metric-definitions.md#legacy-interviews) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
 
@@ -190,11 +190,12 @@ preserves that distinction.
 
 [Will Gittens](./docs/institutional/founder-positioning.md) is FinKore's Founder and Lead
 Maintainer, responsible for direction, technical consistency and final integration.
-His [documented project contributions](./docs/institutional/knowledge-inventory/founder-contributions.md)
-provide work to examine rather than a credential claim. Interviewees, source
-authors and specialists retain attribution for their knowledge.
-The [contributor policy](./CONTRIBUTING.md#open-contributions-and-maintainer-authority)
-explains current authority and open participation.
+The [selected portfolio and case studies](./docs/institutional/founder/README.md)
+connect his documented project responsibilities to work readers can inspect.
+Interviewees, source authors, specialists and AI-assisted contributions retain
+separate attribution. The [governance overview](./docs/governance/README.md)
+explains current authority, review and corrections alongside the
+[contributor policy](./CONTRIBUTING.md#open-contributions-and-maintainer-authority).
 
 ## Contributing
 

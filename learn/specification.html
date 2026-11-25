@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#ffffff" />
   <title>Specifications: the FinKore financial contract — FinKore</title>
   <meta name="description" content="Explore the requirements for Money, Workflow, Audit, Approvals and Entities, with links to each domain and its financial rules." />
+  <link rel="canonical" href="https://finkore.dev/specification.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Specifications: the FinKore financial contract — FinKore" />
+  <meta name="twitter:description" content="Explore the requirements for Money, Workflow, Audit, Approvals and Entities, with links to each domain and its financial rules." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FinKore" />
   <meta property="og:title" content="Specifications: the FinKore financial contract — FinKore" />
@@ -19,34 +23,16 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="FinKore — Define once. Build many times." />
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=04a4421e-358d-412b-a028-4f58aba337e8" />
-  <link rel="stylesheet" href="css/coredoc.css?v=04a4421e-358d-412b-a028-4f58aba337e8" />
-  <link rel="stylesheet" href="css/documents.css?v=04a4421e-358d-412b-a028-4f58aba337e8" />
+  <link rel="stylesheet" href="css/styles.css?v=78d4ae10-8cd5-40b0-a77a-c0f07d31eeba" />
+  <link rel="stylesheet" href="css/coredoc.css?v=78d4ae10-8cd5-40b0-a77a-c0f07d31eeba" />
+  <link rel="stylesheet" href="css/documents.css?v=78d4ae10-8cd5-40b0-a77a-c0f07d31eeba" />
 </head>
 <body id="top" class="core-reader learn-document">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-layout">
       <a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-list nav-desktop">
-          <li><a href="where-to-start.html">Where to start</a></li>
-          <li><a href="coredoc.html">CoreDoc</a></li>
-          <li><a href="specification.html" aria-current="page">Specifications</a></li>
-          <li><a href="network.html">Join the Network</a></li>
-          <li><a class="nav-start" href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">Github Project <span aria-hidden="true">↗</span></a></li>
-        </ul>
-        <details class="nav-mobile">
-          <summary class="nav-toggle"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-label">Menu</span></summary>
-          <ul class="nav-list">
-          <li><a href="where-to-start.html">Where to start</a></li>
-          <li><a href="coredoc.html">CoreDoc</a></li>
-          <li><a href="specification.html" aria-current="page">Specifications</a></li>
-          <li><a href="network.html">Join the Network</a></li>
-          <li><a class="nav-start" href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">Github Project <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </details>
-      </nav>
+      <nav aria-label="Primary navigation"><ul class="nav-list nav-desktop"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="initiative.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="search.html">Search</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="initiative.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="search.html">Search</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></details></nav>
     </div>
   </header>
   <main id="main">
@@ -94,7 +80,7 @@
 <p>Ledger posting, reconciliation, payments, tax, and concrete correction or reversal accounting effects remain deferred. Domain documents record their specific Open Questions and Non-Goals. New concepts begin with a financial domain problem and specification review; possible future topics are not current commitments.</p>
 <h2 id="conformance">Conformance</h2>
 <p>Conformance is defined by <strong>SPEC-CONFORMANCE-001</strong> and <strong>SPEC-CONFORMANCE-002</strong> in <a href="spec-conventions.html">Conventions</a>. Examples illustrate expected behavior but are non-normative unless explicitly identified as normative.</p>
-<p>The <a href="https://github.com/willgittens/FinKore/blob/main/conformance/README.md" target="_blank" rel="noopener noreferrer">conformance artifacts</a> connect requirements to portable acceptance cases. The <a href="https://github.com/willgittens/FinKore/blob/main/agentic/README.md" target="_blank" rel="noopener noreferrer">Agentic Contract</a> describes canonical operation semantics for machine clients. Both derive from <code>/spec</code>. The <a href="implementation-guide.html">implementation guide</a> explains how to use them in your own codebase.</p>
+<p>The <a href="conformance.html">conformance artifacts</a> connect requirements to portable acceptance cases. The <a href="agentic.html">Agentic Contract</a> describes canonical operation semantics for machine clients. Both derive from <code>/spec</code>. The <a href="implementation-guide.html">implementation guide</a> explains how to use them in your own codebase.</p>
 <h2 id="version-identity-non-normative">Version Identity (Non-Normative)</h2>
 <p><code>FinKore Core 2.0.5</code> identifies the compatible patch baseline. The conformance manifest and vector-file formats have separate versions, as do consumer-owned tools and implementations. See the <a href="spec-conventions.html#compatibility-policy">compatibility policy</a> for the portable surface protected by Core stability.</p>
 <h2 id="non-goals">Non-Goals</h2>

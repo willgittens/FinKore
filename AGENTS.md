@@ -55,6 +55,16 @@ Milestone 05 definitions, public selections and explicit snapshot policy have
 [maintainer acceptance](docs/institutional/decision-log.md#m05-acceptance);
 source assessments and financial validation remain separate.
 
+For founder claims and attribution, use the [founder register](docs/institutional/founder/evidence-register.md)
+and existing contribution portfolio. The [governance overview](docs/governance/README.md)
+explains existing authority without replacing CONTRIBUTING or financial sources.
+M06 biographies, positioning and proportionate governance refinements have
+[founder acceptance](docs/institutional/decision-log.md#m06-acceptance), effective
+2026-11-25. Preserve its bounded scope and source/participant permissions; do not
+infer credentials, reassign external or AI-assisted authorship, or change remote
+authority from prose. New personal wording and external actions need their own
+applicable authorization; accepted M06 copy needs no repeat approval.
+
 ## Repository responsibilities
 
 ### `/spec`
@@ -330,6 +340,22 @@ disposable proposed-release tree during preparation and repeat it on the actual
 final tree after removing the last working plan, before tagging. Development
 verification does not waive publication checks. Do not promote the working
 contract merely to make this stricter gate pass during earlier milestones.
+
+## Institutional website
+
+Read [website architecture](docs/institutional/website/README.md) and
+[maintenance](docs/institutional/website/maintenance.md) before changing the portal.
+Canonical Markdown and approved source selections own content; `learn/` contains
+generated public readers. Keep the accepted brand, editorial layouts and local
+assets. Never publish entire research directories or founder drafts by discovery.
+Consume public metrics from M05 outputs without inventing measures or trends.
+Use `npm run website:build` for deterministic regeneration with the current asset
+version; refresh selected evidence through the separate content workflow.
+`npm run verify`, `npm run website:content:check` and applicable metrics checks
+have distinct responsibilities. Search has an exact page-specific interaction
+profile; other pages cannot inherit it. Local preview does not authorize remote
+deployment, new participant reuse or source validation. M07 was accepted by the
+founder on 2026-11-25; public deployment requires separate authorization.
 
 ## Node toolchain and local verification
 
