@@ -1,7 +1,11 @@
 # Contributing to FinKore
 
-You can help FinKore by making a financial rule easier to understand or review.
-Useful contributions include:
+You can help investigate financial software knowledge, preserve professional
+experience or improve the technical foundation. Contributions are welcome from
+engineers, researchers, financial professionals and people with historical or
+operational knowledge. You do not need to write code to participate.
+
+Useful technical contributions include:
 
 - Clarifying documentation, fixing a link, or improving a reading path.
 - Reviewing a requirement for ambiguity or inconsistency with CoreDoc.
@@ -12,6 +16,42 @@ Useful contributions include:
 
 FinKore is specification-first. Consumer financial implementations and execution
 tools belong in consumer repositories.
+
+## Contribute knowledge
+
+On the [GitHub project](https://github.com/willgittens/FinKore), choose Discussions
+for a research question, professional perspective or early idea, and Issues for
+an ordinary defect, evidence correction or bounded proposal. Existing routes support:
+
+| Contribution | A useful starting point / what to include |
+| --- | --- |
+| Implementation evidence | [Code Evidence](experts/code-evidence/README.md): repository, exact edition/commit, function or case, inputs/context and actual inspection or execution extent. |
+| Academic source recommendation | [Research](experts/research/README.md): title, author, source URL/identifier, relevant question and what you have actually read. A recommendation is not a validated finding. |
+| Historical experience | [Legacy Archive](experts/legacy/README.md#share-your-story): use the existing interview invitation; keep confidential details private and review the proposed publication. |
+| Specialist perspective | [Reviews](experts/reviews/README.md): identify the question, relevant domain/context, expertise and limits of the contribution. An invitation does not constitute a review engagement. |
+| Contradictory evidence or correction | Link the exact claim/source ID and locator, explain missing context or disagreement, and provide public-safe counterevidence. |
+| Methodological criticism | Refer to [current practices and proposed methodology](docs/institutional/research-methodology/README.md); distinguish a demonstrated problem from a suggested new process. |
+| Documentation or financial contract work | Follow the technical workflow below; behavior proposals need existing specification-first review. |
+
+Distinguish original statements, direct observations and your interpretation.
+Record source identity, version, actual access/reading extent and uncertainty.
+For code, tests read statically are not tests executed; for literature, a catalog
+entry is not a paper read. Existing collection formats and instructions remain
+canonical. No new finding or proposed methodology becomes accepted merely because
+it appears in a Discussion, Issue, generated index or contribution.
+
+Use material you are authorized to share, preserve attribution and identify
+translation, editing, relevant interests and permission uncertainty. Public
+availability does not automatically authorize republishing a paper, interview or
+private exchange. Maintainer review, source/participant approval and editorial
+selection remain separate. No response time, specialist availability or new
+community program is promised. For exploitable findings, use
+[the Security Policy](SECURITY.md), rather than a public template.
+
+The [proposed common correction protocol](docs/institutional/research-methodology/governance-and-review.md#criticism-and-correction)
+explains how objections and dependent claims can be tracked while preserving
+history; its institutional adoption remains pending. Existing collection review
+and maintainer authority continue to apply.
 
 ## Make your first contribution
 
@@ -45,6 +85,8 @@ tools belong in consumer repositories.
 | `spec/` | Precise normative behavior, stable requirement IDs, invariants, and portable errors. |
 | `conformance/` | Manifest, schemas, portable acceptance cases, consumer guidance, and traceability. |
 | `agentic/` | Canonical operation semantics and safety metadata for machine clients. |
+| `experts/` | Non-normative implementation observations, academic readings, approved interviews and specialist perspectives. |
+| `docs/institutional/` | Accepted positioning and separately labeled inventory/methodology proposals, claims and approval records. |
 | `docs/tools/` | Domain-neutral maintenance tools, their tests, and verification guidance. |
 | `learn/` | The public introduction, generated document readers, and local presentation assets. |
 

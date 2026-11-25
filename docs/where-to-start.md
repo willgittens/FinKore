@@ -1,6 +1,10 @@
 # Where to start
 
-FinKore makes recurring financial behavior explicit so you can understand a rule,
+This is the technical adoption route for **FinKore Core**. For research, interviews
+and specialist perspectives, start with [FinKore Experts](../experts/README.md).
+For the broader initiative, use the [project introduction](../README.md).
+
+FinKore Core makes recurring financial behavior explicit so you can understand a rule,
 implement it in your own stack, and evaluate the result against a shared
 contract. Start with the financial question your product needs to answer.
 
@@ -19,6 +23,11 @@ to consumers. There is no financial package to install or hosted service to
 connect to here.
 
 For more context, read [About the project](../README.md).
+
+Maintenance contributors can jump directly to
+[repository verification](#verify-repository-changes). Evaluating a financial
+implementation follows the [consumer guide](../conformance/consumer-guide.md),
+using consumer-owned execution tooling.
 
 ## Choose your starting point
 
@@ -219,3 +228,27 @@ Start with the [CoreDoc](coreDoc/core-doc.md) to understand the foundations, the
 use the [implementation guide](implementation-guide.md) to work through your
 first domain slice. Consult [release notes](releases/README.md) when reviewing
 published changes and migration context.
+
+## Verify repository changes
+
+The maintenance tools require **Node `>=24.11.0 <25`**. Check the runtime with
+`node --version` and `npm --version`. If needed, follow
+[supported Node setup](tools/README.md#supported-node-setup), including the local
+`.tools` option. From the repository root:
+
+```bash
+npm ci --no-audit
+npm run verify
+```
+
+The same command runs locally and in GitHub Actions. It validates schemas, vector
+structure, requirement traceability, Agentic consistency, repository architecture,
+maintenance-tool tests, documentation links and licenses. It does not execute
+financial operations against an implementation. There is no financial package
+or maintained conformance runner to install here.
+
+For individual checks, source-to-reader synchronization, the separate network-backed
+`npm run dependencies:audit` and stable publication checks, use
+[Developer Tools](tools/README.md). Preserve exact release/manifest identity and
+coverage limits when reporting consumer execution; see
+[the conformance claim guidance](../conformance/consumer-guide.md#making-a-conformance-claim).

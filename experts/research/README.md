@@ -1,4 +1,34 @@
-# Cumulative research memory
+# Academic Research
+
+What can a publication tell us about monetary precision, preserved history or
+financial controls—and what does it leave unanswered? FinKore's research collection
+connects those questions to source readings and critical interpretations, preserving
+access limits, alternative explanations and negative conclusions.
+
+## Start reading
+
+- [REV-0001 — Exact monetary meaning and calculation scale](allFindings.md#rev-0001)
+  separates explicit precision choices from a universal currency-wide scale.
+  The retained review does not independently validate the paper's calculations.
+- [REV-0011 — Editing and committed history](allFindings.md#rev-0011) rejects a
+  proposed conflict whose source did not establish the lifecycle stage. The
+  missing context stays unresolved.
+- [All reviewed considerations](allFindings.md#reviewed-considerations) include
+  source locators, bounded interpretations, counterpoints and follow-up needs.
+
+Discovery is not reading. Metadata, abstracts, partial text, reported full reading
+and inaccessible attempts remain distinct. A critical consideration does not imply
+academic endorsement, independent financial validation or acceptance of a rule.
+For a complementary practitioner perspective, follow
+[the precision demonstration](../../docs/institutional/research-methodology/cases.md#case-b-complementary-perspectives).
+
+Return to [Experts](../README.md), read
+[the methodology and its proposal status](../../docs/institutional/research-methodology/README.md)
+or [suggest a source or correction](../../CONTRIBUTING.md#contribute-knowledge).
+
+<a id="cumulative-research-memory"></a>
+
+## Cumulative research memory
 
 `manifests/` is the staging area for new sessions. After import, the unified
 catalog and its snapshots become the permanent reference; the original session

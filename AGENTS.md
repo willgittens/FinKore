@@ -2,14 +2,18 @@
 
 ## Project overview
 
-FinKore is an open-source, language-agnostic specification for predictable,
-auditable, and portable financial domain behavior. 
+FinKore is an independent, open research and engineering initiative that
+investigates and preserves financial software knowledge and develops explicit,
+verifiable foundations for financial software. Experts owns non-normative
+investigation and preservation; Core owns the financial contract; Network routes
+participation through existing mechanisms. These are responsibilities, not staffed
+entities. The accepted institutional baseline is linked below.
 
 Core idea:
 
 > CRUD is easy. Financial CRUD isn't.
 
-FinKore is specification-first:
+FinKore Core is specification-first:
 
 ```text
 Specification
@@ -31,6 +35,14 @@ For institutional communication, start with [the institutional index](docs/insti
 It records accepted positioning, supporting evidence, claim limits and recorded
 founder decisions. Preserve its approval scope; it does not override financial
 sources of truth or authorize changes to public communication.
+
+The root README and Experts landing pages serve human discovery; use
+[technical getting started](docs/where-to-start.md) for adoption and verification,
+and [CONTRIBUTING](CONTRIBUTING.md) for participation and maintainer authority.
+Preserve the separate pending status of the knowledge inventory and proposed
+research methodology. Update dated public counts from their canonical sources,
+with units and limitations, when changing the claims. Do not silently accept a
+method, refresh source review dates or infer publication permission from navigation.
 
 ## Repository responsibilities
 

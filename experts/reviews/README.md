@@ -5,6 +5,22 @@ rules matter. Reports in this collection connect specialist accounts to the
 CoreDoc's rationale, showing what supports a principle, what illustrates its
 risk and where the comparison reaches its limits.
 
+## Start with a financial question
+
+[What content did management approve?](reports/001-vandeir-silva.md#er-0001-f07)
+Vandeir Silva describes an adjustment file identifying accounts, cost centers,
+amounts and descriptions. The comparison illustrates an identifiable subject of
+approval; it does not demonstrate revalidation after facts change. Reading the
+complete account helps distinguish operational experience from a portable requirement.
+
+These are scoped specialist perspectives, not a whole-Core audit or endorsement.
+Participant statements, editorial translation and analyst comparisons retain their
+separate attribution and limitations. See
+[the review methodology](../../docs/institutional/research-methodology/source-and-collection-methods.md#expert-review-profile)
+for existing practices and proposed common additions. To offer expertise or
+challenge an interpretation, use
+[the contribution routes](../../CONTRIBUTING.md#contribute-knowledge).
+
 ## Reports
 
 | Report | Specialist and experience | Contribution to CoreDoc |

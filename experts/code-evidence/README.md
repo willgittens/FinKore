@@ -1,9 +1,29 @@
 # Code Evidence
 
-A compact, non-normative library of financial observations from commit-pinned
-public repositories. Keep only evidence that corroborates a rule, supplies a
-counterpoint, or suggests a candidate rule. No upstream implementation bodies,
-function inventories, test catalogs or exhaustive reading reports are stored here.
+How do financial libraries decide where to round, who receives an allocation's
+residual or what survives a rejected operation? Code Evidence investigates selected
+public implementations at pinned editions, making those choices inspectable.
+You can compare policies without assuming that repetition establishes correctness.
+
+## Explore an observation
+
+- [Allocation and residual ownership — CE-FINDING-0001](rules/CE-RULE-0001.json):
+  MoneyPHP's fractional-loss priority differs from Core's declared order. This
+  is a scoped alternative-policy comparison, not whole-library certification.
+- [Decimal comparison — CE-FINDING-0085](rules/CE-RULE-0025.json): a helper-level
+  observation illustrates why static code alone cannot establish an executed
+  public defect. Public-path and execution limits matter.
+
+Read [the navigation view](traceability.md) for more families and exact pinned
+function links. Findings distinguish static readings from later, dated execution
+summaries where available; a selected-case result does not certify a project.
+Return to [Experts](../README.md), explore the
+[methodology case](../../docs/institutional/research-methodology/cases.md#case-a-financial-behavior)
+or [contribute implementation evidence](../../CONTRIBUTING.md#contribute-knowledge).
+
+This remains a compact, non-normative library. Canonical records retain only
+financially useful support, counterpoints and candidates, without upstream code
+bodies, function inventories, test catalogs or exhaustive reading reports.
 
 ## Start here
 

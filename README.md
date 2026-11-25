@@ -1,236 +1,241 @@
-> FinKore Core 2.0.5 stable. See the [specification status](./spec/README.md#status)
-> and [release notes](./docs/releases/README.md).
-
 <p align="center">
-  <img src="./learn/img/Finkore.png#gh-light-mode-only"
-       alt="FinKore" width="480" />
-  <img src="./learn/img/Finkore_White.png#gh-dark-mode-only"
-       alt="FinKore" width="480" />
+  <img src="./learn/img/Finkore.png#gh-light-mode-only" alt="FinKore" width="280" />
+  <img src="./learn/img/Finkore_White.png#gh-dark-mode-only" alt="FinKore" width="280" />
 </p>
 
 # FinKore
 
-**CRUD is easy. Financial CRUD isn't.**
+**Understanding financial software. Building better foundations.**
 
-Financial applications repeatedly face the same questions: How should money be
-rounded? When is an approval no longer valid? What must happen when an operation
-fails? Different answers can change amounts, invalidate controls, or lose the
-evidence needed to explain a transaction.
+Who receives the remaining cent? What exactly did a manager approve? Which
+business rules must survive a system replacement? Financial software carries
+decisions whose meaning can outlast the technology that implements them.
 
-FinKore gives teams a shared foundation for answering those questions. It is an
-open-source, language-independent specification that defines how fundamental
-financial operations behave, how they fail, and how consumers can verify their
-results. It covers **Money, Workflow, Audit, Approvals, and Financial Entities**
-through three layers:
+FinKore is an independent, open research and engineering initiative that
+investigates and preserves financial software knowledge and develops explicit,
+verifiable foundations for financial software. It connects implementation studies,
+publications and professional experience with a language-independent financial contract.
 
-**CoreDoc → Specifications → Conformance**
+You can explore an interview, question a finding or examine a financial principle
+without implementing anything.
 
-Financial principles become precise technical requirements. Those requirements
-become portable acceptance cases. Developers use them to build and evaluate
-their own implementations, in their own languages and architectures. The
-Agentic Contract describes the same operations for machine clients.
+[Explore the knowledge](#explore-the-knowledge) ·
+[Read selected discoveries](#selected-discoveries) ·
+[Use the Core](#the-finkore-core) ·
+[Participate](#contributing)
 
-Your team chooses the language, architecture, and tools. Your product and
-implementation remain yours, while the financial foundation becomes something
-we can define, verify, and improve together.
+## Why FinKore exists
 
-**Define once. Build many times.**
+Useful financial knowledge is spread across code, publications and people. A
+calculation can hide a rounding policy; an operational workaround can preserve a
+constraint that later engineers no longer recognize. Making that knowledge
+accessible gives others something concrete to examine, challenge and build upon.
 
-<a href="https://finkore.dev" target="_blank" rel="noopener noreferrer">https://finkore.dev</a>
+FinKore connects three complementary areas:
 
-[Read the CoreDoc](./docs/coreDoc/core-doc.md)
+- **[Experts](./experts/README.md)** investigates implementations and publications,
+  preserves engineering experience and relates specialist perspectives to financial
+  software questions.
+- **[Core](#the-finkore-core)** makes selected financial behavior explicit through
+  principles, specifications and portable acceptance cases.
+- **[Network](./CONTRIBUTING.md#contribute-knowledge)** connects participation through
+  existing discussions and contributions. Contest and grant ideas remain planned;
+  no contest is open and no grant funding or applications are available.
 
-[Build an implementation](./docs/implementation-guide.md)
+Findings can have educational or historical value even when they never become a
+requirement.
 
-## What do you actually get?
+## Explore the knowledge
 
-| FinKore provides | FinKore does not provide |
+**[Code Evidence](./experts/code-evidence/README.md)** asks what real software
+chooses: how amounts are represented, where rounding happens and how failure is
+handled. Commit-pinned observations expose alternative policies and open questions,
+with scoped execution summaries where available.
+
+**[Academic Research](./experts/research/README.md)** connects financial software
+questions to attributed source readings and critical considerations. Discovery,
+abstract reading and investigation of the text remain distinct; limitations and
+rejected interpretations are retained.
+
+**[Legacy Archive](./experts/legacy/README.md)** preserves approved interviews with
+people who built and maintained financial systems. Elaine Richardson and Otilia
+Borges describe mainframes, unexpected failures, modernization and the business
+meaning behind old code.
+
+**[Expert Reviews](./experts/reviews/README.md)** explores financial controls through
+bounded specialist accounts. Vandeir Silva's banking-operations report connects
+reconciliation and accounting adjustments to identity, approval and preserved evidence.
+
+As of **2026-11-25**, the repository records
+[403 code observations](./experts/code-evidence/README.md#maintenance),
+[38 current research considerations](./experts/research/allFindings.md#reviewed-considerations)
+and [two approved interviews](./experts/legacy/README.md#interviews).
+These are different counting units, not independent confirmations or quality scores.
+The [knowledge inventory](./docs/institutional/knowledge-inventory/README.md)
+provides a wider discovery map; its selected assets and relationships remain under review.
+
+## Selected discoveries
+
+**Who receives the remaining cent?**
+[The MoneyPHP allocation observation](./experts/code-evidence/traceability.md#ce-finding-0001)
+separates conserving an amount from choosing the recipient of its residual.
+The inspected edition prioritizes fractional loss; Core defines a different order.
+This is an alternative-policy comparison, not a verdict on the whole library.
+
+**Does “edit” mean rewriting history?**
+[Research consideration REV-0011](./experts/research/allFindings.md#rev-0011)
+rejects an initially suspected conflict: without knowing whether a record is draft
+or committed, editing does not demonstrate destruction of history. The source
+context remains incomplete. A narrower conclusion is useful knowledge too.
+
+**What must survive a modernization?**
+[Otilia Borges's interview](./experts/legacy/interviews/002-otilia-borges.md)
+explores preserving business behavior beyond a change of language or platform.
+It is an attributed professional account, not independent verification of a
+particular migration.
+
+**What was actually approved?**
+[Vandeir Silva's approval account](./experts/reviews/reports/001-vandeir-silva.md#er-0001-f07)
+describes financial content presented to management. It supports a question about
+the subject of a decision; it does not demonstrate revalidation after facts change.
+
+## How FinKore investigates
+
+Existing collections retain source identities, investigation scope, observations,
+interpretations and review limitations. Sources are compared in context; repeated
+behavior is not automatically correct, and several citations can share one origin.
+AI assists parts of the work; an AI review is not independent financial validation.
+
+The [research methodology](./docs/institutional/research-methodology/README.md)
+documents current practices and a **proposed common lifecycle**, still awaiting
+founder acceptance. It connects discovery, investigation, evidence assessment,
+comparison and review, with correction and reopening when new evidence appears.
+The [five practical demonstrations](./docs/institutional/research-methodology/cases.md)
+show useful conclusions and unresolved gaps.
+
+Normative proposals follow the existing specification-first contribution process.
+Source review, financial acceptance and permission to publish are separate decisions.
+
+<a id="what-do-you-actually-get"></a>
+<a id="what-the-core-covers"></a>
+<a id="from-financial-principle-to-implementation"></a>
+
+## The FinKore Core
+
+**CRUD is easy. Financial CRUD isn't.** Core addresses amounts, controlled changes,
+history, decisions and identity. Its current baseline is **FinKore Core 2.0.5 stable**;
+see [status](./spec/README.md#status) and
+[release notes](./docs/releases/README.md). Research collections have their own
+records and format versions.
+
+| Domain | Start with the question |
 | --- | --- |
-| Documented financial rules | A ready-made financial application |
-| Stable, verifiable technical requirements | A mandatory architecture |
-| Portable conformance cases | A financial implementation or Conformance Runner |
-| Operation contracts for machine clients | An executable agent integration or hosted AI service |
-| Open specifications and maintenance tools | A SaaS platform or installable financial library |
+| [Money](./spec/money/README.md) | How do amounts retain currency and exact value through calculation? |
+| [Workflow](./spec/workflow/README.md) | Which lifecycle changes are permitted, and what survives rejection? |
+| [Audit](./spec/audit/README.md) | What happened, who acted and how is history preserved? |
+| [Approvals](./spec/approvals/README.md) | What was approved, and does that decision still apply? |
+| [Financial Entities](./spec/entities/README.md) | How does a subject retain identity through valid changes and revisions? |
 
-Consumers implement the selected domains and own invocation, observation,
-comparison, reporting, and application security.
+[CoreDoc](./docs/coreDoc/core-doc.md) states foundation-level obligations.
+[Specifications](./spec/README.md) define precise requirements, invariants and
+portable errors; [MUST, SHOULD and MAY](./spec/conventions.md#normative-language)
+distinguish obligations, recommendations and permissions.
+[Conformance artifacts](./conformance/README.md) supply portable inputs and expected
+observations, discovered through the [manifest](./conformance/manifest.json).
+[Traceability](./conformance/traceability.md) records coverage and limits.
+The [Agentic Contract](./agentic/README.md) describes canonical operations for
+machine clients, including their preconditions, effects and safety boundaries.
 
-## Your product may be unique. Your financial rules don't have to be.
-
-FinKore is intended for engineers, architects, and financial-domain reviewers
-working on banks, fintechs, SaaS platforms, ERPs, and other financial systems.
-It provides a common reference for discussing behavior across teams and
-implementations.
-
-| FinKore makes explicit | Your application decides |
-| --- | --- |
-| Observable values, results, errors, and invariants | Language, framework, API, storage, and deployment |
-| How declared lifecycle and approval rules behave | Business policies, thresholds, permissions, and user experience |
-| Stable requirements and portable acceptance cases | Which FinKore domains to implement and how to integrate them |
-
-Ledger posting, tax, FX sourcing, reconciliation, settlement, and concrete
-accounting models remain outside the current Core scope. See the
-[specification scope](./spec/README.md#scope-discipline-non-normative) for the
-boundaries.
-
-## What the Core covers
-
-Choose the domain that addresses the question in front of you:
-
-| Domain | Questions it answers |
-| --- | --- |
-| [Money](./spec/money/README.md) | How do amounts retain their currency and exact value through arithmetic, rounding, allocation, and serialization? |
-| [Workflow](./spec/workflow/README.md) | Which lifecycle changes are permitted, and what happens when a transition is rejected? |
-| [Audit](./spec/audit/README.md) | What happened, who acted, and how is committed history preserved? |
-| [Approvals](./spec/approvals/README.md) | What was approved, under which conditions, and does that decision still apply? |
-| [Financial Entities](./spec/entities/README.md) | How does a financial subject retain its identity through validation, revisions, and permitted change? |
-
-Each domain defines observable behavior independently of implementation
-architecture. Together, they provide foundations your application can compose
-for its own financial use cases.
-
-## From financial principle to implementation
-
-Start with the reason a rule exists, then follow it to its precise requirements
-and acceptance cases:
-
-```text
-CoreDoc — financial principles and obligations
-   ↓
-Specification — precise behavior and stable requirement IDs
-   ├── Conformance artifacts — portable inputs and expected observations
-   └── Agentic Contract — canonical operation semantics for machine clients
-                     ↓
-       Consumer-owned implementations and integrations
-```
-
-[CoreDoc](./docs/coreDoc/core-doc.md) states the foundation-level financial
-obligations. The [specification](./spec/README.md) refines them into requirements,
-invariants, and portable errors. Normative terms such as **MUST**, **SHOULD**,
-and **MAY** distinguish obligations, recommendations, and permissions; see the
-[conventions](./spec/conventions.md#normative-language) for their meaning.
-
-[Conformance artifacts](./conformance/README.md) connect those requirements to
-portable acceptance cases, including failure, boundary, and mutation-sensitive
-cases. Stable IDs such as `MONEY-ARITHMETIC-001` let you trace a rule to its
-supporting evidence. The [manifest](./conformance/manifest.json) is the only
-entry point for discovering vector files.
-
-The [Agentic Contract](./agentic/README.md) describes canonical operations such
-as `finkore.money.add`: their inputs, outputs, errors, effects, and safety
-properties. Consumers provide executable integrations and authorization
-infrastructure. The specification remains authoritative for financial behavior.
+Consumers choose their language, API, architecture and business policies, and own
+implementation, invocation, observation, comparison and reporting. The repository
+maintains the contract and artifact-validation tools; it supplies no maintained
+financial implementation, runner, installable financial package or hosted service.
 
 ### Concrete example: rounding a monetary amount
 
-**CoreDoc → Specification → Conformance → Consumer Implementation**
-
-[CoreDoc CORE-001.2](./docs/coreDoc/core-doc.md#core-0012-exact-calculation-and-explicit-rounding)
+[CORE-001.2](./docs/coreDoc/core-doc.md#core-0012-exact-calculation-and-explicit-rounding)
 requires a declared rule when reducing precision. The
-[Money rounding specification](./spec/money/rounding.md) makes the target scale
-and mode explicit (`MONEY-ROUNDING-001`) and defines the portable modes
-(`MONEY-ROUNDING-003`).
+[rounding specification](./spec/money/rounding.md) makes scale and mode explicit.
+Two [published vectors](./conformance/money/rounding.json) round `10.005 EUR` to
+scale 2: `HALF_UP` expects `10.01 EUR`; `HALF_EVEN` expects `10.00 EUR`.
+Each also expects the original operand unchanged. These are defined observations,
+not execution results. The [walkthrough](./docs/where-to-start.md#walk-through-one-rounding-case)
+provides exact case IDs and consumer evaluation steps.
 
-The [rounding vectors](./conformance/money/rounding.json), discovered through the
-[manifest](./conformance/manifest.json), include these two cases for
-`finkore.money.round` at scale 2:
+Later evidence supplies context for this obligation; a complete historical chain
+from originating research to acceptance was not located. The
+[methodology case](./docs/institutional/research-methodology/cases.md#case-d-knowledge-and-verifiable-behavior)
+preserves that distinction.
 
-| Vector ID | Input | Mode | Expected value |
-| --- | --- | --- | --- |
-| `money.round.half-up.tie-positive-001` | `10.005 EUR` | `HALF_UP` | `10.01 EUR` |
-| `money.round.half-even.tie-even-down-001` | `10.005 EUR` | `HALF_EVEN` | `10.00 EUR` |
-
-A consumer could implement this behavior in TypeScript, Java, or Go and compare
-its observations with these cases. FinKore supplies the rules and expected
-observations; consumers supply the implementation and execution.
+<a id="your-product-may-be-unique-your-financial-rules-dont-have-to-be"></a>
 
 ## Start reading or building
 
-| If you want to… | Start here |
+| Your interest | A useful route |
 | --- | --- |
-| Get an overview of the project | [Learn introduction](./learn/index.html) |
-| Understand the financial principles | [CoreDoc](./docs/coreDoc/core-doc.md) or its [web reader](./learn/coredoc.html) |
-| Find a precise rule | [Specification index](./spec/README.md) and [glossary](./spec/glossary.md) |
-| Implement a domain in your codebase | [Implementation guide](./docs/implementation-guide.md) |
-| Evaluate your implementation against acceptance cases | [Conformance consumer guide](./conformance/consumer-guide.md) |
-| Find evidence for a requirement and understand coverage limits | [Requirement traceability](./conformance/traceability.md) |
-| Integrate agents or other machine clients | [Agentic Contract](./agentic/README.md) |
-| Make a first contribution | [Contributor workflow](./CONTRIBUTING.md#make-your-first-contribution) |
-| Investigate financial rules in public implementations | [Code Evidence](./experts/code-evidence/README.md) |
-| Explore academic findings and their limitations | [Research catalog](./experts/research/README.md) |
-| Read or share experiences from financial software engineering | [Legacy Archive](./experts/legacy/README.md) |
+| Financial software knowledge | [Experts](./experts/README.md) and the discoveries above. |
+| Research and source criticism | [Academic Research](./experts/research/README.md) and [methodology](./docs/institutional/research-methodology/README.md). |
+| Legacy and mainframe experience | [Approved interviews](./experts/legacy/README.md#interviews). |
+| Financial architecture, accounting or audit | [CoreDoc](./docs/coreDoc/core-doc.md) and [specialist perspectives](./experts/reviews/README.md). |
+| Engineering adoption | [Technical getting started](./docs/where-to-start.md), then the [implementation guide](./docs/implementation-guide.md). |
+| Conformance evaluation | [Consumer guide](./conformance/consumer-guide.md); execution belongs in your environment. |
+| AI-assisted engineering | [Agentic Contract](./agentic/README.md) and [AI research limits](./docs/institutional/research-methodology/ai-and-ethics.md). |
 
-You can begin with one domain. Read its rules, implement the selected scope,
-and use the published cases alongside your own evidence to evaluate the
-result. Consumers own invocation, observation, comparison, and reporting.
+## Founder and governance
 
-Acceptance cases provide bounded evidence; their existence alone does not
-establish that an implementation conforms or that its behavior is exhaustively
-tested.
-
-## Build on FinKore. Keep your product yours.
-
-FinKore's project-owned materials are open source under the **Mozilla Public
-License 2.0 (MPL-2.0)**, unless a file states otherwise. Commercial and
-proprietary use is permitted subject to the license terms.
-
-See [Licensing](./LICENSING.md) for the distinction between implementing the
-specified behavior and copying or modifying covered repository files. The
-[license text](./LICENSE) controls.
+[Will Gittens](./docs/institutional/founder-positioning.md) is FinKore's Founder and Lead
+Maintainer, responsible for direction, technical consistency and final integration.
+His [documented project contributions](./docs/institutional/knowledge-inventory/founder-contributions.md)
+provide work to examine rather than a credential claim. Interviewees, source
+authors and specialists retain attribution for their knowledge.
+The [contributor policy](./CONTRIBUTING.md#open-contributions-and-maintainer-authority)
+explains current authority and open participation.
 
 ## Contributing
 
-Useful first contributions include:
+Participation includes sharing implementation evidence, suggesting publications,
+preserving professional experience, offering scoped expertise, challenging a
+finding or improving documentation and acceptance cases. Start with
+[knowledge contributions](./CONTRIBUTING.md#contribute-knowledge). Use Discussions
+on the [GitHub project](https://github.com/willgittens/FinKore) for early questions,
+or Issues for an ordinary defect or concrete correction. Use approved public
+material and keep confidential details private.
 
-- Clarifying documentation or reviewing an existing requirement.
-- Reporting a specification gap or adding a portable acceptance case.
-- Improving repository maintenance tools.
+Financial behavior proposals begin with a domain problem and CoreDoc alignment;
+the specification, derived cases, traceability and Agentic metadata are reviewed
+together where applicable. See the [first-contribution workflow](./CONTRIBUTING.md#make-your-first-contribution).
+Potentially exploitable findings follow the [Security Policy](./SECURITY.md).
 
-Follow the [first-contribution workflow](./CONTRIBUTING.md#make-your-first-contribution)
-to choose a problem, validate the change, and submit a Pull Request.
+<a id="verify-repository-changes"></a>
 
-Financial behavior proposals start with a domain problem and CoreDoc alignment.
-Changes to behavior should connect specification requirements to conformance
-cases, traceability, and Agentic metadata where applicable. If the specification
-is silent, raise the gap before choosing new semantics.
+For maintenance setup and `npm run verify`, use
+[repository verification](./docs/where-to-start.md#verify-repository-changes).
+These checks validate artifacts, not financial execution.
 
-Anyone may fork the repository, open Issues, participate in Discussions, review
-and challenge specifications, and submit Pull Requests. Lead maintainer
-`@willgittens` retains final integration authority. Report potentially
-exploitable issues privately through the [Security Policy](./SECURITY.md).
+<a id="build-on-finkore-keep-your-product-yours"></a>
 
-See [Contributing](./CONTRIBUTING.md) for the workflow and
-[Contributor Licensing](./docs/governance/contributor-licensing.md) for the
-contribution terms. Published history is in the
-[release notes](./docs/releases/README.md).
+## Scope and licensing
 
-### Verify repository changes
+Ledger posting, tax, FX sourcing, reconciliation, settlement and concrete accounting
+models remain [outside current Core scope](./spec/README.md#scope-discipline-non-normative).
+The work does not establish regulatory compliance, audit assurance, production
+certification or universal financial correctness.
 
-The maintenance tools require **Node `>=24.11.0 <25`**. From the repository
-root, run:
-
-```bash
-npm ci --no-audit
-npm run verify
-```
-
-The same verification command runs locally and in GitHub Actions. It checks
-schemas, vector structure, requirement traceability, Agentic consistency, repository
-architecture, tool tests, documentation links, and licensing. These checks
-validate the published artifacts; consumers execute financial operations
-against their own implementations.
-
-See [Developer Tools](./docs/tools/README.md) for Node setup, individual checks,
-the separate `npm run dependencies:audit` review, and stable publication checks.
+Project-owned materials use **MPL-2.0**, unless a file states otherwise. See
+[Licensing](./LICENSING.md), the controlling [license text](./LICENSE) and
+[contribution terms](./docs/governance/contributor-licensing.md).
+[Define once. Build many times.](./docs/where-to-start.md) Your product and
+implementation remain yours, subject to applicable license terms.
 
 ## Partners
 
-No project grows without great partners. My special thanks to those who
-supported FinKore at key stages of its journey.
+FinKore acknowledges Savoia Barker for support during the project's development.
+This acknowledgment does not imply financial validation or endorsement of the contract.
 
-<!-- Use width="200" for every partner logo and preserve its original aspect ratio. -->
 <p>
   <a href="https://savoiabarker.com/" target="_blank" rel="noopener noreferrer">
-    <img src="./learn/img/SavoiaBarker.png" alt="Savoia Barker" width="300" />
+    <img src="./learn/img/SavoiaBarker.png" alt="Savoia Barker" width="200" />
   </a>
 </p>
+
+[Official website](https://finkore.dev) · [Institutional documentation](./docs/institutional/README.md)
