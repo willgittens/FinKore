@@ -38,6 +38,7 @@ reviewing a financial principle without implementing the Core. Start with
 | [Evidence register](evidence-register.md) | Investigation scope, actual repository map, historical evolution, communication assessment and claim-to-source register. | Dated repository assessment; not an independent audit. |
 | [Decision log](decision-log.md) | Stable institutional decisions, alternatives and explicit approval states. | Strategic decisions accepted; approval and scope recorded. |
 | [Milestone 01 report](milestone-01-report.md) | Requested delivery record, checklist, validation limits, founder acceptance and milestone handoff. | Completed and accepted on 2026-11-25. |
+| [Knowledge and content inventory](knowledge-inventory/README.md) | Milestone 02 discovery routes, selected assets, relationships, editorial briefs, audience journeys, attribution and metric definitions. | Milestone 02 ready for founder review; separate from accepted Milestone 01. |
 
 ## Authority and existing communication
 

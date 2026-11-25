@@ -1,0 +1,792 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FinKore institutional knowledge discovery curation; non-normative",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "investigated_on": {
+          "type": "string",
+          "minLength": 1
+        },
+        "core_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "institutional_commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "institutional_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "branch",
+        "commit",
+        "investigated_on",
+        "core_version",
+        "institutional_commit",
+        "institutional_status",
+        "source_scopes"
+      ]
+    },
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^KI-COL-[A-Z]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Research",
+                "Implementation",
+                "Historical and professional",
+                "Specialist",
+                "Normative",
+                "Verification",
+                "Engineering",
+                "Institutional"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "canonical_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pointer": {
+                  "type": "string"
+                },
+                "id_field": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "path"
+              ]
+            },
+            "minItems": 1
+          },
+          "coverage_status": {
+            "type": "string",
+            "enum": [
+              "Reviewed",
+              "Partially reviewed",
+              "Identified but not reviewed",
+              "Inaccessible",
+              "Excluded with rationale"
+            ]
+          },
+          "review_extent": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "categories",
+          "sources",
+          "coverage_status",
+          "review_extent"
+        ]
+      },
+      "minItems": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^KI-ASSET-[0-9]{4}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collection": {
+            "type": "string",
+            "minLength": 1
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Research",
+                "Implementation",
+                "Historical and professional",
+                "Specialist",
+                "Normative",
+                "Verification",
+                "Engineering",
+                "Institutional"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "subcategory": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "Core",
+              "Experts",
+              "Network",
+              "Cross-cutting"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "canonical_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pointer": {
+                  "type": "string"
+                },
+                "id_field": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "path"
+              ]
+            },
+            "minItems": 0
+          },
+          "external_sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://github\\.com/willgittens/FinKore/"
+            },
+            "minItems": 0
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "classification": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "investigation": {
+                "type": "string",
+                "enum": [
+                  "Identified",
+                  "Partially investigated",
+                  "Investigated",
+                  "Not applicable"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "enum": [
+                  "Pending evaluation",
+                  "Supported within stated scope",
+                  "Contradicted",
+                  "Inconclusive",
+                  "Not applicable"
+                ]
+              },
+              "normative": {
+                "type": "string",
+                "enum": [
+                  "Normative",
+                  "Supports a normative requirement",
+                  "Questions a normative requirement",
+                  "Related but non-normative",
+                  "No established normative relationship"
+                ]
+              },
+              "publication": {
+                "type": "string",
+                "enum": [
+                  "Publicly available",
+                  "Internally documented",
+                  "Public summary available",
+                  "Publication candidate",
+                  "Restricted",
+                  "Unknown"
+                ]
+              },
+              "institutional_maturity": {
+                "type": "string",
+                "enum": [
+                  "Available",
+                  "Under development",
+                  "Under investigation",
+                  "Planned",
+                  "Aspirational",
+                  "Deprecated or discontinued"
+                ]
+              }
+            },
+            "required": [
+              "investigation",
+              "evidence",
+              "normative",
+              "publication",
+              "institutional_maturity"
+            ]
+          },
+          "source_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "contradictory_assets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "related_assets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "audiences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "accessibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "editorial_potential": {
+            "type": "string",
+            "minLength": 1
+          },
+          "founder_relationship": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attribution": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publication_restrictions": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_verified": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "flagship": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "collection",
+          "categories",
+          "subcategory",
+          "domain",
+          "area",
+          "sources",
+          "external_sources",
+          "source_version",
+          "classification",
+          "source_status",
+          "context",
+          "limitations",
+          "contradictory_assets",
+          "related_assets",
+          "audiences",
+          "accessibility",
+          "visibility",
+          "editorial_potential",
+          "founder_relationship",
+          "attribution",
+          "publication_restrictions",
+          "last_verified",
+          "flagship"
+        ]
+      },
+      "minItems": 1
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^KI-REL-[0-9]{4}$"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "Supports",
+              "Questions",
+              "Contextualizes",
+              "Illustrates",
+              "Motivates",
+              "Provides historical context",
+              "Provides implementation evidence",
+              "Provides professional perspective",
+              "Formalizes"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "Existing explicitly documented relationship",
+              "Directly supported relationship",
+              "Analyst-inferred relationship",
+              "Candidate relationship requiring review"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "canonical_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pointer": {
+                  "type": "string"
+                },
+                "id_field": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "path"
+              ]
+            },
+            "minItems": 1
+          },
+          "normative_effect": {
+            "const": "none"
+          },
+          "existing_relationship_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "type",
+          "confidence",
+          "rationale",
+          "limitations",
+          "sources",
+          "normative_effect"
+        ]
+      },
+      "minItems": 0
+    },
+    "editorial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^KI-EDIT-[0-9]{4}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interest": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audiences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "background": {
+            "type": "string",
+            "minLength": 1
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coredoc_relationship": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Medium",
+              "Hold"
+            ]
+          },
+          "evidence_readiness": {
+            "type": "string",
+            "enum": [
+              "Sufficient for bounded explanation",
+              "Further investigation required"
+            ]
+          },
+          "publication_readiness": {
+            "type": "string",
+            "enum": [
+              "Brief ready for review",
+              "Hold for evidence review"
+            ]
+          },
+          "risks": {
+            "type": "string",
+            "minLength": 1
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attribution": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publication_restrictions": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "Originality": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Practical relevance": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Educational value": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Audience accessibility": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Intellectual depth": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Evidence strength": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Distinctiveness": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Timeliness": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Cross-disciplinary relevance": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Discussion potential": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Methodology demonstration": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              },
+              "Founder contribution demonstration": {
+                "type": "string",
+                "enum": [
+                  "H",
+                  "M",
+                  "L"
+                ]
+              }
+            },
+            "required": [
+              "Originality",
+              "Practical relevance",
+              "Educational value",
+              "Audience accessibility",
+              "Intellectual depth",
+              "Evidence strength",
+              "Distinctiveness",
+              "Timeliness",
+              "Cross-disciplinary relevance",
+              "Discussion potential",
+              "Methodology demonstration",
+              "Founder contribution demonstration"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "assets",
+          "question",
+          "interest",
+          "audiences",
+          "format",
+          "background",
+          "area",
+          "coredoc_relationship",
+          "priority",
+          "evidence_readiness",
+          "publication_readiness",
+          "risks",
+          "next_action",
+          "attribution",
+          "publication_restrictions",
+          "assessment"
+        ]
+      },
+      "minItems": 0
+    },
+    "source_validation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "command",
+          "result",
+          "scope"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "baseline",
+    "collections",
+    "assets",
+    "relationships",
+    "editorial",
+    "source_validation"
+  ]
+}
