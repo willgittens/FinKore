@@ -27,6 +27,11 @@ or installable language packages. Do not recreate those removed surfaces or
 move financial behavior into repository tooling unless an explicitly accepted
 change expands the project scope.
 
+For institutional communication, start with [the institutional index](docs/institutional/README.md).
+It records accepted positioning, supporting evidence, claim limits and recorded
+founder decisions. Preserve its approval scope; it does not override financial
+sources of truth or authorize changes to public communication.
+
 ## Repository responsibilities
 
 ### `/spec`

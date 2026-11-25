@@ -1,0 +1,224 @@
+# Institutional decision log
+
+**Date:** 2026-11-24 (Europe/Berlin).
+
+**Founder acceptance:** 2026-11-25 (Europe/Berlin); [approval record](#approval-record).
+
+**Scope:** Milestone 01 institutional documentation; no financial behavior changes.
+
+IDs and original decision dates remain stable. The founder explicitly accepted
+Milestone 01, including strategic decisions INST-D001–INST-D004, on 2026-11-25.
+INST-D005–INST-D009 retain their execution rationale and are included in that
+milestone acceptance. Future entries may use Proposed, Pending founder review,
+Accepted, Rejected or Superseded, with dated attribution, approval scope and a
+successor reference where applicable. Do not infer approval from repository presence.
+
+## INST-D001
+
+- **Date:** 2026-11-24.
+- **Context:** Specification-led introductions describe Core accurately but omit
+  the independent reading value of four established evidence collections.
+- **Decision / proposal:** Adopt the [umbrella identity](positioning.md),
+  [mission, vision and values](mission-vision-values.md), broader
+  [audience strategy](audiences.md) and consistent descriptions in [messaging](messaging.md).
+- **Evidence:** INST-C001–INST-C018, INST-C025–INST-C026; assessment
+  INST-A001–INST-A002 and INST-A005.
+- **Alternatives considered:** Keep specification-only identity; call FinKore a
+  formal research institute; use “verifies financial knowledge” without limits.
+- **Rationale:** Existing investigation and preservation justify broader purpose;
+  neither institutional accreditation nor universal verification is evidenced.
+- **Consequences:** Future communication can lead with knowledge and value while
+  Core retains precise authority. Public source-of-truth statements need later
+  synchronization; no public copy changes in this milestone.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled by explicit milestone acceptance
+  for the institutional identity, mission, vision, values, audiences and messaging.
+
+## INST-D002
+
+- **Date:** 2026-11-24.
+- **Context:** Experts already groups four collections; the current Network
+  source introduces Experts within Network and omits Code Evidence there.
+- **Decision / proposal:** Use [Core, Experts and Network](institutional-architecture.md)
+  as complementary responsibilities under FinKore. Experts owns evidence;
+  Network routes participation; existing maintainer governance spans all areas.
+- **Evidence:** INST-C002–INST-C015, INST-C018–INST-C022; INST-A003–INST-A004.
+- **Alternatives considered:** Keep Experts entirely inside Network; use only
+  Core and a generic community; create separate institutional teams/entities.
+- **Rationale:** Distinct responsibilities expose knowledge value and avoid
+  confusing content approval with participation. No staffing/entity evidence
+  warrants a formal organizational structure.
+- **Consequences:** No directory moves, extra teams or new programs. Later public
+  navigation changes need to reconcile the older hierarchy in later milestones.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled for the institutional hierarchy.
+  Its public implementation remains within later milestone scope.
+
+## INST-D003
+
+- **Date:** 2026-11-24.
+- **Context:** Existing technical slogans are useful but narrower than the
+  initiative; an absolute claim that financial rules remain is inaccurate.
+- **Decision / proposal:** Adopt “Understanding financial software. Building
+  better foundations.” as primary institutional tagline. Retain existing public
+  slogans and use contextual secondary lines as [evaluated](messaging.md#tagline-evaluation).
+- **Evidence:** INST-C002–INST-C015, INST-C026; existing BRANDING.md slogan and
+  technical positioning; explicit tagline comparison in messaging.md.
+- **Alternatives considered:** Keep only the CRUD hook; use the preservation /
+  engineering-trust line; use the unchanging-rules line; retain the existing
+  brand slogan as the only umbrella tagline.
+- **Rationale:** The recommended line joins inquiry with formalization in
+  accessible language without claiming assurance or immutable financial rules.
+- **Consequences:** Accepted institutional line; does not replace the visual manual's slogan
+  or authorize public, design or metadata changes. The absolute unchanging-rules
+  candidate is rejected as an editorial recommendation, not removed from any surface.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled for the new primary institutional
+  tagline and the documented contextual use of secondary lines.
+
+## INST-D004
+
+- **Date:** 2026-11-24.
+- **Context:** Founder role and maintainer authority are public; professional
+  details are self-description without a separate supporting dossier here.
+- **Decision / proposal:** Use [Founder and Lead Maintainer](founder-positioning.md)
+  with visible, attributable project contributions; keep personal career
+  substantiation and biography production in Milestone 06.
+- **Evidence:** INST-C016–INST-C017, INST-C028, INST-C033; INST-A007.
+- **Alternatives considered:** Omit the founder; make every introduction a
+  portfolio pitch; reuse all existing career assertions as verified facts.
+- **Rationale:** Accountability and recognition can coexist with institutional
+  purpose and separate credit for specialists and source authors.
+- **Consequences:** No new biography, credential or personal quotation. Later
+  detailed public positioning needs professional evidence and confirmation.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled for the positioning principles.
+  Career substantiation and detailed biography remain Milestone 06 work.
+
+## INST-D005
+
+- **Date:** 2026-11-24.
+- **Context:** Collection limits can be lost when institutional summaries are
+  reused; technical definitions already have owning documents.
+- **Decision / proposal:** Record a [glossary](terminology.md), bounded
+  [claims/maturity policy](communication-governance.md) and source-specific
+  [register](evidence-register.md). Preserve technical definitions and separate
+  evidence maturity, institutional acceptance and publication authorization.
+- **Evidence:** INST-C003–INST-C015; local Experts instructions and existing
+  contributor/compatibility/publication governance.
+- **Alternatives considered:** A new approval body; an automated metrics/freshness
+  gate; silently overriding Core terms; duplicating financial evidence curation.
+- **Rationale:** Shared communication safeguards need a maintainable source and
+  clear limits, not new financial authority or program operations.
+- **Consequences:** The glossary and safeguards govern this institutional baseline
+  and future communication under the accepted INST-D001 direction. Existing
+  technical controls remain in effect independently.
+- **Status:** Accepted as documentation method under the explicit milestone request.
+- **Founder approval required:** No separate routine execution approval. Wider
+  institutional adoption is included in the 2026-11-25 milestone acceptance.
+
+## INST-D006
+
+- **Date:** 2026-11-24.
+- **Context:** No existing institutional identity directory was found; licensing
+  governance and financial specifications have other responsibilities.
+- **Decision / proposal:** Create `docs/institutional/`, with one index and eleven
+  focused documents; combine assessment/history with the evidence register,
+  and validation/checklist/handoff with the requested milestone report.
+- **Evidence:** [Actual repository map](evidence-register.md#investigation-scope-and-actual-structure);
+  milestone requirement to choose and implement a canonical location.
+- **Alternatives considered:** Expand BRANDING.md; put everything in one file;
+  create a new report, inventory or plan for every phase.
+- **Rationale:** Clear ownership supports reuse while avoiding duplicate records
+  and changes to public or visual guidance outside scope.
+- **Consequences:** Twelve new Markdown files; no separate completed plan or
+  copied evidence archive. Root AGENTS gains a short index pointer only.
+- **Status:** Accepted as a routine execution choice under the milestone request.
+- **Founder approval required:** No; location and consolidation are routine
+  documentation choices explicitly delegated by the user.
+
+## INST-D007
+
+- **Date:** 2026-11-24.
+- **Context:** The request authorizes investigation and documentation but
+  prohibits changing public surfaces, technical behavior and licensing.
+- **Decision / proposal:** Preserve README, BRANDING, FOR_DESIGNERS, all Learn
+  content, repository description, normative artifacts, evidence collections,
+  tool behavior and licensing. Make a minimal AGENTS pointer for future
+  communication and include the existing brand/designer source files in the
+  documentation test fixture so the new links are checked against real files.
+- **Evidence:** Explicit Milestone 01 scope restrictions; existing source-to-reader
+  mappings in docs/tools/README.md and current authority in AGENTS.md.
+- **Alternatives considered:** Immediately reconcile contradictory public
+  introductions or rebuild generated About/website readers.
+- **Rationale:** Public migration belongs to later milestones and requires
+  the accepted strategic decisions and their separately authorized scope.
+- **Consequences:** Known communication differences remain documented. No
+  Learn build or deployment is needed; root README is untouched. The existing
+  positive documentation-link test retains all assertions and gains two real
+  root-file dependencies; no new validator behavior or tests are introduced.
+- **Status:** Accepted under explicit user scope.
+- **Founder approval required:** No additional execution permission. Future
+  public changes remain subject to their own authorization.
+
+## INST-D008
+
+- **Date:** 2026-11-24.
+- **Context:** Root AGENTS discourages closure reports and completed plans;
+  the current explicit request requires a milestone report and execution checklist.
+- **Decision / proposal:** Include only the requested
+  [Milestone 01 report](milestone-01-report.md), with its checklist and results.
+  Keep enduring identity decisions in their owning institutional documents.
+- **Evidence:** The user's explicit Milestone 01 phases 10, 14 and execution
+  instructions; [AGENTS.md](../../AGENTS.md#documentation-synchronization).
+- **Alternatives considered:** Omit the report; create multiple closure or
+  provenance documents; put a detailed unreleased milestone in release notes.
+- **Rationale:** The specific current request authorizes this bounded exception
+  and takes precedence over ordinary repository guidance. No extra permission
+  is needed to produce the requested reviewable result.
+- **Consequences:** No release summary, checksum, financial review-evidence
+  artifact, permanent working plan or publication dependency is added.
+- **Status:** Accepted as an explicit task-scoped exception.
+- **Founder approval required:** No; report creation is already authorized.
+
+## INST-D009
+
+- **Date:** 2026-11-24.
+- **Context:** This milestone assesses repository-grounded communication; it
+  does not seek new financial research, credentials or external validation.
+- **Decision / proposal:** Use the available local commit and current source
+  files; label seven visitor walkthroughs as simulated assessment and run the
+  existing artifact checks. Do not infer live-site or real-user results.
+- **Evidence:** Baseline and sources in the [register](evidence-register.md),
+  applicable verification in [tools guidance](../tools/README.md).
+- **Alternatives considered:** Treat simulated reviewers as external validation;
+  re-audit original research, upstream implementations or remote permissions.
+- **Rationale:** Those claims require separate evidence and would expand scope.
+- **Consequences:** Limitations are explicit; Milestones 03, 06 and 09 inherit
+  source, professional and actual audience-validation questions respectively.
+- **Status:** Accepted as the investigation/validation method for this task.
+- **Founder approval required:** No; this is a routine bounded method choice,
+  not approval of financial correctness or public institutional adoption.
+
+## Approval record
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:** The user's explicit response to the completed Milestone 01
+review package and its four outstanding strategic decisions:
+
+> OK, vc pode concluir a Milestone 1, está aprovado
+
+**Accepted scope:** Completion of Milestone 01 and its institutional baseline,
+including INST-D001–INST-D004, the communication policy and the documented
+execution choices in INST-D005–INST-D009. No strategic decision remains pending
+for Milestone 01. This repository entry preserves the approval statement and
+its scope without inventing an external approval document or message identifier.
+
+**Limits:** Acceptance does not independently validate financial evidence,
+substantiate career credentials, change Core behavior, launch Network programs,
+or authorize a public rewrite, deployment, announcement, commit, push, merge or
+release. Later milestone work retains its stated scope and authorization needs.
+Any future revision records its actual approval separately and preserves these IDs.
