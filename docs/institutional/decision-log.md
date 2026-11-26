@@ -511,3 +511,62 @@ validation, deployment or external posting is established by this receipt.
 The manuscript and bound editorial/source metadata are approved for the local
 publication-ready artifact. No actual publication date, independent financial
 validation, deployment or external posting is established by this receipt.
+
+## M09 relaunch review items
+
+**Prepared:** 2026-11-26. M01–M08 acceptances remain effective, including the six
+bound M08 manuscript approvals and two permission holds. Routine local corrections,
+checks, package preparation and feedback tooling are within the M09 task. The
+following register records preparation decisions; the subsequent [M09 acceptance](#m09-acceptance)
+records the founder's explicit approval without inventing an external execution event.
+
+| Decision / context | Recommended scope and supporting evidence | Alternative / consequence | Authority and blocking status |
+| --- | --- | --- | --- |
+| REL-D001 — M09 delivery and institutional launch copy | Accept the bounded [M09 result](relaunch/milestone-09-report.md), manifesto/institutional channel drafts, public-safe participation guidance, review/feedback/adoption workflow and event-driven operating model. Existing M01 identity, M03 method and M05 metrics retained. | Request specific corrections or omit an optional channel/visual; do not reopen already accepted milestones without a real defect. | Founder; **accepted on 2026-11-26** under the explicit M09 approval, including delivered institutional copy, visual application and local improvements. |
+| REL-D002 — New personal founder announcements | Review the English and Brazilian Portuguese drafts in the [communication package](relaunch/communication-package.md), including first-person interpretation; existing M06 accepted BIO copy remains valid. | Reuse only accepted BIO copy, revise personal statements or omit a founder announcement. No credential, employment or commercial availability claim added. | Founder; **accepted on 2026-11-26**, including the delivered English and Brazilian Portuguese first-person announcements. No repeat copy approval needed. |
+| REL-D003 — Concrete website delivery | After actual main commit, account/protocol/destination and recoverable prior state are verified, authorize the exact deployment/diagnostic scope under the [procedure](relaunch/readiness-and-deployment.md). Current plain-FTP and non-atomic/non-deleting limitations must be part of the decision. | Keep local candidate; independently approve a reviewed hosting/protocol change if needed. No backup or remote access is assumed. | Founder/maintainer; **conditional procedure accepted on 2026-11-26**, including disclosed protocol/transfer limitations. Actual main candidate, access, destination, recovery and execution scope remain unconfirmed; no upload, merge or push performed. |
+| REL-D004 — Announcement and outreach actions | Select approved copy, actual available URLs, specific channel/recipient context and at most a bounded voluntary review request; preserve separate participant permissions. | No announcement/contact, or only a selected audience after availability. No automated campaign, follow-up, appointment, payment or partnership. | Founder; **delivered copy and bounded engagement approach accepted on 2026-11-26**. Live destinations, concrete account/channel/recipient context and applicable participant permissions remain execution prerequisites; no messages/posts sent. |
+| REL-D005 — Remote configuration/metadata execution | Reuse exact approved M04 description/topics/homepage; inspect authentication/remote result and existing CONTRIBUTING controls without inferring activation. No repeat approval of those exact metadata values is needed. | Defer until access exists; new social artwork, permissions, hosting or changed metadata need their own concrete authorization. Cached public page is not a settings audit. | Existing M04 scope already accepted; **access/result verification pending**, not a new blanket metadata approval request. Any remote authority change needs explicit review. |
+| REL-D006 — Sustainable priorities and observation | Prefer one comprehension review, one available scoped methodological/financial review and one voluntary consumer attempt. Use existing M05 definitions; recognition/visibility indicators stay unavailable unless actual evidence exists. | Do fewer activities or none until capacity permits. No dates, outreach tasks, staff or new composite metrics committed. | Founder; **priorities and conditional operating model accepted on 2026-11-26**; no dates/staffing committed. Real participation and outcomes remain external dependencies. |
+
+M09 report/checklist and the completion matrix are retained because the explicit
+M09 request requires them. They are bounded delivery records, not new release
+summaries, financial authority or dependencies of published contract documents.
+
+
+## M09 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+
+**Approval reference:**
+
+> Tudo 100% Aprovado
+
+**Accepted scope:** The delivered M09 consolidation and local improvements,
+completion/claim assessments, institutional manifesto, audience/channel copy,
+English and Brazilian Portuguese founder announcements, flagship selection,
+reference kit and visual application, scoped review packages, public-safe feedback
+workflow/tooling, adoption/collaboration starters, conditional deployment/recovery
+procedure and sequence, evaluation model and sustainable priorities. This accepts
+REL-D001/002/006 and the delivered conditional approaches in REL-D003/004; the
+existing REL-D005/M04 exact metadata acceptance remains in force. M01–M09 are
+accepted within their delivered scopes. Accepted copy, procedures and priorities
+need no repeat founder review merely because execution has not occurred.
+
+**Operational separation:** This approval is recorded against the delivered
+preparation and its documented conditions. It does not identify a final main
+commit, verify hosting credentials/destination or recovery, specify an actual
+outreach recipient/account or establish live canonical availability. Those real
+execution details must be resolved under the accepted procedure before acting.
+No push, merge, deploy, workflow dispatch, post, contact or remote setting change
+was performed while recording this acceptance. Public relaunch remains prepared;
+actual execution and availability must be reported with their own receipts.
+
+**Source and participant limits:** PUB-0011 and PUB-0013 remain on derivative
+permission hold and need subsequent article approval after rights are resolved.
+Founder acceptance does not supply third-party consent, renew source validation,
+clear the historical M02 baseline guard, establish independent financial review
+or create external feedback, adoption, recognition or publication events. The
+known technical and operational limitations remain recorded, not declared fixed
+by approval. No current Core version or financial contract is changed.

@@ -47,6 +47,7 @@ reviewing a financial principle without implementing the Core. Start with
 | [Website architecture and redesign](website/README.md) | M07 static portal, source selection, editorial design, URL preservation and maintenance. | Accepted on 2026-11-25; public deployment remains pending. |
 | [Publications and knowledge distribution](editorial/README.md) | M08 editorial workflow, eight source-grounded manuscripts, publication registry, isolated review, topics/feed integration and distribution drafts. | Accepted on 2026-11-26; six manuscripts approved, two held for derivative permission; no deployment or external distribution. |
 | [Milestone 06 report](milestone-06-report.md) | M06 investigation, simulations, validation, decisions, checklist and handoff. | Accepted on 2026-11-25; exact scope and statement recorded. |
+| [Relaunch and external evaluation](relaunch/README.md) | M09 consolidation, scoped review/adoption packages, public-safe feedback workflow, communication preparation and operational handoff. | Accepted on 2026-11-26, including delivered communication, procedures and priorities; actual external execution and participant permissions remain separate. |
 
 All work delivered through Milestone 04 has
 [consolidated maintainer acceptance](decision-log.md#consolidated-maintainer-acceptance).

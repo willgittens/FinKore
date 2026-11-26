@@ -21,6 +21,7 @@ execute financial-domain behavior.
 | `preview-learn.js` | Serve the existing public tree on loopback for local review. | `npm run website:preview` |
 | `editorial-publications.js`, `render-editorial.js`, `editorial.js` | Validate structured publication permissions/source receipts, generate discovery and isolated local draft review; no approval or external posting. | `npm run editorial:check`, `npm run editorial:scan`, `npm run editorial:preview` |
 | `metrics.js` | Derive public metadata, bounded README sections, audit and explicit snapshots from canonical records; non-writing check remains independent of Core verification. | `npm run metrics:build`, `npm run metrics:check`, `npm run metrics:test`, `npm run metrics:snapshot`, `npm run metrics:compare` |
+| `check-engagement.js` | Validate explicit public-safe external feedback, completed outreach and scoped use receipts; no contact, private-data intake, financial acceptance or public metric calculation. | `npm run engagement:check` |
 
 ## Supported Node setup
 

@@ -89,3 +89,13 @@ report or authoritative global-index edit is created. The requested milestone
 report/checklist is retained only under this task's explicit instruction,
 following the same bounded exception as Milestone 01. It creates no new release
 procedure or verification dependency on planning material.
+
+## Use after later accepted milestones
+
+The M09 reassessment on 2026-11-26 retained this dated baseline. Current canonical
+reference validation and the eight inventory tests passed; the full frozen-source
+`--check` still reports later accepted communication/website changes. Do not call
+it a current snapshot pass or silently rebase it. Use the checked M05 metrics and
+M08 publication selections for current public counts/permissions. A future bounded
+inventory refresh must review the changed annotations and source relationships
+under the procedure above. See the [actual M09 result](../relaunch/milestone-09-report.md#executed-validation).

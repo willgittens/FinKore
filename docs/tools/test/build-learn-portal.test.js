@@ -136,3 +136,14 @@ test('local preview serves static files only and rejects outside symlinks and un
  const escaped=await fetch(base+'/outside.txt');assert.equal(escaped.status,404);assert.doesNotMatch(await escaped.text(),/PRIVATE_VALUE/)
  assert.equal((await fetch(base+'/%00')).status,404)
 })
+
+// Local preparation must expose real participation routes without leaking relaunch drafts.
+test('Network offers scoped review and separate reuse choices without publishing relaunch drafts',t=>{
+ const root=fixture(t),draft='docs/institutional/relaunch/communication-package.md'
+ writeFileSync(join(root,draft),'# Draft\nPRIVATE_FOUNDER_ANNOUNCEMENT_MARKER\n')
+ const result=buildPortal(root),network=result.outputs.get('learn/network.html')
+ assert.match(network,/id="scoped-review"/)
+ assert.match(network,/review-packages\.md/)
+ assert.match(network,/does not automatically authorize quotation/)
+ for(const value of result.outputs.values())assert.doesNotMatch(value,/PRIVATE_FOUNDER_ANNOUNCEMENT_MARKER/)
+})

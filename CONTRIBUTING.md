@@ -53,6 +53,13 @@ explains how objections and dependent claims can be tracked while preserving
 history; methodology 0.1.0 is accepted for prospective adoption. Existing collection review
 and maintainer authority continue to apply.
 
+For a bounded external evaluation, choose one of the
+[scoped review packages](docs/institutional/relaunch/review-packages.md).
+The [feedback process](docs/institutional/relaunch/feedback-and-recognition.md)
+preserves actual scope, criticism, consent and dispositions. Public submissions
+do not automatically authorize separate quotation, named publication attribution,
+research reuse or future contact. Do not include private contact information.
+
 ## Make your first contribution
 
 1. Choose one concrete problem. A confusing paragraph or broken link can be a

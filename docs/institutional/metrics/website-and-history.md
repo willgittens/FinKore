@@ -1,10 +1,10 @@
 # Website interface and historical measurements
 
-The existing Learn site is static HTML with generated readers and no general
-metrics data layer. This milestone adds a static data interface without changing
-its design, adding charts or introducing a service. Future Milestone 07 can fetch
-`/data/metrics.json` from the deployed Learn root; repository readers use
-[learn/data/metrics.json](../../../learn/data/metrics.json).
+M05 introduced the static data interface before the website redesign. The current
+M07 portal consumes [learn/data/metrics.json](../../../learn/data/metrics.json)
+at build time through the existing renderer; browsers receive static values with
+their units and limitations. No runtime metrics service or tracking was added.
+See the [current website architecture](../website/README.md).
 
 ## Consumption contract
 

@@ -40,5 +40,20 @@ existing specification-first process before it becomes an accepted requirement.
 - Contribution level / review expertise: known needs or awaiting maintainer triage.
 - Dependencies / unresolved decisions: links if known, otherwise state unknown.
 
+## Review scope and reuse choices (for external feedback)
+
+If using a review package, include its REVPK identifier, artifact revision and
+what you actually inspected. State your relationship to the project and any
+relevant limits; financial credentials and personal contact details are optional
+and should not be added here. This Issue is public.
+
+Public posting makes this submission readable; it does not grant permission for
+separate quotations, named attribution in a publication, research reuse or future
+contact. State each permission separately if you wish to grant it. Otherwise
+maintainers will ask before that reuse. Private feedback needs an existing channel
+explicitly agreed with the maintainer; do not post it here. Exploitable defects
+follow SECURITY.md. See the
+[feedback process](https://github.com/willgittens/FinKore/blob/main/docs/institutional/relaunch/feedback-and-recognition.md).
+
 No labels, reviewers or implementation work are assigned by this template.
 See [Contributing](https://github.com/willgittens/FinKore/blob/main/CONTRIBUTING.md).

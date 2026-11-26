@@ -157,3 +157,32 @@ affected rows and dependent copy, and record the actual reviewed baseline. Do
 not mark all sources revalidated because the repository passes verification.
 New financial evidence still follows collection-local curation and the
 specification-first workflow; this register is not another financial index.
+
+## M09 bounded reassessment
+
+**Date:** 2026-11-26, Europe/Berlin. **Starting revision:**
+`43ef95626e5c6124d37a2bb3998487b7ef9af9ec`, plus the M09 candidate changes.
+The original 2026-11-24 assessment above remains historical. This is the current
+institutional communication check, not renewed financial/source validation.
+The existing INST-C identities remain authoritative; no parallel claims registry
+is introduced. Founder details still belong in the founder evidence register.
+
+| Existing claims / reviewed current statement | Current supporting artifact and baseline | Classification, qualification and correction |
+| --- | --- | --- |
+| INST-C001/002/025: independent research/engineering initiative; three responsibilities and multiple audiences | Accepted M01 positioning; current root README, home/initiative/Network and four Experts entry points. | **Supported within explicit scope.** Maintainer-directed independence, not a staffed institute, legal/financial independence or measured audience composition. No identity change. |
+| INST-C003–007: pinned implementation observations and academic research with limitations | Saved public projection, exact M08 source receipts, original Code/Research records; checked current public selections. | **Supported within explicit scope.** Discovery, selected reading, static observations, historical execution and independent validation remain separate. Source review dates/conclusions unchanged. |
+| INST-C008/009: existing practitioner/specialist participation | Two approved original Legacy accounts and ER-0001, actual source/reader registrations. | **Supported within explicit scope.** Prior scoped participation exists; no new M09 review response recorded. Permission for new derivatives, profiles or excerpts cannot be inferred. |
+| INST-C010/013/015: generated navigation, portable cases and verification | Current source-to-reader tools, manifest/traceability, M05 manifest and checks in the M09 report. | **Supported within explicit scope.** Artifact validation is not financial execution, exhaustive conformance or live hosting health. Optional M02 baseline guard still detects intentional later communication changes. |
+| INST-C011/012/014/023/032: Core 2.0.5 contract and consumer-owned execution | Current spec/conformance/Agentic indexes, consumer guide and available history; no change under normative roots during M01–M09. | **Supported** for current bounded capabilities; maintained implementations, runner, installable financial packages and agent service remain **unsupported**. A consumer-owned binding is not a repository adapter API. |
+| INST-C016/017/028/033: founder role, contribution and professional background | Accepted M06 BIO/portfolio/register, current founder/case readers, CONTRIBUTING/CODEOWNERS. | Role and attributable work **supported within explicit scope**. INST-C028's old homepage experience wording is historical; current selected copy omits uncorroborated duration. Degrees/certifications/affiliations remain **unsupported**. New M09 personal announcement **requires approval**. |
+| INST-C018–021/031: participation and planned Network programs | Current Network and existing contribution/Discussion routes, public-safe scoped participation added in M09. | Existing routes **supported**; operational events, contests, grants and staffing **unsupported**. No appointment, response guarantee or campaign created. |
+| INST-C022/024/027: support acknowledgement, licensing and standards ambition | Existing homepage/support statement and governing license/notice documents, unchanged legal terms. | **Supported within explicit scope** for acknowledgement/licensing declaration; partnership, quantified funding or achieved industry-standard recognition **unsupported**. No new legal claim. |
+| INST-C029/030: certification, independent financial approval, production adoption or academic partnership | No qualifying whole-project validation/adoption dossier in the examined repository; M05 independent validation remains unavailable. | **Unsupported** as achieved claims. Empty M09 receipts are not proof of zero outside activity. Formal audit, regulatory compliance, accreditation, universal correctness or endorsement must not be implied. |
+| M05-derived public counts and new publication discoverability | Current `learn/data/metrics.json`, versioned registry/units; editorial registry with eight existing readers, six approved articles and two held drafts. | **Supported within explicit scope.** Publication records/routes are not readers, citations, completed source readings or actual new publication events. No new public metric definition/trend. M08 article dates stay null. |
+| Public relaunch/readiness statement | Local current candidate, existing workflow and M09 readiness/report. Cached repository page retrieved 2026-11-26; direct site retrieval unavailable. | Local preparation **supported**. Deployment/availability/announcement **not established**. Cached metadata still reflects older Core-focused text/topics; do not label this a live Settings export. Exact M04 metadata is already accepted; execution/access verification remains outstanding. |
+
+Corrections in the owning M05/M06/M08 entry points remove future/pre-implementation
+wording that no longer describes the local site. The original dated reports,
+source permission holds and method adoption scope remain intact. Public relaunch
+copy links substantive work and identifies its evidence limits. No unsupported
+high-risk assurance or adoption statement was promoted to fill a launch narrative.

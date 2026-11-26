@@ -48,6 +48,7 @@
     "editorial:check": "node docs/tools/editorial.js --check",
     "editorial:review": "node docs/tools/editorial.js --review",
     "editorial:preview": "node docs/tools/editorial.js --serve",
-    "editorial:fingerprint": "node docs/tools/editorial.js --fingerprint"
+    "editorial:fingerprint": "node docs/tools/editorial.js --fingerprint",
+    "engagement:check": "node docs/tools/check-engagement.js"
   }
 }

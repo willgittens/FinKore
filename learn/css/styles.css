@@ -1138,3 +1138,5 @@ h1,h2,h3 { font-weight:800; }
 .core-rule blockquote { border-color:var(--accent); }
 .core-table { scrollbar-width:thin; }
 @media (max-width:1050px) { .nav-desktop { display:none; } .nav-mobile { display:block; } .header-layout { min-height:4.75rem; } }
+/* Keep the shared header within the viewport when readers enlarge text. */
+@media (max-width:1050px) { .header-layout { flex-wrap:wrap; } }

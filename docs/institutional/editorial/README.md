@@ -16,7 +16,7 @@ contract or follow its founder.
 | --- | --- |
 | [Editorial policy](policy.md) | Mission/voice, type requirements, lifecycle, proportional review, human authority, corrections, citation, metrics and sustainable planning. Existing institutional/research governance remains authoritative. |
 | [Publication registry](publications.json) and [schema](publication.schema.json) | Stable PUB identity, source references, authors/credits, topics, permissions, approval receipts, revision events and visibility. This is the editable publication catalog; it does not replace source catalogs. |
-| [Manuscripts](articles/) | Eight original English editorial drafts. Canonical financial/source records remain unchanged. |
+| [Manuscripts](articles/) | Eight original English manuscripts: six approved and two held derivatives. Canonical financial/source records remain unchanged. |
 | [Briefs and claim map](briefs.md) | Question, audience, reader value, intended structure, source scope and specific review limits for each draft. |
 | [Templates](templates.md) | Ten practical type-specific writing patterns, including guidance for founder voice and permission-sensitive contributions. |
 | [Backlog](backlog.json) | Editable 10-week relative planning proposal grounded in the 12 M02 editorial opportunities. [Markdown view](backlog.md) is generated; no dates are commitments. |

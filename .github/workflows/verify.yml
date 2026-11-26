@@ -101,3 +101,4 @@ jobs:
           npm run metrics:check
           npm run website:content:check
           npm run editorial:check
+          npm run engagement:check

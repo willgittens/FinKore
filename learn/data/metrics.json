@@ -3530,11 +3530,11 @@
   "schema_version": "0.1.0",
   "source_baseline": {
     "algorithm": "sha256",
-    "digest": "f0155df508331be93fb8eb46047f42b1859b9a87cbf1a313f5efcd132201c1f3",
+    "digest": "b5b304430108dfaca5a29cb9ed2cf96d034e9c10aee61eb9e6ad6f635477e411",
     "inputs": [
       {
         "path": "AGENTS.md",
-        "sha256": "726c7cf390b3d7949918531da20c8092083de669e4425933c14ea4be6d2a1fe4"
+        "sha256": "8c78bd07d1b74e41539c41cdfeb3d446a745842bc5d374311858f1683b961055"
       },
       {
         "path": "agentic/README.md",
@@ -4186,7 +4186,7 @@
       },
       {
         "path": "package.json",
-        "sha256": "7ed7ae6c504184f4a6f210d1eac6ca39f8ca2cdad9b21f3e223a2d1874053a22"
+        "sha256": "f5a99ce3ff730c286c7d0179cef20cc0f27543f2d36aa968b5d1b459a358150e"
       },
       {
         "path": "spec/README.md",

@@ -63,7 +63,7 @@ copied or independently verified for M06, and the link is not an availability of
 | [Contribution portfolio](../knowledge-inventory/founder-contributions.md) | Stable KI-FOUNDER IDs, detailed selected contributions and competency mapping; extended from M02. |
 | [Case studies](case-studies.md) | Six narrative demonstrations referencing the portfolio and original artifacts. |
 | [Communication assets](communication-assets.md) | One-line, short/medium/long/institutional biographies, first-person draft, audience introductions and headline options with approval states. |
-| [Website content](website-content.md) | Implementation-ready M07 sections, evidence selection, approval filtering and maintenance. No founder page is implemented here. |
+| [Website content](website-content.md) | Canonical M06 sections, evidence selection, approval filtering and maintenance; M07 implemented the [founder reader](../../../learn/founder.html) and [case studies](../../../learn/founder-cases.html). |
 | [Professional relevance](professional-opportunities.md) | Capability/problem map and public-safe editorial guidance; not commercial website copy or a service offer. |
 | [Governance](../../governance/README.md) | Public explanation and responsibility matrix, with existing contributor/financial policies retaining authority. |
 

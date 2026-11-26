@@ -371,6 +371,17 @@ M08 was accepted on 2026-11-26, including six manuscripts with recorded approval
 receipts. PUB-0011 and PUB-0013 remain on derivative-permission hold. Deployment
 and external distribution require separate authorization.
 
+For relaunch readiness, scoped external review and recorded adoption, use the
+[M09 operational index](docs/institutional/relaunch/README.md). Actual external
+feedback needs an identifiable participant, scope and source; internal simulations
+are not external validation. Public-safe records need separate disclosure/reuse
+permissions and `npm run engagement:check`; private outreach stays outside the
+repository. M09 and its delivered institutional/founder copy, visual application,
+conditional procedures and priorities were accepted on 2026-11-26; see the
+[acceptance scope](docs/institutional/decision-log.md#m09-acceptance). Accepted
+copy needs no repeat approval. Concrete external execution details, operational
+checks and participant permissions remain separate from this acceptance.
+
 ## Node toolchain and local verification
 
 The maintained toolchain requires Node `>=24.11.0 <25`.
