@@ -397,15 +397,117 @@ financial conformance execution, external user testing or accessibility certific
 
 ## M08 editorial review items
 
-**Status:** Prepared 2026-11-26; pending founder review. M01–M07 acceptance remains
-unchanged. The [M08 delivery](editorial/README.md) and [report](editorial/milestone-08-report.md)
-record implemented artifacts and their limits; this section records no approval.
+**Status:** Accepted scope recorded on 2026-11-26 in [M08 acceptance](#m08-acceptance).
+M01–M07 acceptance remains unchanged. The [M08 delivery](editorial/README.md) and
+[report](editorial/milestone-08-report.md) preserve remaining permission and action limits.
 
 | Decision | Context, recommendation and evidence | Alternatives / consequence | Required approval |
 | --- | --- | --- | --- |
-| EDIT-D001 — Editorial architecture and policy | Accept the bounded registry, lifecycle, type guidance, source receipts, isolated previews, topic/feed integration and AI safeguards described in [policy](editorial/policy.md) and [maintenance](editorial/maintenance.md). Existing source/governance authority is preserved. | Revise a specific policy/component; the delivered static architecture needs no new hosting system. | Founder/lead maintainer; pending. |
-| EDIT-D002 — Six article manuscripts | Review PUB-0009, 0010, 0012, 0014, 0015 and 0016 with their [briefs](editorial/briefs.md), source limits and distribution drafts. Recommend acceptance of the reviewed text only after human review; record actual PUB IDs and content fingerprints for any accepted article. | Request targeted revisions or approve a subset. Current artifacts remain unapproved drafts and cannot enter public builds. Approval of a manuscript is separate from actual publication/posting. | Founder/lead maintainer; pending. |
-| EDIT-D003 — Derivative practitioner material | PUB-0011 and PUB-0013 use public approved accounts but new derivative/channel scope is unconfirmed. Keep both on permission hold and retain the original interview readers. | Publish a narrower non-participant article, or obtain actual participant/rights scope and then review the derivative. Do not infer consent from M07 acceptance. | Applicable participant/rights scope plus project approval; pending. |
-| EDIT-D004 — Series and sustainable cadence | Optional labels are Financial Rules Are Not Obvious, From Research to Rules and Open Questions. The backlog proposes a 10-week relative horizon and at most one substantial article per fortnight, subject to capacity and review. | Use topic navigation only, fewer articles or no schedule. No public series, launch date or staffed editorial operation is announced. | Founder selection; pending. |
+| EDIT-D001 — Editorial architecture and policy | Accept the bounded registry, lifecycle, type guidance, source receipts, isolated previews, topic/feed integration and AI safeguards described in [policy](editorial/policy.md) and [maintenance](editorial/maintenance.md). Existing source/governance authority is preserved. | Revise a specific policy/component; the delivered static architecture needs no new hosting system. | Founder/lead maintainer; accepted on 2026-11-26. |
+| EDIT-D002 — Six article manuscripts | Review PUB-0009, 0010, 0012, 0014, 0015 and 0016 with their [briefs](editorial/briefs.md), source limits and distribution drafts. Accepted under the explicit M08 approval; actual PUB IDs and reviewed fingerprints are recorded below. | Request targeted revisions or approve a subset. The six accepted manuscripts are eligible local artifacts; held drafts stay excluded. Approval of a manuscript is separate from actual publication/posting. | Founder/lead maintainer; accepted on 2026-11-26. |
+| EDIT-D003 — Derivative practitioner material | PUB-0011 and PUB-0013 use public approved accounts but new derivative/channel scope is unconfirmed. Keep both on permission hold and retain the original interview readers. | Publish a narrower non-participant article, or obtain actual participant/rights scope and then review the derivative. Do not infer consent from M07 acceptance. | Hold accepted; actual participant/rights scope and subsequent article approval remain pending. |
+| EDIT-D004 — Series and sustainable cadence | Optional labels are Financial Rules Are Not Obvious, From Research to Rules and Open Questions. The backlog proposes a 10-week relative horizon and at most one substantial article per fortnight, subject to capacity and review. | Use topic navigation only, fewer articles or no schedule. No public series, launch date or staffed editorial operation is announced. | Optional labels and conditional cadence accepted on 2026-11-26; no scheduled posting. |
 | EDIT-D005 — Public delivery and external distribution | Retain website canonical ownership and prepare selected LinkedIn, DEV and existing Discussion drafts. Actual deployment, each external channel and any contact need a separate concrete instruction. | Keep local drafts or authorize a bounded subset after sources/permissions and canonical availability are confirmed. No remote action was performed. | Explicit action-specific authorization; pending. |
-| EDIT-D006 — Publication measures | Retain accepted M05 definitions now; evaluate article/correction/topic measures in that same registry only when actual publication events and a selected reader need justify them. | No new public indicators, or a later bounded M05 definition proposal. Internal triage counts are not authority or reach measures; no analytics is introduced. | Founder/maintainer selection for any new public definition; no activation proposed in M08. |
+| EDIT-D006 — Publication measures | Retain accepted M05 definitions now; evaluate article/correction/topic measures in that same registry only when actual publication events and a selected reader need justify them. | No new public indicators, or a later bounded M05 definition proposal. Internal triage counts are not authority or reach measures; no analytics is introduced. | Retention approach accepted on 2026-11-26; any later new definition needs its own selection. |
+
+## M08 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+
+**Approval reference:**
+
+> Milestone aprovado
+
+**Accepted scope:** Delivered Milestone 08: EDIT-D001 editorial architecture and
+policy; EDIT-D002 manuscripts PUB-0009, PUB-0010, PUB-0012, PUB-0014, PUB-0015 and
+PUB-0016; the prepared briefs/distribution packages; EDIT-D004 optional series
+labels and conditional ten-week cadence; and EDIT-D006 retention of existing M05
+measures without activating new public indicators. The corresponding manuscripts
+are approved local artifacts, with exact receipts below and no publication dates.
+M01–M07 acceptance remains effective.
+
+**Permission hold:** EDIT-D003 is accepted as a hold. PUB-0011 and PUB-0013 remain
+review drafts pending actual derivative participant/rights scope and subsequent
+article approval. Approval of the milestone does not supply third-party consent.
+Existing interview readers and original source assessments remain unchanged.
+
+**Limits:** EDIT-D005 remains pending. No push, merge, deployment, external post,
+Discussion, outreach or hosting change is authorized or performed by this record.
+Prepared channel copy is accepted as delivered material, not an instruction to
+publish it or a claim that its canonical URL is live. Independent source/financial
+validation and original permission limits remain separate.
+
+## M08 manuscript approvals
+
+### PUB-0009 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0009 — The last cent is a policy decision.
+**Reviewed fingerprint:** `e35f8947f0733f861ae32a66ddc389f26bbbc2693202c128b7a44f44c14352f2`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+### PUB-0010 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0010 — Internal precision is not a display setting.
+**Reviewed fingerprint:** `003bdaee6d62a1e813cb943ae85513fbf78b0e0b4b385bc8292d082dec7fbe71`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+### PUB-0012 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0012 — A rounding mode does not choose when to round.
+**Reviewed fingerprint:** `9b86190033cafd28fc88c73bef88b822f87a9ab58bd3401935c54d6ef9a1b176`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+### PUB-0014 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0014 — A useful research result can be “not supported”.
+**Reviewed fingerprint:** `114278612bd78ec788b7bb80d8cbda9792ebc09391cdf768a3165b6456350549`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+### PUB-0015 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0015 — Why the contract leaves execution to its consumers.
+**Reviewed fingerprint:** `4a9d40e62bdae6f78a99a367e79cc99a96df0368280d176bad2a3953681c3ec2`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+### PUB-0016 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0016 — What would make a conformance claim inspectable?.
+**Reviewed fingerprint:** `07a6de2ed537ee9c9c6987c89dc2dcb49eeb628813f5a6a2f0f580c370ff6bd5`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.

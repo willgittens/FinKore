@@ -1,8 +1,9 @@
 # Editorial architecture and publications
 
-**M08 status:** Ready for founder review; prepared 2026-11-25 (Europe/Berlin).
-M01–M07 are accepted. This milestone's new manuscripts, policy refinements and
-external distribution drafts have not been approved or published.
+**M08 status:** Accepted by the founder on 2026-11-26 (Europe/Berlin).
+See [acceptance and manuscript receipts](../decision-log.md#m08-acceptance).
+Six manuscripts are approved local artifacts; two derivative manuscripts remain
+on permission hold. No deployment or external distribution is authorized or performed.
 
 FinKore publishes to help people understand the decisions inside financial
 software, preserve engineering knowledge and question assumptions with inspectable
@@ -61,20 +62,23 @@ account/channel inspection or remote modification occurred.
 
 | Publication | Manuscript | Main contribution | Current approval boundary |
 | --- | --- | --- | --- |
-| PUB-0009 | [The last cent is a policy decision](articles/PUB-0009.md) | Residual recipient policy differs from total conservation in a pinned comparison. | Awaiting founder approval. |
-| PUB-0010 | [Internal precision is not a display setting](articles/PUB-0010.md) | Separates the paper's architecture from its narrow internal-accuracy observation and Core interpretation. | Awaiting founder approval; selected reading and unvalidated equations remain explicit. |
+| PUB-0009 | [The last cent is a policy decision](articles/PUB-0009.md) | Residual recipient policy differs from total conservation in a pinned comparison. | Approved on 2026-11-26; not published. |
+| PUB-0010 | [Internal precision is not a display setting](articles/PUB-0010.md) | Separates the paper's architecture from its narrow internal-accuracy observation and Core interpretation. | Approved on 2026-11-26; selected reading and unvalidated equations remain explicit. |
 | PUB-0011 | [Modernization preserves meaning, not just syntax](articles/PUB-0011.md) | Uses Otilia's account to distinguish informed preservation from mechanical translation. | Awaiting derivative participant permission and founder approval. |
-| PUB-0012 | [A rounding mode does not choose when to round](articles/PUB-0012.md) | A concrete example separates rounding sequence, exact arithmetic and negative-mode semantics. | Awaiting founder approval. |
+| PUB-0012 | [A rounding mode does not choose when to round](articles/PUB-0012.md) | A concrete example separates rounding sequence, exact arithmetic and negative-mode semantics. | Approved on 2026-11-26; not published. |
 | PUB-0013 | [Which facts are fit for a decision?](articles/PUB-0013.md) | Coherence, age and batch context offer complementary questions, not mutual validation. | Awaiting derivative participant permission and founder approval. |
-| PUB-0014 | [A useful research result can be “not supported”](articles/PUB-0014.md) | Explains the failed inference in an existing review without discrediting the underlying paper. | Awaiting founder approval; source/DOI uncertainty remains unresolved. |
-| PUB-0015 | [Why the contract leaves execution to its consumers](articles/PUB-0015.md) | An attributable architecture trade-off with no claimed adoption or productivity result. | Awaiting founder approval; no invented personal voice. |
-| PUB-0016 | [What would make a conformance claim inspectable?](articles/PUB-0016.md) | An open research invitation about scoped evidence, applicability and execution. | Awaiting founder approval; no new certification/reporting protocol. |
+| PUB-0014 | [A useful research result can be “not supported”](articles/PUB-0014.md) | Explains the failed inference in an existing review without discrediting the underlying paper. | Approved on 2026-11-26; source/DOI uncertainty remains unresolved. |
+| PUB-0015 | [Why the contract leaves execution to its consumers](articles/PUB-0015.md) | An attributable architecture trade-off with no claimed adoption or productivity result. | Approved on 2026-11-26; no invented personal voice. |
+| PUB-0016 | [What would make a conformance claim inspectable?](articles/PUB-0016.md) | An open research invitation about scoped evidence, applicability and execution. | Approved on 2026-11-26; no new certification/reporting protocol. |
 
-All eight are substantive manuscripts, not published articles. The existing
+All eight are substantive manuscripts. Six have bound human approval receipts
+and are included in the local publication-ready tree; two remain review drafts.
+No new manuscript has an actual publication date or external publication event. The existing
 interviews remain integrated but are not claimed as new production. Specialist-led
 KI-EDIT-0005 and investigation-dependent KI-EDIT-0010/0011 remain held; their gaps
 were not filled with invented content. New first-person founder essays were not
-manufactured. Proposed series names and cadence remain review items.
+manufactured. The optional series labels and conditional cadence are accepted; no schedule or
+public series announcement is implied.
 
 ## Public and review paths
 
@@ -85,7 +89,8 @@ null. The existing release GUID is retained. Shared topics are navigation, not
 proof that sources corroborate each other.
 
 `npm run editorial:preview` creates a new tree under `/tmp`, copies only a verified
-current public tree and adds the eight permitted review manuscripts. It serves on
+current public tree, including the six approved manuscripts, and adds the two
+remaining permission-held review drafts. It serves on
 loopback port 8766 with visible draft labels and noindex metadata. No inbox,
 backlog or distribution document is served. Public build commands have no
 include-drafts option. See [maintenance](maintenance.md) for exact commands and

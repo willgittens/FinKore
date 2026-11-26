@@ -1,11 +1,11 @@
 # LinkedIn and distribution packages
 
-**Status:** Internal distribution drafts. None has been posted, sent or approved
-for external distribution. Article approval, source permission, actual canonical
+**Status:** Prepared distribution copy accepted with M08 on 2026-11-26. No posting,
+sending or external distribution is authorized. Six source articles have manuscript
+approval; PUB-0011/0013 retain their permission holds. Actual canonical
 publication and channel authorization must precede posting. URLs below are
 proposed destinations, not claims of live availability. Founder-account drafts
-avoid new first-person autobiographical claims; the founder must approve posting
-in that account's voice. No group or individual is contacted.
+avoid new first-person autobiographical claims; posting in that account requires an explicit channel instruction. No group or individual is contacted.
 
 The channel choices are editorial judgments based on audience fit. LinkedIn's
 [official sharing guidance](https://www.linkedin.com/help/linkedin/answer/a525301/sharing-articles-or-links?lang=en)
@@ -17,7 +17,7 @@ and a real preview check before posting. No reach or engagement outcome is promi
 
 **Channel/reader:** Founder-account LinkedIn draft for engineers, accountants and
 technical leaders. **Canonical destination:** `https://finkore.dev/article-last-cent-policy.html`.
-**Hold:** founder article approval, canonical deployment and explicit posting authorization.
+**Hold:** canonical deployment and explicit posting authorization.
 
 Two allocations can add back to the same amount and still disagree about who
 receives the last unit.
@@ -41,7 +41,7 @@ would describe one policy and input, not nominate a universally “best” alloc
 
 **Channel/reader:** Professional LinkedIn insight for financial engineers and
 researchers. **Destination:** `https://finkore.dev/article-internal-precision.html`.
-**Hold:** founder approval and separately authorized canonical/external publication.
+**Hold:** separately authorized canonical/external publication.
 
 A two-decimal display setting does not tell us where a calculation may lose
 precision.
@@ -87,7 +87,7 @@ credential claim, artificial portrait or statement about an unnamed bank is supp
 **Channel/reader:** Founder-account LinkedIn technical insight; optional DEV
 adaptation in [the prepared technical draft](dev-rounding.md).
 **Destination:** `https://finkore.dev/article-rounding-boundaries.html`.
-**Hold:** founder article approval, canonical publication and channel-specific authorization.
+**Hold:** canonical publication and channel-specific authorization.
 
 “Uses HALF_UP” is not a complete rounding policy.
 
@@ -131,7 +131,7 @@ claim that all real-time systems solve the issue.
 
 **Channel/reader:** Research-method LinkedIn draft for investigators and reviewers.
 **Destination:** `https://finkore.dev/article-useful-negative-result.html`.
-**Hold:** founder article approval and separate canonical/external publication authorization.
+**Hold:** separate canonical/external publication authorization.
 
 A useful investigation can end with “that inference is not supported.”
 
@@ -152,7 +152,7 @@ draft](discussions.md#discussion-2) asks for context, not endorsements.
 
 **Channel/reader:** Founder-account professional draft for CTOs and consumer teams.
 **Destination:** `https://finkore.dev/article-contract-execution-boundary.html`.
-**Hold:** founder approval of this new article/package, canonical publication and posting authorization.
+**Hold:** canonical publication and posting authorization; article/package acceptance is recorded.
 
 A portable contract still needs someone to execute it. Who owns that work?
 
@@ -175,7 +175,7 @@ adaptation](dev-architecture.md) for an engineering audience without a personal 
 
 **Channel/reader:** Technical LinkedIn question and existing GitHub Ideas area.
 **Destination:** `https://finkore.dev/article-inspectable-conformance-claim.html`.
-**Hold:** founder approval, canonical availability and explicit posting authorization.
+**Hold:** canonical availability and explicit posting authorization.
 
 What would you need to inspect before trusting a statement that an implementation
 “passed the tests”?

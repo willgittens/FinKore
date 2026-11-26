@@ -3530,11 +3530,11 @@
   "schema_version": "0.1.0",
   "source_baseline": {
     "algorithm": "sha256",
-    "digest": "622617edfb04d72c6352f47c0f033b2c6fb671c86911466dba81000c93406d28",
+    "digest": "f0155df508331be93fb8eb46047f42b1859b9a87cbf1a313f5efcd132201c1f3",
     "inputs": [
       {
         "path": "AGENTS.md",
-        "sha256": "1516bf8a9523bc416bf451aaef066aa773298d62d322760486ba435638d5d86e"
+        "sha256": "726c7cf390b3d7949918531da20c8092083de669e4425933c14ea4be6d2a1fe4"
       },
       {
         "path": "agentic/README.md",

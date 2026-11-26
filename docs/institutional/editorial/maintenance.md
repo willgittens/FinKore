@@ -1,7 +1,9 @@
 # Editorial maintenance and distribution
 
 Use the [policy](policy.md), [briefs](briefs.md) and canonical [registry](publications.json).
-The existing [website workflow](../website/maintenance.md), collection instructions
+M08 and six manuscripts have [founder acceptance](../decision-log.md#m08-acceptance);
+PUB-0011/0013 remain on permission hold. Deployment and external distribution
+remain separate. The existing [website workflow](../website/maintenance.md), collection instructions
 and institutional/source approval limits remain authoritative.
 
 ## Identify, draft and inspect

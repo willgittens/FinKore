@@ -66,8 +66,9 @@ original routes and fragments. Source discovery does not automatically publish.
 
 M07 delivered 17 portal pages and 80 total HTML routes, preserving all 62 earlier
 paths. M08 adds content-driven publication metadata and 12 populated topic routes
-without changing the existing paths. Its eight new manuscripts remain outside the
-public tree until approved; see [editorial architecture](../editorial/README.md).
+without changing the existing paths. Six M08 manuscripts were approved on
+2026-11-26 and now have local article routes; two remain held review drafts.
+The local tree has 98 HTML routes. See [editorial architecture](../editorial/README.md).
 
 ## Information architecture and page inventory
 

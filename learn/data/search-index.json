@@ -22,6 +22,48 @@
       "title": "Operation semantics for machine clients"
     },
     {
+      "collection": "Institutional",
+      "excerpt": "An attributable architecture case separates portable obligations from the consumer machinery needed to execute them.",
+      "href": "article-contract-execution-boundary.html",
+      "keywords": "PUB-0015 technical_case_study architecture conformance Will Gittens; recorded maintainer integration and direction Contract contributors, source authors and AI-assisted investigators retain their distinct contributions",
+      "title": "Why the contract leaves execution to its consumers"
+    },
+    {
+      "collection": "Institutional",
+      "excerpt": "An open invitation to distinguish published expectations, case applicability, native execution and the scope of an external claim.",
+      "href": "article-inspectable-conformance-claim.html",
+      "keywords": "PUB-0016 open_question conformance verification rounding FinKore acceptance-case and consumer-guidance contributors",
+      "title": "What would make a conformance claim inspectable?"
+    },
+    {
+      "collection": "Academic Research",
+      "excerpt": "A paper’s common-quantum proposal leaves room for higher internal accuracy; its narrow observation does not prescribe a universal calculation policy.",
+      "href": "article-internal-precision.html",
+      "keywords": "PUB-0010 academic_insight money rounding academic-research Mikhaylov Bogdan; Omorov Akzholbek; Izripov Iusup — original study authors, not authors of this editorial interpretation",
+      "title": "Internal precision is not a display setting"
+    },
+    {
+      "collection": "Code Evidence",
+      "excerpt": "Two allocations can preserve the total while choosing different recipients for the residual unit.",
+      "href": "article-last-cent-policy.html",
+      "keywords": "PUB-0009 code_comparison money allocation MoneyPHP contributors; pinned source edition and investigators credited in the source records",
+      "title": "The last cent is a policy decision"
+    },
+    {
+      "collection": "Institutional",
+      "excerpt": "Exact amounts, explicit rounding and the point at which rounding occurs answer different engineering questions.",
+      "href": "article-rounding-boundaries.html",
+      "keywords": "PUB-0012 engineering_deep_dive money rounding verification FinKore contract and conformance contributors; examples distinguish hypothetical arithmetic from published vectors",
+      "title": "A rounding mode does not choose when to round"
+    },
+    {
+      "collection": "Institutional",
+      "excerpt": "A retained review decision shows how missing lifecycle context can defeat a proposed source/Core conflict without discrediting the source itself.",
+      "href": "article-useful-negative-result.html",
+      "keywords": "PUB-0014 methodology research-methods verification Desmia Rahmadani and Dwiyanjana Santyo Nugroho; source authors, not accused of destructive history Attributed investigators and reviewers retain their separate source credit",
+      "title": "A useful research result can be “not supported”"
+    },
+    {
       "collection": "Code Evidence",
       "excerpt": "Explore pinned software editions, scoped readings and selected comparisons of financial behavior.",
       "href": "code-evidence.html",
@@ -1593,7 +1635,7 @@
       "collection": "Institutional",
       "excerpt": "Inspect canonical project metrics, counting units, availability, source baselines and historical measurement limits.",
       "href": "transparency.html",
-      "keywords": "transparency What the numbers can tell you Inspect canonical project metrics, counting units, availability, source baselines and historical measurement limits. Counts describe a bounded corpus. These values are generated from canonical records. Units, unavailable values, historical execution and independent validation remain separate. There is no combined quality score. Source content fingerprint 622617edfb04 . Build completion describes metadata generation, not perpetual freshness or financial execution. Investigation progress. Registered code readings complete 38 not started 60 partial 17 Recorded research reading extent abstract only 462 full text reviewed 1 inaccessible 119 metadata only 168 partial text 126 unknown 0 Inspect each definition. formalization 20 Canonical Agentic operation descriptors canonical_operation · available Definition, scope and limits Unique canonical descriptor-heading IDs; conformance-local labels and examples are excluded. Canonical descriptor headings and unique error references in maintained Agentic documents. Operation metadata is not an executable agent/server, authorization bypass or evidence of safe AI-generated software. Counting identity: Unique canonical record identifier within this metric. 24 Unique errors referenced by Agentic documents referenced_error_code · available Definition, scope and limits Unique error references in maintained Agentic documents using the existing consistency checker; not the full specification catalog. Canonical descriptor headings and unique error references in maintained Agentic documents. Operation metadata is not an executable agent/server, authorization bypass or evidence of safe AI-generated software. Counting identity: Unique canonical record identifier within this metric. 19 CoreDoc foundation rules foundation_rule · available Definition, scope and limits Stable CORE foundation rule identities, separate from specification IDs. Foundation principles/rules read with the existing CoreDoc parser. Foundation obligations are distinct from precise specification requirements; counts are not correctness or industry adoption. Counting identity: Unique canonical record identifier within this metri ",
+      "keywords": "transparency What the numbers can tell you Inspect canonical project metrics, counting units, availability, source baselines and historical measurement limits. Counts describe a bounded corpus. These values are generated from canonical records. Units, unavailable values, historical execution and independent validation remain separate. There is no combined quality score. Source content fingerprint f0155df50833 . Build completion describes metadata generation, not perpetual freshness or financial execution. Investigation progress. Registered code readings complete 38 not started 60 partial 17 Recorded research reading extent abstract only 462 full text reviewed 1 inaccessible 119 metadata only 168 partial text 126 unknown 0 Inspect each definition. formalization 20 Canonical Agentic operation descriptors canonical_operation · available Definition, scope and limits Unique canonical descriptor-heading IDs; conformance-local labels and examples are excluded. Canonical descriptor headings and unique error references in maintained Agentic documents. Operation metadata is not an executable agent/server, authorization bypass or evidence of safe AI-generated software. Counting identity: Unique canonical record identifier within this metric. 24 Unique errors referenced by Agentic documents referenced_error_code · available Definition, scope and limits Unique error references in maintained Agentic documents using the existing consistency checker; not the full specification catalog. Canonical descriptor headings and unique error references in maintained Agentic documents. Operation metadata is not an executable agent/server, authorization bypass or evidence of safe AI-generated software. Counting identity: Unique canonical record identifier within this metric. 19 CoreDoc foundation rules foundation_rule · available Definition, scope and limits Stable CORE foundation rule identities, separate from specification IDs. Foundation principles/rules read with the existing CoreDoc parser. Foundation obligations are distinct from precise specification requirements; counts are not correctness or industry adoption. Counting identity: Unique canonical record identifier within this metri ",
       "title": "What the numbers can tell you"
     },
     {

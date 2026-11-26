@@ -1,7 +1,8 @@
 # DEV adaptation — contract and execution
 
-**Internal draft; not uploaded.** Requires founder approval of the canonical
-article, its actual deployment and a separate external posting instruction.
+**Prepared adaptation accepted with M08; not uploaded.** The canonical article
+is approved; actual deployment and a separate external posting instruction remain
+required.
 Proposed byline: FinKore editorial, preserving project, source and AI attribution.
 
 ```yaml

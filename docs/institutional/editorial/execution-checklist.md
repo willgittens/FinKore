@@ -1,7 +1,7 @@
 # M08 execution checklist
 
-Status: Ready for founder review, 2026-11-26. All 155 bounded activities completed;
-M08 is not accepted, deployed or externally published.
+Status: Accepted on 2026-11-26. All 155 bounded activities completed;
+M08 has not been deployed or externally published. See [acceptance](../decision-log.md#m08-acceptance).
 
 
 Maintain an execution checklist throughout the milestone.
@@ -213,13 +213,13 @@ Maintain an execution checklist throughout the milestone.
 ## Interpretation and limits
 
 Checked activities include a bounded assessment and explicit inapplicability or
-hold, not an invented approval or result. Eight new manuscripts are drafts; two
-need derivative participant scope. Existing approved interviews/report/readers
+hold, not an invented approval or result. Six manuscripts now have approval receipts; two remain review drafts requiring
+derivative participant scope and subsequent article approval. Existing approved interviews/report/readers
 are integrated without counting them as new production. Source/financial and
 external professional validation remain separate. Technical tables express the
 supported comparisons; additional diagrams were not needed. A reusable SVG
 master and actual cover exports were produced, so the unavailable-generation
 fallback required no fabricated asset. No first-person essay or unauthorized
-specialist publication was manufactured. The ten-week cadence is a proposal.
+specialist publication was manufactured. The ten-week cadence is accepted as a conditional planning model, not a schedule.
 No deployment, posting, outreach, account or remote configuration action occurred.
 The report records executed checks and their limitations.

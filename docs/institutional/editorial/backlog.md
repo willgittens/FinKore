@@ -2,7 +2,7 @@
 
 Generated from `backlog.json`; edit that canonical planning file. Public builds do not read either planning view.
 
-Proposed relative windows after M09 authorization and actual maintainer availability; not scheduled publication dates
+Accepted relative planning windows after M09 authorization and actual maintainer availability; not scheduled publication dates
 
 At most one substantial article per fortnight; held or skipped windows are acceptable. No daily or mandatory weekly quota.
 

@@ -626,25 +626,25 @@
       "credits": [
         "MoneyPHP contributors; pinned source edition and investigators credited in the source records"
       ],
-      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
       "format": "article",
       "body": "docs/institutional/editorial/articles/PUB-0009.md",
-      "status": "awaiting_founder_approval",
-      "visibility": "review",
+      "status": "approved",
+      "visibility": "public",
       "permission": "cleared",
       "approval": {
-        "state": "pending",
-        "by": null,
-        "date": null,
-        "reference": null,
-        "fingerprint": null
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-26",
+        "reference": "docs/institutional/decision-log.md#pub-0009-approval",
+        "fingerprint": "e35f8947f0733f861ae32a66ddc389f26bbbc2693202c128b7a44f44c14352f2"
       },
       "publication_date": null,
       "revision_date": null,
       "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
       "review": {
         "date": "2026-11-26",
-        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "editorial": "Founder accepted the manuscript on 2026-11-26; internal editorial assessment retained.",
         "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
         "independent": "not_established"
       },
@@ -699,6 +699,13 @@
           "date": "2026-11-25",
           "by": "AI editorial assistant",
           "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-11-26",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit M08 acceptance in the current task conversation: Milestone aprovado. Deployment and external posting remain separate."
         }
       ],
       "opportunities": [
@@ -736,25 +743,25 @@
       "credits": [
         "Mikhaylov Bogdan; Omorov Akzholbek; Izripov Iusup — original study authors, not authors of this editorial interpretation"
       ],
-      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
       "format": "article",
       "body": "docs/institutional/editorial/articles/PUB-0010.md",
-      "status": "awaiting_founder_approval",
-      "visibility": "review",
+      "status": "approved",
+      "visibility": "public",
       "permission": "cleared",
       "approval": {
-        "state": "pending",
-        "by": null,
-        "date": null,
-        "reference": null,
-        "fingerprint": null
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-26",
+        "reference": "docs/institutional/decision-log.md#pub-0010-approval",
+        "fingerprint": "003bdaee6d62a1e813cb943ae85513fbf78b0e0b4b385bc8292d082dec7fbe71"
       },
       "publication_date": null,
       "revision_date": null,
       "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
       "review": {
         "date": "2026-11-26",
-        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "editorial": "Founder accepted the manuscript on 2026-11-26; internal editorial assessment retained.",
         "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
         "independent": "not_established"
       },
@@ -815,6 +822,13 @@
           "date": "2026-11-25",
           "by": "AI editorial assistant",
           "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-11-26",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit M08 acceptance in the current task conversation: Milestone aprovado. Deployment and external posting remain separate."
         }
       ],
       "opportunities": [
@@ -953,25 +967,25 @@
       "credits": [
         "FinKore contract and conformance contributors; examples distinguish hypothetical arithmetic from published vectors"
       ],
-      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
       "format": "article",
       "body": "docs/institutional/editorial/articles/PUB-0012.md",
-      "status": "awaiting_founder_approval",
-      "visibility": "review",
+      "status": "approved",
+      "visibility": "public",
       "permission": "cleared",
       "approval": {
-        "state": "pending",
-        "by": null,
-        "date": null,
-        "reference": null,
-        "fingerprint": null
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-26",
+        "reference": "docs/institutional/decision-log.md#pub-0012-approval",
+        "fingerprint": "9b86190033cafd28fc88c73bef88b822f87a9ab58bd3401935c54d6ef9a1b176"
       },
       "publication_date": null,
       "revision_date": null,
       "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
       "review": {
         "date": "2026-11-26",
-        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "editorial": "Founder accepted the manuscript on 2026-11-26; internal editorial assessment retained.",
         "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
         "independent": "not_established"
       },
@@ -1025,6 +1039,13 @@
           "date": "2026-11-25",
           "by": "AI editorial assistant",
           "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-11-26",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit M08 acceptance in the current task conversation: Milestone aprovado. Deployment and external posting remain separate."
         }
       ],
       "opportunities": [
@@ -1177,25 +1198,25 @@
         "Desmia Rahmadani and Dwiyanjana Santyo Nugroho; source authors, not accused of destructive history",
         "Attributed investigators and reviewers retain their separate source credit"
       ],
-      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
       "format": "article",
       "body": "docs/institutional/editorial/articles/PUB-0014.md",
-      "status": "awaiting_founder_approval",
-      "visibility": "review",
+      "status": "approved",
+      "visibility": "public",
       "permission": "cleared",
       "approval": {
-        "state": "pending",
-        "by": null,
-        "date": null,
-        "reference": null,
-        "fingerprint": null
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-26",
+        "reference": "docs/institutional/decision-log.md#pub-0014-approval",
+        "fingerprint": "114278612bd78ec788b7bb80d8cbda9792ebc09391cdf768a3165b6456350549"
       },
       "publication_date": null,
       "revision_date": null,
       "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
       "review": {
         "date": "2026-11-26",
-        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "editorial": "Founder accepted the manuscript on 2026-11-26; internal editorial assessment retained.",
         "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
         "independent": "not_established"
       },
@@ -1250,6 +1271,13 @@
           "date": "2026-11-25",
           "by": "AI editorial assistant",
           "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-11-26",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit M08 acceptance in the current task conversation: Milestone aprovado. Deployment and external posting remain separate."
         }
       ],
       "opportunities": [
@@ -1285,25 +1313,25 @@
         "Will Gittens; recorded maintainer integration and direction",
         "Contract contributors, source authors and AI-assisted investigators retain their distinct contributions"
       ],
-      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
       "format": "article",
       "body": "docs/institutional/editorial/articles/PUB-0015.md",
-      "status": "awaiting_founder_approval",
-      "visibility": "review",
+      "status": "approved",
+      "visibility": "public",
       "permission": "cleared",
       "approval": {
-        "state": "pending",
-        "by": null,
-        "date": null,
-        "reference": null,
-        "fingerprint": null
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-26",
+        "reference": "docs/institutional/decision-log.md#pub-0015-approval",
+        "fingerprint": "4a9d40e62bdae6f78a99a367e79cc99a96df0368280d176bad2a3953681c3ec2"
       },
       "publication_date": null,
       "revision_date": null,
       "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
       "review": {
         "date": "2026-11-26",
-        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "editorial": "Founder accepted the manuscript on 2026-11-26; internal editorial assessment retained.",
         "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
         "independent": "not_established"
       },
@@ -1364,6 +1392,13 @@
           "date": "2026-11-25",
           "by": "AI editorial assistant",
           "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-11-26",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit M08 acceptance in the current task conversation: Milestone aprovado. Deployment and external posting remain separate."
         }
       ],
       "opportunities": [
@@ -1399,25 +1434,25 @@
       "credits": [
         "FinKore acceptance-case and consumer-guidance contributors"
       ],
-      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
       "format": "article",
       "body": "docs/institutional/editorial/articles/PUB-0016.md",
-      "status": "awaiting_founder_approval",
-      "visibility": "review",
+      "status": "approved",
+      "visibility": "public",
       "permission": "cleared",
       "approval": {
-        "state": "pending",
-        "by": null,
-        "date": null,
-        "reference": null,
-        "fingerprint": null
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-26",
+        "reference": "docs/institutional/decision-log.md#pub-0016-approval",
+        "fingerprint": "07a6de2ed537ee9c9c6987c89dc2dcb49eeb628813f5a6a2f0f580c370ff6bd5"
       },
       "publication_date": null,
       "revision_date": null,
       "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
       "review": {
         "date": "2026-11-26",
-        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "editorial": "Founder accepted the manuscript on 2026-11-26; internal editorial assessment retained.",
         "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
         "independent": "not_established"
       },
@@ -1471,6 +1506,13 @@
           "date": "2026-11-25",
           "by": "AI editorial assistant",
           "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-11-26",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit M08 acceptance in the current task conversation: Milestone aprovado. Deployment and external posting remain separate."
         }
       ],
       "opportunities": [

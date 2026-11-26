@@ -1,13 +1,16 @@
 # Milestone 08 — Publications and knowledge distribution
 
-**Status:** Ready for founder review. **Acceptance:** not recorded.
+**Status:** Accepted by the founder on 2026-11-26.
+**Acceptance:** [M08 acceptance and bound manuscript receipts](../decision-log.md#m08-acceptance).
 **Public deployment / external publication:** not performed or authorized.
 **Prepared:** 2026-11-25–26 (Europe/Berlin); final review on 2026-11-26.
 
 M08 implements the editorial system and delivers eight source-grounded English
 manuscripts, their briefs and distribution adaptations. The M07 static website
-is extended through its existing renderer. All new manuscripts remain review
-artifacts outside public outputs; existing approved content remains integrated.
+is extended through its existing renderer. Six manuscripts now have founder
+approval and local article outputs; two derivative manuscripts remain held review
+artifacts. Existing approved content remains integrated. No new article is deployed
+or assigned an actual publication date.
 This is the requested milestone report, not a Core release or specialist sign-off.
 
 ## 1. Existing publications investigated
@@ -34,10 +37,10 @@ was promoted for this milestone.
 
 ## 2. Editorial identity
 
-The proposed mission is to help readers understand financial software decisions,
+The accepted editorial mission is to help readers understand financial software decisions,
 preserve knowledge and question assumptions through inspectable evidence. Voice
 is direct, source-specific and accessible. Institutional analysis, contributor
-accounts and founder personal voice are distinguished. Current drafts use an
+accounts and founder personal voice are distinguished. The manuscripts use an
 institutional editorial byline and separate source/AI credit. There is no new
 founder autobiography, commercial offer, trust badge or generic promotional blog.
 [Policy](policy.md) applies existing institutional and research governance.
@@ -50,7 +53,8 @@ dives, cases, method, open questions, founder essays and project updates. Update
 consolidate research/release/transparency formats rather than creating sub-brands.
 The policy documents source, audience, evidence, review and distribution fit.
 No empty public type pages or fabricated specialist category entries are created.
-Optional series names remain proposals, not accepted or announced series.
+The optional series labels and conditional cadence were accepted with M08; no
+public series announcement or publication schedule was executed.
 
 ## 4. Significant editorial opportunities
 
@@ -69,14 +73,14 @@ new/changed inputs for human triage; they do not generate articles automatically
 
 | PUB identity / manuscript | Type / intended reader value | Proposed route | Current state |
 | --- | --- | --- | --- |
-| [PUB-0009](articles/PUB-0009.md), The last cent is a policy decision | Code comparison: conservation versus recipient policy. | `article-last-cent-policy.html` | Draft; awaiting founder approval. |
-| [PUB-0010](articles/PUB-0010.md), Internal precision is not a display setting | Academic insight: source architecture versus internal accuracy and contract interpretation. | `article-internal-precision.html` | Draft; awaiting founder approval. |
+| [PUB-0009](articles/PUB-0009.md), The last cent is a policy decision | Code comparison: conservation versus recipient policy. | `article-last-cent-policy.html` | Approved on 2026-11-26; local artifact, not published. |
+| [PUB-0010](articles/PUB-0010.md), Internal precision is not a display setting | Academic insight: source architecture versus internal accuracy and contract interpretation. | `article-internal-precision.html` | Approved on 2026-11-26; local artifact, not published. |
 | [PUB-0011](articles/PUB-0011.md), Modernization preserves meaning, not just syntax | Legacy insight: informed preservation versus mechanical translation. | `article-modernization-meaning.html` | Draft; participant derivative scope and founder approval pending. |
-| [PUB-0012](articles/PUB-0012.md), A rounding mode does not choose when to round | Deep dive: exact values, sequence and mode semantics. | `article-rounding-boundaries.html` | Draft; awaiting founder approval. |
+| [PUB-0012](articles/PUB-0012.md), A rounding mode does not choose when to round | Deep dive: exact values, sequence and mode semantics. | `article-rounding-boundaries.html` | Approved on 2026-11-26; local artifact, not published. |
 | [PUB-0013](articles/PUB-0013.md), Which facts are fit for a decision? | Cross-source investigation: coherence, age and operational context. | `article-decision-context.html` | Draft; participant derivative scope and founder approval pending. |
-| [PUB-0014](articles/PUB-0014.md), A useful research result can be “not supported” | Method: a failed inference remains useful knowledge. | `article-useful-negative-result.html` | Draft; awaiting founder approval. |
-| [PUB-0015](articles/PUB-0015.md), Why the contract leaves execution to its consumers | Technical case: an attributable scope/maintenance trade-off. | `article-contract-execution-boundary.html` | Draft; awaiting founder approval. |
-| [PUB-0016](articles/PUB-0016.md), What would make a conformance claim inspectable? | Open question: evidence another team could actually evaluate. | `article-inspectable-conformance-claim.html` | Draft; awaiting founder approval. |
+| [PUB-0014](articles/PUB-0014.md), A useful research result can be “not supported” | Method: a failed inference remains useful knowledge. | `article-useful-negative-result.html` | Approved on 2026-11-26; local artifact, not published. |
+| [PUB-0015](articles/PUB-0015.md), Why the contract leaves execution to its consumers | Technical case: an attributable scope/maintenance trade-off. | `article-contract-execution-boundary.html` | Approved on 2026-11-26; local artifact, not published. |
+| [PUB-0016](articles/PUB-0016.md), What would make a conformance claim inspectable? | Open question: evidence another team could actually evaluate. | `article-inspectable-conformance-claim.html` | Approved on 2026-11-26; local artifact, not published. |
 
 The manuscripts are approximately 700 words each, with length chosen for their
 specific question rather than a quota. The existing interviews are not counted as
@@ -107,11 +111,14 @@ validation were not promoted by this editorial work.
 ## 7. Approved content versus drafts
 
 The registry has sixteen publication records: eight existing approved reader
-presentations, plus eight new manuscripts. Six new manuscripts await founder
-approval; two additionally await participant/derivative scope. All eight have
-`visibility: review`, no approval receipt and no publication date. No new article
-has been put into `learn/`. The existing specialist report stays accessible, but
-no new specialist excerpts/profile are created from its unrecorded expanded scope.
+presentations, six newly approved local articles and two held derivative drafts.
+PUB-0009, PUB-0010, PUB-0012, PUB-0014, PUB-0015 and PUB-0016 have exact human
+approval receipts, status `approved`, public-artifact eligibility and no publication
+date. PUB-0011 and PUB-0013 remain `awaiting_permission` / `visibility: review`;
+milestone acceptance does not supply participant consent or subsequent article
+approval. Six article files are generated under `learn/` for local review and
+future authorized delivery. The existing specialist report stays accessible, with
+no new specialist excerpts/profile created from unrecorded expanded permission.
 
 ## 8. Templates and briefs
 
@@ -125,11 +132,11 @@ no template forces identical paragraphs or a new article for every source record
 ## 9. Website integration
 
 `buildPortal` remains the owner of public publication output. Structured registry
-selection now drives index rows, future approved articles, twelve populated topic
-pages, related reading, search, sitemap and feed. There are 92 public HTML routes:
-the 80 M07 routes plus twelve topics. The eight new manuscript routes exist only
-in isolated review. Tests demonstrate approved article generation with synthetic
-receipts in disposable fixtures; those are not real approvals.
+selection now drives index rows, approved articles, twelve populated topic
+pages, related reading, search, sitemap and feed. After acceptance there are 98 local publication-ready HTML routes: the 80 M07
+routes, twelve topics and six accepted articles. Two derivative routes remain
+isolated review only. Tests use synthetic receipts in disposable fixtures; the six
+real receipts are recorded separately from those tests in the institutional log.
 
 The existing public manifest becomes 1.1.0, retaining the four original entry IDs
 and legacy fields while adding PUB identity, authors/credits, topics, revision and
@@ -239,12 +246,15 @@ M05's 64 indicators remain canonical. Relevant units include approved source
 interviews, selected historical Code interpretations and cataloged academic
 publication identities. They do not count newly published M08 articles. No parallel
 public metrics layer or active new definition is added. Internal sixteen-record,
-eight-draft and inbox counts describe workflow artifacts only. Possible PUB-based
+six-approved/two-held and inbox counts describe workflow artifacts only. Possible PUB-based
 article/correction/topic measures remain a later bounded M05 choice when actual
 publication events justify them. Reads, reach, citations and engagement are not
 available, fabricated or collected through new analytics.
 
 ## 19. Tests, validation and integrity
+
+The following results describe the initial delivery before acceptance. The
+post-acceptance checks are recorded under Acceptance synchronization below.
 
 | Validation | Executed result / scope |
 | --- | --- |
@@ -294,8 +304,9 @@ short AGENTS/contributor/institutional pointers and website/tool maintenance.
 Generated public additions are twelve topic pages; existing publication/search/
 sitemap/feed outputs and M05 source fingerprints are synchronized. Existing
 photographs, logo/font binaries and public Open Graph artwork are reused.
-No source financial artifact or participant response is edited. Relative to the clean initial working tree, 51 files were created and 103
-modified, with no deletions. Nine additions are the requested visual samples;
+No source financial artifact or participant response is edited. At the initial M08 delivery, 51 files were created and 103 modified relative to
+its clean baseline, with no deletions. Acceptance synchronization additionally
+generates the six approved article routes and updates their indexes/receipts. Nine additions are the requested visual samples;
 all original routes remain. The final diff was reviewed for scope and source preservation.
 
 The significant source-file inventory is:
@@ -303,13 +314,13 @@ The significant source-file inventory is:
 | Change | Responsibility / exact paths |
 | --- | --- |
 | New editorial modules | `docs/tools/editorial-publications.js`, `docs/tools/render-editorial.js`, `docs/tools/editorial.js`: strict state/source/approval handling, rendering and isolated review/inbox operations. |
-| New tests | `docs/tools/test/editorial.test.js`: 24 focused boundary and integration tests; approvals and publication events are synthetic fixtures only. |
+| New tests | `docs/tools/test/editorial.test.js`: 24 focused boundary and integration tests; controlled fixtures exercise synthetic approvals/publication events, and the repository assertion checks the actual accepted registry. |
 | New canonical editorial data | `docs/institutional/editorial/publications.json`, `publication.schema.json`, `backlog.json`; `inbox.json` and `backlog.md` are derived. |
 | New content/guidance | Eight `articles/PUB-0009.md`–`PUB-0016.md`; `README.md`, `policy.md`, `templates.md`, `briefs.md`, `maintenance.md`, this report and the execution checklist. |
 | New distribution/visuals | `distribution/packages.md`, `dev-rounding.md`, `dev-architecture.md`, `discussions.md`; `assets/social-preview.svg`; `visual-review/README.md` and nine PNGs. |
 | Modified tooling | `docs/tools/build-learn-portal.js`, `check-release-content.js`, `README.md`; `docs/tools/test/build-learn-assets.test.js`, `build-learn-portal.test.js`; `package.json`; `.github/workflows/verify.yml`. |
 | Modified contributor coordination | `AGENTS.md`, `CONTRIBUTING.md`, institutional index/decision log and website README/maintenance. Root/Expert README changes are M05-derived bounded sections. |
-| Public artifacts | Twelve `learn/topic-*.html` additions; regenerated existing readers/cache URLs, publication/search manifests, sitemap/feed and public metrics. No new draft article or distribution package is under `learn/`. |
+| Public artifacts | Twelve `learn/topic-*.html` additions; regenerated existing readers/cache URLs, publication/search manifests, sitemap/feed and public metrics. The six approved article routes are under `learn/`; held drafts and distribution packages remain excluded. |
 
 CoreDoc/requirements, conformance outcomes/traceability, portable errors and canonical
 operations are unchanged. No financial case, compatibility migration or consumer
@@ -319,8 +330,9 @@ workflow are unchanged. No remote operation, workflow execution or release is cl
 
 ## 21. Limitations
 
-No new article, milestone policy, proposed series or external adaptation is yet
-approved. Participant scope for PUB-0011/0013 is unresolved. Existing review
+M08 policy, the six eligible manuscripts and prepared distribution material are
+accepted. Actual deployment and external distribution are not authorized.
+Participant scope and subsequent article approval for PUB-0011/0013 remain unresolved. Existing review
 limitations, unvalidated equations, bibliographic uncertainty and complementary
 rather than independent sources remain. There was no external audience study,
 independent specialist validation, formal accessibility audit, field performance
@@ -336,8 +348,8 @@ source-reader registration remains an explicit owning-collection responsibility.
 
 [EDIT-D001–006](../decision-log.md#m08-editorial-review-items) provide context,
 recommendations, alternatives, consequences and required authority. They cover
-the bounded architecture/policy; six manuscript approval decisions; two derivative
-permission holds; optional series/cadence; actual deployment/channel actions; and
+the bounded architecture/policy; six recorded manuscript approvals; two derivative
+permission holds; accepted optional series/conditional cadence; actual deployment/channel actions; and
 retaining existing M05 measures rather than activating new public metrics now.
 Earlier milestone acceptance supplies no new third-party consent or posting order.
 
@@ -347,12 +359,13 @@ M09 receives substantive manuscripts, eight source-mapped briefs, long-form and
 source-profile templates, existing public reader collection, topic journeys,
 metadata/approval machinery, RSS, a ten-week conditional backlog, distribution
 adaptations, founder case material and internal challenge notes. Six manuscripts
-are candidates for founder approval; two need participant scope in addition.
+are approved local artifacts; two require participant scope and subsequent article
+approval.
 The catalog and review URLs distinguish them from public records.
 
-After actual decisions, bind the accepted text and sources, clear only established
-permissions, regenerate and repeat full local/publication checks, then obtain the
-concrete deployment and channel instructions. Confirm real canonical availability
+The six accepted texts and sources have bound receipts. Keep the derivative
+holds, repeat final-tree checks for actual delivery and obtain the concrete
+deployment and channel instructions. Confirm real canonical availability
 and platform rendering before distribution. Use existing participation paths for
 external validation; no outreach list or automated contact campaign is authorized.
 M09 remains future work, not a completed relaunch.
@@ -372,5 +385,27 @@ The preview is outside the deployable site. [Maintenance](maintenance.md) explai
 approval fingerprints, sources, corrections, deterministic builds and exact gates.
 Owned preview/browser processes were stopped after inspection; the command above
 starts a fresh review when needed. The [155-task checklist](execution-checklist.md) records bounded activity and
-unverified limits. **Final state: Ready for founder review — not accepted,
-not deployed and not externally published.**
+unverified limits. **Final state: Accepted — not deployed and not externally
+published.**
+
+## Acceptance synchronization
+
+The maintainer's explicit statement, “Milestone aprovado”, accepts the delivered
+M08 scope on 2026-11-26. EDIT-D001/002/004/006 are recorded with that scope;
+EDIT-D003 remains an accepted permission hold and EDIT-D005 remains an actual-action
+authorization requirement. Six exact article fingerprints bind the accepted bodies,
+metadata and unchanged sources. All new publication dates stay null. Source
+assessment and independent validation statuses are preserved. The six approved
+local routes are included in search/topics/sitemap, while the dated-only RSS does
+not invent publication events for them. Distribution adaptations are accepted as
+prepared material, not as authorization to post them.
+
+The tests retain a controlled pre-acceptance fixture for draft/permission failures,
+separate from the real accepted registry. After source/output synchronization,
+`npm ci --no-audit` and `npm run verify` passed, including all 169 tool tests.
+`metrics:check`, `editorial:check`, `website:content:check`, `learn:evidence:check`
+and `release:check` also passed. The current editorial check reports sixteen
+records: fourteen public-artifact selections and two held drafts. No dependency
+changed, so the initial delivery's same-day audit remains applicable to that
+unchanged lockfile. Original delivery screenshots remain pre-acceptance review
+captures; they do not describe current approval state.

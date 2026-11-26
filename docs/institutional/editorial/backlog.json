@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "horizon_weeks": 10,
-  "basis": "Proposed relative windows after M09 authorization and actual maintainer availability; not scheduled publication dates",
+  "basis": "Accepted relative planning windows after M09 authorization and actual maintainer availability; not scheduled publication dates",
   "cadence": "At most one substantial article per fortnight; held or skipped windows are acceptable. No daily or mandatory weekly quota.",
   "entries": [
     {
@@ -13,7 +13,7 @@
       "priority": "High",
       "reader_value": "A concrete counterpoint distinguishes recipient policy from arithmetic conservation.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Drafts awaiting founder approval or participant scope",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -28,7 +28,7 @@
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "manuscripts_approved",
       "relevance": "Version-specific comparison"
     },
     {
@@ -40,7 +40,7 @@
       "priority": "High",
       "reader_value": "Following the operation and wire boundaries avoids an oversimplified decimal-versus-float story.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Drafts awaiting founder approval or participant scope",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -55,7 +55,7 @@
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "manuscripts_approved",
       "relevance": "Version-specific comparison"
     },
     {
@@ -92,7 +92,7 @@
       "priority": "High",
       "reader_value": "The interview supports an entry for experienced practitioners and AI-assisted teams without adopting Core.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Drafts awaiting founder approval or participant scope",
+      "publication_readiness": "Derivative participant scope and subsequent article approval pending",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -107,7 +107,7 @@
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "permission_hold",
       "relevance": "Historical"
     },
     {
@@ -144,7 +144,7 @@
       "priority": "High",
       "reader_value": "A negative disposition demonstrates the investigation method more credibly than a pile of citations.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Drafts awaiting founder approval or participant scope",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -159,7 +159,7 @@
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "manuscripts_approved",
       "relevance": "Evergreen within stated evidence scope"
     },
     {
@@ -171,7 +171,7 @@
       "priority": "Medium",
       "reader_value": "Research, batch experience and the explicit PARTIAL boundary reveal different kinds of context dependence.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Drafts awaiting founder approval or participant scope",
+      "publication_readiness": "Derivative participant scope and subsequent article approval pending",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -186,7 +186,7 @@
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "permission_hold",
       "relevance": "Evergreen within stated evidence scope"
     },
     {
@@ -199,7 +199,7 @@
       "priority": "High",
       "reader_value": "The existing method offers an accessible way to separate cases, coverage, comparisons and proof.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Drafts awaiting founder approval or participant scope",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -214,7 +214,7 @@
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "manuscripts_approved",
       "relevance": "Evergreen within stated evidence scope"
     },
     {
@@ -301,7 +301,7 @@
       "priority": "Medium",
       "reader_value": "A source-backed account of scope decisions can demonstrate judgment while crediting external knowledge.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Drafts awaiting founder approval or participant scope",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -316,7 +316,7 @@
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "manuscripts_approved",
       "relevance": "Evergreen within stated evidence scope"
     }
   ]

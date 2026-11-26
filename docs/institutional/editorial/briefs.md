@@ -1,6 +1,7 @@
 # Initial briefs and claim-to-source map
 
-All eight manuscripts remain review drafts. The [registry](publications.json)
+Six manuscripts have [founder approval](../decision-log.md#m08-acceptance);
+PUB-0011 and PUB-0013 remain held review drafts. The [registry](publications.json)
 owns exact metadata, source-file hashes, permissions, topics and proposed routes.
 M02 asset/opportunity references inform selection; they grant no new distribution
 permission. Source versions and actual access remain in the cited canonical records.
@@ -39,8 +40,7 @@ requirements → practical investigation question. Avoid unvalidated equations.
 | Exact finite quotients remain exact despite a coarser supplied division policy. | [MONEY-ARITHMETIC-007/011](../../../spec/money/arithmetic.md). | Separate explicit rounding has separate meaning. |
 
 Credit Mikhaylov Bogdan, Omorov Akzholbek and Izripov Iusup, then the retained
-reviewers/analysts. Internal source check is complete; human acceptance remains
-pending. Distribution: academic-to-engineering insight, not a claim that the paper
+reviewers/analysts. Internal source check is complete; founder manuscript acceptance is recorded on 2026-11-26. Distribution: academic-to-engineering insight, not a claim that the paper
 proves FinKore.
 
 ## PUB-0011
@@ -112,7 +112,7 @@ conditions → accountable review. No new paper evaluation is claimed.
 
 Credit Desmia Rahmadani and Dwiyanjana Santyo Nugroho as original authors, with
 attributed source reviewers distinct. DOI/context issues remain unresolved.
-Human review is required before publication; a verified source link is not
+Founder manuscript acceptance is recorded; actual publication remains separate; a verified source link is not
 independent validation. Distribution: method-focused LinkedIn and a specific
 source-context discussion.
 
@@ -148,7 +148,7 @@ cases and runtime outcomes. **Origin:** KI-EDIT-0008 / KI-ASSET-0009/0020/0021.
 | Applicability is distinct from UNSUPPORTED and infrastructure outcomes. | [Consumer applicability/reporting](../../../conformance/consumer-guide.md) and [conventions](../../../conformance/conventions.md). | MUST/SHOULD/MAY and justified exclusions retain their meanings; unsupported is not a pass. |
 | A bounded hypothetical claim can illustrate needed detail. | Clearly fictional prose example; existing reporting guidance. | Not an execution receipt, reporting schema or new certification service. |
 
-Credit case/guidance contributors. Founder approval remains pending. The
+Credit case/guidance contributors. Founder manuscript approval is recorded on 2026-11-26. The
 research question concerns practical inspectability, not a missing portable
 financial result invented by this article. Distribution: Ideas discussion draft
 and selected technical communities only after explicit authorization.

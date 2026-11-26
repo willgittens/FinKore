@@ -1,7 +1,8 @@
 # DEV adaptation — rounding boundaries
 
-**Internal draft; not uploaded.** Article approval, canonical deployment and
-explicit external posting authorization remain required. Intended editorial
+**Prepared adaptation accepted with M08; not uploaded.** The canonical manuscript
+is approved. Canonical deployment and explicit external posting authorization
+remain required. Intended editorial
 byline: FinKore, with source contributors credited. The founder may post only
 under an approved account voice; this text invents no personal experience.
 

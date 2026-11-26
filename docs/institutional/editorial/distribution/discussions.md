@@ -1,6 +1,7 @@
 # Publication-related discussion drafts
 
-**Internal drafts only.** No Discussion, Issue, comment or contact was created.
+**Prepared drafts accepted with M08; posting is not authorized.** No Discussion,
+Issue, comment or contact was created.
 The [public discussion index](https://github.com/willgittens/FinKore/discussions)
 was readable during M08; Ideas, General and Q&A were visible, while some dynamic
 content failed. Category fit is a recommendation and must be checked at posting.

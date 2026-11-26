@@ -45,7 +45,7 @@ reviewing a financial principle without implementing the Core. Start with
 | [Founder portfolio and communication](founder/README.md) | M06 claim register, extended M02 portfolio, six case studies, biographies and future-page content. | Accepted on 2026-11-25, including delivered founder communication assets and portfolio. |
 | [Governance overview](../governance/README.md) | Existing responsibilities, decision authority, attribution, independence and continuity. | Existing policies preserved; M06 consolidation/refinements accepted on 2026-11-25. |
 | [Website architecture and redesign](website/README.md) | M07 static portal, source selection, editorial design, URL preservation and maintenance. | Accepted on 2026-11-25; public deployment remains pending. |
-| [Publications and knowledge distribution](editorial/README.md) | M08 editorial workflow, eight source-grounded manuscripts, publication registry, isolated review, topics/feed integration and distribution drafts. | Ready for founder review; new articles and external distribution not approved. |
+| [Publications and knowledge distribution](editorial/README.md) | M08 editorial workflow, eight source-grounded manuscripts, publication registry, isolated review, topics/feed integration and distribution drafts. | Accepted on 2026-11-26; six manuscripts approved, two held for derivative permission; no deployment or external distribution. |
 | [Milestone 06 report](milestone-06-report.md) | M06 investigation, simulations, validation, decisions, checklist and handoff. | Accepted on 2026-11-25; exact scope and statement recorded. |
 
 All work delivered through Milestone 04 has
@@ -55,6 +55,8 @@ Milestone 06 has [founder acceptance](decision-log.md#m06-acceptance), including
 its delivered communication assets and bounded governance refinements.
 Milestone 07 has [founder acceptance](decision-log.md#m07-acceptance) of the
 implemented website and its delivered scope; deployment remains separate.
+Milestone 08 has [founder acceptance](decision-log.md#m08-acceptance), including
+six manuscript approvals and the accepted hold on two derivative drafts.
 This does not promote source validation or turn planned programs into active ones.
 
 ## Authority and existing communication

@@ -367,7 +367,9 @@ permission. Never promote a draft through a build. Review previews stay outside
 `learn/` in temporary local trees. Run `npm run editorial:check` for full source
 freshness and permissions; public source checks also run at the publication gate.
 External posting, outreach and deployment require their own authorization.
-M08 is ready for founder review; its new articles remain unapproved drafts.
+M08 was accepted on 2026-11-26, including six manuscripts with recorded approval
+receipts. PUB-0011 and PUB-0013 remain on derivative-permission hold. Deployment
+and external distribution require separate authorization.
 
 ## Node toolchain and local verification
 

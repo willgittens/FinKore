@@ -1,6 +1,7 @@
 # Editorial policy and workflow
 
-**Status:** M08 proposal ready for founder review. It applies the accepted
+**Status:** Accepted with M08 on 2026-11-26; [acceptance record](../decision-log.md#m08-acceptance).
+It applies the accepted
 [institutional claims policy](../communication-governance.md),
 [research methodology](../research-methodology/README.md) and
 [governance responsibilities](../../governance/README.md); it replaces none of them.
@@ -146,11 +147,11 @@ not a weekly promise. Permission/specialist holds are real; reserve articles or
 skipped windows are preferable to rushed output. Evergreen explanations,
 version-specific comparisons and historical accounts retain distinct relevance.
 
-Recommend testing only three optional series labels: **Financial Rules Are Not
+The accepted optional series labels are: **Financial Rules Are Not
 Obvious** (PUB-0009/0012), **From Research to Rules** (PUB-0014, without implying
 a normative outcome), and **Open Questions** (PUB-0016). Other proposed names
-overlap and need no independent identity. No series is announced or treated as
-accepted before founder review; topic navigation works without a series brand.
+overlap and need no independent identity. The labels are accepted for optional use; no series or publication date has been
+announced. Topic navigation works without activating a series brand.
 
 Public measures continue to come from M05. Existing `legacy.interviews`,
 `code.selected_comparisons` and `research.publications` have different counting

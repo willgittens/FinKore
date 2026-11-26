@@ -1,6 +1,8 @@
 # M08 local visual samples
 
-These nine PNGs show actual local rendering, not mockups. The six page frames use
+These nine PNGs show the actual pre-acceptance local rendering, not mockups.
+They preserve the review state captured before the M08 approval; current approval
+status is in the registry and decision log. The six page frames use
 1440px desktop or 390px mobile viewports; the three cover exports are 1200×630.
 All new article/cover frames visibly retain their draft status. Existing public
 publication/topic pages show only the eligible existing reader collection.
