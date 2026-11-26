@@ -45,6 +45,7 @@ reviewing a financial principle without implementing the Core. Start with
 | [Founder portfolio and communication](founder/README.md) | M06 claim register, extended M02 portfolio, six case studies, biographies and future-page content. | Accepted on 2026-11-25, including delivered founder communication assets and portfolio. |
 | [Governance overview](../governance/README.md) | Existing responsibilities, decision authority, attribution, independence and continuity. | Existing policies preserved; M06 consolidation/refinements accepted on 2026-11-25. |
 | [Website architecture and redesign](website/README.md) | M07 static portal, source selection, editorial design, URL preservation and maintenance. | Accepted on 2026-11-25; public deployment remains pending. |
+| [Publications and knowledge distribution](editorial/README.md) | M08 editorial workflow, eight source-grounded manuscripts, publication registry, isolated review, topics/feed integration and distribution drafts. | Ready for founder review; new articles and external distribution not approved. |
 | [Milestone 06 report](milestone-06-report.md) | M06 investigation, simulations, validation, decisions, checklist and handoff. | Accepted on 2026-11-25; exact scope and statement recorded. |
 
 All work delivered through Milestone 04 has

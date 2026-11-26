@@ -357,6 +357,18 @@ profile; other pages cannot inherit it. Local preview does not authorize remote
 deployment, new participant reuse or source validation. M07 was accepted by the
 founder on 2026-11-25; public deployment requires separate authorization.
 
+## Editorial publications
+
+Read [editorial guidance](docs/institutional/editorial/README.md) before drafting or
+changing a publication. The publication registry owns PUB identities, source
+receipts, attribution, status and visibility; original knowledge records remain
+canonical. New articles need a human approval receipt and appropriate source
+permission. Never promote a draft through a build. Review previews stay outside
+`learn/` in temporary local trees. Run `npm run editorial:check` for full source
+freshness and permissions; public source checks also run at the publication gate.
+External posting, outreach and deployment require their own authorization.
+M08 is ready for founder review; its new articles remain unapproved drafts.
+
 ## Node toolchain and local verification
 
 The maintained toolchain requires Node `>=24.11.0 <25`.

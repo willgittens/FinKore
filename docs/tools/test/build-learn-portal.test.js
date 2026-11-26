@@ -116,8 +116,8 @@ test('release interaction profile permits only the exact search page, script, ta
 
 test('publication metadata derives the canonical release and does not invent finding dates',t=>{
  const root=fixture(t),result=buildPortal(root),manifest=JSON.parse(result.outputs.get('learn/data/publications.json'))
- assert.equal(manifest.schema_version,'1.0.0')
- const findings=manifest.entries.filter(e=>e.category!=='project_release')
+ assert.equal(manifest.schema_version,'1.1.0')
+ const findings=manifest.entries.filter(e=>['CE-FINDING-0001','MAP-0001','MAP-0035'].includes(e.id))
  assert.equal(findings.length,3);for(const entry of findings){assert.equal(entry.publication_date,null);assert.deepEqual(entry.source_authors,json(root,PROJECTION).sources.find(s=>s.id===entry.id).authors);assert.equal(entry.review_status,'pending_validation')}
  const release=manifest.entries.find(e=>e.category==='project_release')
  assert.ok(read(root,'docs/releases/README.md').includes(`${release.title} — ${release.publication_date}`))

@@ -43,6 +43,11 @@
     "website:build": "node docs/tools/build-learn-coredoc.js && node docs/tools/build-learn-pages.js && node docs/tools/build-learn-portal.js --write",
     "website:content:build": "node docs/tools/build-learn-portal.js --write --refresh-content",
     "website:content:check": "node docs/tools/build-learn-portal.js --check --refresh-content",
-    "website:preview": "node docs/tools/preview-learn.js"
+    "website:preview": "node docs/tools/preview-learn.js",
+    "editorial:scan": "node docs/tools/editorial.js --scan",
+    "editorial:check": "node docs/tools/editorial.js --check",
+    "editorial:review": "node docs/tools/editorial.js --review",
+    "editorial:preview": "node docs/tools/editorial.js --serve",
+    "editorial:fingerprint": "node docs/tools/editorial.js --fingerprint"
   }
 }

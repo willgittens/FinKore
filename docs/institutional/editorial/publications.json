@@ -1,0 +1,1483 @@
+{
+  "schema_version": "1.0.0",
+  "topics": [
+    {
+      "id": "money",
+      "label": "Money",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "allocation",
+      "label": "Allocation",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "rounding",
+      "label": "Rounding",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "academic-research",
+      "label": "Academic Research",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "financial-state",
+      "label": "Financial state",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "legacy-modernization",
+      "label": "Legacy modernization",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "financial-history",
+      "label": "Financial history",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "financial-controls",
+      "label": "Financial controls",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "conformance",
+      "label": "Conformance",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "research-methods",
+      "label": "Research methods",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "basis": "M02 domain/category vocabulary; editorial slug introduced in M08"
+    }
+  ],
+  "publications": [
+    {
+      "id": "PUB-0001",
+      "legacy_id": "CE-FINDING-0001",
+      "title": "Who receives the remaining cent?",
+      "summary": "An existing pinned comparison of residual-recipient policy, with its original limitations.",
+      "href": "finding-allocation.html",
+      "type": "code_comparison",
+      "topics": [
+        "money",
+        "allocation"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "MoneyPHP contributors; pinned source, with no inferred individual authorship"
+      ],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "learn/data/portal-content.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0002",
+          "type": "contrasts",
+          "basis": "editorial",
+          "reason": "Distinct explicit policies: recipient choice and calculation scale."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0002",
+      "legacy_id": "MAP-0001",
+      "title": "Calculation scale is a policy, not a display setting",
+      "summary": "A selected consideration on exact monetary meaning and calculation policy.",
+      "href": "finding-precision.html",
+      "type": "academic_insight",
+      "topics": [
+        "money",
+        "rounding",
+        "academic-research"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "Mikhaylov Bogdan",
+        "Omorov Akzholbek",
+        "Izripov Iusup"
+      ],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "learn/data/portal-content.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0003",
+          "type": "questions",
+          "basis": "editorial",
+          "reason": "Exact values and sufficiently current facts are separate questions."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0003",
+      "legacy_id": "MAP-0035",
+      "title": "A coherent snapshot can still be old",
+      "summary": "A selected consideration distinguishing consistent observations from their age.",
+      "href": "finding-freshness.html",
+      "type": "academic_insight",
+      "topics": [
+        "financial-state",
+        "academic-research"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "Dan R. K. Ports",
+        "Austin T. Clements",
+        "Irene Zhang",
+        "Samuel Madden",
+        "Barbara Liskov"
+      ],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "learn/data/portal-content.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0004",
+      "legacy_id": "core-2.0.5",
+      "title": "FinKore Core 2.0.5",
+      "summary": "Recorded Core release scope and compatibility history.",
+      "href": "releases.html#finkore-core-205-2026-11-24",
+      "type": "project_update",
+      "topics": [
+        "architecture",
+        "conformance"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": "2026-11-24",
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/releases/README.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d62716a354cbb871db283f53c8fb8767676f58719229b74447691471dc69f206"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0005",
+      "legacy_id": "existing-legacy-001-elaine-richardson",
+      "title": "Elaine Richardson: COBOL, mainframes and migrations",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "href": "legacy-001-elaine-richardson.html",
+      "type": "legacy_interview",
+      "topics": [
+        "financial-history",
+        "financial-state"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "Elaine Richardson",
+          "role": "Original professional account"
+        }
+      ],
+      "credits": [
+        "Elaine Richardson"
+      ],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "experts/legacy/interviews/001-elaine-richardson.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "7320e3f457f31a6c7a67c285dda9399d184b2325b144ad513045c19592897d46"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0006",
+          "type": "provides_historical_context",
+          "basis": "editorial",
+          "reason": "Two separately attributed accounts of maintaining banking behavior."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0006",
+      "legacy_id": "existing-legacy-002-otilia-borges",
+      "title": "Otilia Borges: COBOL and preserving banking rules",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "href": "legacy-002-otilia-borges.html",
+      "type": "legacy_interview",
+      "topics": [
+        "legacy-modernization",
+        "financial-history"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "Otilia Borges",
+          "role": "Original professional account"
+        }
+      ],
+      "credits": [
+        "Otilia Borges"
+      ],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "experts/legacy/interviews/002-otilia-borges.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bcc27cced4b94883d64514784a9bec37fc3163c3ce0af23f2b144a7010dee192"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0007",
+      "legacy_id": "existing-review-001-vandeir-silva",
+      "title": "Vandeir Silva: reconciliation and financial controls",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "href": "review-001-vandeir-silva.html",
+      "type": "expert_perspective",
+      "topics": [
+        "financial-controls"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "Vandeir Silva",
+          "role": "Original professional account"
+        }
+      ],
+      "credits": [
+        "Vandeir Silva"
+      ],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "experts/reviews/reports/001-vandeir-silva.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "b9ae3905f17cb77fcd85f37780fda28aa34ac17afaf8775935fecf44c053e20c"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0008",
+      "legacy_id": "existing-founder-cases",
+      "title": "Six demonstrations through inspectable work",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "href": "founder-cases.html",
+      "type": "technical_case_study",
+      "topics": [
+        "architecture",
+        "verification",
+        "research-methods"
+      ],
+      "audiences": [
+        "Software engineers",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial case studies; founder responsibility and source contributions remain distinct"
+        }
+      ],
+      "credits": [
+        "FinKore"
+      ],
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "format": "existing_reader",
+      "body": null,
+      "status": "approved",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-11-25",
+        "reference": "docs/institutional/decision-log.md#m07-acceptance",
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Existing source limitations and pending independent validation remain unchanged",
+      "review": {
+        "date": "2026-11-25",
+        "editorial": "Existing approved presentation",
+        "technical": "Existing source scope retained",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/institutional/founder/case-studies.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "58f9e088e0fb2811502c3e53befc4267ef3f1c27d5d8dbd61280a79549ce0bc4"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0004",
+          "type": "demonstrates",
+          "basis": "editorial",
+          "reason": "Case studies explain ownership boundaries also recorded in release history."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0009",
+      "legacy_id": null,
+      "title": "The last cent is a policy decision",
+      "summary": "Two allocations can preserve the total while choosing different recipients for the residual unit.",
+      "href": "article-last-cent-policy.html",
+      "type": "code_comparison",
+      "topics": [
+        "money",
+        "allocation"
+      ],
+      "audiences": [
+        "Senior software engineers",
+        "Accountants",
+        "CTOs"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "MoneyPHP contributors; pinned source edition and investigators credited in the source records"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0009.md",
+      "status": "awaiting_founder_approval",
+      "visibility": "review",
+      "permission": "cleared",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "learn/data/portal-content.json",
+          "source_id": "CE-FINDING-0001",
+          "fragment": null,
+          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+        },
+        {
+          "path": "docs/institutional/research-methodology/cases.md",
+          "source_id": null,
+          "fragment": "case-a-financial-behavior",
+          "sha256": "d16d643e39c535731c5b1f882c59a53a3ab58a39761b0d67ef860a4c7f41187f"
+        },
+        {
+          "path": "spec/money/allocation.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "02ff61e662151332c401fc5a665892a80746a888d38d42ac703253d1607df508"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0012",
+          "type": "contrasts",
+          "basis": "editorial",
+          "reason": "Residual recipient and rounding boundary must not be collapsed into one policy."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0001"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0009",
+      "external_sources": [
+        "https://github.com/moneyphp/money/blob/d49ee625c6ba79b9d7a228ce153b02fc1032152b/src/Money.php#L319-L358"
+      ]
+    },
+    {
+      "id": "PUB-0010",
+      "legacy_id": null,
+      "title": "Internal precision is not a display setting",
+      "summary": "A paper’s common-quantum proposal leaves room for higher internal accuracy; its narrow observation does not prescribe a universal calculation policy.",
+      "href": "article-internal-precision.html",
+      "type": "academic_insight",
+      "topics": [
+        "money",
+        "rounding",
+        "academic-research"
+      ],
+      "audiences": [
+        "Financial software engineers",
+        "Academic researchers",
+        "Architects"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "Mikhaylov Bogdan; Omorov Akzholbek; Izripov Iusup — original study authors, not authors of this editorial interpretation"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0010.md",
+      "status": "awaiting_founder_approval",
+      "visibility": "review",
+      "permission": "cleared",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "learn/research.md",
+          "source_id": "REV-0001",
+          "fragment": null,
+          "sha256": "0c2948ec11374cc057d04fe0ba96b5e11f515ae9ae483aa1179ac6be5b4cc6e6"
+        },
+        {
+          "path": "docs/institutional/research-methodology/cases.md",
+          "source_id": null,
+          "fragment": "case-b-complementary-perspectives",
+          "sha256": "d16d643e39c535731c5b1f882c59a53a3ab58a39761b0d67ef860a4c7f41187f"
+        },
+        {
+          "path": "spec/money/rounding.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "3bdea5c4503070370dd48fe003d515071ea8e7619940937d8cca81d1785704d0"
+        },
+        {
+          "path": "spec/money/arithmetic.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "2a711cda3e06c85b93775059d3b4081187c8dad85a2618774a5b8813ed8babca"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0012",
+          "type": "extends",
+          "basis": "editorial",
+          "reason": "Source interpretation and a separately labeled hypothetical example address calculation precision."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0002"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0010",
+      "external_sources": [
+        "https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf"
+      ]
+    },
+    {
+      "id": "PUB-0011",
+      "legacy_id": null,
+      "title": "Modernization preserves meaning, not just syntax",
+      "summary": "Otilia Borges’s account makes business knowledge a separate concern from language translation and AI assistance.",
+      "href": "article-modernization-meaning.html",
+      "type": "legacy_insight",
+      "topics": [
+        "legacy-modernization",
+        "financial-history"
+      ],
+      "audiences": [
+        "Legacy engineers",
+        "Modernization teams",
+        "Technical decision-makers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "Otilia Borges; professional recollection, not independently verified incident history"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0011.md",
+      "status": "awaiting_permission",
+      "visibility": "review",
+      "permission": "pending",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "experts/legacy/interviews/002-otilia-borges.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bcc27cced4b94883d64514784a9bec37fc3163c3ce0af23f2b144a7010dee192"
+        },
+        {
+          "path": "docs/institutional/research-methodology/cases.md",
+          "source_id": null,
+          "fragment": "case-e-valuable-non-normative-knowledge",
+          "sha256": "d16d643e39c535731c5b1f882c59a53a3ab58a39761b0d67ef860a4c7f41187f"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0015",
+          "type": "provides_historical_context",
+          "basis": "editorial",
+          "reason": "Meaning preservation offers context for explicit portable contracts; this is editorial, not causal proof."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_permission",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0004"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0011",
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0012",
+      "legacy_id": null,
+      "title": "A rounding mode does not choose when to round",
+      "summary": "Exact amounts, explicit rounding and the point at which rounding occurs answer different engineering questions.",
+      "href": "article-rounding-boundaries.html",
+      "type": "engineering_deep_dive",
+      "topics": [
+        "money",
+        "rounding",
+        "verification"
+      ],
+      "audiences": [
+        "Financial software engineers",
+        "Reviewers",
+        "AI-assisted development teams"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "FinKore contract and conformance contributors; examples distinguish hypothetical arithmetic from published vectors"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0012.md",
+      "status": "awaiting_founder_approval",
+      "visibility": "review",
+      "permission": "cleared",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "spec/money/rounding.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "3bdea5c4503070370dd48fe003d515071ea8e7619940937d8cca81d1785704d0"
+        },
+        {
+          "path": "spec/money/arithmetic.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "2a711cda3e06c85b93775059d3b4081187c8dad85a2618774a5b8813ed8babca"
+        },
+        {
+          "path": "conformance/money/rounding.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "fc28b9c779043ac4c33f343235628c285a555b16dc80c84e8fee07edd983331c"
+        },
+        {
+          "path": "conformance/money/rounded-division.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bc125c19e56e6192b7983616aeedc4ea27f426cf0919ba0d923d61070de5ed73"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0008"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0012",
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0013",
+      "legacy_id": null,
+      "title": "Which facts are fit for a decision?",
+      "summary": "Coherent snapshots and batch dependencies offer complementary reasons to inspect decision context, without establishing a universal freshness policy.",
+      "href": "article-decision-context.html",
+      "type": "cross_disciplinary",
+      "topics": [
+        "financial-state",
+        "financial-history",
+        "academic-research"
+      ],
+      "audiences": [
+        "Architects",
+        "Auditors",
+        "Researchers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "Dan R. K. Ports, Austin T. Clements, Irene Zhang, Samuel Madden and Barbara Liskov; TxCache authors",
+        "Elaine Richardson; original professional account"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0013.md",
+      "status": "awaiting_permission",
+      "visibility": "review",
+      "permission": "pending",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "learn/research.md",
+          "source_id": "REV-0035",
+          "fragment": null,
+          "sha256": "0c2948ec11374cc057d04fe0ba96b5e11f515ae9ae483aa1179ac6be5b4cc6e6"
+        },
+        {
+          "path": "experts/legacy/interviews/001-elaine-richardson.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "7320e3f457f31a6c7a67c285dda9399d184b2325b144ad513045c19592897d46"
+        },
+        {
+          "path": "spec/workflow/guards.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "3e5c280e5916dcbe25bb99a1cb9ce56365d5fe8b941ab8bc686f8af20e8d8146"
+        },
+        {
+          "path": "conformance/traceability.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "4bd5e7e626bf959bde1e7aa6af949ab90b0c3c82fcd0e95b31187421a134a6c9"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0003",
+          "type": "extends",
+          "basis": "editorial",
+          "reason": "The new draft adds operational context to the existing bounded academic consideration."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_permission",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0007"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0013",
+      "external_sources": [
+        "https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf"
+      ]
+    },
+    {
+      "id": "PUB-0014",
+      "legacy_id": null,
+      "title": "A useful research result can be “not supported”",
+      "summary": "A retained review decision shows how missing lifecycle context can defeat a proposed source/Core conflict without discrediting the source itself.",
+      "href": "article-useful-negative-result.html",
+      "type": "methodology",
+      "topics": [
+        "research-methods",
+        "verification"
+      ],
+      "audiences": [
+        "Researchers",
+        "Contributors",
+        "Editorial reviewers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "Desmia Rahmadani and Dwiyanjana Santyo Nugroho; source authors, not accused of destructive history",
+        "Attributed investigators and reviewers retain their separate source credit"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0014.md",
+      "status": "awaiting_founder_approval",
+      "visibility": "review",
+      "permission": "cleared",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/institutional/research-methodology/cases.md",
+          "source_id": null,
+          "fragment": "case-c-a-proposed-conflict-not-supported",
+          "sha256": "d16d643e39c535731c5b1f882c59a53a3ab58a39761b0d67ef860a4c7f41187f"
+        },
+        {
+          "path": "experts/research/allFindings.md",
+          "source_id": "REV-0011",
+          "fragment": "rev-0011",
+          "sha256": "07a852dde670930b7b26fc212b168a787c1c01f4f61e4bb568513f1a7c13c46a"
+        },
+        {
+          "path": "docs/institutional/research-methodology/evidence-and-uncertainty.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "2b3303bbd6c94affc010381f20ecd205aa7c71ba5d9e92a531b35123d1555911"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0016",
+          "type": "questions",
+          "basis": "editorial",
+          "reason": "Both ask which inference the available evidence can actually support."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0006"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0014",
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0015",
+      "legacy_id": null,
+      "title": "Why the contract leaves execution to its consumers",
+      "summary": "An attributable architecture case separates portable obligations from the consumer machinery needed to execute them.",
+      "href": "article-contract-execution-boundary.html",
+      "type": "technical_case_study",
+      "topics": [
+        "architecture",
+        "conformance"
+      ],
+      "audiences": [
+        "CTOs",
+        "Professional evaluators",
+        "Consumer implementation teams"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "Will Gittens; recorded maintainer integration and direction",
+        "Contract contributors, source authors and AI-assisted investigators retain their distinct contributions"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0015.md",
+      "status": "awaiting_founder_approval",
+      "visibility": "review",
+      "permission": "cleared",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/institutional/founder/case-studies.md",
+          "source_id": null,
+          "fragment": "case-b-engineering-architecture",
+          "sha256": "58f9e088e0fb2811502c3e53befc4267ef3f1c27d5d8dbd61280a79549ce0bc4"
+        },
+        {
+          "path": "conformance/consumer-guide.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "e2faa3138656b041f2214f4d10590b8d28e97ade606a951df727aaed93a03c20"
+        },
+        {
+          "path": "docs/implementation-guide.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "69cdbd7152e92173c38d796fa386c65632036648efceb0aca0e9f23111998f58"
+        },
+        {
+          "path": "agentic/README.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "5fbc9f7cb669717d12b4853e90ce740465cd3517b4e4b9c1ab609da1bcade188"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0016",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Consumer ownership makes the scope of execution evidence material."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0012"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0015",
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0016",
+      "legacy_id": null,
+      "title": "What would make a conformance claim inspectable?",
+      "summary": "An open invitation to distinguish published expectations, case applicability, native execution and the scope of an external claim.",
+      "href": "article-inspectable-conformance-claim.html",
+      "type": "open_question",
+      "topics": [
+        "conformance",
+        "verification",
+        "rounding"
+      ],
+      "audiences": [
+        "Consumer implementation teams",
+        "Auditors",
+        "Researchers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "credits": [
+        "FinKore acceptance-case and consumer-guidance contributors"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks; accountable human publication approval remains pending",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0016.md",
+      "status": "awaiting_founder_approval",
+      "visibility": "review",
+      "permission": "cleared",
+      "approval": {
+        "state": "pending",
+        "by": null,
+        "date": null,
+        "reference": null,
+        "fingerprint": null
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "review": {
+        "date": "2026-11-26",
+        "editorial": "Internal editorial assessment completed; human acceptance pending",
+        "technical": "Canonical references and illustrative arithmetic checked internally; no independent specialist review or financial execution",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "conformance/consumer-guide.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "e2faa3138656b041f2214f4d10590b8d28e97ade606a951df727aaed93a03c20"
+        },
+        {
+          "path": "conformance/conventions.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d237fcb75dc5e5a69755c1205a71113f12d2ea171c5f0d58dbf552163c859ba5"
+        },
+        {
+          "path": "conformance/money/rounded-division.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bc125c19e56e6192b7983616aeedc4ea27f426cf0919ba0d923d61070de5ed73"
+        },
+        {
+          "path": "docs/institutional/research-methodology/cases.md",
+          "source_id": null,
+          "fragment": "case-d-knowledge-and-verifiable-behavior",
+          "sha256": "d16d643e39c535731c5b1f882c59a53a3ab58a39761b0d67ef860a4c7f41187f"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Source-grounded manuscript prepared; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Internal source and editorial assessment."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-11-25",
+          "by": "AI editorial assistant",
+          "reason": "Human approval remains pending; participant scope separately unresolved where recorded."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0008"
+      ],
+      "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0016",
+      "external_sources": []
+    }
+  ]
+}

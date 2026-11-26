@@ -394,3 +394,18 @@ and presentation within their documented scope.
 push, merge, public deployment, hosting change or new third-party content reuse.
 No such remote action was performed. It supplies no independent source validation,
 financial conformance execution, external user testing or accessibility certification.
+
+## M08 editorial review items
+
+**Status:** Prepared 2026-11-26; pending founder review. M01–M07 acceptance remains
+unchanged. The [M08 delivery](editorial/README.md) and [report](editorial/milestone-08-report.md)
+record implemented artifacts and their limits; this section records no approval.
+
+| Decision | Context, recommendation and evidence | Alternatives / consequence | Required approval |
+| --- | --- | --- | --- |
+| EDIT-D001 — Editorial architecture and policy | Accept the bounded registry, lifecycle, type guidance, source receipts, isolated previews, topic/feed integration and AI safeguards described in [policy](editorial/policy.md) and [maintenance](editorial/maintenance.md). Existing source/governance authority is preserved. | Revise a specific policy/component; the delivered static architecture needs no new hosting system. | Founder/lead maintainer; pending. |
+| EDIT-D002 — Six article manuscripts | Review PUB-0009, 0010, 0012, 0014, 0015 and 0016 with their [briefs](editorial/briefs.md), source limits and distribution drafts. Recommend acceptance of the reviewed text only after human review; record actual PUB IDs and content fingerprints for any accepted article. | Request targeted revisions or approve a subset. Current artifacts remain unapproved drafts and cannot enter public builds. Approval of a manuscript is separate from actual publication/posting. | Founder/lead maintainer; pending. |
+| EDIT-D003 — Derivative practitioner material | PUB-0011 and PUB-0013 use public approved accounts but new derivative/channel scope is unconfirmed. Keep both on permission hold and retain the original interview readers. | Publish a narrower non-participant article, or obtain actual participant/rights scope and then review the derivative. Do not infer consent from M07 acceptance. | Applicable participant/rights scope plus project approval; pending. |
+| EDIT-D004 — Series and sustainable cadence | Optional labels are Financial Rules Are Not Obvious, From Research to Rules and Open Questions. The backlog proposes a 10-week relative horizon and at most one substantial article per fortnight, subject to capacity and review. | Use topic navigation only, fewer articles or no schedule. No public series, launch date or staffed editorial operation is announced. | Founder selection; pending. |
+| EDIT-D005 — Public delivery and external distribution | Retain website canonical ownership and prepare selected LinkedIn, DEV and existing Discussion drafts. Actual deployment, each external channel and any contact need a separate concrete instruction. | Keep local drafts or authorize a bounded subset after sources/permissions and canonical availability are confirmed. No remote action was performed. | Explicit action-specific authorization; pending. |
+| EDIT-D006 — Publication measures | Retain accepted M05 definitions now; evaluate article/correction/topic measures in that same registry only when actual publication events and a selected reader need justify them. | No new public indicators, or a later bounded M05 definition proposal. Internal triage counts are not authority or reach measures; no analytics is introduced. | Founder/maintainer selection for any new public definition; no activation proposed in M08. |

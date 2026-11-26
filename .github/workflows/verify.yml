@@ -100,3 +100,4 @@ jobs:
           npm run metrics:test
           npm run metrics:check
           npm run website:content:check
+          npm run editorial:check

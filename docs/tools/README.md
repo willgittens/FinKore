@@ -19,6 +19,7 @@ execute financial-domain behavior.
 | `check-release-content.js` | Inspect a proposed stable publication tree for obsolete artifacts, coherent Core status, and static HTML content and links. | `npm run release:check` |
 | `build-learn-portal.js`, `learn-portal-pages.js` | Generate selected institutional discovery, search, metadata and saved public projection; no financial execution or publication approval. | `npm run website:build`, `npm run website:content:build`, `npm run website:content:check` |
 | `preview-learn.js` | Serve the existing public tree on loopback for local review. | `npm run website:preview` |
+| `editorial-publications.js`, `render-editorial.js`, `editorial.js` | Validate structured publication permissions/source receipts, generate discovery and isolated local draft review; no approval or external posting. | `npm run editorial:check`, `npm run editorial:scan`, `npm run editorial:preview` |
 | `metrics.js` | Derive public metadata, bounded README sections, audit and explicit snapshots from canonical records; non-writing check remains independent of Core verification. | `npm run metrics:build`, `npm run metrics:check`, `npm run metrics:test`, `npm run metrics:snapshot`, `npm run metrics:compare` |
 
 ## Supported Node setup
@@ -746,3 +747,20 @@ does not promote the checkout. Before tagging, install locked dependencies,
 run `npm run verify`, run the separately required `npm run dependencies:audit`,
 and run `npm run release:check` on the actual final tree after removing the last
 working plan. Record only concise release history in the existing release notes.
+
+## Editorial publication maintenance
+
+The [editorial workflow](../institutional/editorial/maintenance.md) extends the
+existing portal without a new website stack. Public generation uses only approved
+registry records; draft/restricted records never enter articles, indexes, topics,
+related links, search, sitemap or RSS. Existing-reader reuse is explicitly bounded;
+new articles require a human receipt bound to content/source hashes. The separate
+metadata CI job checks full editorial freshness, while `release:check` validates
+current public article sources without depending on the internal backlog.
+
+Use `npm run editorial:scan` for derived candidate/backlog views and
+`npm run editorial:check` for a non-writing schema/source/workflow check.
+`npm run editorial:preview` creates a temporary tree outside the repository and
+serves it only on loopback port 8766. It does not modify the deployable Learn tree.
+The registry is editable; the public publication manifest 1.1.0 is derived.
+Canonical financial content, deployment workflow and source permissions are unchanged.

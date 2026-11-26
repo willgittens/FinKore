@@ -180,3 +180,13 @@
 @media(max-width:1050px){.home-opening{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);}}
 @media(max-width:760px){.home-opening{grid-template-columns:minmax(0,1fr);}}
 .portal-page h1,.portal-page h2,.portal-page h3{overflow-wrap:anywhere;}
+
+/* Publication-specific reading and local review; preserves the accepted M07 layouts. */
+.article-profile-heading{font-size:1rem!important;letter-spacing:0!important;margin-bottom:1rem;}
+.article-citation{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.5rem;}
+.editorial-review-banner{background:#fff2ee;border-block:3px solid var(--orange);padding:1.25rem var(--gutter);color:var(--ink);}
+.editorial-review-banner strong{font-size:1.125rem;}.editorial-review-banner p{font-size:1rem;margin-top:.6rem;}
+.portal-article .prose>h2{margin-top:3rem;}.portal-article .prose table{font-size:1rem;}
+.portal-topic .editorial-row h3{font-size:1.65rem;}
+.publication-evidence-note{font-size:.875rem;line-height:1.6;color:var(--muted);margin-top:.8rem;}
+.portal-publications .section>h2{margin-bottom:1.5rem;}

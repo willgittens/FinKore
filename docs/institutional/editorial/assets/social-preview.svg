@@ -1,0 +1,11 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- Editable social preview master. Tokens are filled only by the local review generator. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+<title id="title">{{TITLE}}</title><desc id="description">FinKore editorial publication: {{TYPE}}. {{STATUS}}</desc>
+<defs><style>@font-face{font-family:Aspekta;src:url('{{FONT_DATA_URL}}')}text{font-family:Aspekta,Arial,sans-serif;fill:#1D1D1D}.headline{font-size:58px;font-weight:800}.label{font-size:24px;font-weight:600}</style></defs>
+<rect width="1200" height="630" fill="#fff"/><image href="{{LOGO_DATA_URL}}" x="70" y="55" width="220" height="50"/>
+<path d="M70 153H1130" stroke="#FE3919" stroke-width="5"/>
+<text class="label" x="70" y="204" style="fill:#1925FE">{{TYPE}}</text>
+<text class="headline" x="70" y="300">{{LINE_1}}</text><text class="headline" x="70" y="373">{{LINE_2}}</text><text class="headline" x="70" y="446">{{LINE_3}}</text>
+<text class="label" x="70" y="553">{{IDENTIFIER}} · {{STATUS}}</text><text class="label" x="70" y="595">Financial software knowledge. Open to investigation.</text>
+</svg>

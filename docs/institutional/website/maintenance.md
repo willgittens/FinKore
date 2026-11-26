@@ -74,22 +74,21 @@ historical publication content, while the separate source freshness command
 checks optional raw catalogs. Do not make normative verification require the
 optional global Experts index. No tool can grant publication authorization.
 
-## Publication foundation for M08
+<a id="publication-foundation-for-m08"></a>
 
-The delivered finding template already supports a question, topic, stable source
-identity, review/access profile, body, caveats, citation/source links and related
-reading. `learn/data/publications.json` supplies a small versioned editorial
-manifest with title, route, category, source authors, explicit editorial
-attribution, review status, topic, canonical path and nullable publication date.
-The release feed is derived from the actual release record. M08 can add separately
-approved publication dates/bylines and feed entries without a new hosting system.
+## Editorial publication workflow
 
-For a genuinely new approved article, keep its canonical Markdown in an agreed
-existing documentation/collection location, register a complete reader or extend
-the bounded finding registry, and test attribution, metadata, dates and links.
-An article is not automatically authorized because its source is in Git. There
-is no automatic whole-directory publishing, synthetic author/date generation or
-unapproved M08 article production in M07.
+M08 now extends the existing renderer and public manifest through a strict
+[publication registry](../editorial/publications.json), populated topics, typed
+relationships and article templates. See [editorial maintenance](../editorial/maintenance.md)
+for manuscript preparation, the isolated local preview, human approval receipts,
+source freshness and distribution drafts. New articles are not discovered or
+published from directories. Existing public identities and routes remain intact.
+
+The public manifest is version 1.1.0, retaining legacy entry IDs and adding
+publication identity, attribution, topic and correction metadata. Unknown dates
+remain null. RSS includes only actual dated public records and preserves the
+Core release GUID. Draft and restricted records stay out of all public surfaces.
 
 ## Validation and deployment preparation
 
@@ -97,6 +96,7 @@ Run applicable source checks before the full local artifact gate:
 
 ```bash
 npm run website:content:check
+npm run editorial:check
 npm run metrics:test
 npm run metrics:check
 npm run verify

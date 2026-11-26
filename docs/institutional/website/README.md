@@ -64,9 +64,10 @@ search/SEO assets. `selection.json` chooses three finding presentations, headlin
 metric IDs and six founder contribution IDs. `url-migration.json` inventories all
 original routes and fragments. Source discovery does not automatically publish.
 
-The portal has 17 generated pages, including Home and Network replacements.
-Together with the registered readers and CoreDoc there are 80 HTML routes:
-62 existing routes and 18 additions. All original paths remain unchanged.
+M07 delivered 17 portal pages and 80 total HTML routes, preserving all 62 earlier
+paths. M08 adds content-driven publication metadata and 12 populated topic routes
+without changing the existing paths. Its eight new manuscripts remain outside the
+public tree until approved; see [editorial architecture](../editorial/README.md).
 
 ## Information architecture and page inventory
 
@@ -99,6 +100,7 @@ implementation guidance remains available.
 | Knowledge selection | M02 inventory informs editorial paths; actual public IDs and source records are rechecked against existing publication selection. |
 | Method | M03 `research-methodology/public-methodology.md`; selected overview and FAQ, practical examples and a branching lifecycle. |
 | Core and releases | Existing CoreDoc/specification/Conformance/Agentic documents; complete registered readers. Canonical release history supplies the latest dated release and RSS entry. |
+| Publications | M08 [editorial registry](../editorial/publications.json), strict public filtering and approved source-reader metadata; draft manuscripts render only in isolated review. |
 | Evidence | Existing `learn/related-evidence.json`, `learn/research.md` and explicitly selected historical Code publications. A narrow saved public projection supplies discovery. |
 | Metrics | M05 `learn/data/metrics.json` and explicit history index, without recalculation from raw sources. All 64 metric definitions remain inspectable. |
 | Founder | M06 accepted `BIO-SHORT` and `BIO-FIRST`, selected `KI-FOUNDER` contributions and canonical case studies. Professional-opportunity drafts and unrelated personal material are excluded. |
@@ -133,8 +135,8 @@ Every HTML page receives a title, description, canonical URL and social metadata
 The sitemap includes only implemented routes. Robots permits indexing; it is not
 an access control. Website microdata and the founder's Person microdata describe
 only visible facts. No invented scholarly peer-review designation or publication
-clock is added. The release feed derives an actual recorded release and date;
-it omits an RSS time of day because the canonical record does not provide one.
+clock is added. The publication feed retains actual dated public records and the existing release
+GUID. Date-only records omit an RSS time of day rather than inventing one.
 Unrecorded finding publication dates stay `null` in the publication manifest.
 
 ## Review and deployment state
