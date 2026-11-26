@@ -3,6 +3,32 @@
 **Status:** Implemented direction accepted with M07 on 2026-11-25.
 See the [founder acceptance](../decision-log.md#m07-acceptance).
 
+## Current local visual application
+
+The subsequent user-requested Learn redesign follows the supplied FinKore
+screenshots for composition: generous white space, split openings, bold local
+Aspekta headings, electric blue emphasis, small orange rules, capsule controls,
+rounded panels and white document readers with a separate contents column.
+The M07 account below records the earlier accepted design baseline; this visual
+application does not change that acceptance record or the canonical content.
+
+`learn/css/design.css` supplies the shared visual layer after the page-specific
+stylesheets. The existing generators include it and add decorative image slots
+through `docs/tools/learn-presentation.js`. Original text, links, identifiers,
+source selections, portraits and official brand assets remain. The footer uses
+the original dark wordmark on its new white background.
+
+Pending illustrations use local SVG placeholders in `learn/img/placeholders/`,
+labelled with their intrinsic dimensions. They are dimensional production aids,
+not final artwork. The user explicitly requested placeholders for this pass;
+no LLM illustration is needed until those assets are replaced. New final
+illustrations should follow the supplied black ink and hatching reference with
+selective FinKore blue and orange. Existing portraits are retained as content.
+
+This is a local redesign, without a change to hosting or publication status.
+
+## M07 baseline
+
 The direction is a research publication with a technical reference behind it:
 large questions, clear source attribution, restrained rules, generous white
 space and varied layouts suited to the content. Original FinKore logos,

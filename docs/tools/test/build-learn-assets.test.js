@@ -19,7 +19,7 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['package.json', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', ...LEARN_PAGES.map(page => page.source),
-    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/check-doc-links.js']
+    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
@@ -74,7 +74,7 @@ test('each full build changes every page CSS URL, even with unchanged sources; c
   for (const [i, html] of second.entries()) {
     const urls = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1])
     const editorial = i < 2 || pages[i] === 'learn/network.html' || LEARN_PAGES.some(page => page.output === pages[i] && page.presentation?.startsWith('legacy-'))
-    assert.equal(urls.length, editorial ? 2 : 3, pages[i])
+    assert.equal(urls.length, editorial ? 3 : 4, pages[i])
     for (const url of urls) assert.ok(url.endsWith(`?v=${secondVersion}`), `${pages[i]}: ${url}`)
     assert.equal(html.replaceAll(secondVersion, ''), first[i].replaceAll(firstVersion, ''), pages[i])
   }

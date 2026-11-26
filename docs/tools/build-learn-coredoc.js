@@ -5,6 +5,7 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior, modify normative metadata, or assess conformance.
  */
+import {renderLearnPlaceholder} from './learn-presentation.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -133,6 +134,7 @@ export function renderReader(doc, assetVersion, { evidence, clauses } = {}) {
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/coredoc.css" />
+  <link rel="stylesheet" href="css/design.css" />
   <script src="js/coredoc.js" defer></script>
 </head>
 <body id="top" class="core-reader">
@@ -147,11 +149,13 @@ export function renderReader(doc, assetVersion, { evidence, clauses } = {}) {
   </header>
   <main id="main">
     <header class="container core-reader-heading">
+      <div class="reader-opening"><div>
       <p class="eyebrow">The principles behind the rules</p>
       <h1>FinKore CoreDoc<span class="accent">.</span></h1>
       <p class="core-reader-lead">${doc.principles.length} principles. ${doc.rules.length} foundational rules. Start with a question and follow the reasoning.</p>
       <p class="core-version">${escape(doc.status)} <span aria-hidden="true">·</span> Document date: ${escape(doc.date)}</p>
       <div class="actions"><a class="button" href="#${anchor(doc.rules[0].id)}">Start with the first rule <span aria-hidden="true">↓</span></a><a class="text-link" href="${GITHUB_FILE_BASE_URL}${SOURCE}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>
+      </div>${renderLearnPlaceholder()}</div>
     </header>
     <div class="container core-reader-layout">
       <aside class="core-sidebar"><nav aria-label="CoreDoc table of contents"><p class="eyebrow">On this page</p>${nav}</nav></aside>
@@ -174,7 +178,7 @@ ${r.sections.map((s, i) => `            <section class="core-rule-section${i ===
   </main>
   <footer class="site-footer">
     <div class="container footer-layout">
-      <a class="brand" href="#top"><img class="brand-logo" src="img/Finkore_White.png" alt="FinKore" width="1021" height="293" loading="lazy" decoding="async" /></a>
+      <a class="brand" href="#top"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a>
       <p>Financial behavior, made explicit.</p>
       <nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav>
     </div>

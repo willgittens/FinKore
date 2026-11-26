@@ -27,6 +27,18 @@ existing saved evidence export. All generated HTML/CSS must travel together.
 `learn:build` intentionally chooses a new cache UUID each time; deterministic
 content comparisons use the same saved UUID with `website:build`.
 
+The shared visual layer is `learn/css/design.css`, loaded after each page's
+specialized styles. Edit this layer and the owning templates rather than
+generated HTML. `docs/tools/learn-presentation.js` adds local decorative image
+slots; their SVG files in `learn/img/placeholders/` state the intended intrinsic
+asset dimensions (600 × 480, 480 × 360 and 640 × 360 pixels). They scale with the
+layout, so these labels are asset sizes rather than fixed viewport measurements.
+To replace a slot, add the final image locally, update its template reference and
+dimensions, and supply an appropriate alt description when the image conveys
+information. Preserve original portraits, brand assets and content. Rebuild with
+`npm run learn:build` after an asset or stylesheet change, then review the output
+and run the applicable non-writing checks below.
+
 When canonical metadata or metrics change, regenerate M05 first, then readers:
 
 ```bash

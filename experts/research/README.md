@@ -31,7 +31,7 @@ or [suggest a source or correction](../../CONTRIBUTING.md#contribute-knowledge).
 ## Cumulative research memory
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `b5b304430108` (content fingerprint; no financial execution).
+Source snapshot `e23f29d957a3` (content fingerprint; no financial execution).
 
 - **876** — [Cataloged publication identities](../../docs/institutional/metrics/metric-definitions.md#research-publications).
 - **462** — [Works with abstract-only reading](../../docs/institutional/metrics/metric-definitions.md#research-abstract-reviewed).
