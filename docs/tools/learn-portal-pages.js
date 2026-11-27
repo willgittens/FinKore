@@ -15,7 +15,7 @@ export const PORTAL_PAGES = [
   ['core.html','The financial contract','Explore financial principles, precise specifications, portable acceptance cases and machine-client operation semantics.','core'],
   ['methodology.html','How a question becomes inspectable work','Follow FinKore’s accepted research method, including contrary evidence, non-normative outcomes and correction.','methodology'],
   ['transparency.html','What the numbers can tell you','Inspect canonical project metrics, counting units, availability, source baselines and historical measurement limits.','transparency'],
-  ['founder.html','Will Gittens — work and responsibility','Inspect the founder’s accepted narrative, selected contributions and governance responsibility through actual work.','founder'],
+  ['founder.html','Will Gittens — professional profile','Explore front-end engineering, financial workflows, career progression and technical leadership alongside FinKore’s founder contributions.','founder'],
   ['governance.html','Decisions, open to challenge','Understand current project authority, proportional review, attribution, corrections and founder-led governance.','governance'],
   ['initiative.html','An open inquiry into financial software','FinKore’s accepted purpose, mission, values, institutional responsibilities and independence boundaries.','about'],
   ['publications.html','Published work & reading paths','Find existing investigations, approved interviews, technical cases and project releases with accurate attribution.','publications'],

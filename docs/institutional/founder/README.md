@@ -13,6 +13,21 @@ remain effective. Website implementation, profile changes and external publicati
 actions retain their own authorization paths.
 This entry point adds no employment credential, funding claim or consulting offer.
 
+## Approved financial software background
+
+The founder supplied career context on 2026-11-26 covering banking-sector web
+work, B2B purchasing/payment processes, e-commerce payment integrations and
+front-end delivery/technical leadership for accounts-payable automation and
+expense management. The [source supplement](evidence-register.md#founder-provided-financial-software-background)
+preserves scope and chronology limits without identifying employers or clients.
+[BIO-FINANCE](communication-assets.md#bio-finance-financial-software-background)
+now provides the approved Portuguese narrative, its English rendering, and
+institutional/short adaptations. The [founder acceptance](../decision-log.md#founder-career-background-acceptance)
+records the 2026-11-26 approval and removal preference. The career narrative is now explicitly selected in the local Founder reader,
+alongside the professional focus supplied on 2026-11-27; see the
+[profile integration](../decision-log.md#founder-professional-profile-integration).
+External actions retain their existing workflows.
+
 ## Inspect the work
 
 A practical way to evaluate Will's work is to inspect the decisions for which he

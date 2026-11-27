@@ -570,3 +570,66 @@ clear the historical M02 baseline guard, establish independent financial review
 or create external feedback, adoption, recognition or publication events. The
 known technical and operational limitations remain recorded, not declared fixed
 by approval. No current Core version or financial contract is changed.
+
+
+## Founder career-background acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+
+**Approval reference:**
+
+> OK, Ficou bom, nao se esqueca de remover os nomes e referencias dos arquivos MD tbm. Pode preparar a versao aprovada
+
+**Accepted scope:** The employer-free Portuguese career narrative presented
+immediately before this approval, retained as BIO-FINANCE-PT; preparation of its
+English rendering and institutional/short adaptations using the same supplied
+facts and existing accepted founder role. The narrative preserves progression
+from banking-sector web work through B2B purchasing/payments and independent
+international projects to financial-product front-end delivery and technical
+leadership since 2022. No repeat approval of that delivered narrative is needed.
+
+**Removal preference:** Remove employer/client names, job-specific identifying
+references and company-linked contact details from maintained Markdown, including
+the supporting founder register. Keep non-identifying professional context,
+stable claim IDs and firsthand source attribution. Do not reintroduce identifying
+company details from earlier drafts. The unrelated historical ownership note
+retains its author statement without reproducing a company-linked email; no
+license terms, copyright attribution or ownership conclusion is changed.
+
+**Limits:** Approval is of the narrative and its preparation/reuse scope, not
+independent verification of employment, financial credentials, employer endorsement,
+measured impact or broader financial implementation responsibility. Existing
+public-source selection, external posting and deployment workflows remain in
+force. No profile edit, contact, deployment or repository-history rewrite was
+performed while preparing this approved version.
+
+
+## Founder professional-profile integration
+
+**Requester:** Founder / project maintainer, current task conversation.
+**Date:** 2026-11-27 (Europe/Berlin).
+
+**Authorization reference:**
+
+> Quero algo como se fosse um perfil profissional tbm.
+
+The same message asks whether the approved career path was actually added to
+`founder.html` and supplies current front-end, financial-product, modernization,
+AI and leadership experience. It authorizes the requested local page adaptation
+using that material and the already accepted employer-free career narrative.
+This is an instruction to prepare and implement the profile; it is not represented
+as prior verbatim approval of newly composed English sentences.
+
+**Scope:** Explicitly select the approved BIO-FINANCE-FIRST career account and
+bounded BIO-PROFILE sections into the existing Founder reader; add professional
+focus areas, distributed leadership context, film-production sector context and
+a connection invitation. Keep the established visual language, portrait, selected
+project contributions, existing role/attribution and consumer-owned execution
+boundary. Do not add employer/client names or identifying links, certifications,
+regulatory assurance, quantified outcomes, commercial availability or external
+endorsements. The source register retains firsthand provenance and limitations.
+
+**Execution boundary:** Local source/renderer/style updates and generated readers
+are within this request. It does not authorize remote deployment, profile editing,
+contact, posting, push or merge, and establishes no independent source validation.

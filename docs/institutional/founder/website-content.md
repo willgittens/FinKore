@@ -1,25 +1,27 @@
-# Founder page content and M07 handoff
+# Founder page content and maintenance
 
 **Implementation-ready content specification accepted on 2026-11-25** under the
-[M06 approval](../decision-log.md#m06-acceptance). No founder page, renderer, route,
-navigation or visual identity is implemented here. Delivered module/asset wording
-is accepted; existing role, project descriptions and profile link retain their
+[M06 approval](../decision-log.md#m06-acceptance). M07 implemented the static `founder.html` reader. The 2026-11-27
+[professional-profile integration](../decision-log.md#founder-professional-profile-integration)
+selects the approved career narrative and the founder-supplied current focus.
+Delivered M06 module/asset wording is accepted; existing role, project descriptions and profile link retain their
 prior scope. Future personal wording, participant reuse and external publication
 actions retain their own approval/authorization requirements.
 
 ## Purpose and reading order
 
 The page should let a visitor identify the accountable person, inspect relevant
-work and understand its limits without reading a complete biography first. A
-suggested future route is `/founder`; M07 owns routing, design and final publication.
+work and understand its limits without reading a complete biography first. The
+existing route is `founder.html`; sources and templates own its local generation.
 Use the existing brand assets and a reviewed portrait if appropriate; this milestone
 grants no new image rights or personal data. Keep the initiative's own purpose
 and evidence routes accessible alongside its founder.
 
-Progressive disclosure: concise role and scope → selected work → case narratives
-and technical sources → background → governance and contact. The eleven content
-modules below can share sections; they need not become eleven screens. Keep
-selected work before a long biography. No personal productivity counter is proposed.
+Current reading order: professional introduction → approved career progression →
+current expertise → inspectable FinKore contributions and case sources → optional
+project perspective → professional connection. The original content modules below
+retain their responsibilities; they do not become separate screens. No personal
+productivity counter is proposed.
 
 ## Content modules
 
@@ -30,9 +32,9 @@ A metric reference is an optional project-context ID, never a personal score.
 
 | Module / content purpose | Canonical copy and evidence | Selection, metric, attribution and display constraint |
 | --- | --- | --- |
-| PAGE-INTRO / name, role, professional positioning | Will Gittens; existing Founder and Lead Maintainer role; BIO-ONE and HEAD-PRIMARY in [assets](communication-assets.md). FOUNDER-C001/002/022. | Role source is accepted; M06 positioning wording accepted. Give an immediate selected-work link, not a title stack. |
-| PAGE-ORIGIN / why FinKore exists | Objective project-history copy below; [origin chronology](evidence-register.md#recorded-project-evolution), accepted M01 identity. | Initial project and specification history, KI-FOUNDER-0001. No invented personal incident; optional BIO-FIRST held for personal approval. |
-| PAGE-BACKGROUND / relevant professional context | BIO-SHORT or BIO-MEDIUM, [background limits](evidence-register.md#professional-background-and-clarification-items). | Project-based account now; duration/employer/credentials omitted until separately confirmed. No career timeline inferred from Git. |
+| PAGE-INTRO / name, role, professional positioning | Will Gittens; existing Founder and Lead Maintainer role; BIO-PROFILE Introduction in [assets](communication-assets.md), supported by FOUNDER-C031/032 and the existing role. | Role source is accepted; M06 positioning wording accepted. Give an immediate selected-work link, not a title stack. |
+| PAGE-ORIGIN / why FinKore exists | Objective project-history copy below; [origin chronology](evidence-register.md#recorded-project-evolution), accepted M01 identity. | Initial project and specification history, KI-FOUNDER-0001. No invented personal incident; BIO-FIRST accepted for the project perspective. |
+| PAGE-BACKGROUND / relevant professional context | BIO-SHORT or BIO-MEDIUM, [background limits](evidence-register.md#professional-background-and-clarification-items). | BIO-FINANCE-FIRST now supplies the explicitly approved career progression; BIO-PROFILE supplies the requested current professional focus. Names remain excluded; duration is limited to the newly supplied more-than-two-decades self-description. No career timeline inferred from Git. |
 | PAGE-QUESTIONS / what the founder investigates | Questions copy below; cases A/C/D and current Core scope. | 0003/0005/0007. Interests are project questions, not a credential in every discipline. No metric needed. |
 | PAGE-WORK / selected contributions | [Public portfolio selection](README.md#inspect-the-work) backed by canonical KI-FOUNDER entries. | Six IDs listed below. Show title, bounded founder role, concrete outcome, source and limit; do not render all inventory counts as personal output. |
 | PAGE-ENGINEERING / knowledge to explicit behavior | [Case A](case-studies.md#case-a-financial-domain-complexity) and M03 source-to-case example. | 0003; optional `spec.requirements` or `conformance.vectors` only as project context from M05 manifest. Never label these “tests passed”. |
@@ -148,3 +150,33 @@ layouts and progressive disclosure under its own design scope. Recheck the actua
 public artifact and approval state before deployment. M08 can develop case articles
 with correct bylines; M09 can test the intended interpretation with real outside
 readers. M06's internal audience simulation is not that external feedback.
+
+
+## Approved career-background supplement
+
+The founder accepted the employer-free career narrative on 2026-11-26; see the
+[approval and removal scope](../decision-log.md#founder-career-background-acceptance).
+Use an explicit BIO-FINANCE variant from the [canonical assets](communication-assets.md#bio-finance-financial-software-background)
+when selecting career context for a reader. Preserve progression and front-end
+scope; employer/client names and identifying references are excluded from both
+copy and maintained supporting Markdown. The 2026-11-27 request now explicitly selects BIO-FINANCE-FIRST for career
+context on the Founder reader; BIO-FIRST remains available as the accepted project
+perspective. Remote publication remains separate.
+
+
+## Current professional-profile selection
+
+The opening and six focus cards select only the named sections of BIO-PROFILE:
+Introduction; Front-end architecture; Financial workflows; Legacy modernization;
+AI-assisted engineering; Technical leadership; Product environments. The career
+section uses BIO-FINANCE-FIRST. FinKore connection and Professional connection
+supply project context and the existing professional-profile link's invitation.
+Unselected paragraphs and future private/profile drafts are not discovered.
+
+The page preserves the six selected KI-FOUNDER contributions and their existing
+anchors, presents the M06 personal project perspective in native disclosure, and
+keeps project roles and external source attribution clear. Profile-specific search
+uses rendered public text so the technology/leadership focus remains discoverable.
+No new analytics, form, outbound contact mechanism, image or financial behavior
+is introduced. Regenerate with the existing asset/build workflow and review
+390/768/1440px layouts, keyboard access and enlarged text before completion.

@@ -147,3 +147,24 @@ test('Network offers scoped review and separate reuse choices without publishing
  assert.match(network,/does not automatically authorize quotation/)
  for(const value of result.outputs.values())assert.doesNotMatch(value,/PRIVATE_FOUNDER_ANNOUNCEMENT_MARKER/)
 })
+
+// The Founder reader consumes only authorized profile sections and the approved career asset.
+test('Founder profile renders the approved career, professional focus and discoverable public text',t=>{
+ const root=fixture(t),result=buildPortal(root),html=result.outputs.get('learn/founder.html')
+ for(const id of ['professional-journey','expertise','work','connect'])assert.match(html,new RegExp(`id="${id}"`))
+ for(const phrase of ['In the early years','franchise-network operations','Since 2022','React, Vue and TypeScript','LLM-assisted requirements engineering','teams in the US and UK','film studios and global film','consumers own implementations'])assert.ok(html.includes(phrase),phrase)
+ assert.match(html,/href="https:\/\/www.linkedin.com\/in\/will-gittens\/"/)
+ assert.equal((html.match(/<h1\b/g)??[]).length,1)
+ const entry=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries.find(e=>e.href==='founder.html')
+ assert.match(entry.keywords,/TypeScript/);assert.match(entry.keywords,/LLM-assisted requirements/)
+})
+test('Founder profile cannot inherit authorization from M06 or expose unselected profile material',t=>{
+ const root=fixture(t),assets='docs/institutional/founder/communication-assets.md',log='docs/institutional/decision-log.md'
+ writeFileSync(join(root,assets),read(root,assets)+'\n### Unselected private profile addition\n\nPRIVATE_PROFILE_MARKER\n')
+ const result=buildPortal(root);for(const value of result.outputs.values())assert.doesNotMatch(value,/PRIVATE_PROFILE_MARKER/)
+ writeFileSync(join(root,log),read(root,log).replace('> Quero algo como se fosse um perfil profissional tbm.','> Authorization removed in fixture.'))
+ assert.throws(()=>buildPortal(root),/profile lacks its own authorization/)
+ writeFileSync(join(root,log),read(ROOT,log))
+ writeFileSync(join(root,assets),read(ROOT,assets).replace('**Approval:** Accepted scope on 2026-11-26; English rendering of BIO-FINANCE-PT','**Approval:** Proposed scope; English rendering of BIO-FINANCE-PT'))
+ assert.throws(()=>buildPortal(root),/asset approval is unavailable/)
+})

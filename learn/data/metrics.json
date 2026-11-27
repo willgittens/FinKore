@@ -3530,7 +3530,7 @@
   "schema_version": "0.1.0",
   "source_baseline": {
     "algorithm": "sha256",
-    "digest": "e23f29d957a38f28b40b477b787e422d5ce7de2474254b07d9a9462601b6e756",
+    "digest": "bd7b0153b0b1198556dd460a05b540742d963a6113dd66bf486b7298444866d2",
     "inputs": [
       {
         "path": "AGENTS.md",
@@ -3846,7 +3846,7 @@
       },
       {
         "path": "docs/tools/learn-portal-pages.js",
-        "sha256": "f58c67cf463c76df3e32f64cfb5c317111f3d343b89aa98413a3af395df8f954"
+        "sha256": "37ff868426a0c89bb048fee2f45654267c73465cb09a5b3097f6e49819fda158"
       },
       {
         "path": "docs/tools/learn-specifications.js",

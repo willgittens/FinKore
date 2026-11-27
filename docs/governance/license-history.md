@@ -28,7 +28,7 @@ Dependency license declarations in `node_modules/` and lockfiles are third-party
 
 ## Unresolved Ownership Questions
 
-Repository history reviewed during this migration shows commits authored by Will Gittens using `will@betridee.com`. This is repository evidence only and is not a definitive legal ownership analysis.
+Repository history reviewed during this migration shows commits authored by Will Gittens. This is repository evidence only and is not a definitive legal ownership analysis.
 
 The project should make future decisions about copyright-holder identity, contributor-rights governance, and whether a CLA or similar mechanism is appropriate before accepting significant external contributions.
 

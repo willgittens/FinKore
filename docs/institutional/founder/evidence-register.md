@@ -5,6 +5,11 @@
 register for founder-related claim provenance and publication eligibility. It
 extends the scope of M01's INST-C016/017/028/033 and M02's contribution portfolio;
 original evidence remains in those records. Claim IDs here are non-normative.
+A [founder-provided career supplement](#founder-provided-financial-software-background)
+was received and its employer-free narrative accepted on 2026-11-26;
+[its own approval](../decision-log.md#founder-career-background-acceptance) is
+separate from the original M06 assessment. Identifying employer/client references
+have been removed from the maintained record at the founder's request.
 
 Baseline: clean `feature/finkore-reposition` at
 `12d63278be8ada9f5a03d20caa083de471ae8763` (Institutional Docs Part 5), Core 2.0.5
@@ -39,8 +44,8 @@ in the [central decision log](../decision-log.md#founder-and-governance-review-i
 | FOUNDER-C004 — The repository began with financial CRUD and soon added specifications and conformance. | Initial commit and `f23fda35f2c566c433f08bc49eb66c41ae730324` / `f007bd662be1e1b73e04935bff474d8f103f0da7`. | Dated local history, not a complete personal origin account. | Safe institutional chronology; no private initiating incident inferred. |
 | FOUNDER-C005 — Explicit, testable decisions and shared knowledge motivate the existing founder introduction. | Founder paragraphs and quotation on [homepage](../../../learn/index.html). | Existing attributed self-description; aligns with accepted purpose. | Paraphrase with source; BIO-FIRST is accepted under FOUNDER-D003; further new personal wording needs its own approval. Do not invent memories or a quotation. |
 | FOUNDER-C006 — More than 25 years in software engineering. | Founder self-description in homepage biography; INST-C028. | Not independently verified employment duration. Potential career context. | Excluded from recommended new biographies until a separate current wording/scope confirmation. FOUNDER-D002 accepted the narrower project-based biographies. Existing homepage is preserved. |
-| FOUNDER-C007 — International teams and enterprise software experience. | Same self-description; no employment dossier inspected. | Self-reported; international locations, employers and dates unverified. | Use only as explicitly attributed background or approved supplemental wording; no employer/client names or locations inferred. |
-| FOUNDER-C008 — Experience with financial systems, approval workflows and expense management. | Same self-description; current [Core](../../../spec/README.md) independently demonstrates project-domain work. | Career claim is self-reported; the inspectable project work has a narrower scope. | New copy focuses on that project work. Further career-specific wording needs separate confirmation; FOUNDER-D002 accepts project-based copy; not accounting, audit or regulatory qualification. |
+| FOUNDER-C007 — International teams and enterprise software experience. | Original homepage self-description; supplemented by the founder-provided CV excerpts on 2026-11-26, recorded below. | Firsthand self-report names work for clients in Brazil, Australia, Austria and Germany; no independent employment check. | Supports accepted, employer-free international project context. Do not infer client endorsement, team size, scale or career duration. BIO-FINANCE has its own 2026-11-26 approval. |
+| FOUNDER-C008 — Experience with financial systems, approval workflows and expense management. | Original homepage self-description plus founder-provided career context on 2026-11-26: B2B purchasing/payment processes, e-commerce payment integrations and front-end delivery for accounts-payable automation and expense-management products. See FOUNDER-C026–029 and the supplement below. | Firsthand career account, not independent verification. The financial-product contribution is explicitly front-end engineering and technical leadership, alongside distinct inspectable FinKore work. | Supports the accepted, employer-free BIO-FINANCE assets. Do not extend it to accounting/audit credentials, ownership of financial backends, quantified outcomes or employer endorsement. Existing M06 acceptance covers its original copy only. |
 | FOUNDER-C009 — Technical leadership and architecture competence can be assessed through the work. | [Portfolio](../knowledge-inventory/founder-contributions.md), scope transition `64a5ad48ba175ac2ef2f34ceef1ca6fdf8a9a34f`, governance records. | Analyst competency interpretation of attributable integration and decisions. | Accepted framing under FOUNDER-D001; no proof of organization size, independent authoring or business savings. |
 | FOUNDER-C010 — Founder experience with COBOL, mainframes or delivered legacy modernization. | No founder-specific substantiation found. Legacy interviews concern other people. | Unknown; relevant candidate area, not a credential. | Exclude from biography. Optional founder clarification; never transfer interviewee experience to Will. |
 | FOUNDER-C011 — Academic qualifications, certifications or financial specialist credentials. | No substantiating dossier found. | Unknown, not a conclusion that no qualifications exist. | Exclude until evidenced and approved; software engineering does not establish these authorities. |
@@ -50,7 +55,7 @@ in the [central decision log](../decision-log.md#founder-and-governance-review-i
 | FOUNDER-C015 — Interview and report integration demonstrate founder coordination responsibility. | Integration commits `3700bc4aaacc2955383db82cce0380b3aa3d929f` and `bc81d03a9587305056c7297df29cceaeb24b8364`. | Editorial integration established; private recruitment, interviews, question drafting and payment arrangements not independently established. | Bounded portfolio description, not exclusive authorship of knowledge or a claim of personally conducting every interview. |
 | FOUNDER-C016 — Sole named lead-maintainer governance. | Repository-wide CODEOWNERS and contributor policy name one lead maintainer. | Named authority observed locally; actual access configuration and backups unknown. | Describe founder-led governance with one named lead maintainer, not a verified census of all remote users. |
 | FOUNDER-C017 — Founder support, personal funding or paid specialist engagements. | No public funding ledger, payment record or approved personal disclosure found. | Unknown; not zero, self-funded, unpaid or wholly independent funding. | No amounts or payment claims. FOUNDER-D004/GOV-D002 retain non-disclosure unless a bounded authorized fact is supplied. |
-| FOUNDER-C018 — Employer/client endorsement or institutional partnership. | No documented authorization supporting such an inference. | Unknown affiliations; independence here concerns project direction. | Exclude endorsements, employer/client identities and proprietary artifacts. GOV-D002 clarifies separation without asserting absence of ties. |
+| FOUNDER-C018 — Employer/client endorsement or institutional partnership. | The career supplement is a founder-provided account, with employer/client identities removed at the founder's explicit request. No endorsement or partnership authorization is established. | Career context and copy approval do not establish company endorsement; independence here concerns project direction. | Keep employer/client names, identifying links and contact references out of biography and supporting Markdown. Exclude proprietary artifacts and endorsement claims. GOV-D002 does not establish absence of ties or company approval. |
 | FOUNDER-C019 — External recognition, citations, adoption, invitations or production impact. | Local [M05 indicators](../../../learn/data/metrics.json) provide no reliable independent-validation or contributor census. M02 links a scoped public dialogue. | No adequate independent recognition dossier inspected; dialogue/account availability is participation, not endorsement. | Do not claim recognition, adoption or impact. External verification belongs to M09; no new remote discussions or profiles were fetched. |
 | FOUNDER-C020 — Professional profile and contact route. | [LinkedIn link](https://www.linkedin.com/in/will-gittens/) already published in homepage source. | Link existence verified locally; profile content and contact availability not verified. | Reuse existing link only; no scraped biography, contact details or unsolicited outreach. |
 | FOUNDER-C021 — Project metrics describe attributable founder output totals. | [Metrics definitions](../metrics/metric-definitions.md) explicitly separate units and unknown participation. | This exclusive-attribution claim is unsupported. | Exclude. Metrics may describe the project alongside a portfolio, never personal productivity or independently completed study counts. |
@@ -58,6 +63,71 @@ in the [central decision log](../decision-log.md#founder-and-governance-review-i
 | FOUNDER-C023 — Consulting availability or existing services. | No authorized offering, terms or availability record supplied. | Unknown; capability does not establish a service. | No offer, prices, solicitations or availability claim. [Opportunity map](professional-opportunities.md) is editorial guidance. |
 | FOUNDER-C024 — New personal motivations and career narratives. | Accepted assets derive only from existing public motivations and project history. | BIO-FIRST adopted as the founder's narrative on M06 acceptance, not independent career verification. | FOUNDER-D003 accepts the delivered narrative; it is not a quote from an earlier statement or independent evidence of career events. Future additions need their own approval. |
 | FOUNDER-C025 — Founder ownership of every contribution or legal institutional ownership. | Git author metadata and account namespace do not establish universal intellectual ownership or legal entity status. | Unsupported beyond published role and existing licenses. | Do not claim exclusive copyright, legal incorporation or transfer of contributor rights; [contributor licensing](../../governance/contributor-licensing.md) remains an open decision. |
+
+## Founder-provided financial software background
+
+**Received and employer-free narrative accepted:** 2026-11-26 (Europe/Berlin),
+through the current task conversation. The founder supplied career excerpts,
+requested a narrative preserving career progression without company names, then
+approved that narrative and explicitly requested removal of identifying names
+and references from Markdown as well. The
+[acceptance record](../decision-log.md#founder-career-background-acceptance)
+owns the wording/reuse scope.
+
+This is a firsthand career account, not independent employment verification.
+The maintained source summary uses only professional context and relevant work;
+raw employer/client identities, job-specific profile links and contact references
+are not retained here or in other maintained Markdown. No external profile was
+accessed, employer contacted or confidential work artifact inspected.
+
+| Claim ID / anonymized experience | Relevant contribution and source extent | Editorial scope and limitations |
+| --- | --- | --- |
+| FOUNDER-C026 — Early web-development work in a banking environment. | Founder reports website redevelopment and web work within the banking sector. | Banking-sector context only; no core-banking, transaction-processing, accounting, risk or financial-control responsibility inferred. |
+| FOUNDER-C027 — B2B platforms serving franchise operations. | Founder describes work supporting supply purchasing, payment processes, logistics and multi-brand operations, with adjacent CRM/e-commerce development. | Supports purchasing/payment workflow context. The narrative uses the reported work rather than unreconciled historical job titles, exact employment periods or organizational scale. |
+| FOUNDER-C028 — Independent international web projects. | Founder describes e-commerce payment integrations and custom web solutions for clients in different countries. | Supports payment-integration and business-context experience. No continuous freelance duration, current availability, client identity or unrelated sector expertise inferred. |
+| FOUNDER-C029 — Financial-product front-end delivery and technical leadership since 2022. | Founder reports accounts-payable automation and expense-management work, progressing from Senior Front-end Developer to Tech Lead, with front-end architecture initiatives and quality responsibilities. | Preserve front-end and technical-leadership scope. No financial-backend ownership, payment execution, accounting logic or platform-wide authorship inferred. Current-role wording is dated to the supplied account. |
+| FOUNDER-C030 — Commercial measurement and adjacent web work. | Founder describes KPI/ROI/conversion work, marketing systems, analytics dashboards and franchise-market web development. | Supplementary business/product context, distinct from implementing financial controls or monetary behavior. Not the primary evidence for financial software work. |
+
+The accepted career narrative connects banking-sector web work, B2B purchasing
+and payments, independent payment-integration projects and recent financial-product
+engineering. It provides context for FinKore without claiming that a particular
+employment incident caused its creation. No private memory, endorsement,
+qualification, performance gain, organizational scale or impact measure is invented.
+Source/credential verification remains separate from founder copy acceptance.
+
+The [BIO-FINANCE assets](communication-assets.md#bio-finance-financial-software-background)
+are approved for explicit reuse, including the original Portuguese wording and
+faithful English/voice adaptations prepared under the instruction. Existing public
+selection and external publication workflows remain explicit; preparation of
+approved copy does not create an external event. Do not recover identifying
+company details from earlier drafts when maintaining these records.
+
+## Professional-profile context supplied on 2026-11-27
+
+The founder explicitly requested integration into `founder.html` as a professional
+profile and supplied additional first-person experience. That request authorizes
+the local editorial adaptation and page implementation recorded in the
+[decision log](../decision-log.md#founder-professional-profile-integration).
+It does not represent independent employment verification or verbatim approval
+of every newly arranged sentence. The employer/client-name removal preference
+continues to apply to both copy and supporting records.
+
+| Claim ID / supplied context | Source and permitted use | Scope limit |
+| --- | --- | --- |
+| FOUNDER-C031 — More than two decades in software. | Founder-provided current self-description; usable in the requested profile. | No exact career start, unbroken employment duration or more-than-25-years claim inferred. This does not independently validate the older FOUNDER-C006 wording. |
+| FOUNDER-C032 — Front-end technology and architecture. | Founder names React, Vue, TypeScript and scalable front-end architecture. | Experience/focus description, not a benchmark, certification or claim that FinKore implements these technologies as financial packages. |
+| FOUNDER-C033 — Financial-product operating context. | Founder describes AP Automation/Expense Management products, approval chains, compliance-related work and use by film studios/global production companies. | Retain broad sector context without named clients, logos, implied endorsement or claimed FinKore adoption. Describe compliance requirements as context; no regulator, jurisdiction, assurance opinion or certified-compliance result is established. |
+| FOUNDER-C034 — Legacy modernization methods. | Founder reports refactoring, DDD and TDD with a focus on risk reduction. | Engineering approach, not a quantified risk-reduction result, mainframe/COBOL credential or independently verified modernization case. |
+| FOUNDER-C035 — AI-assisted engineering practice. | Founder reports SDD, LLM-assisted requirements engineering, system design and implementation planning. | No safe-autonomy guarantee or reassignment of assisted work as independent specialist validation; consumer/project implementation planning does not restore a maintained FinKore implementation. |
+| FOUNDER-C036 — Distributed technical leadership. | Founder reports leadership in Germany, architecture ownership and alignment with US/UK teams. | Front-end/engineering responsibilities, not a disclosed employer identity, team-size claim or ownership of every platform layer. |
+| FOUNDER-C037 — Invitation to professional connection. | Founder explicitly invites connection around financial software, modernization and open financial foundations. | Authorizes a connection invitation on the local profile, not outbound messaging, a consulting offer, employment availability, partnership or recognition claim. |
+
+The selected BIO-PROFILE sections adapt these details into a professional
+presentation. The existing approved BIO-FINANCE-FIRST supplies the career
+progression. The institutional FinKore description keeps the accepted umbrella
+identity and consumer-owned execution boundary rather than presenting an achieved
+industry standard or certification. No private case study, proprietary code or
+new external participant information is published by this request.
 
 ## Professional background and clarification items
 
@@ -74,8 +144,10 @@ modernization claim has an appropriate public example; any credentials the found
 actually wishes to disclose; and whether a specific funding relationship needs
 public context. No answers are assumed and no private dossier is required to use
 the role-and-work biography. The recommended copy omits the unsubstantiated facts.
-No employer, customer, confidential code, compensation, personal financial data,
-private messages or unpublished participant biography was investigated.
+The original M06 investigation did not inspect an employment dossier. The
+2026-11-26 supplement above now records career information volunteered by the
+founder; no employer was contacted and no confidential code, compensation, personal
+financial data, private messages or unpublished participant biography was investigated.
 
 ## Recorded project evolution
 
