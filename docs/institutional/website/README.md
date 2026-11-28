@@ -79,7 +79,7 @@ governance, transparency, contribution, licensing and privacy.
 
 | Page type | Available routes and responsibility |
 | --- | --- |
-| Institutional opening | `index.html`: investigation feature, findings, four evidence collections, approved Legacy account, CoreDoc reading index, recorded activity, founder and participation. |
+| Institutional opening | `index.html`: investigation feature, findings, four evidence collections, approved Legacy account, CoreDoc reading index, founder and participation. |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
 | Professional archive | Existing `legacy.html`, two interview readers, `reviews.html` and existing specialist report. Original narratives and approval boundaries remain. |
@@ -126,10 +126,12 @@ publication permission, participant consent or independent validation.
 
 [The machine-readable map](url-migration.json) records the 62 original paths,
 unchanged destinations and all original fragment IDs. Existing reader fragments
-remain generated from their canonical sources. Removed Home/Network presentation
-anchors resolve to a collapsed compatibility directory with current reading
-paths. This preserves a fragment entry point; it is not a server-side redirect
-or a promise of the original visual scroll position. Both interview URLs,
+remain generated from their canonical sources. Removed Home presentation anchors
+are empty, non-interactive markers beside the corresponding current sections;
+the Home page has no compatibility directory. Removed Network presentation
+anchors resolve to its collapsed directory with current reading paths. These
+preserve fragment entry points; they are not server-side redirects or promises
+of the original visual scroll position. Both interview URLs,
 questions, answers, omission notes, portraits and source identifiers remain.
 
 Every HTML page receives a title, description, canonical URL and social metadata.

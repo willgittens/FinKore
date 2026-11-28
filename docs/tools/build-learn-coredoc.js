@@ -5,7 +5,7 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior, modify normative metadata, or assess conformance.
  */
-import {renderLearnPlaceholder} from './learn-presentation.js'
+import {renderLearnPlaceholder,renderLearnHeading} from './learn-presentation.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -151,7 +151,7 @@ export function renderReader(doc, assetVersion, { evidence, clauses } = {}) {
     <header class="container core-reader-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">The principles behind the rules</p>
-      <h1>FinKore CoreDoc<span class="accent">.</span></h1>
+      <h1>${renderLearnHeading('FinKore CoreDoc')}<span class="accent">.</span></h1>
       <p class="core-reader-lead">${doc.principles.length} principles. ${doc.rules.length} foundational rules. Start with a question and follow the reasoning.</p>
       <p class="core-version">${escape(doc.status)} <span aria-hidden="true">·</span> Document date: ${escape(doc.date)}</p>
       <div class="actions"><a class="button" href="#${anchor(doc.rules[0].id)}">Start with the first rule <span aria-hidden="true">↓</span></a><a class="text-link" href="${GITHUB_FILE_BASE_URL}${SOURCE}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>
@@ -194,7 +194,7 @@ export function renderHomeIndex(doc) {
         <div class="container core-explorer-layout">
           <div class="section-heading">
             <p class="eyebrow">Explore the CoreDoc</p>
-            <h2 id="core-explorer-title">Know the principle.<br />Explore the rule.</h2>
+            <h2 id="core-explorer-title">Know the principle.<br />Explore the <span class="heading-accent">rule</span>.</h2>
             <p>Start with the question in front of you. Open a principle, choose a rule, and read its reasoning here on the site.</p>
             <p class="core-index-count">${doc.principles.length} principles <span aria-hidden="true">·</span> ${doc.rules.length} foundational rules</p>
             <p class="core-index-note">These are the CoreDoc foundations. The domain specifications refine them into precise requirements.</p>

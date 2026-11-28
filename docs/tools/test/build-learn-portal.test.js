@@ -65,6 +65,9 @@ test('zero maintained implementations and unavailable execution/participation st
 })
 test('all previous routes and original editorial anchors survive; canonical generated metadata and sitemap agree',t=>{
  const root=fixture(t),result=buildPortal(root),migration=json(root,'docs/institutional/website/url-migration.json')
+ const home=result.outputs.get('learn/index.html')
+ assert.doesNotMatch(home,/Previously shared reading paths|class="compatibility-links"/)
+ assert.match(result.outputs.get('learn/network.html'),/Previously shared reading paths/)
  for(const route of migration.routes){const html=result.outputs.get(route.path)??read(root,route.path);for(const id of route.anchors)assert.ok(html.includes(`id="${id}"`),`${route.path}#${id}`);assert.ok(result.outputs.get('learn/sitemap.xml').includes(route.path==='learn/index.html'?'https://finkore.dev/':`https://finkore.dev/${route.path.split('/').at(-1)}`))}
  for(const page of PORTAL_PAGES){const html=result.outputs.get(page.path);assert.equal((html.match(/rel="canonical"/g)??[]).length,1);assert.match(html,/<meta name="description" content="[^"\n]+"/);assert.doesNotMatch(html,/<script(?! src="js\/search.js" defer)/)}
 })

@@ -60,6 +60,13 @@ release reader openings use `where-to-start.jpg`, `about.jpg`, `licensing.jpg`,
 from `OPT5.png`, `OPT4.png`, `OPT3.png`, `OPT1.png` and `OPT2.png` onto the same
 1402 × 1122 pixel canvas, with transparency composited on white and no cropping.
 
+Selected opening and editorial section titles use `renderLearnHeading` from
+`learn-presentation.js` to emphasize an explicit word or phrase. The original
+wording and heading IDs remain intact. `design.css` renders these accents in
+FinKore blue on white, and a light tint within dark or blue panels. Keep these
+selections in presentation templates; canonical Markdown and technical body
+headings retain their original content and reading hierarchy.
+
 When canonical metadata or metrics change, regenerate M05 first, then readers:
 
 ```bash

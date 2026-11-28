@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 /**
- * Renders local collection images and dimension-labelled Learn image slots.
+ * Renders selected heading accents, local collection images and Learn image slots.
  * This developer tool reads fixed presentation metadata without changing it,
  * writes nothing and does not define or execute financial behavior.
  */
@@ -8,6 +8,62 @@ const slots = {
   hero: { width: 600, height: 480 },
   card: { width: 480, height: 360 },
   wide: { width: 640, height: 360 }
+}
+
+// Explicit editorial selections preserve each title's original wording.
+const headingHighlights = {
+  'Who receives the remaining cent?': 'remaining cent?',
+  'Research & Evidence': 'Evidence',
+  'The financial contract': 'financial',
+  'An open inquiry into financial software': 'financial software',
+  'Contribute a perspective': 'perspective',
+  'Published work & reading paths': 'Published work',
+  'What real implementations choose': 'implementations',
+  'Read the argument. Keep the context.': 'context',
+  'How a question becomes inspectable work': 'inspectable work',
+  'What the numbers can tell you': 'numbers',
+  'Decisions, open to challenge': 'open to challenge',
+  'Find a question, source or rule': 'question',
+  'Six demonstrations through inspectable work': 'inspectable work',
+  'Privacy and site boundaries': 'Privacy',
+  'Will Gittens': 'Gittens',
+  'FinKore': 'FinKore',
+  'FinKore CoreDoc': 'CoreDoc',
+  'Where to start': 'start',
+  'FinKore Licensing': 'Licensing',
+  'Contributing to FinKore': 'Contributing',
+  'Implementing FinKore': 'Implementing',
+  'FinKore Release Notes': 'Release Notes',
+  'FinKore Specification': 'Specification',
+  'FinKore Conformance Artifacts': 'Conformance',
+  'FinKore Agentic Contract': 'Agentic Contract',
+  'Knowledge worth examining.': 'Knowledge',
+  'Choose a source of knowledge.': 'knowledge',
+  'Read the context alongside the conclusion.': 'context',
+  'Start with a financial problem.': 'financial problem',
+  'Knowledge and a foundation.': 'foundation',
+  'Values in practice.': 'practice',
+  'A useful contribution can begin with a question.': 'question',
+  'Review one thing.': 'one thing',
+  'Read the work, with its context.': 'context',
+  'Follow a reading path.': 'reading path',
+  'The edition matters.': 'edition',
+  'A finding can preserve a disagreement.': 'disagreement',
+  'The method is visible in the work.': 'visible',
+  'Inspect each definition.': 'definition',
+  'Responsibilities, not departments.': 'Responsibilities',
+  'The work behind FinKore.': 'FinKore',
+  'Conversations worth keeping.': 'Conversations',
+  'From practice to principle.': 'principle'
+}
+
+const escapeHeading = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
+
+export function renderLearnHeading(text) {
+  const highlight = headingHighlights[text]
+  if (typeof highlight !== 'string') return escapeHeading(text)
+  const start = text.indexOf(highlight)
+  return `${escapeHeading(text.slice(0, start))}<span class="heading-accent">${escapeHeading(highlight)}</span>${escapeHeading(text.slice(start + highlight.length))}`
 }
 
 const collectionImages = {
