@@ -79,7 +79,7 @@ governance, transparency, contribution, licensing and privacy.
 
 | Page type | Available routes and responsibility |
 | --- | --- |
-| Institutional opening | `index.html`: investigation feature, findings, four evidence collections, approved Legacy account, canonical metrics, method, Core, recorded activity, founder and participation. |
+| Institutional opening | `index.html`: investigation feature, findings, four evidence collections, approved Legacy account, CoreDoc reading index, recorded activity, founder and participation. |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
 | Professional archive | Existing `legacy.html`, two interview readers, `reviews.html` and existing specialist report. Original narratives and approval boundaries remain. |

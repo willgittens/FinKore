@@ -16,7 +16,7 @@ execute financial-domain behavior.
 | `build-learn-coredoc.js`, `build-learn-pages.js` | Generate the CoreDoc reader, home index and linked document readers, or check that they match canonical Markdown without writing files. | `npm run learn:build`, `npm run learn:check` |
 | `build-learn-evidence.js` | Export explicitly selected comparisons from the saved unified Experts index into the independent Learn publication snapshot, without approving changed evidence. | `npm run learn:build`, `npm run learn:evidence:check` |
 | `build-learn-assets.js` | Refresh the shared CSS cache version in the home page before generating the Learn readers. | `npm run learn:build` |
-| `learn-presentation.js` | Render decorative local image slots with explicit intrinsic dimensions; preserve canonical text and write nothing. | Used by the Learn generators |
+| `learn-presentation.js` | Render shared collection illustrations and decorative image slots with explicit intrinsic dimensions; preserve canonical text and write nothing. | Used by the Learn generators |
 | `check-release-content.js` | Inspect a proposed stable publication tree for obsolete artifacts, coherent Core status, and static HTML content and links. | `npm run release:check` |
 | `build-learn-portal.js`, `learn-portal-pages.js` | Generate selected institutional discovery, search, metadata and saved public projection; no financial execution or publication approval. | `npm run website:build`, `npm run website:content:build`, `npm run website:content:check` |
 | `preview-learn.js` | Serve the existing public tree on loopback for local review. | `npm run website:preview` |

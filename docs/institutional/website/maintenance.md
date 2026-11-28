@@ -39,6 +39,27 @@ information. Preserve original portraits, brand assets and content. Rebuild with
 `npm run learn:build` after an asset or stylesheet change, then review the output
 and run the applicable non-writing checks below.
 
+The Code Evidence, Academic Research, Legacy Archive and Expert Reviews
+illustrations use `code-evidence.jpg`, `academic-research.jpg`,
+`legacy-archive.jpg` and `expert-reviews.jpg` under `learn/img/`. Their
+1402 × 1122 pixel canvases match `IndexFinKore.png`; square source artwork is
+fitted proportionally on white. `renderLearnCollectionImage` in
+`learn-presentation.js` keeps each collection's opening and directory thumbnails
+on the same asset. Original source images remain available for later edits.
+The Research & Evidence opening uses `research-evidence.jpg`, converted from
+`Tab1.webp` onto the same proportion-preserving white canvas.
+The Publications opening uses `publications.jpg`, converted from `tab2.webp`
+with the same dimensions and proportional fit.
+The Initiative and Network openings use `initiative.jpg` and `network.jpg`,
+converted from `Tab4.webp` and `Tab3.webp` with the same canvas dimensions.
+The contribution reader and its Network card share `contributing.jpg`, converted
+from `tab6.webp` with the same dimensions and proportional fit.
+The starting guide, repository overview, licensing, implementation guide and
+release reader openings use `where-to-start.jpg`, `about.jpg`, `licensing.jpg`,
+`implementation-guide.jpg` and `releases.jpg`, respectively. They are converted
+from `OPT5.png`, `OPT4.png`, `OPT3.png`, `OPT1.png` and `OPT2.png` onto the same
+1402 × 1122 pixel canvas, with transparency composited on white and no cropping.
+
 When canonical metadata or metrics change, regenerate M05 first, then readers:
 
 ```bash

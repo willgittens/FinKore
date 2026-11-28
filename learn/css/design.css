@@ -184,9 +184,11 @@ p, li, dd { overflow-wrap: break-word; }
 .contract-layers { gap: 1.25rem; }
 .contract-layers article, .institutional-areas article { border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 18px; padding: 1.5rem; }
 .institutional-areas { gap: 1.5rem; }
+/* Initiative's introduction and values table share the full section width. */
+.portal-about main > .section > .prose,
+.portal-about main > .section > .prose p { max-width: none; }
 .domain-directory article { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .reading-note { border-left-color: var(--orange); background: var(--surface); padding: 1.5rem 1.75rem; border-radius: 0 16px 16px 0; }
-.portal-network { background: var(--surface); }
 .portal-network .participation-routes { gap: 1.25rem; }
 .participation-routes article { padding: 1.75rem; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
 .participation-routes .image-placeholder { width: 9rem; max-width: 38%; float: right; margin: 0 0 1rem 1rem; border-radius: 12px; }
@@ -363,6 +365,9 @@ p, li, dd { overflow-wrap: break-word; }
   .core-index-body li a { grid-template-columns: minmax(0, 1fr) 1rem; }
   .core-index-body li a > span:first-child { grid-column: 1 / -1; }
 }
+
+/* Keep hero columns adjacent at every breakpoint; retain the vertical rhythm. */
+.design-hero { column-gap: 0; }
 
 @media print {
   .image-placeholder { display: none; }
