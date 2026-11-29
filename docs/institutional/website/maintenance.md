@@ -59,6 +59,16 @@ release reader openings use `where-to-start.jpg`, `about.jpg`, `licensing.jpg`,
 `implementation-guide.jpg` and `releases.jpg`, respectively. They are converted
 from `OPT5.png`, `OPT4.png`, `OPT3.png`, `OPT1.png` and `OPT2.png` onto the same
 1402 × 1122 pixel canvas, with transparency composited on white and no cropping.
+The Governance, Methodology and Transparency openings use `governance.jpg`,
+`methodology.jpg` and `transparency.jpg`, converted from `FIN03.png`, `FIN01.png`
+and `FIN02.png` with the same dimensions, proportional fit and white background.
+All registered specification readers share `specification.jpg` from `A1.png`.
+Agentic and Conformance use `agentic-contract.jpg` from `A2.png` and
+`conformance.jpg` from `A3.png`, with the same 1402 × 1122 white canvas.
+Core and CoreDoc share the original `Infog-FinKore.png` at 900 × 675 pixels;
+their image metadata is maintained together in `learn-presentation.js`.
+The Founder cases reader uses `founder-cases.jpg`, converted from `A1.webp`
+onto the same 1402 × 1122 pixel white canvas, with proportional fit and no crop.
 
 Selected opening and editorial section titles use `renderLearnHeading` from
 `learn-presentation.js` to emphasize an explicit word or phrase. The original
@@ -66,6 +76,14 @@ wording and heading IDs remain intact. `design.css` renders these accents in
 FinKore blue on white, and a light tint within dark or blue panels. Keep these
 selections in presentation templates; canonical Markdown and technical body
 headings retain their original content and reading hierarchy.
+
+Editorial calls to action use the shared `split-panel` component in `design.css`:
+the Home investigation and participation panels, and the Founder's contact panel.
+Use a light heading area, a lavender content area with an inclined division,
+blue heading accents and a blue primary button. A second action uses an outlined
+button. The two areas stack on small screens. Apply this component to future
+panels rather than introducing a separate solid-blue banner style; keep the
+original wording, links and anchor IDs in the owning presentation template.
 
 When canonical metadata or metrics change, regenerate M05 first, then readers:
 

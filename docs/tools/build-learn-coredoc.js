@@ -5,7 +5,7 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior, modify normative metadata, or assess conformance.
  */
-import {renderLearnPlaceholder,renderLearnHeading} from './learn-presentation.js'
+import {renderLearnCollectionImage,renderLearnHeading} from './learn-presentation.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -155,7 +155,7 @@ export function renderReader(doc, assetVersion, { evidence, clauses } = {}) {
       <p class="core-reader-lead">${doc.principles.length} principles. ${doc.rules.length} foundational rules. Start with a question and follow the reasoning.</p>
       <p class="core-version">${escape(doc.status)} <span aria-hidden="true">·</span> Document date: ${escape(doc.date)}</p>
       <div class="actions"><a class="button" href="#${anchor(doc.rules[0].id)}">Start with the first rule <span aria-hidden="true">↓</span></a><a class="text-link" href="${GITHUB_FILE_BASE_URL}${SOURCE}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>
-      </div>${renderLearnPlaceholder()}</div>
+      </div>${renderLearnCollectionImage('core')}</div>
     </header>
     <div class="container core-reader-layout">
       <aside class="core-sidebar"><nav aria-label="CoreDoc table of contents"><p class="eyebrow">On this page</p>${nav}</nav></aside>

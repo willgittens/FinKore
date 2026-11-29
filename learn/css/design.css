@@ -25,7 +25,7 @@ body { background: #fff; }
 .container, .portal-page .container { width: min(74rem, calc(100% - var(--gutter) * 2)); max-width: 74rem; }
 h1, h2, h3 { font-weight: 800; overflow-wrap: anywhere; }
 h1 .heading-accent, h2 .heading-accent { color: var(--blue); }
-.core-band .heading-accent, .founder-connect .heading-accent { color: #d9dbff; }
+.core-band .heading-accent { color: #d9dbff; }
 p, li, dd { overflow-wrap: break-word; }
 .site-header { background: #fff; border-color: var(--line); }
 .header-layout { min-height: 5rem; }
@@ -100,7 +100,8 @@ p, li, dd { overflow-wrap: break-word; }
 .opening-links a:first-child { background: var(--blue); border-color: var(--blue); color: #fff; }
 .opening-links a:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-tint); }
 .opening-links a:first-child:hover { color: #fff; background: #111bd0; }
-.portal-page .feature-investigation, .portal-home .participation {
+/* Editorial panels share the same light surface, lavender division and actions. */
+.portal-page .split-panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -115,18 +116,25 @@ p, li, dd { overflow-wrap: break-word; }
   background: #fcfbfa;
   color: var(--ink);
 }
-.feature-investigation::before, .participation::before { content: ''; position: absolute; z-index: -1; inset: 0 -12rem 0 39%; border-radius: 4rem 0 0 4rem; background: #e6e8ff; transform: skewX(-28deg); transform-origin: left bottom; pointer-events: none; }
+.split-panel::before { content: ''; position: absolute; z-index: -1; inset: 0 -12rem 0 39%; border-radius: 4rem 0 0 4rem; background: #e6e8ff; transform: skewX(-28deg); transform-origin: left bottom; pointer-events: none; }
 .feature-heading, .feature-summary { min-width: 0; }
-.portal-page .feature-investigation .eyebrow { color: var(--ink); margin-bottom: 1.75rem; }
+.portal-page .split-panel .eyebrow { color: var(--ink); margin-bottom: 1.75rem; }
+.portal-page .split-panel h2 { max-width: 19ch; font-size: clamp(2rem, 3.4vw, 3rem); margin: 0; }
 .feature-investigation .feature-topic { color: var(--muted); font-size: .9375rem; }
 .portal-page .feature-investigation h2 { max-width: 17ch; font-size: clamp(2rem, 3.4vw, 3rem); margin-block: 2rem 0; }
 .feature-investigation h2 a { color: inherit; }
 .feature-summary > p:first-child { font-size: 1.125rem; line-height: 1.65; }
+.feature-summary > .prose { max-width: none; font-size: 1.125rem; line-height: 1.65; }
+.feature-summary > .prose > p:first-child { margin-top: 0; }
+.feature-summary > .prose > p:last-child { margin-bottom: 0; }
 .portal-page .feature-summary .meta { color: var(--muted); font-size: .9375rem; margin-top: 1.75rem; }
 .feature-summary > p:last-child { margin-top: 2rem; }
 .feature-summary > p:last-child a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; background: var(--blue); border-radius: 999px; padding: .7rem 1.4rem; color: #fff; font-size: 1rem; font-weight: 700; text-decoration: none; }
 .feature-summary > p:last-child a:hover { background: #111bd0; }
-.feature-investigation :focus-visible, .participation :focus-visible { outline-color: var(--blue); outline-offset: 4px; }
+.split-panel .opening-links { gap: .75rem; }
+.split-panel .opening-links a + a { color: var(--blue); background: #fff; border-color: var(--blue); }
+.split-panel .opening-links a + a:hover { color: var(--blue); background: var(--blue-tint); }
+.split-panel :focus-visible { outline-color: var(--blue); outline-offset: 4px; }
 
 /* Source directories keep their distinct descriptions and destinations. */
 .editorial-list { display: grid; gap: 1rem; }
@@ -182,7 +190,6 @@ p, li, dd { overflow-wrap: break-word; }
 .core-principle-link { font-size: .875rem; font-weight: 700; color: var(--blue); }
 .portal-page .identity-credit h2 { font-size: 1rem; letter-spacing: 0; max-width: none; }
 .portal-home .participation { margin-block: 0 5rem; }
-.portal-home .participation h2 { max-width: 19ch; font-size: clamp(2rem, 3.4vw, 3rem); margin: 0; }
 .founder-summary { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 .founder-summary img, .founder-opening img { border-radius: 50%; border: 5px solid var(--orange); padding: .4rem; filter: none; }
 .founder-summary img { width: min(100%, 21rem); max-width: 21rem; margin-inline: auto; }
@@ -318,8 +325,8 @@ p, li, dd { overflow-wrap: break-word; }
   .home-opening h1 { max-width: 15ch; }
   .image-placeholder-hero { max-width: 30rem; }
   .portal-page .eyebrow, .eyebrow { font-size: .6875rem; letter-spacing: .12em; gap: .65rem; }
-  .portal-page .feature-investigation, .portal-home .participation { display: block; padding: 0; }
-  .feature-investigation::before, .participation::before { display: none; }
+  .portal-page .split-panel { display: block; padding: 0; }
+  .split-panel::before { display: none; }
   .feature-heading, .feature-summary { padding: 1.5rem; }
   .feature-summary { background: #e6e8ff; }
   .portal-page .feature-investigation h2 { margin-block: 1.5rem 0; }
@@ -403,13 +410,6 @@ p, li, dd { overflow-wrap: break-word; }
 .founder-project-perspective { margin-block: 2rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .founder-project-perspective summary { cursor: pointer; font-size: 1.125rem; font-weight: 700; min-height: 2.75rem; }
 .founder-project-perspective .prose { margin-top: 1.5rem; }
-.portal-founder .founder-connect { padding: clamp(1.75rem, 4vw, 3rem); margin-bottom: 5rem; border-radius: 24px; background: var(--blue); color: #fff; }
-.portal-founder .founder-connect .eyebrow, .founder-connect a { color: #fff; }
-.portal-founder .founder-connect .eyebrow::before { background: #fff; }
-.founder-connect h2 { margin-bottom: 1.5rem; }
-.founder-connect .prose { max-width: 60ch; }
-.founder-connect .opening-links a { color: var(--ink); background: #fff; border-color: #fff; }
-.founder-connect .opening-links a:hover { color: var(--blue); background: var(--blue-tint); }
-.founder-connect :focus-visible { outline-color: #fff; }
+.portal-founder .founder-connect { margin-block: 0 5rem; }
 @media(max-width:1050px){.founder-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }}
 @media(max-width:760px){.founder-career, .founder-focus-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }.founder-focus-grid article { padding: 1.5rem; }.founder-career h2 { max-width: 21ch; }.founder-project-perspective { padding: 1.25rem; }}

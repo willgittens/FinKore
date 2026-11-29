@@ -67,6 +67,14 @@ export function renderLearnHeading(text) {
 }
 
 const collectionImages = {
+  'founder-cases': { file: 'founder-cases.jpg', alt: 'Open case-study book connected to six illustrations of engineering, architecture, investigation and verification.' },
+  core: { file: 'Infog-FinKore.png', width: 900, height: 675, alt: 'FinKore infographic with CoreDoc at the center and Research, Legacy, Reviews and Code around it.' },
+  specification: { file: 'specification.jpg', alt: 'Checklist connected to symbols for money, approvals, people, workflow and financial entities.' },
+  agentic: { file: 'agentic-contract.jpg', alt: 'Layered contract documents with input and output arrows and a verification shield.' },
+  conformance: { file: 'conformance.jpg', alt: 'Acceptance case documents connected to three verification marks.' },
+  governance: { file: 'governance.jpg', alt: 'People gathered around a table with the FinKore foundation symbol.' },
+  methodology: { file: 'methodology.jpg', alt: 'Question bubble and documents examined through a magnifying glass with verification marks.' },
+  transparency: { file: 'transparency.jpg', alt: 'Laptop with charts, a verification checklist and a measurement gauge.' },
   'where-to-start': { file: 'where-to-start.jpg', alt: 'Route map and compass above financial documents and verification checklists.' },
   'repository-about': { file: 'about.jpg', alt: 'Foundation blocks connected to code, research and collaboration documents.' },
   licensing: { file: 'licensing.jpg', alt: 'License document with a verification seal, source folders and balance scales.' },
@@ -87,7 +95,7 @@ export function renderLearnCollectionImage(kind, { thumbnail = false } = {}) {
   const image = collectionImages[kind]
   if (!image) throw new Error('Unknown Learn collection image')
   const accessibility = thumbnail ? 'alt="" aria-hidden="true" loading="lazy"' : `alt="${image.alt}"`
-  return `<img class="image-placeholder image-placeholder-${thumbnail ? 'card' : 'hero'}" src="img/${image.file}" width="1402" height="1122" ${accessibility} decoding="async" />`
+  return `<img class="image-placeholder image-placeholder-${thumbnail ? 'card' : 'hero'}" src="img/${image.file}" width="${image.width ?? 1402}" height="${image.height ?? 1122}" ${accessibility} decoding="async" />`
 }
 
 export function renderLearnPlaceholder(shape = 'hero') {

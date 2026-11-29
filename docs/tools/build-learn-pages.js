@@ -468,6 +468,9 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
 }
 
 const DOCUMENT_IMAGES = {
+  'learn/founder-cases.html': 'founder-cases',
+  'learn/agentic.html': 'agentic',
+  'learn/conformance.html': 'conformance',
   'learn/where-to-start.html': 'where-to-start',
   'learn/about.html': 'repository-about',
   'learn/licensing.html': 'licensing',
@@ -479,7 +482,7 @@ const DOCUMENT_IMAGES = {
 export function renderLearnPage(page, markdown, assetVersion, { evidence } = {}) {
   const doc = renderLearnMarkdown(markdown, page.source)
   if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') return renderLegacyPage(page, markdown, doc, assetVersion)
-  const imageKind = DOCUMENT_IMAGES[page.output]
+  const imageKind = page.presentation === 'specification' ? 'specification' : DOCUMENT_IMAGES[page.output]
   const navigation = doc.headings.filter(h => h.level >= 2 && h.level <= (page.tocDepth ?? 2)).map(h => `<a class="core-nav-intro${h.level === 3 ? ' learn-nav-question' : ''}" href="#${escapeHtml(h.id)}">${escapeHtml(h.title)}</a>`).join('\n')
   return versionLearnStylesheets(`<!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
