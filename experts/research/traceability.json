@@ -2827,7 +2827,7 @@
           "state_mutation": "yes"
         }
       },
-      "repository_revision": "b36794da5893e4170186adc416003e104f684170",
+      "repository_revision": "f9dabcab3654caa3589db0de94f1b57ac504aad5",
       "targets": {
         "APPROVAL-CHAIN-001": {
           "agentic_operation_ids": [],

@@ -3530,7 +3530,7 @@
   "schema_version": "0.1.0",
   "source_baseline": {
     "algorithm": "sha256",
-    "digest": "e1ace42cb0476abca54dd5b8f45cbfe8a1633e34b597db8a3b7d060d40c827d6",
+    "digest": "d29c6c320223b22abb9fec621545496c3476fa4617bea8a4ecc3fa4b3b478954",
     "inputs": [
       {
         "path": "AGENTS.md",
@@ -4054,7 +4054,7 @@
       },
       {
         "path": "experts/code-evidence/traceability.json",
-        "sha256": "aa0024bd83371f35369173d9481aab30bd2dd4acebde5af32321513f4d5c167c"
+        "sha256": "a9e13a6630ee8061ccff073b6130b22fecb56252fa0aee15008b8a51a6103bc9"
       },
       {
         "path": "experts/legacy/interviews/001-elaine-richardson.md",
@@ -4074,7 +4074,7 @@
       },
       {
         "path": "experts/legacy/traceability.json",
-        "sha256": "2055bff620835e0308cf1428412948a211e7f0bf5e3c0d58e9463465b49ee3ca"
+        "sha256": "1a88acdcc99e40d54a976f0c856f228126fd741ca34069b91e25295f17c030d6"
       },
       {
         "path": "experts/research/allFindings.json",
@@ -4158,7 +4158,7 @@
       },
       {
         "path": "experts/research/traceability.json",
-        "sha256": "79841fcb2a539c5842ce07f9cc8404fe34238c1f2c5c6ec1abd2cb2c577706c5"
+        "sha256": "b666351b5a1e6c4b501ceb98ce3b7ed270d69f633e2bbc457b8cf12b7a53f1c4"
       },
       {
         "path": "experts/reviews/reports/001-vandeir-silva.md",

@@ -1065,7 +1065,7 @@
           "state_mutation": "yes"
         }
       },
-      "repository_revision": "b36794da5893e4170186adc416003e104f684170",
+      "repository_revision": "f9dabcab3654caa3589db0de94f1b57ac504aad5",
       "targets": {
         "AUDIT-APPEND-003": {
           "agentic_operation_ids": [
@@ -3846,7 +3846,7 @@
     "inputs": {
       "experts/legacy/interviews/001-elaine-richardson.md": "7320e3f457f31a6c7a67c285dda9399d184b2325b144ad513045c19592897d46",
       "experts/legacy/interviews/002-otilia-borges.md": "bcc27cced4b94883d64514784a9bec37fc3163c3ce0af23f2b144a7010dee192",
-      "experts/research/traceability.json": "79841fcb2a539c5842ce07f9cc8404fe34238c1f2c5c6ec1abd2cb2c577706c5"
+      "experts/research/traceability.json": "b666351b5a1e6c4b501ceb98ce3b7ed270d69f633e2bbc457b8cf12b7a53f1c4"
     },
     "interviews": [
       {
