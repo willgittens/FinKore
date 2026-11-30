@@ -1,4 +1,50 @@
-# Cumulative research memory
+# Academic Research
+
+What can a publication tell us about monetary precision, preserved history or
+financial controls—and what does it leave unanswered? FinKore's research collection
+connects those questions to source readings and critical interpretations, preserving
+access limits, alternative explanations and negative conclusions.
+
+## Start reading
+
+- [REV-0001 — Exact monetary meaning and calculation scale](allFindings.md#rev-0001)
+  separates explicit precision choices from a universal currency-wide scale.
+  The retained review does not independently validate the paper's calculations.
+- [REV-0011 — Editing and committed history](allFindings.md#rev-0011) rejects a
+  proposed conflict whose source did not establish the lifecycle stage. The
+  missing context stays unresolved.
+- [All reviewed considerations](allFindings.md#reviewed-considerations) include
+  source locators, bounded interpretations, counterpoints and follow-up needs.
+
+Discovery is not reading. Metadata, abstracts, partial text, reported full reading
+and inaccessible attempts remain distinct. A critical consideration does not imply
+academic endorsement, independent financial validation or acceptance of a rule.
+For a complementary practitioner perspective, follow
+[the precision demonstration](../../docs/institutional/research-methodology/cases.md#case-b-complementary-perspectives).
+
+Return to [Experts](../README.md), read
+[the methodology and its proposal status](../../docs/institutional/research-methodology/README.md)
+or [suggest a source or correction](../../CONTRIBUTING.md#contribute-knowledge).
+
+<a id="cumulative-research-memory"></a>
+
+## Cumulative research memory
+
+<!-- BEGIN GENERATED FINKORE METRICS -->
+Source snapshot `d29c6c320223` (content fingerprint; no financial execution).
+
+- **876** — [Cataloged publication identities](../../docs/institutional/metrics/metric-definitions.md#research-publications).
+- **462** — [Works with abstract-only reading](../../docs/institutional/metrics/metric-definitions.md#research-abstract-reviewed).
+- **126** — [Works with partial-text reading](../../docs/institutional/metrics/metric-definitions.md#research-partial-text).
+- **1** — [Works with reported full-text reading](../../docs/institutional/metrics/metric-definitions.md#research-full-text).
+- **168** — [Works with metadata only](../../docs/institutional/metrics/metric-definitions.md#research-metadata-only).
+- **119** — [Works with inaccessible reading attempts](../../docs/institutional/metrics/metric-definitions.md#research-inaccessible).
+- **38** — [Current critical research considerations](../../docs/institutional/metrics/metric-definitions.md#research-current-considerations).
+
+[Definitions and interpretation](../../docs/institutional/metrics/README.md) · [Public data](../../learn/data/metrics.json).
+These units are separate: recorded activity and published cases do not establish
+independence, financial correctness, completed audits or implementation conformance.
+<!-- END GENERATED FINKORE METRICS -->
 
 `manifests/` is the staging area for new sessions. After import, the unified
 catalog and its snapshots become the permanent reference; the original session

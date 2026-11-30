@@ -1,0 +1,652 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FinKore public-safe M09 engagement records",
+  "description": "Operational receipts, not metrics, financial acceptance, consent proof or a contact database. Private originals stay outside the repository.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "feedback",
+    "adoption",
+    "outreach"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "feedback": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feedback"
+      }
+    },
+    "adoption": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/adoption"
+      }
+    },
+    "outreach": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/outreach"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "date",
+        "reference",
+        "scope"
+      ],
+      "properties": {
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_record",
+        "named_attribution",
+        "quotation",
+        "research_reuse",
+        "follow_up",
+        "production_statement"
+      ],
+      "properties": {
+        "public_record": {
+          "$ref": "#/$defs/receipt"
+        },
+        "named_attribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quotation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "research_reuse": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "follow_up": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "production_statement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "artifact",
+        "source_ref",
+        "summary",
+        "evidence",
+        "consent",
+        "attribution",
+        "scope",
+        "category",
+        "relationship",
+        "independence",
+        "independence_basis",
+        "basis",
+        "severity",
+        "quotation",
+        "review_status",
+        "resolution",
+        "assigned_follow_up",
+        "history"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^FB-[0-9]{4}$"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "revision"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "consent": {
+          "$ref": "#/$defs/consent"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "communication",
+            "website_usability",
+            "editorial",
+            "methodology",
+            "source_correction",
+            "technical_correction",
+            "financial_interpretation",
+            "contradictory_evidence",
+            "governance",
+            "adoption",
+            "professional_positioning",
+            "contribution",
+            "general"
+          ]
+        },
+        "relationship": {
+          "enum": [
+            "unaffiliated",
+            "existing_contributor",
+            "previous_participant",
+            "commissioned",
+            "other_disclosed"
+          ]
+        },
+        "independence": {
+          "enum": [
+            "not_assessed",
+            "scoped_external",
+            "independent_external"
+          ]
+        },
+        "independence_basis": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "enum": [
+            "direct_observation",
+            "professional_opinion",
+            "technical_reproduction",
+            "historical_experience",
+            "source_correction",
+            "specialist_interpretation",
+            "hypothesis",
+            "documented_contradiction"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "material",
+            "minor",
+            "informational"
+          ]
+        },
+        "quotation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "received",
+            "awaiting_triage",
+            "requires_clarification",
+            "under_investigation",
+            "accepted",
+            "partially_accepted",
+            "disputed",
+            "rejected_with_rationale",
+            "deferred",
+            "resolved",
+            "closed"
+          ]
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assigned_follow_up": {
+          "type": "string",
+          "minLength": 1
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "by",
+              "from",
+              "to",
+              "rationale"
+            ],
+            "properties": {
+              "date": {
+                "$ref": "#/$defs/date"
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "artifact",
+        "source_ref",
+        "summary",
+        "evidence",
+        "consent",
+        "attribution",
+        "level",
+        "use_case",
+        "limitations",
+        "execution"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^USE-[0-9]{4}$"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "revision"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "consent": {
+          "$ref": "#/$defs/consent"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "level": {
+          "enum": [
+            "reading",
+            "citation",
+            "specification_reference",
+            "specification_consumption",
+            "conformance_execution",
+            "independent_implementation",
+            "agentic_consumption",
+            "workflow_integration",
+            "production_use"
+          ]
+        },
+        "use_case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/execution"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementation",
+        "version",
+        "environment",
+        "date",
+        "tested",
+        "omitted",
+        "result_ref",
+        "limitations"
+      ],
+      "properties": {
+        "implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "tested": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "omitted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "result_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outreach": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "artifact",
+        "source_ref",
+        "summary",
+        "evidence",
+        "consent",
+        "attribution",
+        "category",
+        "review_package",
+        "authorization",
+        "communication_status",
+        "response_status",
+        "follow_up"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^OUT-[0-9]{4}$"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "revision"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "consent": {
+          "$ref": "#/$defs/consent"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "enum": [
+            "engineer",
+            "architect_or_cto",
+            "auditor",
+            "accountant",
+            "academic",
+            "legacy",
+            "maintainer",
+            "implementation_contributor",
+            "previous_participant"
+          ]
+        },
+        "review_package": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^REVPK-[0-9]{2}$"
+        },
+        "authorization": {
+          "$ref": "#/$defs/receipt"
+        },
+        "communication_status": {
+          "enum": [
+            "sent",
+            "acknowledged",
+            "declined",
+            "completed"
+          ]
+        },
+        "response_status": {
+          "enum": [
+            "not_recorded",
+            "received",
+            "declined"
+          ]
+        },
+        "follow_up": {
+          "enum": [
+            "not_authorized",
+            "permitted",
+            "declined",
+            "complete"
+          ]
+        }
+      }
+    }
+  }
+}

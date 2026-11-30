@@ -2,14 +2,18 @@
 
 ## Project overview
 
-FinKore is an open-source, language-agnostic specification for predictable,
-auditable, and portable financial domain behavior. 
+FinKore is an independent, open research and engineering initiative that
+investigates and preserves financial software knowledge and develops explicit,
+verifiable foundations for financial software. Experts owns non-normative
+investigation and preservation; Core owns the financial contract; Network routes
+participation through existing mechanisms. These are responsibilities, not staffed
+entities. The accepted institutional baseline is linked below.
 
 Core idea:
 
 > CRUD is easy. Financial CRUD isn't.
 
-FinKore is specification-first:
+FinKore Core is specification-first:
 
 ```text
 Specification
@@ -26,6 +30,40 @@ maintain a financial implementation, a Conformance Runner, a runner adapter API,
 or installable language packages. Do not recreate those removed surfaces or
 move financial behavior into repository tooling unless an explicitly accepted
 change expands the project scope.
+
+For institutional communication, start with [the institutional index](docs/institutional/README.md).
+It records accepted positioning, supporting evidence, claim limits and recorded
+founder decisions. Preserve its approval scope; it does not override financial
+sources of truth or authorize changes to public communication.
+
+The root README and Experts landing pages serve human discovery; use
+[technical getting started](docs/where-to-start.md) for adoption and verification,
+and [CONTRIBUTING](CONTRIBUTING.md) for participation and maintainer authority.
+Milestones 01–04, including the knowledge inventory and methodology 0.1.0, have
+[maintainer acceptance](docs/institutional/decision-log.md#consolidated-maintainer-acceptance).
+Preserve source validation and publication permissions separately from this approval.
+Update dated public counts from their canonical sources,
+with units and limitations, when changing the claims. Do not silently accept a
+method, refresh source review dates or infer publication permission from navigation.
+
+Public metrics are derived in [the metrics layer](docs/institutional/metrics/README.md)
+from versioned definitions and canonical records. Use `npm run metrics:build` and
+`npm run metrics:check`; never edit generated numbers or infer units from labels.
+The separate metrics CI job validates evidence metadata, including the existing
+Python collection validators. Core verification must remain independent of it.
+Milestone 05 definitions, public selections and explicit snapshot policy have
+[maintainer acceptance](docs/institutional/decision-log.md#m05-acceptance);
+source assessments and financial validation remain separate.
+
+For founder claims and attribution, use the [founder register](docs/institutional/founder/evidence-register.md)
+and existing contribution portfolio. The [governance overview](docs/governance/README.md)
+explains existing authority without replacing CONTRIBUTING or financial sources.
+M06 biographies, positioning and proportionate governance refinements have
+[founder acceptance](docs/institutional/decision-log.md#m06-acceptance), effective
+2026-11-25. Preserve its bounded scope and source/participant permissions; do not
+infer credentials, reassign external or AI-assisted authorship, or change remote
+authority from prose. New personal wording and external actions need their own
+applicable authorization; accepted M06 copy needs no repeat approval.
 
 ## Repository responsibilities
 
@@ -303,6 +341,47 @@ final tree after removing the last working plan, before tagging. Development
 verification does not waive publication checks. Do not promote the working
 contract merely to make this stricter gate pass during earlier milestones.
 
+## Institutional website
+
+Read [website architecture](docs/institutional/website/README.md) and
+[maintenance](docs/institutional/website/maintenance.md) before changing the portal.
+Canonical Markdown and approved source selections own content; `learn/` contains
+generated public readers. Keep the accepted brand, editorial layouts and local
+assets. Never publish entire research directories or founder drafts by discovery.
+Consume public metrics from M05 outputs without inventing measures or trends.
+Use `npm run website:build` for deterministic regeneration with the current asset
+version; refresh selected evidence through the separate content workflow.
+`npm run verify`, `npm run website:content:check` and applicable metrics checks
+have distinct responsibilities. Search has an exact page-specific interaction
+profile; other pages cannot inherit it. Local preview does not authorize remote
+deployment, new participant reuse or source validation. M07 was accepted by the
+founder on 2026-11-25; public deployment requires separate authorization.
+
+## Editorial publications
+
+Read [editorial guidance](docs/institutional/editorial/README.md) before drafting or
+changing a publication. The publication registry owns PUB identities, source
+receipts, attribution, status and visibility; original knowledge records remain
+canonical. New articles need a human approval receipt and appropriate source
+permission. Never promote a draft through a build. Review previews stay outside
+`learn/` in temporary local trees. Run `npm run editorial:check` for full source
+freshness and permissions; public source checks also run at the publication gate.
+External posting, outreach and deployment require their own authorization.
+M08 was accepted on 2026-11-26, including six manuscripts with recorded approval
+receipts. PUB-0011 and PUB-0013 remain on derivative-permission hold. Deployment
+and external distribution require separate authorization.
+
+For relaunch readiness, scoped external review and recorded adoption, use the
+[M09 operational index](docs/institutional/relaunch/README.md). Actual external
+feedback needs an identifiable participant, scope and source; internal simulations
+are not external validation. Public-safe records need separate disclosure/reuse
+permissions and `npm run engagement:check`; private outreach stays outside the
+repository. M09 and its delivered institutional/founder copy, visual application,
+conditional procedures and priorities were accepted on 2026-11-26; see the
+[acceptance scope](docs/institutional/decision-log.md#m09-acceptance). Accepted
+copy needs no repeat approval. Concrete external execution details, operational
+checks and participant permissions remain separate from this acceptance.
+
 ## Node toolchain and local verification
 
 The maintained toolchain requires Node `>=24.11.0 <25`.
@@ -312,9 +391,11 @@ Before running Node commands, check the machine environment. If a suitable
 use its Node binary. If neither exists, bootstrap the supported Node toolchain
 under `.tools` according to `docs/tools/README.md`.
 
-Python, Java, Maven, language-package builds, native unit tests, implementation
-coverage, financial conformance execution, and implementation mutation testing
-are not repository-maintained verification gates.
+Financial implementation builds in Python or Java, Maven, language-package builds,
+native implementation tests, coverage, financial conformance execution and mutation
+testing are not repository-maintained verification gates. The separate metadata
+metrics workflow reuses existing Python 3.10+ collection validators; it
+does not add Python or evidence catalogs to the Core verification command.
 
 For a meaningful repository change, run:
 

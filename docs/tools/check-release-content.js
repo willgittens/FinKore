@@ -13,15 +13,20 @@ import { gunzipSync } from 'node:zlib'
 import { markdownAnchors } from './check-doc-links.js'
 import { buildLearnCoreDoc } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
+import { PORTAL_PATHS } from './learn-portal-pages.js'
+import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
 import { readLearnAssetVersion } from './build-learn-assets.js'
+import { renderArticle } from './render-editorial.js'
 
 const LOCAL_STATE = new Set(['.git', '.tools', 'node_modules', '.npm-cache', 'coverage', 'dist', 'reports'])
 const NEGATIVE_FIXTURE = 'docs/tools/test/fixtures/release-content-negative.json'
 const REQUIRED = ['README.md', 'docs/coreDoc/core-doc.md', 'spec/README.md', 'conformance/README.md', 'agentic/README.md']
 const DOMAINS = ['money', 'workflow', 'audit', 'approvals', 'entities']
-export const TARGET_CORE_VERSION = '2.0.5'
-const TARGET_CORE_BASELINE = TARGET_CORE_VERSION.split('.').slice(0, 2).join('.')
+export const TARGET_CORE_VERSION = '2.1.0'
+// Core 2.1 preserves the financial compatibility boundary introduced in 2.0.
+// Scope wording may retain that baseline; stable declarations must match the target.
+const COMPATIBLE_CORE_BASELINE = '2.0'
 const PLAN_REFERENCE = /docs[/\\]plans\b|\bplan-\d+(?:\.\d+)*\b/i
 const SUPPLEMENT_REFERENCE = /boundary097-cases\.json|readSupplementary[C]ases|SUPPLEMENTARY[_]CASES|manifest\/supplementary/i
 const FREEZE_REFERENCE = /SPEC-FREEZE-\d+|release[\s-]+candidate\s+freeze/i
@@ -126,7 +131,7 @@ function hasStaleCoreStatus(text) {
   if ([...text.matchAll(/\bFinKore Core (\d+\.\d+(?:\.\d+)?) (?:is )?stable\b/gi)]
     .some((match) => match[1] !== TARGET_CORE_VERSION)) return true
   return [...text.matchAll(/\bCore (\d+\.\d+(?:\.\d+)?)\b/gi)]
-    .some((match) => match[1] !== TARGET_CORE_VERSION && match[1] !== TARGET_CORE_BASELINE)
+    .some((match) => match[1] !== TARGET_CORE_VERSION && match[1] !== COMPATIBLE_CORE_BASELINE)
 }
 
 function plain(text) {
@@ -136,6 +141,35 @@ function plain(text) {
 function currentDocument(path) {
   return path === 'README.md' || path === 'docs/implementation-guide.md' ||
     /^(?:spec|agentic|conformance|docs\/coreDoc)\/.*\.md$/i.test(path) || /\.html?$/i.test(path)
+}
+
+function historicalEditorialStatusText(root, path, text, publications) {
+  const releases = publications.filter(p => p.type === 'project_update' && p.publication_date &&
+    /^FinKore Core \d+\.\d+\.\d+$/.test(p.title) && p.href.startsWith('releases.html#'))
+  const article = publications.find(p => p.format === 'article' && path === 'learn/' + p.href)
+  if (article) {
+    const body = renderArticle(root, article, publications).body
+    // Preserve an approved, source-synchronized historical evaluation example.
+    // Only its explicit comparison target is excluded, never a stable claim or
+    // another paragraph added to the generated HTML.
+    if (text.includes(body)) {
+      let historical = body
+      for (const release of releases) {
+        const version = release.title.slice('FinKore Core '.length)
+        historical = historical.replace(/<p>A hypothetical report could say:[\s\S]*?<\/p>/g,
+          paragraph => paragraph.replace('was evaluated against Core ' + version + ' using ',
+            'was evaluated against the recorded release ' + version + ' using '))
+      }
+      text = text.replace(body, historical)
+    }
+  }
+  for (const release of releases) {
+    // An exact link to an inventoried, dated release is historical navigation.
+    // Bare old versions, changed labels and stable declarations remain checked.
+    text = text.replaceAll(`<a href="${release.href}">${release.title}</a>`,
+      `<a href="${release.href}">Recorded release ${release.title.slice('FinKore Core '.length)}</a>`)
+  }
+  return text
 }
 
 function retirementNote(paragraph) {
@@ -165,12 +199,15 @@ function htmlAttributes(text, names) {
   return attributes
 }
 
-const navigationPages = new Set([...LEARN_EDITORIAL_PAGES, 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
+const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
 
-function isAllowedExternalLink(path, tag, href, codeLinks) {
+function isAllowedExternalLink(path, tag, href, codeLinks, editorial) {
   const destinations = {
     'learn/index.html': ['https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
     'learn/about.html': ['https://finkore.dev', 'https://savoiabarker.com/'],
+    'learn/founder.html': ['https://www.linkedin.com/in/will-gittens/'],
+    'learn/finding-precision.html': ['https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf'],
+    'learn/finding-freshness.html': ['https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf'],
     'learn/licensing.html': ['https://www.mozilla.org/en-US/MPL/2.0/FAQ/'],
     'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
@@ -205,13 +242,13 @@ function isAllowedExternalLink(path, tag, href, codeLinks) {
     'learn/legacy-001-elaine-richardson.html': ['https://www.linkedin.com/in/elainecrichardson/'],
     'learn/legacy-002-otilia-borges.html': ['https://www.linkedin.com/in/otilia-borges-33a19a1b/'],
   }
-  const projectLink = navigationPages.has(path) && href === GITHUB_PROJECT_URL
-  const fileLink = navigationPages.has(path) && href.startsWith(GITHUB_FILE_BASE_URL) &&
+  const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href === GITHUB_PROJECT_URL
+  const fileLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href.startsWith(GITHUB_FILE_BASE_URL) &&
     /^[^?#]+(?:#[^?]*)?$/.test(href.slice(GITHUB_FILE_BASE_URL.length))
   const discussionLink = ['learn/network.html', 'learn/reviews.html'].includes(path) && href.startsWith(`${GITHUB_PROJECT_URL}/discussions/`) &&
     /^[1-9]\d*$/.test(href.slice(`${GITHUB_PROJECT_URL}/discussions/`.length))
-  const codeLink = path === 'learn/coredoc.html' && codeLinks?.has(href)
-  if (!/^<a\b/i.test(tag) || !(projectLink || fileLink || discussionLink || codeLink || destinations[path]?.includes(href))) return false
+  const codeLink = ['learn/coredoc.html', 'learn/finding-allocation.html'].includes(path) && codeLinks?.has(href)
+  if (!/^<a\b/i.test(tag) || !(projectLink || fileLink || discussionLink || codeLink || destinations[path]?.includes(href) || editorial?.citations.get(path)?.has(href))) return false
   const targets = htmlAttributes(tag, new Set(['target']))
   const relationships = htmlAttributes(tag, new Set(['rel']))
   const tokens = relationships.length === 1 ? relationships[0].split(/\s+/) : []
@@ -221,18 +258,45 @@ function isAllowedExternalLink(path, tag, href, codeLinks) {
     tokens.includes('noopener') && tokens.includes('noreferrer')
 }
 
-function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks } = {}) {
-  // Only the declared mobile CoreDoc disclosure script is allowed.
-  // Keep inline/other scripts and unrelated controls outside this profile.
+export function hasUnsupportedLearnInteraction(path,text) {
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
   const readerScript = '<script src="js/coredoc.js" defer></script>'
   const readerEnabled = path === 'learn/coredoc.html' && scripts.length === 1 &&
     scripts[0][0] === readerScript && htmlAttributes(markup, new Set(['id'])).includes('core-mobile-index')
-  const unsupported = readerEnabled ? markup.replace(readerScript, '') : markup
-  if (/<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)) {
-    errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
-  }
+  const searchScript = '<script src="js/search.js" defer></script>'
+  const searchControls = [...markup.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
+  const searchEnabled = path === 'learn/search.html' && scripts.length === 1 && scripts[0][0] === searchScript &&
+    searchControls.length === 4 && searchControls[0] === '<form id="search-form" role="search" action="search.html" method="get">' &&
+    searchControls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding, mainframes or MONEY-ROUNDING-003" />' &&
+    searchControls[2] === '<select id="search-collection" name="collection">' && searchControls[3] === '<button type="submit">' &&
+    ['search-form','search-query','search-collection','search-status','search-results'].every(id => htmlAttributes(markup,new Set(['id'])).includes(id))
+  const promptScript = '<script src="js/prompts.js" defer></script>'
+  const promptSection = markup.match(/<section class="container prompt-library" id="prompt-library" aria-labelledby="prompt-library-title">[\s\S]*?<\/section>/)?.[0] ?? ''
+  const promptControls = [
+    '<button type="button" class="prompt-category" aria-pressed="true" aria-controls="prompt-core">',
+    '<button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-rules">',
+    '<button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-investigations">',
+    '<button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-contribute">',
+    ...['FinKore core','Financial rules','Investigations','Contribute'].map(label => `<button type="button" class="prompt-copy" aria-label="Copy ${label} prompt" hidden>`)
+  ]
+  const actualPromptControls = [...promptSection.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
+  const promptIds = htmlAttributes(promptSection, new Set(['id']))
+  const promptsEnabled = path === 'learn/index.html' && scripts.length === 1 && scripts[0][0] === promptScript &&
+    actualPromptControls.length === promptControls.length && actualPromptControls.every((tag,i) => tag === promptControls[i]) &&
+    ['prompt-library','prompt-library-title','prompt-rules','prompt-investigations','prompt-core','prompt-contribute'].every(id => promptIds.filter(value => value === id).length === 1) &&
+    promptSection.includes('<div class="prompt-categories" role="group" aria-label="Prompt topics" hidden>') &&
+    promptSection.includes('<p class="prompt-status" role="status" aria-live="polite">')
+  const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') :
+    promptsEnabled ? markup.replace(promptScript, '').replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup
+  return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
+}
+
+function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial } = {}) {
+  // Only the declared CoreDoc, search and Home prompt interaction profiles are allowed.
+  // Keep inline/other scripts and unrelated controls outside these profiles.
+  const markup = text.replace(/<!--[\s\S]*?-->/g, '')
+  if (hasUnsupportedLearnInteraction(path,text)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
   // A cited study's version is bibliographic data, not the site's release status.
   // This narrow exclusion applies only to the version field of the exactly
   // synchronized Research reader; placeholders elsewhere still fail.
@@ -247,7 +311,10 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
     htmlAttributes(tag, new Set(['href', 'src'])).map(href => ({ tag, href })))
   for (const { tag, href } of links) {
     count += 1
-    const allowedExternal = isAllowedExternalLink(path, tag, href, codeLinks)
+    const canonicalUrl = 'https://finkore.dev/' + (path === 'learn/index.html' ? '' : path.slice('learn/'.length))
+    const allowedCanonical = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && /^<link\b/i.test(tag) && href === canonicalUrl &&
+      htmlAttributes(tag,new Set(['rel'])).join('') === 'canonical' && htmlAttributes(tag,new Set(['href'])).length === 1 && htmlAttributes(tag,new Set(['src'])).length === 0
+    const allowedExternal = allowedCanonical || isAllowedExternalLink(path, tag, href, codeLinks, editorial)
     if (allowedExternal && !href.startsWith(GITHUB_FILE_BASE_URL)) continue
     // Validate GitHub file paths and fragments against the local release
     // tree, keeping this publication check deterministic and offline.
@@ -284,6 +351,9 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
 }
 
 export function validateReleaseContent(repositoryRoot = process.cwd()) {
+  const publications = existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json')) ? publicEditorial(repositoryRoot).publications : []
+  const editorial = publications.length ? {routes:new Set(editorialRoutes(repositoryRoot)),citations:new Map(publications.filter(p=>p.format==='article').map(p=>['learn/'+p.href,new Set(p.external_sources)]))} : {routes:new Set(),citations:new Map()}
+  if (existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json'))) validatePublicEditorialSources(repositoryRoot)
   const root = resolve(repositoryRoot)
   const errors = []
   const files = new Map()
@@ -384,11 +454,12 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
     }
     const freezeText = sourcePath === 'docs/releases/README.md' ? paragraphs.filter((p) => !retirementNote(p)).join('\n\n') : policyText
     if (FREEZE_REFERENCE.test(freezeText)) errors.push(`${path}: retired freeze definition or reference is forbidden`)
-    if (/\.html?$/i.test(path)) htmlLinkCount += checkHtml(root, path, text, errors, { codeLinks, verifiedResearch: path === 'learn/research.html' && synchronizedPages.get(path) === 'learn/research.md' })
+    if (/\.html?$/i.test(path)) htmlLinkCount += checkHtml(root, path, text, errors, { codeLinks, editorial, verifiedResearch: path === 'learn/research.html' && synchronizedPages.get(path) === 'learn/research.md' })
     if (!currentDocument(sourcePath)) continue
     const current = path.startsWith('docs/coreDoc/') ? text.split('\n').filter((line) =>
       !/^\*\*(?:Introduced|Last updated|Last updated on):\*\*/.test(line)).join('\n') :
-      path === 'learn/coredoc.html' ? text.replace(/<p class="core-governance"><strong>(?:Introduced|Last updated|Last updated on):<\/strong>[^<]*<\/p>/g, '') : policyText
+      path === 'learn/coredoc.html' ? text.replace(/<p class="core-governance"><strong>(?:Introduced|Last updated|Last updated on):<\/strong>[^<]*<\/p>/g, '') :
+      /\.html?$/i.test(path) ? historicalEditorialStatusText(root, path, policyText, publications) : policyText
     const normalized = plain(decodeEntities(current))
     if (hasStaleCoreStatus(normalized)) errors.push(`${path}: stale or contradictory Core status in current content`)
     if ((REQUIRED.includes(path) || path.startsWith('spec/') || path === 'learn/index.html' || path === 'learn/coredoc.html') && !STABLE.test(normalized)) {

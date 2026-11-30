@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0.0",
+  "horizon_weeks": 10,
+  "basis": "Accepted relative planning windows after M09 authorization and actual maintainer availability; not scheduled publication dates",
+  "cadence": "At most one substantial article per fortnight; held or skipped windows are acceptable. No daily or mandatory weekly quota.",
+  "entries": [
+    {
+      "opportunity_id": "KI-EDIT-0001",
+      "title": "The last cent is a policy decision",
+      "publication_ids": [
+        "PUB-0009"
+      ],
+      "priority": "High",
+      "reader_value": "A concrete counterpoint distinguishes recipient policy from arithmetic conservation.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Recheck pinned source and existing execution applicability; retain unsupported denominator.",
+      "window": "Weeks 1–2",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "manuscripts_approved",
+      "relevance": "Version-specific comparison"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0002",
+      "title": "Exact in storage, rounded in transit",
+      "publication_ids": [
+        "PUB-0010"
+      ],
+      "priority": "High",
+      "reader_value": "Following the operation and wire boundaries avoids an oversimplified decimal-versus-float story.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Review source profiles and source-specific result limits before new examples.",
+      "window": "Weeks 9–10 or reserve",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "manuscripts_approved",
+      "relevance": "Version-specific comparison"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0003",
+      "title": "When overflow loses the millions",
+      "publication_ids": [],
+      "priority": "High",
+      "reader_value": "A practitioner story opens a precise discussion of representable ranges and boundary evidence.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Confirm excerpt permission and distinguish recollection from modern analogy.",
+      "window": "Hold: new derivative permission and codec investigation",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "not_approved",
+      "relevance": "Historical"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0004",
+      "title": "Modernization is a question of meaning",
+      "publication_ids": [
+        "PUB-0011"
+      ],
+      "priority": "High",
+      "reader_value": "The interview supports an entry for experienced practitioners and AI-assisted teams without adopting Core.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Derivative participant scope and subsequent article approval pending",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Preserve participant context and recheck any selected quotation.",
+      "window": "Hold: participant permission",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "permission_hold",
+      "relevance": "Historical"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0005",
+      "title": "Done for whom?",
+      "publication_ids": [],
+      "priority": "High",
+      "reader_value": "The operational account makes declared state and approval scope understandable across disciplines.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Check report translation, excerpt scope and actual publication authorization for the new channel.",
+      "window": "Hold: specialist publication scope",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "not_approved",
+      "relevance": "Evergreen within stated evidence scope"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0006",
+      "title": "A useful research result can be no",
+      "publication_ids": [
+        "PUB-0014"
+      ],
+      "priority": "High",
+      "reader_value": "A negative disposition demonstrates the investigation method more credibly than a pile of citations.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Resolve DOI/source-context issues before naming the article as positive evidence; a method brief can preserve this limit.",
+      "window": "Weeks 5–6",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "manuscripts_approved",
+      "relevance": "Evergreen within stated evidence scope"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0007",
+      "title": "Fresh and coherent are separate questions",
+      "publication_ids": [
+        "PUB-0013"
+      ],
+      "priority": "Medium",
+      "reader_value": "Research, batch experience and the explicit PARTIAL boundary reveal different kinds of context dependence.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Derivative participant scope and subsequent article approval pending",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Recheck source reading limits and distinguish existing mappings from new editorial links.",
+      "window": "Hold: participant permission and contextual review",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "permission_hold",
+      "relevance": "Evergreen within stated evidence scope"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0008",
+      "title": "Passing which cases?",
+      "publication_ids": [
+        "PUB-0012",
+        "PUB-0016"
+      ],
+      "priority": "High",
+      "reader_value": "The existing method offers an accessible way to separate cases, coverage, comparisons and proof.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Use the baseline snapshot units and update only new editorial prose, not historical findings.",
+      "window": "Weeks 3–4; open-question follow-up as capacity permits",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "manuscripts_approved",
+      "relevance": "Evergreen within stated evidence scope"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0009",
+      "title": "Four ways to change a record without erasing its past",
+      "publication_ids": [],
+      "priority": "Medium",
+      "reader_value": "Existing worked examples provide a real learning route without new article content.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Verify source requirements and source-to-reader synchronization before distribution.",
+      "window": "Reserve: existing reading route before a new article",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "not_approved",
+      "relevance": "Evergreen within stated evidence scope"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0010",
+      "title": "An idempotency question is not yet a Core rule",
+      "publication_ids": [],
+      "priority": "Hold",
+      "reader_value": "An attributed dialogue exposes unresolved identity, retention and recovery boundaries.",
+      "evidence_readiness": "Further investigation required",
+      "publication_readiness": "Hold for evidence review",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Recheck pinned source correspondence, author attribution and current discussion; do not invent portable errors.",
+      "window": "Hold: source investigation",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "not_approved",
+      "relevance": "Evergreen within stated evidence scope"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0011",
+      "title": "A convention name is not its algorithm",
+      "publication_ids": [],
+      "priority": "Hold",
+      "reader_value": "Existing comparisons expose a future investigation route for finance and engineering.",
+      "evidence_readiness": "Further investigation required",
+      "publication_readiness": "Hold for evidence review",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Specialist review of editions, assumptions and counterexamples before a comparative article.",
+      "window": "Hold: source and specialist investigation",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "not_approved",
+      "relevance": "Version-specific comparison"
+    },
+    {
+      "opportunity_id": "KI-EDIT-0012",
+      "title": "The evidence behind a specification-first decision",
+      "publication_ids": [
+        "PUB-0015"
+      ],
+      "priority": "Medium",
+      "reader_value": "A source-backed account of scope decisions can demonstrate judgment while crediting external knowledge.",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "owner_role": "Founder / lead maintainer, with AI editorial assistance",
+      "required_review": [
+        "Source and attribution check",
+        "Proportionate technical/editorial review",
+        "Founder approval",
+        "Participant permission where applicable"
+      ],
+      "dependencies": "Check exact commit diffs and documented AI/collective attribution; no biography.",
+      "window": "Weeks 7–8",
+      "channels": [
+        "Canonical website",
+        "RSS for actual dated publications",
+        "Selected LinkedIn or technical discussion draft"
+      ],
+      "approval_status": "manuscripts_approved",
+      "relevance": "Evergreen within stated evidence scope"
+    }
+  ]
+}

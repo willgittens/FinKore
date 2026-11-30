@@ -1,7 +1,11 @@
 # Contributing to FinKore
 
-You can help FinKore by making a financial rule easier to understand or review.
-Useful contributions include:
+You can help investigate financial software knowledge, preserve professional
+experience or improve the technical foundation. Contributions are welcome from
+engineers, researchers, financial professionals and people with historical or
+operational knowledge. You do not need to write code to participate.
+
+Useful technical contributions include:
 
 - Clarifying documentation, fixing a link, or improving a reading path.
 - Reviewing a requirement for ambiguity or inconsistency with CoreDoc.
@@ -12,6 +16,49 @@ Useful contributions include:
 
 FinKore is specification-first. Consumer financial implementations and execution
 tools belong in consumer repositories.
+
+## Contribute knowledge
+
+On the [GitHub project](https://github.com/willgittens/FinKore), choose Discussions
+for a research question, professional perspective or early idea, and Issues for
+an ordinary defect, evidence correction or bounded proposal. Existing routes support:
+
+| Contribution | A useful starting point / what to include |
+| --- | --- |
+| Implementation evidence | [Code Evidence](experts/code-evidence/README.md): repository, exact edition/commit, function or case, inputs/context and actual inspection or execution extent. |
+| Academic source recommendation | [Research](experts/research/README.md): title, author, source URL/identifier, relevant question and what you have actually read. A recommendation is not a validated finding. |
+| Historical experience | [Legacy Archive](experts/legacy/README.md#share-your-story): use the existing interview invitation; keep confidential details private and review the proposed publication. |
+| Specialist perspective | [Reviews](experts/reviews/README.md): identify the question, relevant domain/context, expertise and limits of the contribution. An invitation does not constitute a review engagement. |
+| Contradictory evidence or correction | Link the exact claim/source ID and locator, explain missing context or disagreement, and provide public-safe counterevidence. |
+| Methodological criticism | Refer to [current practices and accepted methodology](docs/institutional/research-methodology/README.md); distinguish a demonstrated problem from a suggested new process. |
+| Documentation or financial contract work | Follow the technical workflow below; behavior proposals need existing specification-first review. |
+
+Distinguish original statements, direct observations and your interpretation.
+Record source identity, version, actual access/reading extent and uncertainty.
+For code, tests read statically are not tests executed; for literature, a catalog
+entry is not a paper read. Existing collection formats and instructions remain
+canonical. No new finding or proposed methodology becomes accepted merely because
+it appears in a Discussion, Issue, generated index or contribution.
+
+Use material you are authorized to share, preserve attribution and identify
+translation, editing, relevant interests and permission uncertainty. Public
+availability does not automatically authorize republishing a paper, interview or
+private exchange. Maintainer review, source/participant approval and editorial
+selection remain separate. No response time, specialist availability or new
+community program is promised. For exploitable findings, use
+[the Security Policy](SECURITY.md), rather than a public template.
+
+The [accepted common correction protocol](docs/institutional/research-methodology/governance-and-review.md#criticism-and-correction)
+explains how objections and dependent claims can be tracked while preserving
+history; methodology 0.1.0 is accepted for prospective adoption. Existing collection review
+and maintainer authority continue to apply.
+
+For a bounded external evaluation, choose one of the
+[scoped review packages](docs/institutional/relaunch/review-packages.md).
+The [feedback process](docs/institutional/relaunch/feedback-and-recognition.md)
+preserves actual scope, criticism, consent and dispositions. Public submissions
+do not automatically authorize separate quotation, named publication attribution,
+research reuse or future contact. Do not include private contact information.
 
 ## Make your first contribution
 
@@ -45,14 +92,17 @@ tools belong in consumer repositories.
 | `spec/` | Precise normative behavior, stable requirement IDs, invariants, and portable errors. |
 | `conformance/` | Manifest, schemas, portable acceptance cases, consumer guidance, and traceability. |
 | `agentic/` | Canonical operation semantics and safety metadata for machine clients. |
+| `experts/` | Non-normative implementation observations, academic readings, approved interviews and specialist perspectives. |
+| `docs/institutional/` | Accepted positioning and separately labeled inventory/methodology proposals, claims and approval records. |
 | `docs/tools/` | Domain-neutral maintenance tools, their tests, and verification guidance. |
 | `learn/` | The public introduction, generated document readers, and local presentation assets. |
 
 Edit canonical Markdown before regenerating its Learn reader. The
 [source-to-reader table](docs/tools/README.md#markdown-sources-and-learn-readers)
-lists the mappings. `learn/index.html` has its own editorial content and a marked
-CoreDoc index generated from `docs/coreDoc/core-doc.md`; update that block through
-its source or renderer. Other generated readers are updated through their
+lists the mappings. `learn/index.html` is generated by the portal renderer and retains a marked
+CoreDoc index from `docs/coreDoc/core-doc.md`; update canonical sources or the
+owning renderer. For publication drafts and source/approval checks, follow
+[editorial maintenance](docs/institutional/editorial/maintenance.md). Other generated readers are updated through their
 Markdown sources or renderers, not by editing the output HTML.
 
 ### Set up and verify
@@ -114,6 +164,15 @@ changing portable expectations.
 Anyone may fork FinKore, open Issues, participate in Discussions, propose
 modifications, review and challenge specifications, and submit Pull Requests.
 Lead maintainer `@willgittens` retains final integration authority.
+
+The [governance overview](docs/governance/README.md) consolidates current decision
+responsibilities, review limits and correction routes; this contributor policy
+and the owning financial/research documents remain authoritative. M06 refinements
+and founder communication assets have [explicit founder acceptance](docs/institutional/decision-log.md#m06-acceptance);
+source/participant permissions and external actions remain separate.
+Contributor preparation, specialist advice, participant permission and maintainer
+acceptance are distinct. Preserve source, translation, editorial and documented
+AI attribution rather than assigning all integrated work to one person.
 
 [CODEOWNERS](.github/CODEOWNERS) assigns repository-wide review ownership to
 `@willgittens`. It documents responsibility and requests reviews; it does not

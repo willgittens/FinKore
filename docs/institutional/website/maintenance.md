@@ -1,0 +1,199 @@
+# Website maintenance and publication
+
+The site is generated from explicit canonical sources. Start with the
+[architecture and source mapping](README.md) and preserve the accepted
+institutional direction, source authorship and existing technical gates.
+
+## Local build and review
+
+Use Node `>=24.11.0 <25` from the machine or repository-local `.tools`, as described
+in [tool setup](../../tools/README.md#supported-node-setup). From the repository root:
+
+```bash
+node --version
+npm ci --no-audit
+npm run website:build
+npm run website:preview
+```
+
+Open `http://127.0.0.1:8765/`. Stop the server with Ctrl-C. An optional
+`FINKORE_PREVIEW_PORT` selects another loopback port. The preview serves only
+existing files under `learn/`; it performs no build or remote publication.
+
+`website:build` preserves the current CSS version and deterministically renders
+CoreDoc, all registered readers and the portal. Use the complete `learn:build`
+after CSS/asset changes to rotate the existing shared UUID and refresh the
+existing saved evidence export. All generated HTML/CSS must travel together.
+`learn:build` intentionally chooses a new cache UUID each time; deterministic
+content comparisons use the same saved UUID with `website:build`.
+
+The shared visual layer is `learn/css/design.css`, loaded after each page's
+specialized styles. Edit this layer and the owning templates rather than
+generated HTML. `docs/tools/learn-presentation.js` adds local decorative image
+slots; their SVG files in `learn/img/placeholders/` state the intended intrinsic
+asset dimensions (600 × 480, 480 × 360 and 640 × 360 pixels). They scale with the
+layout, so these labels are asset sizes rather than fixed viewport measurements.
+To replace a slot, add the final image locally, update its template reference and
+dimensions, and supply an appropriate alt description when the image conveys
+information. Preserve original portraits, brand assets and content. Rebuild with
+`npm run learn:build` after an asset or stylesheet change, then review the output
+and run the applicable non-writing checks below.
+
+The Code Evidence, Academic Research, Legacy Archive and Expert Reviews
+illustrations use `code-evidence.jpg`, `academic-research.jpg`,
+`legacy-archive.jpg` and `expert-reviews.jpg` under `learn/img/`. Their
+1402 × 1122 pixel canvases match `IndexFinKore.png`; square source artwork is
+fitted proportionally on white. `renderLearnCollectionImage` in
+`learn-presentation.js` keeps each collection's opening and directory thumbnails
+on the same asset. Original source images remain available for later edits.
+The Research & Evidence opening uses `research-evidence.jpg`, converted from
+`Tab1.webp` onto the same proportion-preserving white canvas.
+The Publications opening uses `publications.jpg`, converted from `tab2.webp`
+with the same dimensions and proportional fit.
+The Initiative and Network openings use `initiative.jpg` and `network.jpg`,
+converted from `Tab4.webp` and `Tab3.webp` with the same canvas dimensions.
+The contribution reader and its Network card share `contributing.jpg`, converted
+from `tab6.webp` with the same dimensions and proportional fit.
+The starting guide, repository overview, licensing, implementation guide and
+release reader openings use `where-to-start.jpg`, `about.jpg`, `licensing.jpg`,
+`implementation-guide.jpg` and `releases.jpg`, respectively. They are converted
+from `OPT5.png`, `OPT4.png`, `OPT3.png`, `OPT1.png` and `OPT2.png` onto the same
+1402 × 1122 pixel canvas, with transparency composited on white and no cropping.
+The Governance, Methodology and Transparency openings use `governance.jpg`,
+`methodology.jpg` and `transparency.jpg`, converted from `FIN03.png`, `FIN01.png`
+and `FIN02.png` with the same dimensions, proportional fit and white background.
+All registered specification readers share `specification.jpg` from `A1.png`.
+Agentic and Conformance use `agentic-contract.jpg` from `A2.png` and
+`conformance.jpg` from `A3.png`, with the same 1402 × 1122 white canvas.
+Core and CoreDoc share the original `Infog-FinKore.png` at 900 × 675 pixels;
+their image metadata is maintained together in `learn-presentation.js`.
+The Founder cases reader uses `founder-cases.jpg`, converted from `A1.webp`
+onto the same 1402 × 1122 pixel white canvas, with proportional fit and no crop.
+
+Selected opening and editorial section titles use `renderLearnHeading` from
+`learn-presentation.js` to emphasize an explicit word or phrase. The original
+wording and heading IDs remain intact. `design.css` renders these accents in
+FinKore blue on white, and a light tint within dark or blue panels. Keep these
+selections in presentation templates; canonical Markdown and technical body
+headings retain their original content and reading hierarchy.
+
+Editorial calls to action use the shared `split-panel` component in `design.css`:
+the Home participation panel and the Founder's contact panel.
+Use a light heading area, a lavender content area with an inclined division,
+blue heading accents and a blue primary button. A second action uses an outlined
+button. The two areas stack on small screens. Apply this component to future
+panels rather than introducing a separate solid-blue banner style; keep the
+original wording, links and anchor IDs in the owning presentation template.
+
+The Home prompt library reads its four non-normative prompts from
+[`prompt-library.md`](prompt-library.md). `learn/js/prompts.js` switches topics
+and copies only the selected visible prompt text on visitor request. All prompts
+remain readable without JavaScript; denied clipboard access offers manual
+selection of the prompt text. Its script and eight controls have their own exact
+Home interaction profile; Search's profile remains separate. The library appears
+immediately after the Home opening, replacing the former investigation feature.
+The initial topic is FinKore core, with the prompt “How can I use FinKore in my
+project?”. The section uses no illustration.
+
+When canonical metadata or metrics change, regenerate M05 first, then readers:
+
+```bash
+npm run metrics:build
+npm run website:build
+```
+
+When a selected evidence source changes, use its existing collection curation
+and publication workflow first. Rebuild the existing evidence export if needed,
+then refresh only the explicit public projection:
+
+```bash
+npm run learn:build
+npm run website:content:build
+npm run website:build
+npm run website:content:check
+```
+
+If the first build rejects a changed public-source hash, that is a safe stop,
+not permission to replace the historical text. Review the selected publication,
+then execute the content refresh and regenerate. Refresh can retain historical
+Code interpretations through the existing `historical_publications` mechanism;
+it must not replace them with a newer explanation merely to pass a check.
+
+## Content changes
+
+| Change | Required path |
+| --- | --- |
+| Approved interview | Follow Legacy instructions, obtain participant publication approval, preserve omission notes and canonical Markdown, register the reader and archive entry explicitly, review any quotation and exact external destination. A file appearing in a directory does not publish it. |
+| Research finding | Preserve the original citation, access extent, analyst attribution and limitations. Use the existing Research/publication selection first. Add a selected route only when a distinct public question warrants one; update `selection.json` and the route registry together. |
+| Code comparison | Keep repository, version, full commit, functions, source ID, original selected explanation and execution state. Use the existing selected-publication fingerprint; do not merge later execution into an old finding. |
+| Specialist review | Keep the existing canonical report/reader. Check explicit participant authorization before adding excerpts, a profile or comparison. The current report's accessibility supplies no blanket reuse permission. |
+| Institutional wording | Edit the owning accepted document and bounded section selection. Substantive identity, authority or governance changes follow founder review. Regenerate all affected readers. |
+| Founder contribution | Update the canonical claim/portfolio and acceptance record first. Change selected stable IDs only after review. Do not expose private opportunities or unrelated personal drafts. |
+| Metrics | Use M05 generation/definitions and its availability states. The website never counts raw catalogs or treats a missing value as zero. Review the source fingerprint and history independently. |
+| Core release | Follow the existing specification-first and compatibility policy. Only an actually dated published release enters the feed; do not invent a release to refresh the homepage. |
+| Topic or related reading | Add accurate selection metadata and visible links. A relationship is editorial unless separately accepted normative traceability exists. Update search fixtures for a new collection. |
+| Correction | Correct the canonical source, preserve IDs and attribution, review compatibility/authorization where applicable, refresh the saved public projection and readers, and explain consequential changes through existing policy. |
+| Metadata or URL | Update the owning registry and exact external-link profile if necessary. Preserve existing paths and original anchors; update sitemap/search through generation. Never claim an unsupported HTTP redirect. |
+
+The public projection is a strict allowlist: registered public Code, Research and
+Legacy metadata only. Its refresh rejects unknown fields/kinds and unexpected
+status changes. Normal checks compare selected public source fingerprints and
+historical publication content, while the separate source freshness command
+checks optional raw catalogs. Do not make normative verification require the
+optional global Experts index. No tool can grant publication authorization.
+
+<a id="publication-foundation-for-m08"></a>
+
+## Editorial publication workflow
+
+M08 now extends the existing renderer and public manifest through a strict
+[publication registry](../editorial/publications.json), populated topics, typed
+relationships and article templates. See [editorial maintenance](../editorial/maintenance.md)
+for manuscript preparation, the isolated local preview, human approval receipts,
+source freshness and distribution drafts. New articles are not discovered or
+published from directories. Existing public identities and routes remain intact.
+
+The public manifest is version 1.1.0, retaining legacy entry IDs and adding
+publication identity, attribution, topic and correction metadata. Unknown dates
+remain null. RSS includes only actual dated public records and preserves the
+Core release GUID. Draft and restricted records stay out of all public surfaces.
+
+## Validation and deployment preparation
+
+Run applicable source checks before the full local artifact gate:
+
+```bash
+npm run website:content:check
+npm run editorial:check
+npm run metrics:test
+npm run metrics:check
+npm run verify
+npm run learn:evidence:check
+npm run release:check
+```
+
+Check the complete proposed tree, including intended untracked files. Rebuild
+then run non-writing checks; review source/output diff, original route/fragment
+preservation, selected content permissions and representative browser layouts.
+The portal tests cover missing optional catalogs, stale mandatory inputs,
+restricted draft exclusion, historical interpretation integrity, metrics nulls,
+search failure/XSS-safe rendering, route compatibility and exact interaction
+allowances. Passing checks establishes repository artifact consistency, not
+financial conformance or independent specialist validation.
+
+The existing [Learn deployment procedure](../../../.github/DEPLOYMENT.md) remains
+authoritative. No hosting migration, rewrite rule or server-side route support is
+required; the site uses static `.html` paths. Deployment is still main-only with
+production Environment controls and hosting secrets confined to its deployment
+job. The separate metadata CI job now checks public projection freshness; no
+secret or deployment capability was added to verification. Remote CI and hosting
+behavior require observation after an authorized delivery.
+
+**M07 authorization boundary:** local implementation and review are complete and
+[accepted by the founder](../decision-log.md#m07-acceptance);
+public publication remains separate. Obtain explicit authorization before push,
+merge, deployment or hosting configuration changes. The FTP-family upload is
+neither a transactional release nor a deletion/migration mechanism. Confirm
+protocol, destination and credentials through existing controls at deployment,
+repeat the final-tree gates, and check the deployed site afterward. Do not treat
+local success as deployment evidence.

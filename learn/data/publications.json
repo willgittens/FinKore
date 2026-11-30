@@ -1,0 +1,593 @@
+{
+  "entries": [
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "implementation_comparison",
+      "corrections": [],
+      "credits": [
+        "MoneyPHP contributors; pinned source, with no inferred individual authorship"
+      ],
+      "editorial_attribution": "FinKore publication; source authorship and analyst interpretation remain distinct",
+      "href": "finding-allocation.html",
+      "id": "CE-FINDING-0001",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": null,
+      "publication_id": "PUB-0001",
+      "reading_minutes": null,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0002",
+          "reason": "Distinct explicit policies: recipient choice and calculation scale.",
+          "type": "contrasts"
+        }
+      ],
+      "review_status": "pending_validation",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "experts/code-evidence/rules/CE-RULE-0001.json",
+      "status": "approved",
+      "summary": "An existing pinned comparison of residual-recipient policy, with its original limitations.",
+      "superseded_by": null,
+      "title": "Who receives the remaining cent?",
+      "topic": "Allocation",
+      "topics": [
+        "money",
+        "allocation"
+      ]
+    },
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "research_finding",
+      "corrections": [],
+      "credits": [
+        "Mikhaylov Bogdan",
+        "Omorov Akzholbek",
+        "Izripov Iusup"
+      ],
+      "editorial_attribution": "FinKore publication; source authorship and analyst interpretation remain distinct",
+      "href": "finding-precision.html",
+      "id": "MAP-0001",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": null,
+      "publication_id": "PUB-0002",
+      "reading_minutes": null,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0003",
+          "reason": "Exact values and sufficiently current facts are separate questions.",
+          "type": "questions"
+        }
+      ],
+      "review_status": "pending_validation",
+      "revision_date": null,
+      "source_authors": [
+        "Mikhaylov Bogdan",
+        "Omorov Akzholbek",
+        "Izripov Iusup"
+      ],
+      "source_path": "learn/research.md",
+      "status": "approved",
+      "summary": "A selected consideration on exact monetary meaning and calculation policy.",
+      "superseded_by": null,
+      "title": "Calculation scale is a policy, not a display setting",
+      "topic": "Monetary precision",
+      "topics": [
+        "money",
+        "rounding",
+        "academic-research"
+      ]
+    },
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "research_finding",
+      "corrections": [],
+      "credits": [
+        "Dan R. K. Ports",
+        "Austin T. Clements",
+        "Irene Zhang",
+        "Samuel Madden",
+        "Barbara Liskov"
+      ],
+      "editorial_attribution": "FinKore publication; source authorship and analyst interpretation remain distinct",
+      "href": "finding-freshness.html",
+      "id": "MAP-0035",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": null,
+      "publication_id": "PUB-0003",
+      "reading_minutes": null,
+      "related": [],
+      "review_status": "pending_validation",
+      "revision_date": null,
+      "source_authors": [
+        "Dan R. K. Ports",
+        "Austin T. Clements",
+        "Irene Zhang",
+        "Samuel Madden",
+        "Barbara Liskov"
+      ],
+      "source_path": "learn/research.md",
+      "status": "approved",
+      "summary": "A selected consideration distinguishing consistent observations from their age.",
+      "superseded_by": null,
+      "title": "A coherent snapshot can still be old",
+      "topic": "Financial state",
+      "topics": [
+        "financial-state",
+        "academic-research"
+      ]
+    },
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "project_release",
+      "corrections": [],
+      "credits": [],
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
+      "href": "releases.html#finkore-core-205-2026-11-24",
+      "id": "core-2.0.5",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": "2026-11-24",
+      "publication_id": "PUB-0004",
+      "reading_minutes": null,
+      "related": [],
+      "review_status": "Existing source limitations and pending independent validation remain unchanged",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/releases/README.md",
+      "status": "approved",
+      "summary": "Recorded Core release scope and compatibility history.",
+      "superseded_by": null,
+      "title": "FinKore Core 2.0.5",
+      "topic": "architecture",
+      "topics": [
+        "architecture",
+        "conformance"
+      ]
+    },
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "Elaine Richardson",
+          "role": "Original professional account"
+        }
+      ],
+      "category": "legacy_interview",
+      "corrections": [],
+      "credits": [
+        "Elaine Richardson"
+      ],
+      "editorial_attribution": "Elaine Richardson — Original professional account",
+      "href": "legacy-001-elaine-richardson.html",
+      "id": "existing-legacy-001-elaine-richardson",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": null,
+      "publication_id": "PUB-0005",
+      "reading_minutes": null,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0006",
+          "reason": "Two separately attributed accounts of maintaining banking behavior.",
+          "type": "provides_historical_context"
+        }
+      ],
+      "review_status": "Existing source limitations and pending independent validation remain unchanged",
+      "revision_date": null,
+      "source_authors": [
+        "Elaine Richardson"
+      ],
+      "source_path": "experts/legacy/interviews/001-elaine-richardson.md",
+      "status": "approved",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "superseded_by": null,
+      "title": "Elaine Richardson: COBOL, mainframes and migrations",
+      "topic": "financial-history",
+      "topics": [
+        "financial-history",
+        "financial-state"
+      ]
+    },
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "Otilia Borges",
+          "role": "Original professional account"
+        }
+      ],
+      "category": "legacy_interview",
+      "corrections": [],
+      "credits": [
+        "Otilia Borges"
+      ],
+      "editorial_attribution": "Otilia Borges — Original professional account",
+      "href": "legacy-002-otilia-borges.html",
+      "id": "existing-legacy-002-otilia-borges",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": null,
+      "publication_id": "PUB-0006",
+      "reading_minutes": null,
+      "related": [],
+      "review_status": "Existing source limitations and pending independent validation remain unchanged",
+      "revision_date": null,
+      "source_authors": [
+        "Otilia Borges"
+      ],
+      "source_path": "experts/legacy/interviews/002-otilia-borges.md",
+      "status": "approved",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "superseded_by": null,
+      "title": "Otilia Borges: COBOL and preserving banking rules",
+      "topic": "legacy-modernization",
+      "topics": [
+        "legacy-modernization",
+        "financial-history"
+      ]
+    },
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "Vandeir Silva",
+          "role": "Original professional account"
+        }
+      ],
+      "category": "expert_perspective",
+      "corrections": [],
+      "credits": [
+        "Vandeir Silva"
+      ],
+      "editorial_attribution": "Vandeir Silva — Original professional account",
+      "href": "review-001-vandeir-silva.html",
+      "id": "existing-review-001-vandeir-silva",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": null,
+      "publication_id": "PUB-0007",
+      "reading_minutes": null,
+      "related": [],
+      "review_status": "Existing source limitations and pending independent validation remain unchanged",
+      "revision_date": null,
+      "source_authors": [
+        "Vandeir Silva"
+      ],
+      "source_path": "experts/reviews/reports/001-vandeir-silva.md",
+      "status": "approved",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "superseded_by": null,
+      "title": "Vandeir Silva: reconciliation and financial controls",
+      "topic": "financial-controls",
+      "topics": [
+        "financial-controls"
+      ]
+    },
+    {
+      "ai_assistance": "Source-specific assistance and attribution remain in the complete existing record",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial case studies; founder responsibility and source contributions remain distinct"
+        }
+      ],
+      "category": "technical_case_study",
+      "corrections": [],
+      "credits": [
+        "FinKore"
+      ],
+      "editorial_attribution": "FinKore — Editorial case studies; founder responsibility and source contributions remain distinct",
+      "href": "founder-cases.html",
+      "id": "existing-founder-cases",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": null,
+      "publication_id": "PUB-0008",
+      "reading_minutes": null,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0004",
+          "reason": "Case studies explain ownership boundaries also recorded in release history.",
+          "type": "demonstrates"
+        }
+      ],
+      "review_status": "Existing source limitations and pending independent validation remain unchanged",
+      "revision_date": null,
+      "source_authors": [
+        "FinKore"
+      ],
+      "source_path": "docs/institutional/founder/case-studies.md",
+      "status": "approved",
+      "summary": "Read the complete existing account, its attribution and its recorded publication limitations.",
+      "superseded_by": null,
+      "title": "Six demonstrations through inspectable work",
+      "topic": "architecture",
+      "topics": [
+        "architecture",
+        "verification",
+        "research-methods"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "implementation_comparison",
+      "corrections": [],
+      "credits": [
+        "MoneyPHP contributors; pinned source edition and investigators credited in the source records"
+      ],
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
+      "href": "article-last-cent-policy.html",
+      "id": "PUB-0009",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0009",
+      "reading_minutes": 4,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0012",
+          "reason": "Residual recipient and rounding boundary must not be collapsed into one policy.",
+          "type": "contrasts"
+        }
+      ],
+      "review_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "learn/data/portal-content.json",
+      "status": "approved",
+      "summary": "Two allocations can preserve the total while choosing different recipients for the residual unit.",
+      "superseded_by": null,
+      "title": "The last cent is a policy decision",
+      "topic": "money",
+      "topics": [
+        "money",
+        "allocation"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "research_finding",
+      "corrections": [],
+      "credits": [
+        "Mikhaylov Bogdan; Omorov Akzholbek; Izripov Iusup — original study authors, not authors of this editorial interpretation"
+      ],
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
+      "href": "article-internal-precision.html",
+      "id": "PUB-0010",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0010",
+      "reading_minutes": 4,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0012",
+          "reason": "Source interpretation and a separately labeled hypothetical example address calculation precision.",
+          "type": "extends"
+        }
+      ],
+      "review_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "learn/research.md",
+      "status": "approved",
+      "summary": "A paper’s common-quantum proposal leaves room for higher internal accuracy; its narrow observation does not prescribe a universal calculation policy.",
+      "superseded_by": null,
+      "title": "Internal precision is not a display setting",
+      "topic": "money",
+      "topics": [
+        "money",
+        "rounding",
+        "academic-research"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "engineering_deep_dive",
+      "corrections": [],
+      "credits": [
+        "FinKore contract and conformance contributors; examples distinguish hypothetical arithmetic from published vectors"
+      ],
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
+      "href": "article-rounding-boundaries.html",
+      "id": "PUB-0012",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0012",
+      "reading_minutes": 4,
+      "related": [],
+      "review_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "spec/money/rounding.md",
+      "status": "approved",
+      "summary": "Exact amounts, explicit rounding and the point at which rounding occurs answer different engineering questions.",
+      "superseded_by": null,
+      "title": "A rounding mode does not choose when to round",
+      "topic": "money",
+      "topics": [
+        "money",
+        "rounding",
+        "verification"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "methodology",
+      "corrections": [],
+      "credits": [
+        "Desmia Rahmadani and Dwiyanjana Santyo Nugroho; source authors, not accused of destructive history",
+        "Attributed investigators and reviewers retain their separate source credit"
+      ],
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
+      "href": "article-useful-negative-result.html",
+      "id": "PUB-0014",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0014",
+      "reading_minutes": 4,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0016",
+          "reason": "Both ask which inference the available evidence can actually support.",
+          "type": "questions"
+        }
+      ],
+      "review_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/institutional/research-methodology/cases.md",
+      "status": "approved",
+      "summary": "A retained review decision shows how missing lifecycle context can defeat a proposed source/Core conflict without discrediting the source itself.",
+      "superseded_by": null,
+      "title": "A useful research result can be “not supported”",
+      "topic": "research-methods",
+      "topics": [
+        "research-methods",
+        "verification"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "technical_case_study",
+      "corrections": [],
+      "credits": [
+        "Will Gittens; recorded maintainer integration and direction",
+        "Contract contributors, source authors and AI-assisted investigators retain their distinct contributions"
+      ],
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
+      "href": "article-contract-execution-boundary.html",
+      "id": "PUB-0015",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0015",
+      "reading_minutes": 4,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0016",
+          "reason": "Consumer ownership makes the scope of execution evidence material.",
+          "type": "explains"
+        }
+      ],
+      "review_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/institutional/founder/case-studies.md",
+      "status": "approved",
+      "summary": "An attributable architecture case separates portable obligations from the consumer machinery needed to execute them.",
+      "superseded_by": null,
+      "title": "Why the contract leaves execution to its consumers",
+      "topic": "architecture",
+      "topics": [
+        "architecture",
+        "conformance"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks; founder manuscript acceptance recorded on 2026-11-26. Independent financial validation is not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial presentation; original source authors retain their credit"
+        }
+      ],
+      "category": "open_question",
+      "corrections": [],
+      "credits": [
+        "FinKore acceptance-case and consumer-guidance contributors"
+      ],
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
+      "href": "article-inspectable-conformance-claim.html",
+      "id": "PUB-0016",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0016",
+      "reading_minutes": 4,
+      "related": [],
+      "review_status": "Bounded editorial interpretation; source limitations retained; not independently validated",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "conformance/consumer-guide.md",
+      "status": "approved",
+      "summary": "An open invitation to distinguish published expectations, case applicability, native execution and the scope of an external claim.",
+      "superseded_by": null,
+      "title": "What would make a conformance claim inspectable?",
+      "topic": "conformance",
+      "topics": [
+        "conformance",
+        "verification",
+        "rounding"
+      ]
+    }
+  ],
+  "schema_version": "1.1.0"
+}

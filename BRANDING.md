@@ -1,23 +1,28 @@
 # FinKore Brand, Visual Identity & Communication Core
 
-This document defines how FinKore should communicate and apply its visual identity.
-
-Use it as the source of truth when writing website pages, landing pages,
-documentation introductions, product explanations, examples, calls to action,
-and other public-facing content, and when designing branded materials.
+This document governs application of the existing visual identity and provides
+technical communication guidance for FinKore Core. For the broader initiative,
+use the accepted [institutional positioning](docs/institutional/positioning.md),
+[messaging](docs/institutional/messaging.md) and
+[communication governance](docs/institutional/communication-governance.md).
+Those institutional sources own identity and claims; the original brand manual
+and artwork continue to own visual construction.
 
 The visual identity guidance is based on the supplied **Visual Identity Guide**
 (`Finkore_MIV.pdf`). Page references below refer to that manual. The manual and
-original brand artwork govern visual construction; the communication guidance
-here preserves FinKore's specification-first positioning and current scope.
+original brand artwork govern visual construction; the technical guidance below
+applies to the Core's specification-first foundation and current scope.
 Brand guidance does not define financial behavior or change the published contract.
 
 ---
 
 ## 1. What FinKore Is
 
-FinKore is an open-source, language-independent specification and reference for
-financial software behavior.
+FinKore investigates and preserves financial software knowledge and develops
+explicit, verifiable foundations. Its Core is an open-source, language-independent
+specification and reference for financial software behavior. The technical
+foundation guidance in this document should be read in that scope, rather than
+as an exhaustive description of the initiative.
 
 It transforms recurring financial problems into:
 

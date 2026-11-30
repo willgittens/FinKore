@@ -5,14 +5,17 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior.
  */
+import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading} from './learn-presentation.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readLearnAssetVersion, versionLearnStylesheets } from './build-learn-assets.js'
 import { SPECIFICATION_PAGES } from './learn-specifications.js'
+import { PORTAL_DOCUMENTS } from './learn-portal-pages.js'
 import { decorateSpecification, loadLearnEvidence } from './learn-evidence.js'
 
 export const LEARN_PAGES = [
+  ...PORTAL_DOCUMENTS,
   { source: 'docs/where-to-start.md', output: 'learn/where-to-start.html', label: 'Where to start', title: 'Start with FinKore: from a financial rule to its cases', description: 'Choose a reading path and follow one rounding example from its financial principle to the specification and portable acceptance cases.' },
   { source: 'README.md', output: 'learn/about.html', label: 'About the project', title: 'About FinKore: a shared contract for financial software', description: 'Learn what FinKore defines, who it serves and how specifications, acceptance cases and machine-client contracts fit into your own product.' },
   { source: 'LICENSING.md', output: 'learn/licensing.html', label: 'Licensing', title: 'Licensing: using FinKore materials in your project', description: 'Read the MPL-2.0 policy, practical examples of using repository materials and the distinction between covered files and your own implementation.' },
@@ -35,40 +38,32 @@ export const LEARN_PAGES = [
   { source: 'experts/legacy/interviews/002-otilia-borges.md', output: 'learn/legacy-002-otilia-borges.html', label: 'Otilia Borges — Interview #002', title: 'Otilia Borges: COBOL and preserving banking rules', description: 'Otilia Borges recalls banking systems, the Collor Plan and mainframe modernization, sharing lessons on preserving business behavior during migrations.', presentation: 'legacy-interview', documentNavigation: false,
     interview: { name: 'Otilia Borges', number: '002', portrait: 'img/bio-Otilia-Borges.jpg', quote: "When we migrate a system to a modern technology, we must make sure we don't accidentally change its business behavior or compromise the integrity of its rules.", featureQuote: "When we migrate a system to a modern technology, we must make sure we don't accidentally change its business behavior or compromise the integrity of its rules.", introduction: 'From COBOL and Assembler at Banco Bradesco to the Collor Plan and mainframe modernization. Otilia reflects on preserving business rules, operational lessons, and a lifetime of learning.', topics: ['COBOL', 'Mainframes', 'Collor Plan', 'Business rules', 'Legacy modernization', 'Generative AI'], chapters: ['Starting young at Bradesco', 'A weekend during the Collor Plan', 'A counter and a thousand pages', 'Preserving business knowledge', 'Learning how to learn'] } },
 ]
-// Editorial HTML keeps its own content; the build shares navigation and CSS versions.
+// Portal generation owns editorial bodies; this stage shares navigation and CSS versions.
 export const LEARN_EDITORIAL_PAGES = ['learn/index.html', 'learn/network.html']
 const destinations = new Map(LEARN_PAGES.map(page => [page.source, page.output]))
 destinations.set('docs/coreDoc/core-doc.md', 'learn/coredoc.html')
 export const GITHUB_PROJECT_URL = 'https://github.com/willgittens/FinKore'
 export const GITHUB_FILE_BASE_URL = `${GITHUB_PROJECT_URL}/blob/main/`
 
-export function renderLearnNavigation({ home = false, current } = {}) {
-  const links = `
-          <li><a href="where-to-start.html"${current === 'start' ? ' aria-current="page"' : ''}>Where to start</a></li>
-          <li><a href="${home ? '#core-explorer' : 'coredoc.html'}"${current === 'coredoc' ? ' aria-current="page"' : ''}>CoreDoc</a></li>
-          <li><a href="specification.html"${current === 'specification' ? ' aria-current="page"' : ''}>Specifications</a></li>
-          <li><a href="network.html"${current === 'network' ? ' aria-current="page"' : ''}>Join the Network</a></li>
-          <li><a class="nav-start" href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">Github Project <span aria-hidden="true">↗</span></a></li>`
-  return `<nav aria-label="Primary navigation">
-        <ul class="nav-list nav-desktop">${links}
-        </ul>
-        <details class="nav-mobile">
-          <summary class="nav-toggle"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-label">Menu</span></summary>
-          <ul class="nav-list">${links}
-          </ul>
-        </details>
-      </nav>`
+export function renderLearnNavigation({ current } = {}) {
+  const items = [['evidence','evidence.html','Research & Evidence'],['core','core.html','Core'],['publications','publications.html','Publications'],['about','initiative.html','About'],['network','network.html','Network'],['search','search.html','Search']]
+  const links = items.map(([id,href,label]) => `<li><a href="${href}"${current === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') + `<li><a href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`
+  return `<nav aria-label="Primary navigation"><ul class="nav-list nav-desktop">${links}</ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list">${links}</ul></details></nav>`
 }
 
 export function renderExpertsNavigation(current) {
-  return `<nav class="experts-navigation" aria-label="Experts navigation">${[['research', 'Research'], ['legacy', 'Legacy'], ['reviews', 'Reviews']].map(([path, label]) => `<a href="${path}.html"${current === path ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`
+  return `<nav class="experts-navigation" aria-label="Experts navigation">${[['evidence', 'Research & Evidence'], ['code-evidence', 'Code Evidence'], ['academic', 'Academic catalog'], ['research','Research'], ['legacy', 'Legacy'], ['reviews', 'Reviews']].map(([path, label]) => `<a href="${path}.html"${current === path ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`
 }
 
 const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 
 export function renderLearnOpenGraph({ title, description, path }) {
   const url = new URL(path, 'https://finkore.dev/').href
-  return `<meta property="og:type" content="website" />
+  return `<link rel="canonical" href="${escapeHtml(url)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(title)}" />
+  <meta name="twitter:description" content="${escapeHtml(description)}" />
+  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FinKore" />
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
@@ -302,9 +297,9 @@ function renderLegacyArchive(doc) {
     <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="network.html#legacy">FinKore Experts</a><span aria-hidden="true">/</span><span>Legacy Archive</span></nav>
     ${renderExpertsNavigation('legacy')}
     <p class="eyebrow">An oral history of financial software</p>
-    <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">The people behind<br /><span>financial software.</span></h1><div><p class="legacy-deck">Real stories from the people who built and maintained financial software.</p><p>Careers, unexpected incidents, difficult decisions, and lessons that deserve to outlive the systems themselves.</p><div class="actions"><a class="button" href="#interviews">Meet the people <span aria-hidden="true">↓</span></a><a class="text-link" href="#share-your-story">Share your story <span aria-hidden="true">↗</span></a></div></div></div>
+    <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">The people behind<br /><span>financial software.</span></h1><div><p class="legacy-deck">Real stories from the people who built and maintained financial software.</p><p>Careers, unexpected incidents, difficult decisions, and lessons that deserve to outlive the systems themselves.</p><div class="actions"><a class="button" href="#interviews">Meet the people <span aria-hidden="true">↓</span></a><a class="text-link" href="#share-your-story">Share your story <span aria-hidden="true">↗</span></a></div></div>${renderLearnCollectionImage('legacy')}</div>
   </div></header>
-  <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="interviews">Conversations worth keeping.</h2></div><p>In their own words.<br />For the next generation.</p></div>${cards.slice(storageNote.length)}</div></section>
+  <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="interviews">${renderLearnHeading('Conversations worth keeping.')}</h2></div><p>In their own words.<br />For the next generation.</p></div>${cards.slice(storageNote.length)}</div></section>
   <section class="legacy-section legacy-purpose"><div class="container legacy-purpose-layout"><div><p class="eyebrow">More than a record of the past</p><h2 id="why-this-archive-exists">${find('why-this-archive-exists').title}</h2><div class="legacy-prose">${introduction}</div></div><div class="legacy-prose">${find('why-this-archive-exists').body}</div></div></section>
   ${otherSections}
   <div class="container legacy-source"><details><summary>About the archive source</summary>${storageNote}</details></div>
@@ -349,7 +344,7 @@ function renderResearchArchive(doc) {
     <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="network.html#contributors">FinKore Experts</a><span aria-hidden="true">/</span><span>Research</span></nav>
     ${renderExpertsNavigation('research')}
     <p class="eyebrow">FinKore Experts / Research</p>
-    <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Research behind<br /><span>the rules.</span></h1><div><p class="legacy-deck">Read the findings.<br />Follow the evidence.</p><p>Explore what published work can contribute to predictable, auditable financial software. Source passages, their context, and their relevance to FinKore, together in one place.</p><div class="actions"><a class="button" href="#findings">Explore the findings <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading-the-evidence">How to read the evidence</a></div></div></div>
+    <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Research behind<br /><span>the rules.</span></h1><div><p class="legacy-deck">Read the findings.<br />Follow the evidence.</p><p>Explore what published work can contribute to predictable, auditable financial software. Source passages, their context, and their relevance to FinKore, together in one place.</p><div class="actions"><a class="button" href="#findings">Explore the findings <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading-the-evidence">How to read the evidence</a></div></div>${renderLearnCollectionImage('academic')}</div>
     <dl class="research-overview"><div><dt>Findings to explore</dt><dd>${seen.size}</dd></div><div><dt>Need more evidence</dt><dd>${waiting}</dd></div><div><dt>Not recommended for reuse</dt><dd>${excluded}</dd></div></dl>
   </div></header>
   <div class="container research-catalogue" id="findings"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2>Questions worth investigating.</h2></div><p>Academic evidence.<br />Careful interpretation.</p></div>
@@ -418,9 +413,9 @@ function renderReviewArchive(doc) {
   }
   return `<header class="legacy-archive-hero"><div class="container">
     <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="network.html#expert-review">FinKore Experts</a><span aria-hidden="true">/</span><span>Reviews</span></nav>${renderExpertsNavigation('reviews')}
-    <p class="eyebrow">Specialist experience / Financial controls</p><div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Experience that<br /><span>explains the rules.</span></h1><div><p class="legacy-deck">Professional experience, connected to the financial principles it helps explain.</p><p>Meet the specialists, follow the comparisons and read the complete conversations.</p><div class="actions"><a class="button" href="#reports">Explore the reports</a><a class="text-link" href="#expert-review-areas-title">Contribute your expertise</a></div></div></div>
+    <p class="eyebrow">Specialist experience / Financial controls</p><div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Experience that<br /><span>explains the rules.</span></h1><div><p class="legacy-deck">Professional experience, connected to the financial principles it helps explain.</p><p>Meet the specialists, follow the comparisons and read the complete conversations.</p><div class="actions"><a class="button" href="#reports">Explore the reports</a><a class="text-link" href="#expert-review-areas-title">Contribute your expertise</a></div></div>${renderLearnCollectionImage('reviews')}</div>
   </div></header>
-  <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="reports">From practice to principle.</h2></div><p>Professional context.<br />Explicit connections. Complete interviews.</p></div>${cards}</div></section>
+  <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="reports">${renderLearnHeading('From practice to principle.')}</h2></div><p>Professional context.<br />Explicit connections. Complete interviews.</p></div>${cards}</div></section>
   <section id="expert-review" class="legacy-section legacy-purpose"><div class="container legacy-purpose-layout"><div><p class="eyebrow">FinKore Expert Review Program</p><h2 id="why-expert-consultation-matters"><span id="expert-review-title"></span>${find('why-expert-consultation-matters').title}</h2><div class="legacy-prose">${introduction}</div></div><div class="legacy-prose">${find('why-expert-consultation-matters').body}</div></div></section>
   <section class="legacy-section"><div class="container"><p class="eyebrow">Bring your perspective</p><h2 id="${areas.id}"><span id="expert-review-areas-title"></span>${areas.title}</h2><div class="review-areas-grid">${areaCards}</div></div></section>
   ${section('how-the-expert-review-program-works', 'review-process', 'expert-review-process-title')}
@@ -462,18 +457,32 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
   ${renderLearnOpenGraph({ title: `${page.title ?? page.label} — FinKore`, description: page.description, path: posix.basename(page.output) })}
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
   <link rel="stylesheet" href="css/styles.css" /><link rel="stylesheet" href="css/legacy.css" />${research ? '\n  <link rel="stylesheet" href="css/research.css" />' : ''}${reviews ? '\n  <link rel="stylesheet" href="css/reviews.css" />' : ''}
+  <link rel="stylesheet" href="css/design.css" />
 </head><body id="top" class="legacy-page ${research ? 'research-page ' : ''}${page.presentation}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="container header-layout"><a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>${renderLearnNavigation()}</div></header>
   <main id="main">${content}</main>
   <div class="container legacy-colophon"><a href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source ↗</a><a href="#top">Back to the top ↑</a></div>
-  <footer class="site-footer"><div class="container footer-layout"><a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore_White.png" alt="FinKore" width="1021" height="293" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p><nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav></div></footer>
+  <footer class="site-footer"><div class="container footer-layout"><a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p><nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav></div></footer>
 </body></html>`, assetVersion)
+}
+
+const DOCUMENT_IMAGES = {
+  'learn/founder-cases.html': 'founder-cases',
+  'learn/agentic.html': 'agentic',
+  'learn/conformance.html': 'conformance',
+  'learn/where-to-start.html': 'where-to-start',
+  'learn/about.html': 'repository-about',
+  'learn/licensing.html': 'licensing',
+  'learn/implementation-guide.html': 'implementation-guide',
+  'learn/releases.html': 'releases',
+  'learn/contributing.html': 'contributing'
 }
 
 export function renderLearnPage(page, markdown, assetVersion, { evidence } = {}) {
   const doc = renderLearnMarkdown(markdown, page.source)
   if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') return renderLegacyPage(page, markdown, doc, assetVersion)
+  const imageKind = page.presentation === 'specification' ? 'specification' : DOCUMENT_IMAGES[page.output]
   const navigation = doc.headings.filter(h => h.level >= 2 && h.level <= (page.tocDepth ?? 2)).map(h => `<a class="core-nav-intro${h.level === 3 ? ' learn-nav-question' : ''}" href="#${escapeHtml(h.id)}">${escapeHtml(h.title)}</a>`).join('\n')
   return versionLearnStylesheets(`<!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
@@ -490,6 +499,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence } = {})
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/coredoc.css" />
   <link rel="stylesheet" href="css/documents.css" />
+  <link rel="stylesheet" href="css/design.css" />
 </head>
 <body id="top" class="core-reader learn-document">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -501,10 +511,12 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence } = {})
   </header>
   <main id="main">
     <header class="container core-reader-heading">
+      <div class="reader-opening"><div>
       <p class="eyebrow">${escapeHtml(page.label)}</p>
-      <h1 id="${escapeHtml(doc.titleId)}">${escapeHtml(doc.title)}</h1>
+      <h1 id="${escapeHtml(doc.titleId)}">${renderLearnHeading(doc.title)}</h1>
       <p class="core-reader-lead">${escapeHtml(page.description)}</p>
       <div class="actions"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>${page.parent ? `\n      <p class="learn-parent"><a class="text-link" href="${escapeHtml(page.parent.href)}">← ${escapeHtml(page.parent.label)}</a></p>` : ''}
+      </div>${imageKind ? renderLearnCollectionImage(imageKind) : renderLearnPlaceholder()}</div>
       <nav class="learn-document-links" aria-label="Learn documents">${LEARN_PAGES.filter(p => p.documentNavigation !== false).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}<a href="coredoc.html">CoreDoc</a></nav>${page.presentation === 'specification' ? `\n      <nav class="learn-document-links spec-domain-links" aria-label="Specification domains">${SPECIFICATION_PAGES.filter(p => /\/README\.md$/.test(p.source)).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}</nav>` : ''}
     </header>
     <div class="container core-reader-layout">
@@ -519,7 +531,7 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
     </div>
   </main>
   <footer class="site-footer"><div class="container footer-layout">
-    <a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore_White.png" alt="FinKore" width="1021" height="293" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p>
+    <a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p>
     <nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav>
   </div></footer>
 </body>

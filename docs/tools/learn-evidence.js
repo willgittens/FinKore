@@ -192,22 +192,42 @@ export function renderRelatedEvidence(id, clause, index) {
   const code = current.filter(binding => index.sources.get(binding.source_id).kind === 'code')
   const findingIds = new Set(code.map(binding => binding.source_id))
   const relevantReports = reports.filter(report => findingIds.has(report.finding_id))
-  const results = relevantReports.filter(report => report.current && resultMatchesSource(report, index.sources.get(report.finding_id)) && report.targets.some(target => target.target_id === id && target.target_path === clause.path && target.clause_sha256 === clause.sha256))
-  const staleResults = relevantReports.length - results.length
+  const matchingResults = relevantReports.filter(report => report.current && resultMatchesSource(report, index.sources.get(report.finding_id)) && report.targets.some(target => target.target_id === id && target.target_path === clause.path && target.clause_sha256 === clause.sha256))
+  const results = [...new Map(matchingResults.map(report => [report.finding_id, report])).values()]
+  const staleResults = relevantReports.length - matchingResults.length
   const readings = current.filter(binding => index.sources.get(binding.source_id).kind !== 'code')
   const kinds = readings.reduce((counts, binding) => { const kind = index.sources.get(binding.source_id).kind; counts[kind] = (counts[kind] ?? 0) + 1; return counts }, {})
   const reviewCount = new Set(readings.filter(binding => index.sources.get(binding.source_id).kind === 'review').map(binding => index.sources.get(binding.source_id).report_id)).size
   const label = [kinds.research ? `${kinds.research} research ${kinds.research === 1 ? 'note' : 'notes'}` : '', kinds.legacy ? `${kinds.legacy} practitioner ${kinds.legacy === 1 ? 'account' : 'accounts'}` : '', reviewCount ? `${reviewCount} specialist ${reviewCount === 1 ? 'report' : 'reports'}` : ''].filter(Boolean).join(' · ')
-  const editorial = readings.length ? `<aside class="rule-evidence" aria-label="Evidence and context for ${escape(id)}"><details>
-    <summary><span>Evidence &amp; context<span class="rule-evidence-count">${label}</span></span><span aria-hidden="true">+</span></summary>
-    <p class="rule-evidence-intro">These sources inform discussion of this rule. Their role and limits are stated separately; a citation is not certification or specialist sign-off. Passages from the same study or consultation are not independent confirmation.</p>
+  const editorial = readings.length ? `<details class="rule-readings">
+    <summary><span><span class="rule-evidence-kicker">The thinking behind the rule</span>Evidence &amp; context<span class="rule-evidence-count">${label}</span></span><span class="rule-evidence-toggle" aria-hidden="true">+</span></summary>
+    ${renderEvidenceMetrics([[readings.length, 'selected interpretations'], [Object.keys(kinds).length, 'perspectives']])}
+    <p class="rule-evidence-intro">Research, experience and expert perspectives. Follow the reasoning back to its source.</p>
     <div class="rule-evidence-grid">${readings.map(binding => {
       const source = index.sources.get(binding.source_id)
-      return `<article class="rule-evidence-card"><p class="rule-evidence-kind">${({ research: 'Research', legacy: 'Legacy', review: 'Review' })[source.kind]} <span aria-hidden="true">/</span> ${roles.get(binding.evidence_role)}</p><p class="rule-evidence-title"><a href="${escape(source.href)}">${escape(source.title)} <span aria-hidden="true">↗</span></a></p><p class="rule-evidence-authors">${escape(source.authors.join('; '))}</p><p>${escape(binding.explanation)}</p><details class="rule-evidence-limits"><summary>Scope and limitations</summary><p>${escape(source.limits)}</p></details></article>`
+      return `<article class="rule-evidence-card"><p class="rule-evidence-kind"><span class="rule-evidence-badge">${({ research: 'Research', legacy: 'Legacy', review: 'Specialist review' })[source.kind]}</span><span>${roles.get(binding.evidence_role)}</span></p><p class="rule-evidence-authors">${escape(source.authors.join('; '))}</p><p class="rule-evidence-title"><a href="${escape(source.href)}">${escape(source.title)} <span aria-hidden="true">↗</span></a></p><p>${escape(binding.explanation)}</p><details class="rule-evidence-limits"><summary>Scope and limitations</summary><p>${escape(source.limits)}</p></details></article>`
     }).join('')}</div>${stale ? '<p class="rule-evidence-stale">Some other related readings need review after a source or rule changed.</p>' : ''}
-  </details></aside>` : ''
+    <p class="rule-evidence-note">A citation is not certification or specialist sign-off. Passages from the same study or consultation are not independent confirmation.</p>
+  </details>` : ''
   const staleReading = bindings.length && !current.length ? `<aside class="rule-evidence-stale"><p>Related reading for ${escape(id)} needs review after a source or rule changed.</p></aside>` : ''
-  return [editorial, staleReading, code.length ? renderCodeEvidence(id, code, index, stale, results, staleResults) : ''].filter(Boolean).join('\n            ')
+  if (!current.length) return staleReading
+  const sections = [renderRuleEvidenceOverview(current.length, results), editorial, code.length ? renderCodeEvidence(id, code, index, stale, results, staleResults) : ''].filter(Boolean)
+  return `<aside class="rule-evidence" aria-label="Selected evidence for ${escape(id)}">
+    ${sections.join('\n    ')}
+  </aside>`
+}
+
+function renderRuleEvidenceOverview(count, reports) {
+  const passed = reports.reduce((sum, report) => sum + report.conformance.passed, 0)
+  const total = reports.reduce((sum, report) => sum + report.conformance.total, 0)
+  return `<div class="rule-evidence-overview" data-evidence-count="${count}"${total ? ` data-assessment-passed="${passed}" data-assessment-total="${total}"` : ''}>
+    <dl class="evidence-metrics"><div><dt>Selected evidence ${count === 1 ? 'item' : 'items'}</dt><dd>${count}</dd></div><div><dt>Conformance assessment</dt><dd>${total ? `${passed}/${total}` : '—'}</dd></div></dl>
+    <p class="rule-evidence-aggregate-note">${total ? `${passed} of ${total} case applications matched across ${reports.length} selected finding ${reports.length === 1 ? 'assessment' : 'assessments'}. Cases count once per finding; all other outcomes remain in the total.` : 'No selected conformance assessment for this rule.'}</p>
+  </div>`
+}
+
+function renderEvidenceMetrics(metrics) {
+  return `<dl class="evidence-metrics" aria-label="Selected evidence for this rule">${metrics.map(([value, label]) => `<div><dt>${escape(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>`
 }
 
 function resultMatchesSource(report, source) {
@@ -232,30 +252,40 @@ function renderCodeEvidence(id, bindings, index, stale, results, staleResults) {
         const resultElsewhere = !report && !needsReview && recorded.some(result => result.current && resultMatchesSource(result, source))
         const status = needsReview ? 'Recorded conformance result needs review' : resultElsewhere ? 'No conformance result linked to this rule' : 'No selected conformance result'
         return `<article class="rule-evidence-card" data-finding="${escape(source.id)}"${report ? ` data-conformance="${escape(report.id)}"` : ''}>
-          <p class="rule-evidence-kind">Code Evidence · ${escape(source.id)}</p>
-          <h5 class="rule-evidence-title">${escape(source.project)} <span>${escape(source.version)}</span></h5>
-          <p class="code-evidence-repository">${escape(source.repository)} · GitHub owner: ${escape(source.owner)}</p>
-${report ? '' : `          <p class="code-evidence-status">${status}</p>\n`}          <p>${escape(binding.explanation)}</p>
+          <p class="rule-evidence-kind"><span class="rule-evidence-badge">Code Evidence</span><span>${escape(source.id)}</span></p>
+          <div class="code-evidence-identity"><span class="code-evidence-mark" aria-hidden="true">${escape(Array.from(source.project)[0])}</span><div><h5 class="rule-evidence-title">${escape(source.project)} <span>${escape(source.version)}</span></h5><p class="code-evidence-repository">${escape(source.repository)}</p></div></div>
+          <p class="code-evidence-lead">${escape(source.title)}</p>
+${report ? '' : `          <p class="code-evidence-status">${status}</p>\n`}
 ${report ? renderConformanceDetails(report) + '\n' : ''}          <details class="rule-evidence-limits"><summary>Functions, source &amp; scope</summary>
-            <p>${escape(source.title)}</p><ul class="code-evidence-functions">${source.functions.map(fn => `<li><a href="${escape(fn.href)}" target="_blank" rel="noopener noreferrer"><code>${escape(fn.name)}</code></a></li>`).join('')}</ul>
+            <p>${escape(binding.explanation)}</p><ul class="code-evidence-functions">${source.functions.map(fn => `<li><a href="${escape(fn.href)}" target="_blank" rel="noopener noreferrer"><code>${escape(fn.name)}</code></a></li>`).join('')}</ul>
             <p>${escape(source.limits)}</p>
+            <p>GitHub owner: ${escape(source.owner)} · Commit: <code>${escape(source.commit_sha)}</code></p>
             <p>Historical source reading · Pending specialist validation</p>
             <p><a href="${escape(source.href)}" target="_blank" rel="noopener noreferrer">${source.publication_format === 'code-evidence-v2' ? 'Read the evidence record' : 'Read the full analysis'}</a></p>
-          </details></article>`
+          </details><p class="code-evidence-trace">${source.functions.length} source ${source.functions.length === 1 ? 'location' : 'locations'} <span aria-hidden="true">·</span> Commit pinned <span aria-hidden="true">·</span> ${escape(source.commit_sha.slice(0, 7))}</p></article>`
       }).join('')}</div></section>`
   }).join('')
-  return `<aside class="rule-evidence" aria-label="Implementation comparisons for ${escape(id)}"><details class="rule-implementations" open>
-    <summary><span>Who does it this way?<span class="rule-evidence-count">${count} ${count === 1 ? 'finding' : 'findings'}</span></span><span aria-hidden="true">+</span></summary>
-    <p class="rule-evidence-intro">Compare the inspected paths below. Matches, partial matches and different policies are identified separately. Scores summarize each finding's selected cases. Source readings remain pending validation; results do not certify a rule or library. Shared design ancestry is not independent confirmation.</p>
+  const libraries = new Set(bindings.map(binding => index.sources.get(binding.source_id).repository.toLowerCase())).size
+  return `<details class="rule-implementations">
+    <summary><span><span class="rule-evidence-kicker">See the rule in real code</span>Who does it this way?<span class="rule-evidence-count">Compare approaches, inspect the trade-offs.</span></span><span class="rule-evidence-toggle" aria-hidden="true">+</span></summary>
+    ${renderEvidenceMetrics([[libraries, libraries === 1 ? 'library' : 'libraries'], [count, count === 1 ? 'finding' : 'findings'], [results.length, 'selected assessments']])}
+    <p class="rule-evidence-intro">Real implementations. Explicit comparisons. Results you can trace.</p>
     ${groups}${staleResults ? '<p class="rule-evidence-stale">Conformance results need review after a source or rule changed.</p>' : ''}${stale ? '<p class="rule-evidence-stale">Some other implementation comparisons need review after a source or rule changed.</p>' : ''}
-  </details></aside>`
+    <p class="rule-evidence-note">Comparisons concern the inspected paths. A selected-case score belongs to a finding, not to an entire rule or library. Source readings remain pending validation; shared ancestry is not independent confirmation.</p>
+  </details>`
 }
 
 function renderConformanceDetails(report) {
-  return `<details class="rule-evidence-limits finding-conformance"><summary>Conformance assessment: <strong>${report.conformance.passed}/${report.conformance.total}</strong> selected cases matched</summary>
+  const {passed, total} = report.conformance
+  return `<div class="finding-assessment"><p class="finding-assessment-label">Conformance assessment</p>
+    <p class="finding-assessment-score"><strong>${passed}/${total}</strong> <span>selected cases matched</span></p>
+    <meter class="finding-assessment-meter" min="0" max="${total}" value="${passed}" aria-label="${passed} of ${total} selected cases matched">${passed} of ${total}</meter>
+    <p class="finding-assessment-breakdown"><span>${passed} matched</span><span>${total - passed} other ${total - passed === 1 ? 'outcome' : 'outcomes'}</span></p>
+    <p class="finding-assessment-caption">This finding's selected profile. Other outcomes may include differences, limits or conditional observations.</p>
+    <details class="rule-evidence-limits finding-conformance"><summary>How this assessment was made</summary>
     ${report.conformance.description.map(p => `<p>${escape(p)}</p>`).join('')}
     <p class="finding-conformance-scope">Finding-level selection; see the observed outcomes and limits above. Unsupported, unmapped, resource-bound and conditional cases remain in the denominator, along with infrastructure errors. This is not a rule or library certificate. Pending specialist validation.</p>
-  </details>`
+  </details></div>`
 }
 
 export function codeEvidenceDestinations(index) {

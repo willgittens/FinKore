@@ -1,0 +1,182 @@
+{
+  "baseline": {
+    "branch": "feature/finkore-reposition",
+    "commit": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+    "investigated_on": "2026-11-25",
+    "core_version": "2.0.5",
+    "institutional_commit": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+    "institutional_status": "Accepted Milestone 01; no pending strategic decisions",
+    "source_scopes": [
+      "experts",
+      "spec",
+      "conformance",
+      "agentic",
+      "docs/coreDoc",
+      "learn",
+      "README.md",
+      "CONTRIBUTING.md",
+      "BRANDING.md",
+      "FOR_DESIGNERS.md",
+      "docs/releases/README.md",
+      "docs/institutional/decision-log.md",
+      "docs/institutional/positioning.md"
+    ]
+  },
+  "source_validation": [
+    {
+      "command": "npm run code-evidence:check",
+      "result": "Passed",
+      "scope": "Code Evidence structure and synchronization; no financial execution."
+    },
+    {
+      "command": "python3 experts/research/tools/consolidate_research.py --check",
+      "result": "Passed",
+      "scope": "Research catalog snapshots/views; no original-source rereading or new validation."
+    },
+    {
+      "command": "python3 experts/tools/build_expert_traceability.py --check",
+      "result": "Failed — inherited metadata staleness",
+      "scope": "Read-only preview found only resolved.contract.repository_revision differs in Research and Legacy: stored 55dd866ff52bae25f126fd08ad83e197803e6fe0, computed b36794da5893e4170186adc416003e104f684170. No curations or binding contents differ in those local JSON previews. Source collections were not rebuilt."
+    }
+  ],
+  "scope": "Repository record counts and selected inventory classifications; not financial execution, independent studies or validation results.",
+  "code": {
+    "projects": 115,
+    "editions": 115,
+    "scoped_readings": {
+      "complete": 38,
+      "not_started": 60,
+      "partial": 17
+    },
+    "families": 43,
+    "family_scopes": {
+      "candidate_rule": 34,
+      "existing_core_subject": 9
+    },
+    "observations": 403,
+    "qualifications": {
+      "alternative_policy": 113,
+      "candidate": 69,
+      "not_critically_reviewed": 47,
+      "open_question": 24,
+      "partial_support": 32,
+      "potential_conflict": 26,
+      "support": 2,
+      "suspected_defect": 90
+    },
+    "stored_result_summaries": 117,
+    "curated_comparisons": 356
+  },
+  "research": {
+    "publication_identities": 876,
+    "work_reading_extents": {
+      "abstract_only": 462,
+      "full_text_reviewed": 1,
+      "inaccessible": 119,
+      "metadata_only": 168,
+      "partial_text": 126
+    },
+    "original_findings": 39,
+    "review_versions": 114,
+    "current_considerations": 38,
+    "current_evidence_records": 38,
+    "readiness": {
+      "evidence_ready": 23,
+      "needs_more_evidence": 14,
+      "not_recommended": 1
+    }
+  },
+  "legacy": {
+    "editorial_eligible": 10,
+    "interviews": 2,
+    "linked_targets": 26,
+    "mappings": 10,
+    "statuses": {
+      "reviewed": 10
+    }
+  },
+  "specialist_reviews": {
+    "bindings": 10,
+    "comparisons": 9,
+    "coredoc_rules": 9,
+    "reports": 1,
+    "statuses": {
+      "reviewed": 9
+    }
+  },
+  "experts_navigation": {
+    "bindings": 278,
+    "collections": {
+      "current": 4
+    },
+    "comparisons": 431,
+    "curation": {
+      "not_recommended": 1,
+      "pending_curation": 253,
+      "pending_evidence": 14,
+      "reviewed": 163
+    },
+    "freshness": {
+      "current": 431
+    },
+    "targets": 73
+  },
+  "core": {
+    "principles": 5,
+    "foundational_rules": 19,
+    "specification_documents": 47,
+    "specification_requirements": 447,
+    "suites": 6,
+    "vector_files": 47,
+    "vectors": 1874,
+    "canonical_operations": 20,
+    "manifest_operation_labels": 35,
+    "portable_error_catalog": 32,
+    "agentic_error_references": 24
+  },
+  "selected_inventory": {
+    "assets": 27,
+    "categories": {
+      "Engineering": 19,
+      "Historical and professional": 3,
+      "Implementation": 7,
+      "Institutional": 4,
+      "Normative": 5,
+      "Research": 4,
+      "Specialist": 2,
+      "Verification": 10
+    },
+    "areas": {
+      "Core": 7,
+      "Cross-cutting": 3,
+      "Experts": 15,
+      "Network": 2
+    },
+    "investigation": {
+      "Investigated": 27
+    },
+    "evidence": {
+      "Contradicted": 1,
+      "Inconclusive": 2,
+      "Pending evaluation": 5,
+      "Supported within stated scope": 19
+    },
+    "normative": {
+      "No established normative relationship": 4,
+      "Normative": 5,
+      "Related but non-normative": 15,
+      "Supports a normative requirement": 3
+    },
+    "publication": {
+      "Publicly available": 27
+    },
+    "relationships": {
+      "Analyst-inferred relationship": 4,
+      "Candidate relationship requiring review": 2,
+      "Directly supported relationship": 4,
+      "Existing explicitly documented relationship": 6
+    },
+    "editorial_briefs": 12,
+    "flagship_assets": 10
+  }
+}

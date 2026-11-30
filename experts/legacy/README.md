@@ -10,7 +10,10 @@ This is not a museum of old programming languages. It is a record of knowledge t
 
 ## Why this archive exists
 
-FinKore works to make financial software behavior explicit and verifiable through **CoreDoc → Specifications → Conformance → Implementations**.
+The archive belongs to [FinKore Experts](../README.md), which investigates and
+preserves financial software knowledge. The [Core](../../spec/README.md) formalizes
+selected behavior through CoreDoc, specifications and portable acceptance cases;
+consumers own implementations and execution.
 
 But specifications should not be invented in isolation. Real operational experience can reveal overlooked edge cases, assumptions, and failure scenarios worth investigating.
 
@@ -31,6 +34,18 @@ Interviews are kept as individual Markdown files in `interviews/`.
 | [#002 — Otilia Borges](./interviews/002-otilia-borges.md) | Otilia Borges | COBOL, mainframes, Collor Plan, business rules, legacy modernization, generative AI |
 
 *Only interviews approved for publication are listed here.*
+
+Start with Elaine's account of unexpected numeric-field loss or Otilia's discussion
+of preserving business behavior during modernization. These are attributed
+recollections and perspectives, not independently verified incident reports or
+industry-wide conclusions. Approval concerns the published interview version;
+future reuse and analyst interpretations have their own review boundaries.
+
+The [methodology demonstration](../../docs/institutional/research-methodology/cases.md#case-e-valuable-non-normative-knowledge)
+shows why historical knowledge can be valuable without becoming a Core requirement.
+For source-context and extraction guidance, see the
+[Legacy methodology profile](../../docs/institutional/research-methodology/source-and-collection-methods.md#legacy-archive-profile),
+whose common additions are accepted for prospective adoption.
 
 ## The five questions
 

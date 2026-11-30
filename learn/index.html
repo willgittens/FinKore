@@ -1,187 +1,29 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1e1e1e" />
-    <title>FinKore — Shared financial rules for your software</title>
-    <meta name="description" content="Discover an open specification for money, workflows, audit, approvals and financial entities, with portable acceptance cases for your own implementation." />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FinKore" />
-    <meta property="og:title" content="FinKore — Shared financial rules for your software" />
-    <meta property="og:description" content="Discover an open specification for money, workflows, audit, approvals and financial entities, with portable acceptance cases for your own implementation." />
-    <meta property="og:url" content="https://finkore.dev/" />
-    <meta property="og:image" content="https://finkore.dev/img/imageOpenGraph.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FinKore — Define once. Build many times." />
-    <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
-    <link rel="stylesheet" href="css/styles.css?v=e3d34999-81b6-45dc-9716-b7998f97e574" />
-    <link rel="stylesheet" href="css/coredoc.css?v=e3d34999-81b6-45dc-9716-b7998f97e574" />
-  </head>
-  <body id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="container header-layout">
-        <a class="brand" href="#top" aria-label="FinKore home">
-          <img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" />
-        </a>
-        <nav aria-label="Primary navigation">
-        <ul class="nav-list nav-desktop">
-          <li><a href="where-to-start.html">Where to start</a></li>
-          <li><a href="#core-explorer">CoreDoc</a></li>
-          <li><a href="specification.html">Specifications</a></li>
-          <li><a href="network.html">Join the Network</a></li>
-          <li><a class="nav-start" href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">Github Project <span aria-hidden="true">↗</span></a></li>
-        </ul>
-        <details class="nav-mobile">
-          <summary class="nav-toggle"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-label">Menu</span></summary>
-          <ul class="nav-list">
-          <li><a href="where-to-start.html">Where to start</a></li>
-          <li><a href="#core-explorer">CoreDoc</a></li>
-          <li><a href="specification.html">Specifications</a></li>
-          <li><a href="network.html">Join the Network</a></li>
-          <li><a class="nav-start" href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">Github Project <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </details>
-      </nav>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="container">
-          <div class="hero-layout">
-            <div class="hero-copy">
-              <p class="eyebrow"><span class="accent-marker" aria-hidden="true"></span>Financial behavior, made explicit</p>
-              <h1 id="hero-title"><span>A foundation</span> for financial software.</h1>
-              <p class="hero-description">FinKore is an open-source, language-independent specification for financial behavior. You get explicit requirements, portable acceptance cases, and operation contracts for machine clients.</p>
-              <p class="hero-ownership">Your team implements the rules in your own product, choosing the language, architecture, and tools to execute the cases.</p>
-              <div class="actions">
-                <a class="button" href="where-to-start.html">Where to start <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="network.html">Join the Network <span aria-hidden="true">↗</span></a>
-              </div>
-              <a class="hero-status" href="specification.html#status"><span class="status-dot" aria-hidden="true"></span>FinKore Core 2.0.5 stable</a>
-            </div>
-
-            <div class="hero-artwork">
-              <img src="img/Finkore_White.png" alt="FinKore" width="1021" height="293" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="how-it-works" aria-labelledby="how-title">
-        <div class="container overview-layout">
-          <div class="section-heading">
-            <h2 id="how-title">Your product may be unique.<br />Your financial rules don't have to be.</h2>
-            <p class="section-subtitle">Every product that handles money faces familiar questions: how should an amount be rounded, who can approve a change, and what history should be preserved? Answering these from scratch takes time, and small differences can change financial results.</p>
-            <p class="section-subtitle">FinKore is an open-source blueprint for these shared foundations. It turns recurring financial questions into clear rules, with examples showing the results to expect. Developers and financial specialists can use that common reference to build and review financial software.</p>
-            <p class="section-subtitle">Build on those rules in your own product, using the language and tools you choose. Or help improve the foundation: bring a real-world question, make a rule clearer, or add an example. Your contribution can help the next team start further ahead.</p>
-          </div>
-          <div class="rounding-example" id="rounding-example" aria-labelledby="rounding-title">
-            <div>
-              <p class="eyebrow">One amount, two explicit policies</p>
-              <h3 id="rounding-title">What happens to 10.005 EUR?</h3>
-              <p>At scale 2, the declared rounding mode changes the result. CoreDoc requires an explicit policy; the Money specification defines each mode.</p>
-              <a class="text-link" href="where-to-start.html#walk-through-one-rounding-case">Follow the rule and its acceptance cases <span aria-hidden="true">↗</span></a>
-            </div>
-            <table>
-              <caption>Expected results at scale 2</caption>
-              <thead><tr><th scope="col">Mode</th><th scope="col">Result</th></tr></thead>
-              <tbody>
-                <tr><th scope="row"><code>HALF_UP</code></th><td><code>10.01 EUR</code></td></tr>
-                <tr><th scope="row"><code>HALF_EVEN</code></th><td><code>10.00 EUR</code></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <figure class="how-flow">
-            <svg class="flow-wide" viewBox="0 0 1120 208" role="img" aria-labelledby="flow-wide-title flow-wide-description">
-              <title id="flow-wide-title">CoreDoc → Specifications → Conformance</title>
-              <desc id="flow-wide-description">CoreDoc states financial obligations. Specifications refine them into precise requirements, and conformance artifacts describe portable acceptance cases.</desc>
-              <g transform="translate(10 12)">
-                <rect class="flow-shadow" x="6" y="6" width="300" height="172" />
-                <rect class="flow-node flow-node-entry" width="300" height="172" />
-                <text class="flow-step" x="22" y="30">01 · START HERE</text>
-                <g class="flow-icon" transform="translate(22 51)"><path d="M16 6v25M3 5h6a9 9 0 0 1 7 3 9 9 0 0 1 7-3h6v23h-6a9 9 0 0 0-7 3 9 9 0 0 0-7-3H3Z" /></g>
-                <text class="flow-title" x="22" y="119">CoreDoc</text>
-                <text class="flow-copy" x="22" y="147">Review the financial principle.</text>
-              </g>
-              <g transform="translate(410 12)">
-                <rect class="flow-shadow" x="6" y="6" width="300" height="172" />
-                <rect class="flow-node" width="300" height="172" />
-                <text class="flow-step" x="22" y="30">02 · READ THE REQUIREMENTS</text>
-                <g class="flow-icon" transform="translate(22 51)"><path d="M20 3H6v28h23V12Zm0 0v9h9M11 18h13m-13 6h10" /></g>
-                <text class="flow-title" x="22" y="119">Specifications</text>
-                <text class="flow-copy" x="22" y="147">Read the precise behavior.</text>
-              </g>
-              <g transform="translate(810 12)">
-                <rect class="flow-shadow" x="6" y="6" width="300" height="172" />
-                <rect class="flow-node" width="300" height="172" />
-                <text class="flow-step" x="22" y="30">03 · REVIEW THE CASES</text>
-                <g class="flow-icon" transform="translate(22 51)"><path d="M12 7h17M12 17h17M12 27h17M2 6l3 3 5-6M2 16l3 3 5-6M2 26l3 3 5-6" /></g>
-                <text class="flow-title" x="22" y="119">Conformance</text>
-                <text class="flow-copy" x="22" y="147">Find the expected observations.</text>
-              </g>
-              <path class="flow-arrow" d="M334 98h51m-12-12 12 12-12 12M734 98h51m-12-12 12 12-12 12" />
-            </svg>
-            <svg class="flow-narrow" viewBox="0 0 328 688" role="img" aria-labelledby="flow-narrow-title flow-narrow-description">
-              <title id="flow-narrow-title">CoreDoc → Specifications → Conformance</title>
-              <desc id="flow-narrow-description">Read top to bottom: review the CoreDoc principle, read the specification requirements, then find the conformance cases.</desc>
-              <g transform="translate(10 12)">
-                <rect class="flow-shadow" x="6" y="6" width="300" height="172" />
-                <rect class="flow-node flow-node-entry" width="300" height="172" />
-                <text class="flow-step" x="22" y="30">01 · START HERE</text>
-                <g class="flow-icon" transform="translate(22 51)"><path d="M16 6v25M3 5h6a9 9 0 0 1 7 3 9 9 0 0 1 7-3h6v23h-6a9 9 0 0 0-7 3 9 9 0 0 0-7-3H3Z" /></g>
-                <text class="flow-title" x="22" y="119">CoreDoc</text>
-                <text class="flow-copy" x="22" y="147">Review the financial principle.</text>
-              </g>
-              <g transform="translate(10 256)">
-                <rect class="flow-shadow" x="6" y="6" width="300" height="172" />
-                <rect class="flow-node" width="300" height="172" />
-                <text class="flow-step" x="22" y="30">02 · READ THE REQUIREMENTS</text>
-                <g class="flow-icon" transform="translate(22 51)"><path d="M20 3H6v28h23V12Zm0 0v9h9M11 18h13m-13 6h10" /></g>
-                <text class="flow-title" x="22" y="119">Specifications</text>
-                <text class="flow-copy" x="22" y="147">Read the precise behavior.</text>
-              </g>
-              <g transform="translate(10 500)">
-                <rect class="flow-shadow" x="6" y="6" width="300" height="172" />
-                <rect class="flow-node" width="300" height="172" />
-                <text class="flow-step" x="22" y="30">03 · REVIEW THE CASES</text>
-                <g class="flow-icon" transform="translate(22 51)"><path d="M12 7h17M12 17h17M12 27h17M2 6l3 3 5-6M2 16l3 3 5-6M2 26l3 3 5-6" /></g>
-                <text class="flow-title" x="22" y="119">Conformance</text>
-                <text class="flow-copy" x="22" y="147">Find the expected observations.</text>
-              </g>
-              <path class="flow-arrow" d="M160 205v30m-12-12 12 12 12-12M160 449v30m-12-12 12 12 12-12" />
-            </svg>
-            <figcaption>
-              <span class="how-note-icon" aria-hidden="true">i</span>
-              <span><strong>CoreDoc is the entry point.</strong> Specifications and acceptance cases follow its financial obligations.</span>
-            </figcaption>
-          </figure>
-          <div class="start-panel" id="start">
-            <div class="start-heading">
-              <p class="eyebrow">Choose your next step</p>
-              <h2 id="start-title">Read, implement,<br />or contribute.</h2>
-              <p>Reuse the financial rules and acceptance evidence. Bring your own product logic and implementation.</p>
-            </div>
-            <div class="reading-paths">
-              <a href="coredoc.html"><span class="eyebrow">Look it up</span><h3>Read the CoreDoc <span aria-hidden="true">↗</span></h3><p>Understand why money, identity, history, and approvals need explicit rules.</p></a>
-              <a href="implementation-guide.html"><span class="eyebrow">Build on it</span><h3>Implementation guide <span aria-hidden="true">↗</span></h3><p>Choose a domain, implement its rules, and check the results against the acceptance cases.</p></a>
-              <a href="contributing.html#make-your-first-contribution"><span class="eyebrow">Improve the contract</span><h3>First contribution <span aria-hidden="true">↗</span></h3><p>Choose a small problem, find its source, verify your change, and open a Pull Request.</p></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- BEGIN GENERATED COREDOC INDEX -->
+<!-- Generated by docs/tools/build-learn-portal.js; edit selected canonical sources. -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#ffffff" /><title>Financial software, open to investigation — FinKore</title><meta name="description" content="An independent research and engineering initiative investigating financial software knowledge and developing explicit, verifiable foundations." /><link rel="canonical" href="https://finkore.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Financial software, open to investigation — FinKore" />
+  <meta name="twitter:description" content="An independent research and engineering initiative investigating financial software knowledge and developing explicit, verifiable foundations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FinKore" />
+  <meta property="og:title" content="Financial software, open to investigation — FinKore" />
+  <meta property="og:description" content="An independent research and engineering initiative investigating financial software knowledge and developing explicit, verifiable foundations." />
+  <meta property="og:url" content="https://finkore.dev/" />
+  <meta property="og:image" content="https://finkore.dev/img/imageOpenGraph.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FinKore — Define once. Build many times." /><link rel="icon" type="image/png" href="img/Finkore_Favicon.png" /><link rel="stylesheet" href="css/styles.css?v=ba245b59-c240-4d95-afce-9346ac862adc" /><link rel="stylesheet" href="css/portal.css?v=ba245b59-c240-4d95-afce-9346ac862adc" /><link rel="stylesheet" href="css/design.css?v=ba245b59-c240-4d95-afce-9346ac862adc" /><link rel="alternate" type="application/rss+xml" title="FinKore publications" href="feed.xml" /><script src="js/prompts.js" defer></script></head><body id="top" class="portal-page portal-home" itemscope itemtype="https://schema.org/WebSite"><meta itemprop="name" content="FinKore" /><meta itemprop="url" content="https://finkore.dev/" /><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-layout"><a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a><nav aria-label="Primary navigation"><ul class="nav-list nav-desktop"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="initiative.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="search.html">Search</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="initiative.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="search.html">Search</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></details></nav></div></header><main id="main"><div class="container home-opening"><div><p class="eyebrow">Independent research &amp; engineering</p><h1 id="hero-title">Financial software.<br /><em>Open to investigation.</em></h1><p class="portal-lead">FinKore investigates and preserves financial software knowledge, and develops explicit, verifiable foundations.</p><p>For people who want to understand the decisions behind an amount, an approval or a financial history.</p><p class="opening-links"><a href="evidence.html">Explore the research</a><a href="core.html">Find the technical foundation</a></p><p class="meta">FinKore Core 2.1.0 stable</p></div><img class="image-placeholder image-placeholder-hero" src="img/IndexFinKore.png" width="1402" height="1122" alt="Illustration of financial software research with an open book, magnifying glass, laptop, archived records and people exchanging knowledge." decoding="async" /></div><section class="container prompt-library" id="prompt-library" aria-labelledby="prompt-library-title"><div class="prompt-intro"><p class="eyebrow">Prompt library</p><h2 id="prompt-library-title">Start with a<br /><span class="heading-accent">standard prompt.</span></h2><p>Copy a ready-to-use prompt to explore FinKore, apply its ideas, or find a way to contribute using your own LLM.</p><div class="prompt-categories" role="group" aria-label="Prompt topics" hidden><button type="button" class="prompt-category" aria-pressed="true" aria-controls="prompt-core"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg>FinKore core</button><button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-rules"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>Financial rules</button><button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-investigations"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Investigations</button><button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-contribute"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Contribute</button></div></div><div class="prompt-examples"><article class="prompt-card" id="prompt-core" aria-label="FinKore core prompt"><p class="prompt-label"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg><span>FinKore core / Example prompt</span></p><div class="prompt-content"><blockquote><p>How can I use FinKore in my project?</p></blockquote><button type="button" class="prompt-copy" aria-label="Copy FinKore core prompt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button></div><svg class="prompt-tail" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M1 1v24L34 1" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg></article><article class="prompt-card" id="prompt-rules" aria-label="Financial rules prompt"><p class="prompt-label"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg><span>Financial rules / Example prompt</span></p><div class="prompt-content"><blockquote><p>How can FinKore help me handle money and rounding in my project? Explain the basics with a simple example and show me where to start.</p></blockquote><button type="button" class="prompt-copy" aria-label="Copy Financial rules prompt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button></div><svg class="prompt-tail" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M1 1v24L34 1" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg></article><article class="prompt-card" id="prompt-investigations" aria-label="Investigations prompt"><p class="prompt-label"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg><span>Investigations / Example prompt</span></p><div class="prompt-content"><blockquote><p>What can I learn from FinKore’s investigations? Walk me through one finding in plain language and show how it could help me make a decision in my project.</p></blockquote><button type="button" class="prompt-copy" aria-label="Copy Investigations prompt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button></div><svg class="prompt-tail" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M1 1v24L34 1" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg></article><article class="prompt-card" id="prompt-contribute" aria-label="Contribute prompt"><p class="prompt-label"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg><span>Contribute / Example prompt</span></p><div class="prompt-content"><blockquote><p>How can I contribute to FinKore? Help me find a good first step based on my interests and experience.</p></blockquote><button type="button" class="prompt-copy" aria-label="Copy Contribute prompt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button></div><svg class="prompt-tail" viewBox="0 0 36 28" width="36" height="28" aria-hidden="true"><path d="M1 1v24L34 1" fill="#fff" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg></article><p class="prompt-status" role="status" aria-live="polite"></p></div></section>
+  <span id="rounding-example" aria-hidden="true"></span><span id="rounding-title" aria-hidden="true"></span><section class="section container"><div class="section-intro"><p class="eyebrow">Start with a question</p><h2><span class="heading-accent">Knowledge</span> worth examining.</h2><p>Findings, counterpoints and unfinished questions from the work already in view.</p></div><div class="editorial-list"><article class="editorial-row"><div><p class="eyebrow">Implementation comparison</p><span class="meta">Allocation</span></div><div><h3><a href="finding-allocation.html">Who receives the remaining cent?</a></h3><p>Conserving an amount is one obligation. Choosing who receives its remainder is another.</p><p class="meta">CE-FINDING-0001 · pending validation</p></div></article><article class="editorial-row"><div><p class="eyebrow">Research consideration</p><span class="meta">Monetary precision</span></div><div><h3><a href="finding-precision.html">Calculation scale is a policy, not a display setting</a></h3><p>Does exact monetary meaning require the same calculation scale everywhere?</p><p class="meta">MAP-0001 · pending validation</p></div></article><article class="editorial-row"><div><p class="eyebrow">Research consideration</p><span class="meta">Financial state</span></div><div><h3><a href="finding-freshness.html">A coherent snapshot can still be old</a></h3><p>When a view is internally consistent, what does that tell us about how current it is?</p><p class="meta">MAP-0035 · pending validation</p></div></article></div></section>
+  <section class="section container"><div class="section-intro"><p class="eyebrow">Four ways into the evidence</p><h2>Different sources.<br />Different kinds of <span class="heading-accent">knowledge</span>.</h2></div><div class="collection-directory"><article><img class="image-placeholder image-placeholder-card" src="img/code-evidence.jpg" width="1402" height="1122" alt="" aria-hidden="true" loading="lazy" decoding="async" /><p class="eyebrow">Implementation choices</p><h3><a href="code-evidence.html">Code Evidence</a></h3><p>Trace the choices real software makes about amounts, rounding, state and failure.</p></article><article><img class="image-placeholder image-placeholder-card" src="img/academic-research.jpg" width="1402" height="1122" alt="" aria-hidden="true" loading="lazy" decoding="async" /><p class="eyebrow">Arguments and counterpoints</p><h3><a href="academic.html">Academic Research</a></h3><p>Read attributed considerations, keeping discovery, source access and interpretation separate.</p></article><article><img class="image-placeholder image-placeholder-card" src="img/legacy-archive.jpg" width="1402" height="1122" alt="" aria-hidden="true" loading="lazy" decoding="async" /><p class="eyebrow">Experience across generations</p><h3><a href="legacy.html">Legacy Archive</a></h3><p>Hear from people who built and maintained financial systems, in their own words.</p></article><article><img class="image-placeholder image-placeholder-card" src="img/expert-reviews.jpg" width="1402" height="1122" alt="" aria-hidden="true" loading="lazy" decoding="async" /><p class="eyebrow">Financial context</p><h3><a href="reviews.html">Expert Reviews</a></h3><p>Explore existing scoped professional accounts. Consultation is distinct from independent assurance.</p></article></div></section>
+  <section class="legacy-feature"><div class="container legacy-feature-layout"><div><p class="eyebrow">From the Legacy Archive</p><h2>What the code<br />cannot <span class="heading-accent">remember</span>.</h2><p>Experienced engineers carry the context behind a system’s decisions. Their approved accounts have value beyond any requirement they might inform.</p><p><a href="legacy.html">Read the archive</a></p></div><figure><img src="img/bio-Elaine-Richardson.jpg" alt="Elaine Richardson" width="600" height="600" loading="lazy" decoding="async" /><figcaption><a href="legacy-001-elaine-richardson.html">Elaine Richardson’s complete interview</a><br />Professional recollection, preserved with its speaker and limitations.</figcaption></figure></div></section>
+  <span id="how-it-works" aria-hidden="true"></span><span id="how-title" aria-hidden="true"></span><span id="flow-wide-title" aria-hidden="true"></span><span id="flow-wide-description" aria-hidden="true"></span><span id="flow-narrow-title" aria-hidden="true"></span><span id="flow-narrow-description" aria-hidden="true"></span><span id="start" aria-hidden="true"></span><span id="start-title" aria-hidden="true"></span><!-- BEGIN GENERATED COREDOC INDEX -->
       <section class="section core-explorer" id="core-explorer" aria-labelledby="core-explorer-title">
         <div class="container core-explorer-layout">
           <div class="section-heading">
             <p class="eyebrow">Explore the CoreDoc</p>
-            <h2 id="core-explorer-title">Know the principle.<br />Explore the rule.</h2>
+            <h2 id="core-explorer-title">Know the principle.<br />Explore the <span class="heading-accent">rule</span>.</h2>
             <p>Start with the question in front of you. Open a principle, choose a rule, and read its reasoning here on the site.</p>
             <p class="core-index-count">5 principles <span aria-hidden="true">·</span> 19 foundational rules</p>
             <p class="core-index-note">These are the CoreDoc foundations. The domain specifications refine them into precise requirements.</p>
@@ -212,96 +54,6 @@
         </div>
       </section>
       <!-- END GENERATED COREDOC INDEX -->
-
-      <section class="section licensing" id="licensing" aria-labelledby="licensing-title">
-        <div class="container licensing-layout">
-          <div class="licensing-copy">
-            <p class="eyebrow">Licensing · Built for commercial adoption</p>
-            <h2 id="licensing-title">Build on FinKore.<br />Keep your product yours.</h2>
-            <p class="licensing-description">Designed for banks, fintechs, SaaS platforms, and ERPs. Build on shared financial rules while keeping control of your technology and the business you build around it.</p>
-            <a class="button" href="licensing.html">Explore the licensing <span aria-hidden="true">↗</span></a>
-          </div>
-          <ul class="licensing-benefits" aria-label="Licensing benefits">
-            <li>
-              <h3>Commercial use. No royalties.</h3>
-              <p>Build proprietary products and paid services without license royalties or a required support purchase.</p>
-            </li>
-            <li>
-              <h3>Your implementation. Your choices.</h3>
-              <p>Choose your language, stack, and deployment. Your original implementation of the rules can remain proprietary.</p>
-            </li>
-            <li>
-              <h3>Open foundations. Clear terms.</h3>
-              <p>MPL-2.0 preserves the license and notices of covered FinKore files when you distribute them, including your modifications.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section partners" id="partners" aria-labelledby="partners-title">
-        <div class="container partners-layout">
-          <header class="section-heading">
-            <p class="eyebrow">Supporting the journey</p>
-            <h2 id="partners-title">Partners</h2>
-            <p>No project grows without great partners. My special thanks to those who supported FinKore at key stages of its journey.</p>
-          </header>
-          <ul class="partner-list" aria-label="Project partners">
-            <li>
-              <a class="partner-card" href="https://savoiabarker.com/" target="_blank" rel="noopener noreferrer">
-                <img src="img/SavoiaBarkerWhite.png" alt="Savoia Barker" width="1163" height="488" loading="lazy" decoding="async" />
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section founder" id="founder" aria-labelledby="founder-title">
-        <div class="container founder-layout">
-          <div class="founder-profile">
-            <header class="section-heading">
-              <p class="eyebrow">The person behind FinKore</p>
-              <h2 id="founder-title">Meet the Founder</h2>
-            </header>
-            <div class="founder-portrait">
-              <img src="img/bio-will-gittens.jpg" alt="Will Gittens" width="600" height="750" loading="lazy" decoding="async" />
-            </div>
-          </div>
-          <div class="founder-content">
-            <header class="founder-identity">
-              <h3>Will Gittens</h3>
-              <p>Founder &amp; Lead Maintainer <span aria-hidden="true">·</span> FinKore</p>
-            </header>
-            <div class="founder-bio">
-              <p>With over 25 years in software engineering, Will Gittens has built and led software projects across international teams, working extensively with complex financial systems, approval workflows, expense management, and enterprise applications.</p>
-              <p>His experience in financial software reinforced a belief: the most important engineering decisions should never be hidden inside implementation details. They should be explicit, testable, and open to scrutiny.</p>
-              <p>That belief led him to create FinKore.</p>
-              <p>As Founder and Lead Maintainer, Will is responsible for the project's architectural direction, technical consistency, and long-term vision. His ambition is to bring together engineers, architects, and domain specialists who can challenge assumptions, contribute their expertise, and collectively raise the standards of financial software engineering.</p>
-              <p>He believes the most valuable open-source projects are not defined by how much code one person writes, but by the knowledge they bring together and the trust they earn over time.</p>
-            </div>
-            <blockquote class="founder-quote">
-              <p>“Great foundations are not built by one person. They are built through shared knowledge, strong principles, and the commitment to make things better.”</p>
-            </blockquote>
-            <a class="button founder-link" href="https://www.linkedin.com/in/will-gittens/" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
-                <rect x="2" y="2" width="20" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="7.5" cy="7" r="1.5" />
-                <path d="M6 10h3v8H6zm5 0h3v1.1c.5-.8 1.2-1.3 2.3-1.3 2 0 2.7 1.3 2.7 3.4V18h-3v-4.2c0-1-.3-1.6-1.1-1.6-.8 0-1.2.6-1.2 1.6V18H11z" />
-              </svg>
-              <span>Connect with Will on LinkedIn</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-layout">
-        <a class="brand" href="#top"><img class="brand-logo" src="img/Finkore_White.png" alt="FinKore" width="1021" height="293" loading="lazy" decoding="async" /></a>
-        <p>Financial behavior, made explicit.</p>
-        <nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="https://github.com/willgittens/FinKore/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav>
-      </div>
-    </footer>
-  </body>
-</html>
+  <span id="founder-title" aria-hidden="true"></span><section class="section container founder-summary" id="founder"><div><p class="eyebrow">Accountable leadership</p><h2>Will <span class="heading-accent">Gittens</span></h2><div class="prose"><p>Will Gittens is the Founder and Lead Maintainer of FinKore, an independent, open research and engineering initiative focused on financial software knowledge. His work brings financial domain modeling, explicit specifications and engineering verification into a shared, inspectable foundation. He is responsible for project direction and integration, while preserving the separate contributions of software authors, researchers, experienced engineers and financial specialists.</p></div><p><a href="founder.html">Inspect the founder’s work</a><a href="governance.html">How decisions are made</a></p></div><div><img src="img/bio-will-gittens.jpg" alt="Will Gittens" width="600" height="750" loading="lazy" decoding="async" /></div></section>
+  <section class="container identity-credit" id="partners"><h2 id="partners-title">Visual identity acknowledgment</h2><p>The existing FinKore identity credits <a href="https://savoiabarker.com/" target="_blank" rel="noopener noreferrer">Savoia Barker</a>. Original artwork and attribution are retained.</p></section>
+  <section class="section container participation split-panel"><div class="feature-heading"><h2>Bring a perspective.<br />Challenge an <span class="heading-accent">assumption</span>.</h2></div><div class="feature-summary"><p>A source, a correction or a professional account can help without becoming a new financial rule.</p><p><a href="network.html">Find a way to contribute</a></p></div></section></main><span id="licensing" aria-hidden="true"></span><span id="licensing-title" aria-hidden="true"></span><footer class="site-footer"><div class="container portal-footer"><a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a><p>Financial software knowledge.<br />Open to investigation.</p><nav aria-label="Project resources"><a href="methodology.html">Methodology</a><a href="governance.html">Governance</a><a href="transparency.html">Transparency</a><a href="contributing.html">Contribute</a><a href="licensing.html">Licensing</a><a href="privacy.html">Privacy</a></nav></div></footer></body></html>

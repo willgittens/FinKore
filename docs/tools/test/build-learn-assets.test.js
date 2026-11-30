@@ -3,13 +3,15 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES } from '../build-learn-pages.js'
+import { PORTAL_PATHS } from '../learn-portal-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from '../build-learn-assets.js'
 import { comparisonFingerprint } from '../build-learn-evidence.js'
+import { approvalFingerprint } from '../editorial-publications.js'
 
 const repository = new URL('../../../', import.meta.url)
 const releaseNegative = JSON.parse(readFileSync(new URL('docs/tools/test/fixtures/release-content-negative.json', repository), 'utf8'))
@@ -18,15 +20,61 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['package.json', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', ...LEARN_PAGES.map(page => page.source),
-    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js']
+    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
   }
+  // Public portal rendering uses explicitly selected documents and a saved public
+  // projection. Raw optional catalogs remain outside normative verification.
+  for (const path of ['docs/institutional','docs/governance','learn/data']) {
+    cpSync(new URL(path, repository), join(root,path), {recursive:true})
+  }
+  symlinkSync(new URL('node_modules', repository), join(root, 'node_modules'), 'dir')
   return root
 }
 const run = (root, command) => execFileSync('npm', ['run', command], { cwd: root, encoding: 'utf8', stdio: 'pipe' })
 const snapshot = root => pages.map(path => readFileSync(join(root, path), 'utf8'))
+
+function stablePublicationFixture(root) {
+  // Deployment tests need a proposed stable tree even while the checkout is
+  // unpublished. Promote only this disposable fixture and bind synthetic
+  // receipts to its changed source bytes; real approval records stay untouched.
+  for (const path of ['README.md', 'docs/coreDoc', 'spec', 'conformance', 'agentic', 'learn/index.html']) {
+    const promote = path => {
+      const location = join(root, path)
+      if (!existsSync(location)) return
+      if (statSync(location).isDirectory()) {
+        for (const name of readdirSync(location)) promote(path + '/' + name)
+        return
+      }
+      if (!/\.(?:md|html)$/.test(path)) return
+      const source = readFileSync(location, 'utf8')
+      writeFileSync(location, source.replaceAll('FinKore Core 2.1.0 release preparation (unpublished)', 'FinKore Core 2.1.0 stable'))
+    }
+    promote(path)
+  }
+  const registryPath = join(root, 'docs/institutional/editorial/publications.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  const receipts = []
+  for (const publication of registry.publications) {
+    let changed = false
+    for (const source of publication.sources) {
+      if (!existsSync(join(root, source.path))) continue
+      const digest = createHash('sha256').update(readFileSync(join(root, source.path))).digest('hex')
+      if (digest !== source.sha256) { source.sha256 = digest; changed = true }
+    }
+    if (changed && publication.format === 'article' && publication.visibility === 'public') {
+      const fingerprint = approvalFingerprint(publication, readFileSync(join(root, publication.body), 'utf8'))
+      publication.approval = { ...publication.approval, by: 'Synthetic fixture human approver',
+        reference: 'docs/institutional/decision-log.md#fixture-stable-source-receipts', fingerprint }
+      receipts.push(publication.id + ': ' + fingerprint)
+    }
+  }
+  writeFileSync(registryPath, JSON.stringify(registry))
+  const log = join(root, 'docs/institutional/decision-log.md')
+  writeFileSync(log, readFileSync(log, 'utf8') + '\n## Fixture stable source receipts\n\n' + receipts.join('\n') + '\n')
+}
 
 function publicationEvidenceFixture(root) {
   // Derive test comparisons from the independent published snapshot, never
@@ -67,7 +115,7 @@ test('each full build changes every page CSS URL, even with unchanged sources; c
   for (const [i, html] of second.entries()) {
     const urls = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1])
     const editorial = i < 2 || pages[i] === 'learn/network.html' || LEARN_PAGES.some(page => page.output === pages[i] && page.presentation?.startsWith('legacy-'))
-    assert.equal(urls.length, editorial ? 2 : 3, pages[i])
+    assert.equal(urls.length, editorial ? 3 : 4, pages[i])
     for (const url of urls) assert.ok(url.endsWith(`?v=${secondVersion}`), `${pages[i]}: ${url}`)
     assert.equal(html.replaceAll(secondVersion, ''), first[i].replaceAll(firstVersion, ''), pages[i])
   }
@@ -89,7 +137,7 @@ test('checks reject absent, malformed and mixed CSS versions without modifying o
     writeFileSync(join(root, pages[i]), before)
   }
   for (const replacement of ['invalid', '00000000-0000-4000-8000-000000000001']) {
-    const changed = built[0].replace(`coredoc.css?v=${version}`, `coredoc.css?v=${replacement}`)
+    const changed = built[0].replace(`portal.css?v=${version}`, `portal.css?v=${replacement}`)
     writeFileSync(join(root, pages[0]), changed)
     assert.throws(() => run(root, 'learn:check'), /out of date/)
     assert.equal(readFileSync(join(root, pages[0]), 'utf8'), changed)
@@ -104,7 +152,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   // destinations, keeping optional catalogs out of normative verification.
   for (const path of ['LICENSE', 'SECURITY.md', 'TRADEMARKS.md', 'THIRD_PARTY_LICENSES.md',
     'docs', 'spec', 'conformance', 'agentic', '.github', '.agents', 'experts',
-    'learn/css', 'learn/fonts', 'learn/img', 'learn/js']) {
+    'learn/css', 'learn/fonts', 'learn/img', 'learn/js', 'learn/data']) {
     cpSync(new URL(path, repository), join(root, path), { recursive: true,
       // Stage publication content independently of active development plans.
       // The publication gate still rejects plans in the actual proposed tree.
@@ -116,8 +164,28 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
           !(basename(source) === 'analyses' && basename(dirname(source)) === 'code-evidence') &&
           !source.endsWith('.json'))) })
   }
+  stablePublicationFixture(root)
   publicationEvidenceFixture(root)
+  // This isolated publication fixture intentionally replaces the public evidence
+  // snapshot with one report. Portal publication integrity is tested separately
+  // against a complete selected snapshot, including its no-catalog control.
+  for (const page of [...new Set(PORTAL_PATHS.concat('learn/privacy.html'))]) {
+    if (['learn/index.html','learn/network.html'].includes(page)) continue
+    // Minimal destinations keep this single-report fixture isolated from other
+    // publication selections. Complete portal rendering has its own tests.
+    writeFileSync(join(root,page), '<!doctype html><html lang="en"><head><title>Fixture destination</title></head><body><h1>Public reading destination</h1></body></html>')
+  }
+  for (const asset of ['learn/feed.xml','learn/robots.txt','learn/sitemap.xml']) cpSync(new URL(asset,repository),join(root,asset))
+  const fixturePackage=join(root,'package.json'), fixtureMetadata=JSON.parse(readFileSync(fixturePackage,'utf8'))
+  fixtureMetadata.scripts['learn:build']=fixtureMetadata.scripts['learn:build'].replace(' && node docs/tools/build-learn-portal.js --write','')
+  fixtureMetadata.scripts['learn:check']=fixtureMetadata.scripts['learn:check'].replace(' && node docs/tools/build-learn-portal.js --check','')
+  writeFileSync(fixturePackage,JSON.stringify(fixtureMetadata))
   run(root, 'learn:build')
+  // Public readers now link explicit canonical JSON artifacts. Copy real link
+  // targets without loading their optional catalog pipelines into this check.
+  const referenced=new Set()
+  for (const path of pages) for (const match of readFileSync(join(root,path),'utf8').matchAll(/href="https:\/\/github\.com\/willgittens\/FinKore\/blob\/main\/([^"#]+\.json)(?:#[^"]*)?"/g)) referenced.add(match[1])
+  for (const path of referenced) if(!existsSync(join(root,path))) {mkdirSync(dirname(join(root,path)),{recursive:true});cpSync(new URL(path,repository),join(root,path))}
   const built = snapshot(root)
   const version = readLearnAssetVersion(root)
   const workflow = readFileSync(new URL('.github/workflows/deploy-learn.yml', repository), 'utf8')

@@ -1,0 +1,719 @@
+# Institutional decision log
+
+**Date:** 2026-11-24 (Europe/Berlin).
+
+**Founder acceptance:** 2026-11-25 (Europe/Berlin); [approval record](#approval-record).
+
+**Scope:** Milestone 01 institutional documentation; no financial behavior changes.
+
+IDs and original decision dates remain stable. The founder explicitly accepted
+Milestone 01, including strategic decisions INST-D001–INST-D004, on 2026-11-25.
+INST-D005–INST-D009 retain their execution rationale and are included in that
+milestone acceptance. Future entries may use Proposed, Pending founder review,
+Accepted, Rejected or Superseded, with dated attribution, approval scope and a
+successor reference where applicable. Do not infer approval from repository presence.
+
+## INST-D001
+
+- **Date:** 2026-11-24.
+- **Context:** Specification-led introductions describe Core accurately but omit
+  the independent reading value of four established evidence collections.
+- **Decision / proposal:** Adopt the [umbrella identity](positioning.md),
+  [mission, vision and values](mission-vision-values.md), broader
+  [audience strategy](audiences.md) and consistent descriptions in [messaging](messaging.md).
+- **Evidence:** INST-C001–INST-C018, INST-C025–INST-C026; assessment
+  INST-A001–INST-A002 and INST-A005.
+- **Alternatives considered:** Keep specification-only identity; call FinKore a
+  formal research institute; use “verifies financial knowledge” without limits.
+- **Rationale:** Existing investigation and preservation justify broader purpose;
+  neither institutional accreditation nor universal verification is evidenced.
+- **Consequences:** Future communication can lead with knowledge and value while
+  Core retains precise authority. Public source-of-truth statements need later
+  synchronization; no public copy changes in this milestone.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled by explicit milestone acceptance
+  for the institutional identity, mission, vision, values, audiences and messaging.
+
+## INST-D002
+
+- **Date:** 2026-11-24.
+- **Context:** Experts already groups four collections; the current Network
+  source introduces Experts within Network and omits Code Evidence there.
+- **Decision / proposal:** Use [Core, Experts and Network](institutional-architecture.md)
+  as complementary responsibilities under FinKore. Experts owns evidence;
+  Network routes participation; existing maintainer governance spans all areas.
+- **Evidence:** INST-C002–INST-C015, INST-C018–INST-C022; INST-A003–INST-A004.
+- **Alternatives considered:** Keep Experts entirely inside Network; use only
+  Core and a generic community; create separate institutional teams/entities.
+- **Rationale:** Distinct responsibilities expose knowledge value and avoid
+  confusing content approval with participation. No staffing/entity evidence
+  warrants a formal organizational structure.
+- **Consequences:** No directory moves, extra teams or new programs. Later public
+  navigation changes need to reconcile the older hierarchy in later milestones.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled for the institutional hierarchy.
+  Its public implementation remains within later milestone scope.
+
+## INST-D003
+
+- **Date:** 2026-11-24.
+- **Context:** Existing technical slogans are useful but narrower than the
+  initiative; an absolute claim that financial rules remain is inaccurate.
+- **Decision / proposal:** Adopt “Understanding financial software. Building
+  better foundations.” as primary institutional tagline. Retain existing public
+  slogans and use contextual secondary lines as [evaluated](messaging.md#tagline-evaluation).
+- **Evidence:** INST-C002–INST-C015, INST-C026; existing BRANDING.md slogan and
+  technical positioning; explicit tagline comparison in messaging.md.
+- **Alternatives considered:** Keep only the CRUD hook; use the preservation /
+  engineering-trust line; use the unchanging-rules line; retain the existing
+  brand slogan as the only umbrella tagline.
+- **Rationale:** The recommended line joins inquiry with formalization in
+  accessible language without claiming assurance or immutable financial rules.
+- **Consequences:** Accepted institutional line; does not replace the visual manual's slogan
+  or authorize public, design or metadata changes. The absolute unchanging-rules
+  candidate is rejected as an editorial recommendation, not removed from any surface.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled for the new primary institutional
+  tagline and the documented contextual use of secondary lines.
+
+## INST-D004
+
+- **Date:** 2026-11-24.
+- **Context:** Founder role and maintainer authority are public; professional
+  details are self-description without a separate supporting dossier here.
+- **Decision / proposal:** Use [Founder and Lead Maintainer](founder-positioning.md)
+  with visible, attributable project contributions; keep personal career
+  substantiation and biography production in Milestone 06.
+- **Evidence:** INST-C016–INST-C017, INST-C028, INST-C033; INST-A007.
+- **Alternatives considered:** Omit the founder; make every introduction a
+  portfolio pitch; reuse all existing career assertions as verified facts.
+- **Rationale:** Accountability and recognition can coexist with institutional
+  purpose and separate credit for specialists and source authors.
+- **Consequences:** No new biography, credential or personal quotation. Later
+  detailed public positioning needs professional evidence and confirmation.
+- **Status:** Accepted by the founder on 2026-11-25; [approval record](#approval-record).
+- **Founder approval required:** Yes; fulfilled for the positioning principles.
+  Career substantiation and detailed biography remain Milestone 06 work.
+
+## INST-D005
+
+- **Date:** 2026-11-24.
+- **Context:** Collection limits can be lost when institutional summaries are
+  reused; technical definitions already have owning documents.
+- **Decision / proposal:** Record a [glossary](terminology.md), bounded
+  [claims/maturity policy](communication-governance.md) and source-specific
+  [register](evidence-register.md). Preserve technical definitions and separate
+  evidence maturity, institutional acceptance and publication authorization.
+- **Evidence:** INST-C003–INST-C015; local Experts instructions and existing
+  contributor/compatibility/publication governance.
+- **Alternatives considered:** A new approval body; an automated metrics/freshness
+  gate; silently overriding Core terms; duplicating financial evidence curation.
+- **Rationale:** Shared communication safeguards need a maintainable source and
+  clear limits, not new financial authority or program operations.
+- **Consequences:** The glossary and safeguards govern this institutional baseline
+  and future communication under the accepted INST-D001 direction. Existing
+  technical controls remain in effect independently.
+- **Status:** Accepted as documentation method under the explicit milestone request.
+- **Founder approval required:** No separate routine execution approval. Wider
+  institutional adoption is included in the 2026-11-25 milestone acceptance.
+
+## INST-D006
+
+- **Date:** 2026-11-24.
+- **Context:** No existing institutional identity directory was found; licensing
+  governance and financial specifications have other responsibilities.
+- **Decision / proposal:** Create `docs/institutional/`, with one index and eleven
+  focused documents; combine assessment/history with the evidence register,
+  and validation/checklist/handoff with the requested milestone report.
+- **Evidence:** [Actual repository map](evidence-register.md#investigation-scope-and-actual-structure);
+  milestone requirement to choose and implement a canonical location.
+- **Alternatives considered:** Expand BRANDING.md; put everything in one file;
+  create a new report, inventory or plan for every phase.
+- **Rationale:** Clear ownership supports reuse while avoiding duplicate records
+  and changes to public or visual guidance outside scope.
+- **Consequences:** Twelve new Markdown files; no separate completed plan or
+  copied evidence archive. Root AGENTS gains a short index pointer only.
+- **Status:** Accepted as a routine execution choice under the milestone request.
+- **Founder approval required:** No; location and consolidation are routine
+  documentation choices explicitly delegated by the user.
+
+## INST-D007
+
+- **Date:** 2026-11-24.
+- **Context:** The request authorizes investigation and documentation but
+  prohibits changing public surfaces, technical behavior and licensing.
+- **Decision / proposal:** Preserve README, BRANDING, FOR_DESIGNERS, all Learn
+  content, repository description, normative artifacts, evidence collections,
+  tool behavior and licensing. Make a minimal AGENTS pointer for future
+  communication and include the existing brand/designer source files in the
+  documentation test fixture so the new links are checked against real files.
+- **Evidence:** Explicit Milestone 01 scope restrictions; existing source-to-reader
+  mappings in docs/tools/README.md and current authority in AGENTS.md.
+- **Alternatives considered:** Immediately reconcile contradictory public
+  introductions or rebuild generated About/website readers.
+- **Rationale:** Public migration belongs to later milestones and requires
+  the accepted strategic decisions and their separately authorized scope.
+- **Consequences:** Known communication differences remain documented. No
+  Learn build or deployment is needed; root README is untouched. The existing
+  positive documentation-link test retains all assertions and gains two real
+  root-file dependencies; no new validator behavior or tests are introduced.
+- **Status:** Accepted under explicit user scope.
+- **Founder approval required:** No additional execution permission. Future
+  public changes remain subject to their own authorization.
+
+## INST-D008
+
+- **Date:** 2026-11-24.
+- **Context:** Root AGENTS discourages closure reports and completed plans;
+  the current explicit request requires a milestone report and execution checklist.
+- **Decision / proposal:** Include only the requested
+  [Milestone 01 report](milestone-01-report.md), with its checklist and results.
+  Keep enduring identity decisions in their owning institutional documents.
+- **Evidence:** The user's explicit Milestone 01 phases 10, 14 and execution
+  instructions; [AGENTS.md](../../AGENTS.md#documentation-synchronization).
+- **Alternatives considered:** Omit the report; create multiple closure or
+  provenance documents; put a detailed unreleased milestone in release notes.
+- **Rationale:** The specific current request authorizes this bounded exception
+  and takes precedence over ordinary repository guidance. No extra permission
+  is needed to produce the requested reviewable result.
+- **Consequences:** No release summary, checksum, financial review-evidence
+  artifact, permanent working plan or publication dependency is added.
+- **Status:** Accepted as an explicit task-scoped exception.
+- **Founder approval required:** No; report creation is already authorized.
+
+## INST-D009
+
+- **Date:** 2026-11-24.
+- **Context:** This milestone assesses repository-grounded communication; it
+  does not seek new financial research, credentials or external validation.
+- **Decision / proposal:** Use the available local commit and current source
+  files; label seven visitor walkthroughs as simulated assessment and run the
+  existing artifact checks. Do not infer live-site or real-user results.
+- **Evidence:** Baseline and sources in the [register](evidence-register.md),
+  applicable verification in [tools guidance](../tools/README.md).
+- **Alternatives considered:** Treat simulated reviewers as external validation;
+  re-audit original research, upstream implementations or remote permissions.
+- **Rationale:** Those claims require separate evidence and would expand scope.
+- **Consequences:** Limitations are explicit; Milestones 03, 06 and 09 inherit
+  source, professional and actual audience-validation questions respectively.
+- **Status:** Accepted as the investigation/validation method for this task.
+- **Founder approval required:** No; this is a routine bounded method choice,
+  not approval of financial correctness or public institutional adoption.
+
+## Approval record
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:** The user's explicit response to the completed Milestone 01
+review package and its four outstanding strategic decisions:
+
+> OK, vc pode concluir a Milestone 1, está aprovado
+
+**Accepted scope:** Completion of Milestone 01 and its institutional baseline,
+including INST-D001–INST-D004, the communication policy and the documented
+execution choices in INST-D005–INST-D009. No strategic decision remains pending
+for Milestone 01. This repository entry preserves the approval statement and
+its scope without inventing an external approval document or message identifier.
+
+**Limits:** Acceptance does not independently validate financial evidence,
+substantiate career credentials, change Core behavior, launch Network programs,
+or authorize a public rewrite, deployment, announcement, commit, push, merge or
+release. Later milestone work retains its stated scope and authorization needs.
+Any future revision records its actual approval separately and preserves these IDs.
+
+## Consolidated maintainer acceptance
+
+**Approver:** Project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> Leve em consideracao que tudo até esse momento foi aprovado pelo mantenedor
+
+**Accepted scope:** All delivered work through Milestones 01–04, including the
+Milestone 02 inventory and editorial judgments, METH-D001–METH-D005, and
+GH-D001–GH-D003. Methodology version 0.1.0 takes effect on 2026-11-25 with
+prospective, proportionate adoption. The four generated Learn readers identified
+in GH-D003 are authorized for synchronization. The prepared description, topic
+set and retained homepage in GH-D002 are approved for execution when authenticated
+GitHub access is available; approval and actual remote execution remain distinct.
+
+**Limits:** Source assessments, inferred relationships, independent validation,
+participant consent and financial acceptance keep their original meanings. This
+acceptance does not fabricate missing evidence, implement backlog proposals,
+launch programs, authorize unrelated website redesign or outreach, or authorize
+commits, pushes, merges, releases or announcements. Future work retains its own
+scope. No further approval is needed for the accepted decisions themselves.
+
+## M05 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> Aceito M05
+
+**Accepted scope:** The delivered Milestone 05 metrics and knowledge transparency
+system, including M05-D001 (definitions, availability and disclosure boundaries),
+M05-D002 (root displays, primary flags and detailed public selection) and M05-D003
+as implemented (explicit immutable snapshots on maintainer request). The registry,
+public manifest, generated audit and README sections, static website interface,
+source provenance, separate metrics CI validation, tests, documentation and handoff
+are accepted. No further approval is needed for this delivered scope.
+
+**Operational meaning:** No calendar cadence was selected or scheduled. Historical
+reconstruction remains a future, source-verified activity rather than accepted
+historical data. The existing snapshot remains immutable; current approval
+metadata and generated source fingerprints are refreshed without changing values,
+counting semantics or definition versions.
+
+**Limits:** This approval does not promote source assessments, imply independent
+financial validation, establish implementation conformance, supply missing data,
+or waive participant consent and publication restrictions. It does not authorize
+unrelated website work, outreach, commits, pushes, merges, releases, deployments
+or announcements. Earlier approvals remain effective with their original scope.
+
+## Founder and governance review items
+
+**Prepared and accepted:** 2026-11-25 for M06. **Status:** FOUNDER-D001–004 and
+GOV-D001–002 are accepted as delivered; see [M06 acceptance](#m06-acceptance).
+The table preserves the recommendations, alternatives and original reasons for
+founder review. Earlier INST, METH, GH and M05 approvals retain their scope.
+Current Founder and Lead Maintainer role and final integration authority are
+already established; these items concern new wording or bounded refinements,
+not a request to reapprove existing authority. No new role or permission is created.
+
+| Decision / context | Recommended option and evidence | Alternatives / consequences | Review and approval reason |
+| --- | --- | --- | --- |
+| FOUNDER-D001 — Professional role and positioning | Retain Founder and Lead Maintainer; accept the work-based positioning/dimensions and recommended headline in [canonical positioning](founder-positioning.md). Existing role sources plus the contribution portfolio support the scope. | Founder alone is shorter but omits maintenance; Technical/Research Lead variants add ambiguity about staffing or academic authority. No new credential. | Proposed by the working agent; founder owns personal/consequential positioning. Existing role itself remains accepted. |
+| FOUNDER-D002 — New professional biographies and introductions | Approve the role-and-work BIO/AUD/HEAD assets in [communication assets](founder/communication-assets.md), selected portfolio/case wording and corresponding M07 content; omit unsubstantiated duration, employer and credential claims. | Add a separately confirmed career supplement later, or retain only BIO-ONE/SHORT. Lack of a private employment dossier need not block narrower copy. | New professional wording needs actual founder approval. Existing self-description is not independently verified employment history. |
+| FOUNDER-D003 — First-person motivation | Review BIO-FIRST as a proposed narrative derived from documented project aims, with no private memories or invented events. | Edit personally; keep only objective project-origin copy; omit the first-person module. | Only the founder can adopt new autobiographical wording. Draft presence is not a quote or testimony. |
+| FOUNDER-D004 — Personal investment and funding disclosure | Make no new personal funding/payment claim. Existing sources do not establish amounts, self-funding, paid participation or complete financial independence. | Later approve a minimal, specific public-safe relationship disclosure when useful and supported; no amounts required. | Personal/financial information and intended publication need explicit scope. This recommendation requests no private facts and creates no funding narrative. |
+| GOV-D001 — Consolidated governance explanation and proportional continuity refinement | Adopt the sourced [governance overview](../governance/README.md), responsibility matrix and the proposed existing-record relationship/continuity notes in [companion guidance](../governance/independence-and-continuity.md). Keep current contributor, financial, research and release policies authoritative. | Keep governance dispersed; add committees or independent sign-offs. The latter is unsupported and disproportionate. No new bureaucracy, authority transfer or universal specialist veto. | New explanatory/refinement baseline needs founder review; existing responsibilities are descriptive, not pending permission. |
+| GOV-D002 — Independence and professional separation | Accept public wording that distinguishes project direction, employment, commercial relevance, funding and review independence; make no new affiliation, offer or blanket no-conflict claim. | Broader personal/commercial narrative only with concrete evidence, permissions and a separately approved use. | Consequential institutional/professional representation and privacy require explicit review; no external action is authorized. |
+
+**Responsible decision-maker:** Founder / lead maintainer. **Actual review:**
+repository artifact/history inspection, attribution checks and an internal
+nine-perspective simulation by the working agent, not outside professional review.
+Evidence and limitations are in the [founder register](founder/evidence-register.md)
+and [M06 report](milestone-06-report.md). The founder supplied explicit M06
+acceptance. This wording and bounded governance guidance take effect prospectively
+on 2026-11-25; underlying financial, research and metric versions are unchanged.
+
+The approval statement and scope are recorded below; owning asset statuses and
+affected readers are synchronized while source/participant review states remain
+unchanged. No repeat approval is required for the accepted delivered wording.
+Reopen relevant items when the founder corrects a fact or intention, a source or
+permission changes, new evidence challenges attribution, professional scope changes,
+or actual governance participation justifies a different model. Future remote access,
+public profiles, deployments, releases, outreach or commercial commitments still
+need their own applicable authorization. This log does not execute them.
+
+## M06 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> Aceito M06
+
+**Accepted scope:** Delivered Milestone 06, including FOUNDER-D001–004 and
+GOV-D001–002: retained Founder and Lead Maintainer designation and primary
+professional headline; work-based positioning; portfolio and six cases; BIO,
+AUD and HEAD communication assets; BIO-FIRST as the founder-adopted narrative;
+M07 module wording and content architecture; professional relevance boundaries;
+and the governance overview, responsibility matrix, independence and proportionate
+continuity refinements. The recommendation to make no new personal funding/payment
+disclosure is accepted. Earlier milestone approvals remain effective.
+
+**Effect:** The communication wording and bounded refinements are accepted as of
+2026-11-25, prospectively. No additional approval is needed to consume that accepted
+copy within the documented scope. New career supplements, changed autobiographical
+wording, specific personal disclosures and concrete future governance transfers
+retain their own review requirements. Accepted first-person wording is not a quote
+from a statement made before this acceptance or independent verification of career
+history. Existing unknowns, source assessments and participant permissions remain
+unchanged. No new role or access permission is created.
+
+**Limits:** Copy acceptance is separate from actual website implementation/deployment,
+profile edits, external submission/publication actions, outreach, commits, pushes,
+merges and releases. Those actions were not performed or authorized by this record.
+Acceptance supplies no independent financial validation, professional credential,
+external recognition, employment verification, funding fact, service offer or
+expanded third-party consent. Immutable history and source attribution are preserved.
+
+## M07 website review items
+
+### WEBSITE-D001 — Architecture, design and editorial selection
+
+**Status:** Accepted by the founder on 2026-11-25; see [M07 acceptance](#m07-acceptance).
+
+The accepted scope includes the implemented [M07 portal](website/README.md), its
+[design direction](website/design-direction.md), selected finding titles and
+public founder presentation. Existing M01–M06 acceptance is preserved; this
+acceptance supplies no specialist validation. Static generation
+and existing `.html` routes avoid an infrastructure migration. Source selection
+continues to separate historical publication, current curation and execution.
+
+### WEBSITE-D002 — Public deployment
+
+**Status:** Pending explicit deployment authorization.
+
+No push, merge, public deployment or hosting configuration change was performed
+for M07. The existing Learn deployment workflow remains unchanged. Publication
+requires the final source/output checks, an authorized main-branch delivery and
+the production Environment controls described in existing deployment guidance.
+Existing specialist reports may stay accessible; no additional participant
+profiles, excerpts or source reuse is authorized by this milestone.
+
+## M07 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-25 (Europe/Berlin).
+
+**Approval reference:**
+
+> M07 Approvado
+
+**Accepted scope:** Delivered Milestone 07 and WEBSITE-D001: the implemented
+static portal, editorial direction, information architecture, selected findings,
+canonical content and metrics integration, approved founder/governance
+presentation, search, publication foundation, URL preservation, maintenance
+guidance, visual review and documented validation. M01–M06 acceptance remains
+effective. The delivered limitations and source assessment states remain explicit.
+
+**Effect:** M07 is accepted. Its report, checklist and website guidance now record
+this status. No additional approval is needed to consume the accepted architecture
+and presentation within their documented scope.
+
+**Limits:** WEBSITE-D002 remains pending. This acceptance does not authorize a
+push, merge, public deployment, hosting change or new third-party content reuse.
+No such remote action was performed. It supplies no independent source validation,
+financial conformance execution, external user testing or accessibility certification.
+
+## M08 editorial review items
+
+**Status:** Accepted scope recorded on 2026-11-26 in [M08 acceptance](#m08-acceptance).
+M01–M07 acceptance remains unchanged. The [M08 delivery](editorial/README.md) and
+[report](editorial/milestone-08-report.md) preserve remaining permission and action limits.
+
+| Decision | Context, recommendation and evidence | Alternatives / consequence | Required approval |
+| --- | --- | --- | --- |
+| EDIT-D001 — Editorial architecture and policy | Accept the bounded registry, lifecycle, type guidance, source receipts, isolated previews, topic/feed integration and AI safeguards described in [policy](editorial/policy.md) and [maintenance](editorial/maintenance.md). Existing source/governance authority is preserved. | Revise a specific policy/component; the delivered static architecture needs no new hosting system. | Founder/lead maintainer; accepted on 2026-11-26. |
+| EDIT-D002 — Six article manuscripts | Review PUB-0009, 0010, 0012, 0014, 0015 and 0016 with their [briefs](editorial/briefs.md), source limits and distribution drafts. Accepted under the explicit M08 approval; actual PUB IDs and reviewed fingerprints are recorded below. | Request targeted revisions or approve a subset. The six accepted manuscripts are eligible local artifacts; held drafts stay excluded. Approval of a manuscript is separate from actual publication/posting. | Founder/lead maintainer; accepted on 2026-11-26. |
+| EDIT-D003 — Derivative practitioner material | PUB-0011 and PUB-0013 use public approved accounts but new derivative/channel scope is unconfirmed. Keep both on permission hold and retain the original interview readers. | Publish a narrower non-participant article, or obtain actual participant/rights scope and then review the derivative. Do not infer consent from M07 acceptance. | Hold accepted; actual participant/rights scope and subsequent article approval remain pending. |
+| EDIT-D004 — Series and sustainable cadence | Optional labels are Financial Rules Are Not Obvious, From Research to Rules and Open Questions. The backlog proposes a 10-week relative horizon and at most one substantial article per fortnight, subject to capacity and review. | Use topic navigation only, fewer articles or no schedule. No public series, launch date or staffed editorial operation is announced. | Optional labels and conditional cadence accepted on 2026-11-26; no scheduled posting. |
+| EDIT-D005 — Public delivery and external distribution | Retain website canonical ownership and prepare selected LinkedIn, DEV and existing Discussion drafts. Actual deployment, each external channel and any contact need a separate concrete instruction. | Keep local drafts or authorize a bounded subset after sources/permissions and canonical availability are confirmed. No remote action was performed. | Explicit action-specific authorization; pending. |
+| EDIT-D006 — Publication measures | Retain accepted M05 definitions now; evaluate article/correction/topic measures in that same registry only when actual publication events and a selected reader need justify them. | No new public indicators, or a later bounded M05 definition proposal. Internal triage counts are not authority or reach measures; no analytics is introduced. | Retention approach accepted on 2026-11-26; any later new definition needs its own selection. |
+
+## M08 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+
+**Approval reference:**
+
+> Milestone aprovado
+
+**Accepted scope:** Delivered Milestone 08: EDIT-D001 editorial architecture and
+policy; EDIT-D002 manuscripts PUB-0009, PUB-0010, PUB-0012, PUB-0014, PUB-0015 and
+PUB-0016; the prepared briefs/distribution packages; EDIT-D004 optional series
+labels and conditional ten-week cadence; and EDIT-D006 retention of existing M05
+measures without activating new public indicators. The corresponding manuscripts
+are approved local artifacts, with exact receipts below and no publication dates.
+M01–M07 acceptance remains effective.
+
+**Permission hold:** EDIT-D003 is accepted as a hold. PUB-0011 and PUB-0013 remain
+review drafts pending actual derivative participant/rights scope and subsequent
+article approval. Approval of the milestone does not supply third-party consent.
+Existing interview readers and original source assessments remain unchanged.
+
+**Limits:** EDIT-D005 remains pending. No push, merge, deployment, external post,
+Discussion, outreach or hosting change is authorized or performed by this record.
+Prepared channel copy is accepted as delivered material, not an instruction to
+publish it or a claim that its canonical URL is live. Independent source/financial
+validation and original permission limits remain separate.
+
+## M08 manuscript approvals
+
+### PUB-0009 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0009 — The last cent is a policy decision.
+**Reviewed fingerprint:** `e35f8947f0733f861ae32a66ddc389f26bbbc2693202c128b7a44f44c14352f2`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `spec/money/allocation.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `2f359bc6377e1e71d58392b7610b8941d18af70fa98bd8fc247d6ed1321a8a9e`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
+### PUB-0010 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0010 — Internal precision is not a display setting.
+**Reviewed fingerprint:** `003bdaee6d62a1e813cb943ae85513fbf78b0e0b4b385bc8292d082dec7fbe71`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `spec/money/rounding.md`, `spec/money/arithmetic.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `397ac8e15a3c3fead79c16d3260c26adb4b5e522135f679bd6c2c08736a5c70e`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
+### PUB-0012 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0012 — A rounding mode does not choose when to round.
+**Reviewed fingerprint:** `9b86190033cafd28fc88c73bef88b822f87a9ab58bd3401935c54d6ef9a1b176`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `spec/money/rounding.md`, `spec/money/arithmetic.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `3558c009072551ec273f0cad6629e6cd90c6b73455fa69e7c59a79a1fbe146ad`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
+### PUB-0014 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0014 — A useful research result can be “not supported”.
+**Reviewed fingerprint:** `114278612bd78ec788b7bb80d8cbda9792ebc09391cdf768a3165b6456350549`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+### PUB-0015 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0015 — Why the contract leaves execution to its consumers.
+**Reviewed fingerprint:** `4a9d40e62bdae6f78a99a367e79cc99a96df0368280d176bad2a3953681c3ec2`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `conformance/consumer-guide.md`, `agentic/README.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `7e4a63445be1ded2830d3990fc28a940e0c75633c1acd12a529915731276b7e7`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
+### PUB-0016 approval
+
+**Approver:** Founder / lead maintainer, current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+**Reference:** M08 acceptance, “Milestone aprovado”.
+**Publication:** PUB-0016 — What would make a conformance claim inspectable?.
+**Reviewed fingerprint:** `07a6de2ed537ee9c9c6987c89dc2dcb49eeb628813f5a6a2f0f580c370ff6bd5`.
+
+The manuscript and bound editorial/source metadata are approved for the local
+publication-ready artifact. No actual publication date, independent financial
+validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `conformance/consumer-guide.md`, `conformance/conventions.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `bd3149db0994b4913a85b4dd55a4288d87a0ccd84d5eee0119702b17cea6d0df`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
+## M09 relaunch review items
+
+**Prepared:** 2026-11-26. M01–M08 acceptances remain effective, including the six
+bound M08 manuscript approvals and two permission holds. Routine local corrections,
+checks, package preparation and feedback tooling are within the M09 task. The
+following register records preparation decisions; the subsequent [M09 acceptance](#m09-acceptance)
+records the founder's explicit approval without inventing an external execution event.
+
+| Decision / context | Recommended scope and supporting evidence | Alternative / consequence | Authority and blocking status |
+| --- | --- | --- | --- |
+| REL-D001 — M09 delivery and institutional launch copy | Accept the bounded [M09 result](relaunch/milestone-09-report.md), manifesto/institutional channel drafts, public-safe participation guidance, review/feedback/adoption workflow and event-driven operating model. Existing M01 identity, M03 method and M05 metrics retained. | Request specific corrections or omit an optional channel/visual; do not reopen already accepted milestones without a real defect. | Founder; **accepted on 2026-11-26** under the explicit M09 approval, including delivered institutional copy, visual application and local improvements. |
+| REL-D002 — New personal founder announcements | Review the English and Brazilian Portuguese drafts in the [communication package](relaunch/communication-package.md), including first-person interpretation; existing M06 accepted BIO copy remains valid. | Reuse only accepted BIO copy, revise personal statements or omit a founder announcement. No credential, employment or commercial availability claim added. | Founder; **accepted on 2026-11-26**, including the delivered English and Brazilian Portuguese first-person announcements. No repeat copy approval needed. |
+| REL-D003 — Concrete website delivery | After actual main commit, account/protocol/destination and recoverable prior state are verified, authorize the exact deployment/diagnostic scope under the [procedure](relaunch/readiness-and-deployment.md). Current plain-FTP and non-atomic/non-deleting limitations must be part of the decision. | Keep local candidate; independently approve a reviewed hosting/protocol change if needed. No backup or remote access is assumed. | Founder/maintainer; **conditional procedure accepted on 2026-11-26**, including disclosed protocol/transfer limitations. Actual main candidate, access, destination, recovery and execution scope remain unconfirmed; no upload, merge or push performed. |
+| REL-D004 — Announcement and outreach actions | Select approved copy, actual available URLs, specific channel/recipient context and at most a bounded voluntary review request; preserve separate participant permissions. | No announcement/contact, or only a selected audience after availability. No automated campaign, follow-up, appointment, payment or partnership. | Founder; **delivered copy and bounded engagement approach accepted on 2026-11-26**. Live destinations, concrete account/channel/recipient context and applicable participant permissions remain execution prerequisites; no messages/posts sent. |
+| REL-D005 — Remote configuration/metadata execution | Reuse exact approved M04 description/topics/homepage; inspect authentication/remote result and existing CONTRIBUTING controls without inferring activation. No repeat approval of those exact metadata values is needed. | Defer until access exists; new social artwork, permissions, hosting or changed metadata need their own concrete authorization. Cached public page is not a settings audit. | Existing M04 scope already accepted; **access/result verification pending**, not a new blanket metadata approval request. Any remote authority change needs explicit review. |
+| REL-D006 — Sustainable priorities and observation | Prefer one comprehension review, one available scoped methodological/financial review and one voluntary consumer attempt. Use existing M05 definitions; recognition/visibility indicators stay unavailable unless actual evidence exists. | Do fewer activities or none until capacity permits. No dates, outreach tasks, staff or new composite metrics committed. | Founder; **priorities and conditional operating model accepted on 2026-11-26**; no dates/staffing committed. Real participation and outcomes remain external dependencies. |
+
+M09 report/checklist and the completion matrix are retained because the explicit
+M09 request requires them. They are bounded delivery records, not new release
+summaries, financial authority or dependencies of published contract documents.
+
+
+## M09 acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+
+**Approval reference:**
+
+> Tudo 100% Aprovado
+
+**Accepted scope:** The delivered M09 consolidation and local improvements,
+completion/claim assessments, institutional manifesto, audience/channel copy,
+English and Brazilian Portuguese founder announcements, flagship selection,
+reference kit and visual application, scoped review packages, public-safe feedback
+workflow/tooling, adoption/collaboration starters, conditional deployment/recovery
+procedure and sequence, evaluation model and sustainable priorities. This accepts
+REL-D001/002/006 and the delivered conditional approaches in REL-D003/004; the
+existing REL-D005/M04 exact metadata acceptance remains in force. M01–M09 are
+accepted within their delivered scopes. Accepted copy, procedures and priorities
+need no repeat founder review merely because execution has not occurred.
+
+**Operational separation:** This approval is recorded against the delivered
+preparation and its documented conditions. It does not identify a final main
+commit, verify hosting credentials/destination or recovery, specify an actual
+outreach recipient/account or establish live canonical availability. Those real
+execution details must be resolved under the accepted procedure before acting.
+No push, merge, deploy, workflow dispatch, post, contact or remote setting change
+was performed while recording this acceptance. Public relaunch remains prepared;
+actual execution and availability must be reported with their own receipts.
+
+**Source and participant limits:** PUB-0011 and PUB-0013 remain on derivative
+permission hold and need subsequent article approval after rights are resolved.
+Founder acceptance does not supply third-party consent, renew source validation,
+clear the historical M02 baseline guard, establish independent financial review
+or create external feedback, adoption, recognition or publication events. The
+known technical and operational limitations remain recorded, not declared fixed
+by approval. No current Core version or financial contract is changed.
+
+
+## Founder career-background acceptance
+
+**Approver:** Founder / project maintainer, through the current task conversation.
+**Date:** 2026-11-26 (Europe/Berlin).
+
+**Approval reference:**
+
+> OK, Ficou bom, nao se esqueca de remover os nomes e referencias dos arquivos MD tbm. Pode preparar a versao aprovada
+
+**Accepted scope:** The employer-free Portuguese career narrative presented
+immediately before this approval, retained as BIO-FINANCE-PT; preparation of its
+English rendering and institutional/short adaptations using the same supplied
+facts and existing accepted founder role. The narrative preserves progression
+from banking-sector web work through B2B purchasing/payments and independent
+international projects to financial-product front-end delivery and technical
+leadership since 2022. No repeat approval of that delivered narrative is needed.
+
+**Removal preference:** Remove employer/client names, job-specific identifying
+references and company-linked contact details from maintained Markdown, including
+the supporting founder register. Keep non-identifying professional context,
+stable claim IDs and firsthand source attribution. Do not reintroduce identifying
+company details from earlier drafts. The unrelated historical ownership note
+retains its author statement without reproducing a company-linked email; no
+license terms, copyright attribution or ownership conclusion is changed.
+
+**Limits:** Approval is of the narrative and its preparation/reuse scope, not
+independent verification of employment, financial credentials, employer endorsement,
+measured impact or broader financial implementation responsibility. Existing
+public-source selection, external posting and deployment workflows remain in
+force. No profile edit, contact, deployment or repository-history rewrite was
+performed while preparing this approved version.
+
+
+## Founder professional-profile integration
+
+**Requester:** Founder / project maintainer, current task conversation.
+**Date:** 2026-11-27 (Europe/Berlin).
+
+**Authorization reference:**
+
+> Quero algo como se fosse um perfil profissional tbm.
+
+The same message asks whether the approved career path was actually added to
+`founder.html` and supplies current front-end, financial-product, modernization,
+AI and leadership experience. It authorizes the requested local page adaptation
+using that material and the already accepted employer-free career narrative.
+This is an instruction to prepare and implement the profile; it is not represented
+as prior verbatim approval of newly composed English sentences.
+
+**Scope:** Explicitly select the approved BIO-FINANCE-FIRST career account and
+bounded BIO-PROFILE sections into the existing Founder reader; add professional
+focus areas, distributed leadership context, film-production sector context and
+a connection invitation. Keep the established visual language, portrait, selected
+project contributions, existing role/attribution and consumer-owned execution
+boundary. Do not add employer/client names or identifying links, certifications,
+regulatory assurance, quantified outcomes, commercial availability or external
+endorsements. The source register retains firsthand provenance and limitations.
+
+**Execution boundary:** Local source/renderer/style updates and generated readers
+are within this request. It does not authorize remote deployment, profile editing,
+contact, posting, push or merge, and establishes no independent source validation.
+
+
+## Core 2.1.0 release preparation
+
+**Requester:** Founder / project maintainer, current task conversation.
+**Date:** 2026-11-30 (Europe/Berlin).
+**Authorization reference:** “Faz sentido, entao vamos de 2.1”.
+
+The maintainer selected the compatible `2.1.0` target after reviewing the branch
+against `2.0.5`: the institutional, research, governance, editorial and portal
+changes do not change the financial contract. This authorizes local release
+preparation within the already accepted milestone/content scopes. It does not
+supply a publication date, tag, remote action or new article/participant approval.
+
+Version/status/document-date alignment and the consolidated Unreleased entry
+retain all financial clauses, portable errors, operation contracts, vector bodies
+and CoreDoc evolution metadata. Source-receipt maintenance must compare the exact
+changed sources and preserve original article bodies, approval dates, attribution,
+source-reading dates, independent-validation states and permission holds. Any
+substantive source or article change follows its existing approval workflow.
+
+
+## Core 2.1.0 publication authorization
+
+**Requester:** Founder / project maintainer, current task conversation.
+**Date:** 2026-11-30 (Europe/Berlin).
+**Authorization references:** “OK, Publicar” and the subsequent instruction to
+perform only the local commit and provide the GitHub publication commands.
+
+The maintainer authorizes finalizing the reviewed compatible 2.1.0 release scope,
+stable declarations, release entry and metadata-only source-receipt alignment.
+The contract, original manuscripts, attribution, source-reading dates, independent
+validation and participant permissions remain unchanged. The six existing article
+approvals and two derivative permission holds retain their original scope; no
+new article publication event is recorded.
+
+Execution by this agent is limited to final local validation and commits. The
+maintainer will perform the remote push, tagging and GitHub release publication.
+This record does not claim that a remote release or website deployment occurred.

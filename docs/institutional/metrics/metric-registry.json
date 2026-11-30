@@ -1,0 +1,2661 @@
+{
+  "schema_version": "0.1.0",
+  "definition_version": "1.0.0",
+  "repository": "https://github.com/willgittens/FinKore",
+  "prepared_on": "2026-11-25",
+  "approval_status": "accepted",
+  "collections": [
+    {
+      "id": "code",
+      "description": "Code Evidence canonical registrations, observations and local curation.",
+      "sources": [
+        {
+          "path": "experts/code-evidence/repositories.json",
+          "locator": "/libraries",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/code-evidence/rules",
+          "locator": "/evidence",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/code-evidence/traceability.json",
+          "locator": "/records and /publications",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "description": "Imported Research Catalog identities and current/historical review versions.",
+      "sources": [
+        {
+          "path": "experts/research/catalog/state.json",
+          "locator": "identity/snapshot registry",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/research/allPublications.json",
+          "locator": "/publications",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/research/allSeen.json",
+          "locator": "/works",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/research/allFindings.json",
+          "locator": "/findings, /reviews, /evidence",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/research/traceability.json",
+          "locator": "/curation/mappings; generated resolved counts not used",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "legacy",
+      "description": "Explicitly registered approved public interviews and curated lessons.",
+      "sources": [
+        {
+          "path": "experts/legacy/traceability.json",
+          "locator": "/curation",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/legacy/interviews",
+          "locator": "approved registered source headers only",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "description": "Registered reports, numbered answers and local comparisons.",
+      "sources": [
+        {
+          "path": "experts/reviews/traceability.json",
+          "locator": "/curation",
+          "visibility": "public"
+        },
+        {
+          "path": "experts/reviews/reports",
+          "locator": "registered public report anchors",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "description": "Foundation principles/rules read with the existing CoreDoc parser.",
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "locator": "stable CORE identifiers",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "spec",
+      "description": "Normative requirement IDs, domain index and consolidated portable error catalog.",
+      "sources": [
+        {
+          "path": "spec",
+          "locator": "normative requirement clauses",
+          "visibility": "public"
+        },
+        {
+          "path": "spec/README.md",
+          "locator": "Organization domain links",
+          "visibility": "public"
+        },
+        {
+          "path": "spec/conventions.md",
+          "locator": "Error Codes catalog",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "conformance",
+      "description": "Manifest-only vectors and canonical requirement traceability.",
+      "sources": [
+        {
+          "path": "conformance/manifest.json",
+          "locator": "/suites",
+          "visibility": "public"
+        },
+        {
+          "path": "conformance/traceability.md",
+          "locator": "Requirement mapping",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "agentic",
+      "description": "Canonical descriptor headings and unique error references in maintained Agentic documents.",
+      "sources": [
+        {
+          "path": "agentic",
+          "locator": "canonical registry and references",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "implementations",
+      "description": "Current repository architecture scope; no maintained financial implementation.",
+      "sources": [
+        {
+          "path": "package.json",
+          "locator": "maintenance-only package architecture",
+          "visibility": "public"
+        },
+        {
+          "path": "AGENTS.md",
+          "locator": "current repository responsibilities",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "description": "No current financial execution, coverage or mutation artifact in the maintained repository scope.",
+      "sources": [
+        {
+          "path": "conformance/README.md",
+          "locator": "artifact versus consumer execution boundary",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "institutional",
+      "description": "Only documented structured records may support participation/validation claims.",
+      "sources": [
+        {
+          "path": "docs/institutional/research-methodology/README.md",
+          "locator": "method and validation boundaries",
+          "visibility": "public"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "id": "agentic.canonical_operations",
+      "label": "Canonical Agentic operation descriptors",
+      "description": "Unique canonical descriptor-heading IDs; conformance-local labels and examples are excluded.",
+      "definition": "Unique canonical descriptor-heading IDs; conformance-local labels and examples are excluded.",
+      "category": "formalization",
+      "unit": "canonical_operation",
+      "kind": "direct_count",
+      "collection": "agentic",
+      "selector": "agentic.canonical_operations",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Canonical descriptor headings and unique error references in maintained Agentic documents.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Operation metadata is not an executable agent/server, authorization bypass or evidence of safe AI-generated software."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "agentic.error_references",
+      "label": "Unique errors referenced by Agentic documents",
+      "description": "Unique error references in maintained Agentic documents using the existing consistency checker; not the full specification catalog.",
+      "definition": "Unique error references in maintained Agentic documents using the existing consistency checker; not the full specification catalog.",
+      "category": "formalization",
+      "unit": "referenced_error_code",
+      "kind": "direct_count",
+      "collection": "agentic",
+      "selector": "agentic.error_references",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Canonical descriptor headings and unique error references in maintained Agentic documents.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Operation metadata is not an executable agent/server, authorization bypass or evidence of safe AI-generated software."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.bound_findings",
+      "label": "Code observations with explicit target bindings",
+      "description": "Distinct finding IDs referenced by local comparison records with at least one binding.",
+      "definition": "Distinct finding IDs referenced by local comparison records with at least one binding.",
+      "category": "review",
+      "unit": "code_observation",
+      "kind": "derived_count",
+      "collection": "code",
+      "selector": "code.bound_findings",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "bindings.length > 0; target association is not independent validation.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.comparison_disposition",
+      "label": "Code comparison disposition distribution",
+      "description": "Original mapped and not_mapped dispositions of collection-local records.",
+      "definition": "Original mapped and not_mapped dispositions of collection-local records.",
+      "category": "review",
+      "unit": "curated_comparison",
+      "kind": "distribution",
+      "collection": "code",
+      "selector": "code.comparison_disposition",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.comparisons",
+      "label": "Collection-local code comparisons",
+      "description": "Unique CE-COMPARISON records, mapped or not_mapped; historical publication selections are excluded.",
+      "definition": "Unique CE-COMPARISON records, mapped or not_mapped; historical publication selections are excluded.",
+      "category": "knowledge_production",
+      "unit": "curated_comparison",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.comparisons",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "traceability.records[*].id only.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.editions",
+      "label": "Registered pinned software editions",
+      "description": "Distinct registered edition IDs with their project and full commit.",
+      "definition": "Distinct registered edition IDs with their project and full commit.",
+      "category": "discovery",
+      "unit": "software_edition",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.editions",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Edition ID and project-plus-commit; a second edition is not a second project.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.execution_summaries",
+      "label": "Retained dated execution summaries",
+      "description": "Finding records with an existing bounded conformance summary, without adding their case denominators or scores.",
+      "definition": "Finding records with an existing bounded conformance summary, without adding their case denominators or scores.",
+      "category": "verification",
+      "unit": "historical_result_summary",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.execution_summaries",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness.",
+        "Original upstream commit, execution date/runtime, case selection and unsupported/mismatch context remain in the source record; regeneration does not rerun or refresh them."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "historical"
+    },
+    {
+      "id": "code.family_scope",
+      "label": "Code family scope distribution",
+      "description": "Original existing_core_subject and candidate_rule family buckets.",
+      "definition": "Original existing_core_subject and candidate_rule family buckets.",
+      "category": "knowledge_production",
+      "unit": "rule_family",
+      "kind": "distribution",
+      "collection": "code",
+      "selector": "code.family_scope",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.observations",
+      "label": "Recorded implementation observations",
+      "description": "Unique evidence IDs in canonical CE-RULE files, regardless of qualification.",
+      "definition": "Unique evidence IDs in canonical CE-RULE files, regardless of qualification.",
+      "category": "knowledge_production",
+      "unit": "code_observation",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.observations",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "CE-FINDING ID across all families; several functions on one finding count once.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_headline",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.projects",
+      "label": "Cataloged software projects",
+      "description": "Distinct repository identities registered in the Code Evidence library catalog.",
+      "definition": "Distinct repository identities registered in the Code Evidence library catalog.",
+      "category": "discovery",
+      "unit": "software_project",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.projects",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Repository identity, case-insensitive; duplicate registrations are invalid.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.qualifications",
+      "label": "Observation qualification distribution",
+      "description": "Original qualification buckets preserved without a common quality score.",
+      "definition": "Original qualification buckets preserved without a common quality score.",
+      "category": "review",
+      "unit": "code_observation",
+      "kind": "distribution",
+      "collection": "code",
+      "selector": "code.qualifications",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.reading_status",
+      "label": "Code reading status distribution",
+      "description": "Mutually exclusive original edition reading_status buckets.",
+      "definition": "Mutually exclusive original edition reading_status buckets.",
+      "category": "investigation",
+      "unit": "software_edition",
+      "kind": "distribution",
+      "collection": "code",
+      "selector": "code.reading_status",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "complete, partial, not_started; unknown values fail validation.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.readings_complete",
+      "label": "Completed scoped code readings",
+      "description": "Registered editions whose original reading_status equals complete.",
+      "definition": "Registered editions whose original reading_status equals complete.",
+      "category": "investigation",
+      "unit": "software_edition",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.readings_complete",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Edition ID, not project, function or observation.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "reading_status == complete",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness.",
+        "A complete reading is a bounded recorded disposition, not a complete financial audit of the project."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.readings_partial",
+      "label": "Partial scoped code readings",
+      "description": "Registered editions whose original reading_status equals partial.",
+      "definition": "Registered editions whose original reading_status equals partial.",
+      "category": "investigation",
+      "unit": "software_edition",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.readings_partial",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Edition ID, not project, function or observation.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "reading_status == partial",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness.",
+        "A complete reading is a bounded recorded disposition, not a complete financial audit of the project."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.readings_pending",
+      "label": "Unstarted registered code readings",
+      "description": "Registered editions whose original reading_status equals not_started.",
+      "definition": "Registered editions whose original reading_status equals not_started.",
+      "category": "investigation",
+      "unit": "software_edition",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.readings_pending",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Edition ID, not project, function or observation.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "reading_status == not_started",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness.",
+        "A complete reading is a bounded recorded disposition, not a complete financial audit of the project."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.rule_families",
+      "label": "Code observation families",
+      "description": "Canonical CE-RULE identities, including existing-core and candidate families.",
+      "definition": "Canonical CE-RULE identities, including existing-core and candidate families.",
+      "category": "knowledge_production",
+      "unit": "rule_family",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.rule_families",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness.",
+        "Candidate families are not accepted financial requirements."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.scoped_reading_ratio",
+      "label": "Completed scoped readings among registered editions",
+      "description": "Completed scoped edition readings divided by all registered pinned editions, with two-decimal percentage.",
+      "definition": "Completed scoped edition readings divided by all registered pinned editions, with two-decimal percentage.",
+      "category": "investigation",
+      "unit": "percent_of_registered_editions",
+      "kind": "ratio",
+      "collection": "code",
+      "selector": "code.scoped_reading_ratio",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": {
+        "numerator": "code.readings_complete",
+        "denominator": "code.editions",
+        "eligibility": "All registered pinned editions; excludes no registered reading status."
+      },
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness.",
+        "Discovery may enlarge the denominator and reduce the percentage without loss of completed work; zero eligible editions gives null percent, never 100%."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "code.selected_comparisons",
+      "label": "Selected historical code interpretations",
+      "description": "Explicit historical publication source selections, not additional independent comparisons.",
+      "definition": "Explicit historical publication source selections, not additional independent comparisons.",
+      "category": "knowledge_production",
+      "unit": "selected_interpretation",
+      "kind": "direct_count",
+      "collection": "code",
+      "selector": "code.selected_comparisons",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "traceability.publications.sources[*].id; references resolve to existing findings.",
+      "scope": "Code Evidence canonical registrations, observations and local curation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Selected registered public projects may share ancestry or dependencies; counts do not establish independence, runtime behavior or financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "conformance.coverage_ratio",
+      "label": "Requirements classified COVERED by portable vectors",
+      "description": "Requirements classified COVERED divided by all current specification requirements; PARTIAL is shown separately, not silently treated as full coverage.",
+      "definition": "Requirements classified COVERED divided by all current specification requirements; PARTIAL is shown separately, not silently treated as full coverage.",
+      "category": "verification",
+      "unit": "percent_of_specification_requirements",
+      "kind": "ratio",
+      "collection": "conformance",
+      "selector": "conformance.coverage_ratio",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Manifest-only vectors and canonical requirement traceability.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": {
+        "numerator": "conformance.requirement_coverage.COVERED",
+        "denominator": "spec.requirements",
+        "eligibility": "Every current normative requirement ID; all coverage classifications retained."
+      },
+      "publication": "public_detailed",
+      "limitations": [
+        "Published vectors and coverage classifications are artifacts, not executed or passing cases; finite cases are not exhaustive correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "conformance.local_labels",
+      "label": "Conformance-local operation labels",
+      "description": "Manifest operation labels absent from the canonical Agentic registry.",
+      "definition": "Manifest operation labels absent from the canonical Agentic registry.",
+      "category": "verification",
+      "unit": "conformance_local_label",
+      "kind": "direct_count",
+      "collection": "conformance",
+      "selector": "conformance.local_labels",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Manifest-only vectors and canonical requirement traceability.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Published vectors and coverage classifications are artifacts, not executed or passing cases; finite cases are not exhaustive correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "conformance.manifest_operation_labels",
+      "label": "Manifest operation labels",
+      "description": "Distinct operation strings referenced by vectors, canonical and conformance-local.",
+      "definition": "Distinct operation strings referenced by vectors, canonical and conformance-local.",
+      "category": "verification",
+      "unit": "operation_label",
+      "kind": "direct_count",
+      "collection": "conformance",
+      "selector": "conformance.manifest_operation_labels",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Manifest-only vectors and canonical requirement traceability.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Published vectors and coverage classifications are artifacts, not executed or passing cases; finite cases are not exhaustive correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "conformance.requirement_coverage",
+      "label": "Requirement-to-vector coverage classification",
+      "description": "Existing canonical requirement mapping classifications after the traceability validator succeeds.",
+      "definition": "Existing canonical requirement mapping classifications after the traceability validator succeeds.",
+      "category": "verification",
+      "unit": "specification_requirement",
+      "kind": "distribution",
+      "collection": "conformance",
+      "selector": "conformance.requirement_coverage",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Manifest-only vectors and canonical requirement traceability.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Published vectors and coverage classifications are artifacts, not executed or passing cases; finite cases are not exhaustive correctness.",
+        "NOT DIRECTLY TESTABLE is not a missing implementation or financial defect; PARTIAL meanings remain source-specific."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "conformance.suites",
+      "label": "Manifest-listed suites",
+      "description": "Explicit suite entries, including Shared; suites are not financial domains.",
+      "definition": "Explicit suite entries, including Shared; suites are not financial domains.",
+      "category": "verification",
+      "unit": "conformance_suite",
+      "kind": "direct_count",
+      "collection": "conformance",
+      "selector": "conformance.suites",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Manifest-only vectors and canonical requirement traceability.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Published vectors and coverage classifications are artifacts, not executed or passing cases; finite cases are not exhaustive correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "conformance.vector_files",
+      "label": "Manifest-listed vector files",
+      "description": "Distinct vector file paths discovered exclusively through the canonical manifest.",
+      "definition": "Distinct vector file paths discovered exclusively through the canonical manifest.",
+      "category": "verification",
+      "unit": "vector_file",
+      "kind": "direct_count",
+      "collection": "conformance",
+      "selector": "conformance.vector_files",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Manifest-only vectors and canonical requirement traceability.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Published vectors and coverage classifications are artifacts, not executed or passing cases; finite cases are not exhaustive correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "conformance.vectors",
+      "label": "Published portable acceptance vectors",
+      "description": "Unique stable vector IDs in manifest-listed files, excluding unlisted files and all execution claims.",
+      "definition": "Unique stable vector IDs in manifest-listed files, excluding unlisted files and all execution claims.",
+      "category": "verification",
+      "unit": "conformance_vector",
+      "kind": "direct_count",
+      "collection": "conformance",
+      "selector": "conformance.vectors",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Manifest-only vectors and canonical requirement traceability.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_headline",
+      "limitations": [
+        "Published vectors and coverage classifications are artifacts, not executed or passing cases; finite cases are not exhaustive correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "core.foundation_rules",
+      "label": "CoreDoc foundation rules",
+      "description": "Stable CORE foundation rule identities, separate from specification IDs.",
+      "definition": "Stable CORE foundation rule identities, separate from specification IDs.",
+      "category": "formalization",
+      "unit": "foundation_rule",
+      "kind": "direct_count",
+      "collection": "core",
+      "selector": "core.foundation_rules",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Foundation principles/rules read with the existing CoreDoc parser.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Foundation obligations are distinct from precise specification requirements; counts are not correctness or industry adoption."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "core.principles",
+      "label": "CoreDoc principles",
+      "description": "Stable CORE principle identities returned by the existing CoreDoc parser.",
+      "definition": "Stable CORE principle identities returned by the existing CoreDoc parser.",
+      "category": "formalization",
+      "unit": "foundation_principle",
+      "kind": "direct_count",
+      "collection": "core",
+      "selector": "core.principles",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Foundation principles/rules read with the existing CoreDoc parser.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Foundation obligations are distinct from precise specification requirements; counts are not correctness or industry adoption."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "execution.branch_coverage",
+      "label": "Branch coverage",
+      "description": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "definition": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "category": "verification",
+      "unit": "coverage_percent",
+      "kind": "execution_result",
+      "collection": "execution",
+      "selector": "execution.branch_coverage",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "No current financial execution, coverage or mutation artifact in the maintained repository scope.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Unavailable execution, coverage and mutation results are not zero and cannot be replaced with historical library scores."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "execution.current_financial_cases",
+      "label": "Current repository financial execution results",
+      "description": "No maintained financial implementation or current execution artifact is available; repository artifact checks do not execute financial behavior.",
+      "definition": "No maintained financial implementation or current execution artifact is available; repository artifact checks do not execute financial behavior.",
+      "category": "verification",
+      "unit": "executed_case",
+      "kind": "execution_result",
+      "collection": "execution",
+      "selector": "execution.current_financial_cases",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "No current financial execution, coverage or mutation artifact in the maintained repository scope.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Unavailable execution, coverage and mutation results are not zero and cannot be replaced with historical library scores."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "not_executed"
+    },
+    {
+      "id": "execution.function_coverage",
+      "label": "Function coverage",
+      "description": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "definition": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "category": "verification",
+      "unit": "coverage_percent",
+      "kind": "execution_result",
+      "collection": "execution",
+      "selector": "execution.function_coverage",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "No current financial execution, coverage or mutation artifact in the maintained repository scope.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Unavailable execution, coverage and mutation results are not zero and cannot be replaced with historical library scores."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "execution.line_coverage",
+      "label": "Line coverage",
+      "description": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "definition": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "category": "verification",
+      "unit": "coverage_percent",
+      "kind": "execution_result",
+      "collection": "execution",
+      "selector": "execution.line_coverage",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "No current financial execution, coverage or mutation artifact in the maintained repository scope.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Unavailable execution, coverage and mutation results are not zero and cannot be replaced with historical library scores."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "execution.mutation_score",
+      "label": "Current implementation mutation result",
+      "description": "No current implementation mutation run is maintained; vector defect intent is not a mutation score.",
+      "definition": "No current implementation mutation run is maintained; vector defect intent is not a mutation score.",
+      "category": "verification",
+      "unit": "mutation_percent",
+      "kind": "execution_result",
+      "collection": "execution",
+      "selector": "execution.mutation_score",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "No current financial execution, coverage or mutation artifact in the maintained repository scope.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Unavailable execution, coverage and mutation results are not zero and cannot be replaced with historical library scores."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "not_executed"
+    },
+    {
+      "id": "execution.statement_coverage",
+      "label": "Statement coverage",
+      "description": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "definition": "No current consumer execution coverage artifact is maintained for this measurement.",
+      "category": "verification",
+      "unit": "coverage_percent",
+      "kind": "execution_result",
+      "collection": "execution",
+      "selector": "execution.statement_coverage",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "No current financial execution, coverage or mutation artifact in the maintained repository scope.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Unavailable execution, coverage and mutation results are not zero and cannot be replaced with historical library scores."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "implementations.maintained",
+      "label": "Maintained financial implementations in this repository",
+      "description": "Zero within the specification-only architecture validated by the existing architecture checker; unsupported removed roots or packages fail validation.",
+      "definition": "Zero within the specification-only architecture validated by the existing architecture checker; unsupported removed roots or packages fail validation.",
+      "category": "verification",
+      "unit": "maintained_implementation",
+      "kind": "direct_count",
+      "collection": "implementations",
+      "selector": "implementations.maintained",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Current repository architecture scope; no maintained financial implementation.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Zero concerns maintained implementations in this repository only; it does not count external consumer implementations."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "institutional.active_initiatives",
+      "label": "Active institutional initiatives",
+      "description": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "definition": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "category": "institutional",
+      "unit": "active_initiative",
+      "kind": "direct_count",
+      "collection": "institutional",
+      "selector": "institutional.active_initiatives",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Only documented structured records may support participation/validation claims.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "No reliable structured registry supports this number; missing information is not evidence of no participation or validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "institutional.external_contributors",
+      "label": "Distinct external knowledge contributors",
+      "description": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "definition": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "category": "institutional",
+      "unit": "external_contributor",
+      "kind": "direct_count",
+      "collection": "institutional",
+      "selector": "institutional.external_contributors",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Only documented structured records may support participation/validation claims.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "No reliable structured registry supports this number; missing information is not evidence of no participation or validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "institutional.github_popularity",
+      "label": "External platform popularity",
+      "description": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "definition": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "category": "institutional",
+      "unit": "external_platform_measure",
+      "kind": "direct_count",
+      "collection": "institutional",
+      "selector": "institutional.github_popularity",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Only documented structured records may support participation/validation claims.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "experimental",
+      "limitations": [
+        "No reliable structured registry supports this number; missing information is not evidence of no participation or validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "institutional.independent_validations",
+      "label": "Independent financial validations",
+      "description": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "definition": "No reliable current structured source supports this aggregate. No remote API, inference from names, or promotion of pending source validation is used.",
+      "category": "institutional",
+      "unit": "independent_validation",
+      "kind": "direct_count",
+      "collection": "institutional",
+      "selector": "institutional.independent_validations",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Only documented structured records may support participation/validation claims.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "No reliable structured registry supports this number; missing information is not evidence of no participation or validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "legacy.interviewee_names",
+      "label": "Distinct attributed interviewee names",
+      "description": "Distinct normalized names on approved registered interviews, not a global person registry.",
+      "definition": "Distinct normalized names on approved registered interviews, not a global person registry.",
+      "category": "human_knowledge",
+      "unit": "registered_interviewee_name",
+      "kind": "direct_count",
+      "collection": "legacy",
+      "selector": "legacy.interviewee_names",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "NFKC/case/outer-whitespace-normalized registered name.",
+      "scope": "Explicitly registered approved public interviews and curated lessons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Approved attributed accounts are not independently verified incidents or representative industry evidence; approval is version/use-specific.",
+        "Same names and aliases cannot establish real-world person independence; no private identity data is extracted."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "legacy.interviews",
+      "label": "Approved public interviews",
+      "description": "Explicitly registered attributed public interviews with recognized publication-approval headers and a registered reader.",
+      "definition": "Explicitly registered attributed public interviews with recognized publication-approval headers and a registered reader.",
+      "category": "human_knowledge",
+      "unit": "public_interview",
+      "kind": "direct_count",
+      "collection": "legacy",
+      "selector": "legacy.interviews",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "LEGACY ID and unique source path; unregistered drafts are never scanned.",
+      "scope": "Explicitly registered approved public interviews and curated lessons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_headline",
+      "limitations": [
+        "Approved attributed accounts are not independently verified incidents or representative industry evidence; approval is version/use-specific."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "legacy.lessons",
+      "label": "Curated Legacy comparisons",
+      "description": "Unique LGC comparison mappings, not automatically mined historical subjects.",
+      "definition": "Unique LGC comparison mappings, not automatically mined historical subjects.",
+      "category": "knowledge_production",
+      "unit": "legacy_comparison",
+      "kind": "direct_count",
+      "collection": "legacy",
+      "selector": "legacy.lessons",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "curation.mappings[*].id only.",
+      "scope": "Explicitly registered approved public interviews and curated lessons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Approved attributed accounts are not independently verified incidents or representative industry evidence; approval is version/use-specific."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.abstract_reviewed",
+      "label": "Works with abstract-only reading",
+      "description": "Current work identities whose best reported reading extent equals abstract_only.",
+      "definition": "Current work identities whose best reported reading extent equals abstract_only.",
+      "category": "investigation",
+      "unit": "publication_identity",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.abstract_reviewed",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "best_reported_reading_extent == abstract_only",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation.",
+        "Buckets describe greatest reported extent, not every historical attempt; available full text alone does not mean it was read."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.considerations_bound",
+      "label": "Current considerations with explicit normative bindings",
+      "description": "Distinct current review IDs with at least one explicit curated target binding; pending financial validation and source readiness remain separate.",
+      "definition": "Distinct current review IDs with at least one explicit curated target binding; pending financial validation and source readiness remain separate.",
+      "category": "knowledge_production",
+      "unit": "research_consideration",
+      "kind": "derived_count",
+      "collection": "research",
+      "selector": "research.considerations_bound",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Canonical current consideration ID; question identities are unavailable.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "Current structured records only.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.current_considerations",
+      "label": "Current critical research considerations",
+      "description": "Current REV identities in the retained critical-review catalog.",
+      "definition": "Current REV identities in the retained critical-review catalog.",
+      "category": "knowledge_production",
+      "unit": "research_consideration",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.current_considerations",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "REV ID among current records; past versions excluded.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "is_current == true",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_headline",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.full_text",
+      "label": "Works with reported full-text reading",
+      "description": "Current work identities whose best reported reading extent equals full_text_reviewed.",
+      "definition": "Current work identities whose best reported reading extent equals full_text_reviewed.",
+      "category": "investigation",
+      "unit": "publication_identity",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.full_text",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "best_reported_reading_extent == full_text_reviewed",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation.",
+        "Buckets describe greatest reported extent, not every historical attempt; available full text alone does not mean it was read."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.inaccessible",
+      "label": "Works with inaccessible reading attempts",
+      "description": "Current work identities whose best reported reading extent equals inaccessible.",
+      "definition": "Current work identities whose best reported reading extent equals inaccessible.",
+      "category": "investigation",
+      "unit": "publication_identity",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.inaccessible",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "best_reported_reading_extent == inaccessible",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation.",
+        "Buckets describe greatest reported extent, not every historical attempt; available full text alone does not mean it was read."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.metadata_only",
+      "label": "Works with metadata only",
+      "description": "Current work identities whose best reported reading extent equals metadata_only.",
+      "definition": "Current work identities whose best reported reading extent equals metadata_only.",
+      "category": "investigation",
+      "unit": "publication_identity",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.metadata_only",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "best_reported_reading_extent == metadata_only",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation.",
+        "Buckets describe greatest reported extent, not every historical attempt; available full text alone does not mean it was read."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.open_questions",
+      "label": "Canonical current research questions",
+      "description": "No normalized current research-question registry exists. Origin hypotheses, finding kinds and free-form follow-up text do not establish an exhaustive question total.",
+      "definition": "No normalized current research-question registry exists. Origin hypotheses, finding kinds and free-form follow-up text do not establish an exhaustive question total.",
+      "category": "knowledge_production",
+      "unit": "research_question",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.open_questions",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Canonical current consideration ID; question identities are unavailable.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "Current structured records only.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "research.origin_findings",
+      "label": "Current original research findings",
+      "description": "Current origin_id findings, excluding historical versions.",
+      "definition": "Current origin_id findings, excluding historical versions.",
+      "category": "knowledge_production",
+      "unit": "origin_finding",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.origin_findings",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Session-qualified origin_id, not reused local FND label.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "is_current == true",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.partial_text",
+      "label": "Works with partial-text reading",
+      "description": "Current work identities whose best reported reading extent equals partial_text.",
+      "definition": "Current work identities whose best reported reading extent equals partial_text.",
+      "category": "investigation",
+      "unit": "publication_identity",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.partial_text",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "best_reported_reading_extent == partial_text",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation.",
+        "Buckets describe greatest reported extent, not every historical attempt; available full text alone does not mean it was read."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.publications",
+      "label": "Cataloged publication identities",
+      "description": "Current deduplicated canonical work_id identities in allPublications.",
+      "definition": "Current deduplicated canonical work_id identities in allPublications.",
+      "category": "discovery",
+      "unit": "publication_identity",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.publications",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Catalog work_id; DOI aliases/redirects are reused, titles are never fuzzy-deduplicated.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation.",
+        "Publication versions, reading attempts and findings are separate units."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.readiness",
+      "label": "Current consideration readiness distribution",
+      "description": "Current evidence_ready, needs_more_evidence and not_recommended buckets.",
+      "definition": "Current evidence_ready, needs_more_evidence and not_recommended buckets.",
+      "category": "review",
+      "unit": "research_consideration",
+      "kind": "distribution",
+      "collection": "research",
+      "selector": "research.readiness",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "is_current == true; original readiness preserved.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation.",
+        "Readiness is not independent specialist validation or normative acceptance."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.reading_extent",
+      "label": "Reported research reading extent distribution",
+      "description": "Each current canonical work appears once in its best_reported_reading_extent bucket.",
+      "definition": "Each current canonical work appears once in its best_reported_reading_extent bucket.",
+      "category": "investigation",
+      "unit": "publication_identity",
+      "kind": "distribution",
+      "collection": "research",
+      "selector": "research.reading_extent",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "metadata_only, abstract_only, partial_text, full_text_reviewed, inaccessible, unknown.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.source_text_seen",
+      "label": "Works with some source text reported read",
+      "description": "Abstract-only plus partial-text plus reported full-text work identities; excludes metadata and inaccessible/unknown.",
+      "definition": "Abstract-only plus partial-text plus reported full-text work identities; excludes metadata and inaccessible/unknown.",
+      "category": "investigation",
+      "unit": "publication_identity",
+      "kind": "derived_count",
+      "collection": "research",
+      "selector": "research.source_text_seen",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "One canonical work per mutually exclusive best-extent bucket.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "research.stored_review_versions",
+      "label": "Stored critical-review versions",
+      "description": "All retained REV/source-hash versions, current and historical; not a count of current findings.",
+      "definition": "All retained REV/source-hash versions, current and historical; not a count of current findings.",
+      "category": "knowledge_production",
+      "unit": "review_version",
+      "kind": "direct_count",
+      "collection": "research",
+      "selector": "research.stored_review_versions",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "REV ID plus immutable source SHA-256.",
+      "scope": "Imported Research Catalog identities and current/historical review versions.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Canonical work identities and notebook-reported reading extent are not independent studies, reproduced results, endorsement or financial validation."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "reviews.comparisons",
+      "label": "Curated specialist comparisons",
+      "description": "Unique ER finding mappings, not individual specialists, engagements or formal audits.",
+      "definition": "Unique ER finding mappings, not individual specialists, engagements or formal audits.",
+      "category": "human_knowledge",
+      "unit": "specialist_comparison",
+      "kind": "direct_count",
+      "collection": "reviews",
+      "selector": "reviews.comparisons",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Registered reports, numbered answers and local comparisons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "A report, answer or curated comparison is not a completed audit, independent whole-Core validation or permission for new publication."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "reviews.completed_consultations",
+      "label": "Completed consultation engagements",
+      "description": "No structured engagement completion registry exists; reports and numbered answers do not substitute for engagements.",
+      "definition": "No structured engagement completion registry exists; reports and numbered answers do not substitute for engagements.",
+      "category": "human_knowledge",
+      "unit": "consultation_engagement",
+      "kind": "direct_count",
+      "collection": "reviews",
+      "selector": "reviews.completed_consultations",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Registered reports, numbered answers and local comparisons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "A report, answer or curated comparison is not a completed audit, independent whole-Core validation or permission for new publication."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "reviews.discipline_distribution",
+      "label": "Independently classified professional disciplines",
+      "description": "No controlled discipline classification is available; biographies are not automatically mined.",
+      "definition": "No controlled discipline classification is available; biographies are not automatically mined.",
+      "category": "human_knowledge",
+      "unit": "professional_discipline",
+      "kind": "distribution",
+      "collection": "reviews",
+      "selector": "reviews.discipline_distribution",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Registered reports, numbered answers and local comparisons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "A report, answer or curated comparison is not a completed audit, independent whole-Core validation or permission for new publication."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "unavailable"
+    },
+    {
+      "id": "reviews.numbered_answers",
+      "label": "Numbered answers in public specialist reports",
+      "description": "Distinct consecutive answer anchors on public reports, checked against the registered question count.",
+      "definition": "Distinct consecutive answer anchors on public reports, checked against the registered question count.",
+      "category": "human_knowledge",
+      "unit": "numbered_answer",
+      "kind": "direct_count",
+      "collection": "reviews",
+      "selector": "reviews.numbered_answers",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Registered reports, numbered answers and local comparisons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "A report, answer or curated comparison is not a completed audit, independent whole-Core validation or permission for new publication."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "reviews.public_reports",
+      "label": "Available public specialist reports",
+      "description": "Registered reports with an explicit maintained Learn reader and existing public output.",
+      "definition": "Registered reports with an explicit maintained Learn reader and existing public output.",
+      "category": "human_knowledge",
+      "unit": "public_report",
+      "kind": "direct_count",
+      "collection": "reviews",
+      "selector": "reviews.public_reports",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Registered reports, numbered answers and local comparisons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "A report, answer or curated comparison is not a completed audit, independent whole-Core validation or permission for new publication."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "reviews.registered_reports",
+      "label": "Registered specialist reports",
+      "description": "Distinct ER report registrations.",
+      "definition": "Distinct ER report registrations.",
+      "category": "human_knowledge",
+      "unit": "registered_report",
+      "kind": "direct_count",
+      "collection": "reviews",
+      "selector": "reviews.registered_reports",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Registered reports, numbered answers and local comparisons.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "A report, answer or curated comparison is not a completed audit, independent whole-Core validation or permission for new publication."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "spec.artifacts",
+      "label": "Specification Markdown artifacts",
+      "description": "Markdown source artifacts in the specification tree, including indexes and conventions.",
+      "definition": "Markdown source artifacts in the specification tree, including indexes and conventions.",
+      "category": "formalization",
+      "unit": "specification_artifact",
+      "kind": "direct_count",
+      "collection": "spec",
+      "selector": "spec.artifacts",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Normative requirement IDs, domain index and consolidated portable error catalog.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Requirements/artifacts/errors have distinct units; document or clause volume is not exhaustive financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "spec.domains",
+      "label": "Financial domain indexes",
+      "description": "Domain links enumerated in the canonical specification Organization table; Shared is not an additional financial domain.",
+      "definition": "Domain links enumerated in the canonical specification Organization table; Shared is not an additional financial domain.",
+      "category": "formalization",
+      "unit": "financial_domain",
+      "kind": "direct_count",
+      "collection": "spec",
+      "selector": "spec.domains",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Normative requirement IDs, domain index and consolidated portable error catalog.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Requirements/artifacts/errors have distinct units; document or clause volume is not exhaustive financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "spec.portable_errors",
+      "label": "Specification error catalog codes",
+      "description": "Unique portable error declarations in the consolidated specification Error Codes catalog.",
+      "definition": "Unique portable error declarations in the consolidated specification Error Codes catalog.",
+      "category": "formalization",
+      "unit": "portable_error_code",
+      "kind": "direct_count",
+      "collection": "spec",
+      "selector": "spec.portable_errors",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Normative requirement IDs, domain index and consolidated portable error catalog.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Requirements/artifacts/errors have distinct units; document or clause volume is not exhaustive financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    },
+    {
+      "id": "spec.requirements",
+      "label": "Specification requirements",
+      "description": "Unique normative requirement IDs parsed by the existing requirement-clause parser.",
+      "definition": "Unique normative requirement IDs parsed by the existing requirement-clause parser.",
+      "category": "formalization",
+      "unit": "specification_requirement",
+      "kind": "direct_count",
+      "collection": "spec",
+      "selector": "spec.requirements",
+      "inclusion": "Every eligible canonical record in the stated source scope.",
+      "exclusion": "Derived navigation, duplicate representations and records outside this counting unit.",
+      "deduplication": "Unique canonical record identifier within this metric.",
+      "scope": "Normative requirement IDs, domain index and consolidated portable error catalog.",
+      "filters": "No additional filter.",
+      "aggregation": "Within this counting unit only; never sum across different metric units.",
+      "denominator": null,
+      "publication": "public_detailed",
+      "limitations": [
+        "Requirements/artifacts/errors have distinct units; document or clause volume is not exhaustive financial correctness."
+      ],
+      "interpretation": "Inspect the definition, source and status before reusing the value; increases or decreases can reflect inventory or classification changes.",
+      "unsupported_interpretations": [
+        "A universal quality, financial correctness, regulatory compliance or research completeness score."
+      ],
+      "update_strategy": "Regenerate on source, definition or calculation changes; no network or financial execution.",
+      "validation": [
+        "Schema integrity",
+        "Canonical identity uniqueness",
+        "Source provenance",
+        "Availability and unit consistency"
+      ],
+      "version": "1.0.0",
+      "lifecycle": "implemented",
+      "approval_status": "accepted",
+      "availability": "available"
+    }
+  ],
+  "readme_sections": [
+    {
+      "path": "README.md",
+      "style": "headline",
+      "metric_ids": [
+        "code.scoped_reading_ratio",
+        "code.observations",
+        "research.current_considerations",
+        "legacy.interviews",
+        "spec.requirements",
+        "conformance.vectors"
+      ]
+    },
+    {
+      "path": "experts/code-evidence/README.md",
+      "style": "code",
+      "metric_ids": [
+        "code.projects",
+        "code.editions",
+        "code.readings_complete",
+        "code.readings_partial",
+        "code.readings_pending",
+        "code.observations",
+        "code.comparisons",
+        "code.selected_comparisons"
+      ]
+    },
+    {
+      "path": "experts/research/README.md",
+      "style": "research",
+      "metric_ids": [
+        "research.publications",
+        "research.abstract_reviewed",
+        "research.partial_text",
+        "research.full_text",
+        "research.metadata_only",
+        "research.inaccessible",
+        "research.current_considerations"
+      ]
+    }
+  ]
+}

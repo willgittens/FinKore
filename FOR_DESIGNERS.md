@@ -9,9 +9,13 @@ I want a website that makes FinKore easy to understand at a glance, shows what
 is already available to explore, and invites people to participate.
 The mobile experience is a priority from the start of the design process.
 
-This document guides design. [BRANDING.md](./BRANDING.md) defines the brand
-and its communication; the technical documents continue to define the project's
-financial contract. This brief does not change those responsibilities.
+This document guides future website design. The accepted
+[institutional baseline](docs/institutional/README.md) owns positioning, hierarchy
+and claims; [BRANDING.md](./BRANDING.md) and the original artwork/manual own visual
+identity. The technical documents define the financial contract. Older Core-focused
+examples and Network organization below are design context; use the accepted
+Experts / Core / Network hierarchy for future work. Website synchronization and
+redesign remain separately scoped; this brief does not authorize them.
 
 ## Start with these references
 

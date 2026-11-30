@@ -1,0 +1,2558 @@
+{
+  "schema_version": "1.0.0",
+  "baseline": {
+    "branch": "feature/finkore-reposition",
+    "commit": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+    "investigated_on": "2026-11-25",
+    "core_version": "2.0.5",
+    "institutional_commit": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+    "institutional_status": "Accepted Milestone 01; no pending strategic decisions",
+    "source_scopes": [
+      "experts",
+      "spec",
+      "conformance",
+      "agentic",
+      "docs/coreDoc",
+      "learn",
+      "README.md",
+      "CONTRIBUTING.md",
+      "BRANDING.md",
+      "FOR_DESIGNERS.md",
+      "docs/releases/README.md",
+      "docs/institutional/decision-log.md",
+      "docs/institutional/positioning.md"
+    ]
+  },
+  "collections": [
+    {
+      "id": "KI-COL-CODE",
+      "title": "Implementation evidence",
+      "categories": [
+        "Implementation",
+        "Engineering"
+      ],
+      "sources": [
+        {
+          "path": "experts/code-evidence/README.md"
+        },
+        {
+          "path": "experts/code-evidence/repositories.json"
+        },
+        {
+          "path": "experts/code-evidence/traceability.json"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "All 115 library/edition records, 43 family files and 403 observation records structurally scanned; seven specified observations deeply read. No new upstream reading or execution."
+    },
+    {
+      "id": "KI-COL-RESEARCH",
+      "title": "Research memory",
+      "categories": [
+        "Research"
+      ],
+      "sources": [
+        {
+          "path": "experts/research/README.md"
+        },
+        {
+          "path": "experts/research/allPublications.json"
+        },
+        {
+          "path": "experts/research/allSeen.json"
+        },
+        {
+          "path": "experts/research/allFindings.json"
+        },
+        {
+          "path": "experts/research/traceability.json"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "All catalog entries structurally scanned; six selected current considerations deeply read, with their recorded source limitations; original publications not reopened."
+    },
+    {
+      "id": "KI-COL-LEGACY",
+      "title": "Professional history",
+      "categories": [
+        "Historical and professional"
+      ],
+      "sources": [
+        {
+          "path": "experts/legacy/README.md"
+        },
+        {
+          "path": "experts/legacy/interviews/001-elaine-richardson.md"
+        },
+        {
+          "path": "experts/legacy/interviews/002-otilia-borges.md"
+        },
+        {
+          "path": "experts/legacy/traceability.json"
+        }
+      ],
+      "coverage_status": "Reviewed",
+      "review_extent": "Both public interviews and all ten mapping claims reviewed; recollections not independently historically verified; private omitted material excluded."
+    },
+    {
+      "id": "KI-COL-REVIEWS",
+      "title": "Specialist perspectives",
+      "categories": [
+        "Specialist"
+      ],
+      "sources": [
+        {
+          "path": "experts/reviews/README.md"
+        },
+        {
+          "path": "experts/reviews/reports/001-vandeir-silva.md"
+        },
+        {
+          "path": "experts/reviews/traceability.json"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "Report framing, nine comparisons and selected answers inspected; all 22 question locations indexed, not every answer newly deeply assessed."
+    },
+    {
+      "id": "KI-COL-CORE",
+      "title": "Financial formalization",
+      "categories": [
+        "Normative",
+        "Engineering"
+      ],
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md"
+        },
+        {
+          "path": "spec/README.md"
+        },
+        {
+          "path": "spec/conventions.md"
+        },
+        {
+          "path": "spec/glossary.md"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "All five principles, 19 foundation rules and 447 specification IDs structurally scanned; selected owning clauses deeply read, not an adversarial review of every requirement."
+    },
+    {
+      "id": "KI-COL-CASES",
+      "title": "Acceptance and verification knowledge",
+      "categories": [
+        "Verification",
+        "Engineering"
+      ],
+      "sources": [
+        {
+          "path": "conformance/README.md"
+        },
+        {
+          "path": "conformance/manifest.json"
+        },
+        {
+          "path": "conformance/consumer-guide.md"
+        },
+        {
+          "path": "conformance/traceability.md"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "All 47 manifest-listed files and 1,874 vectors parsed; selected paired/boundary examples examined. No financial cases executed."
+    },
+    {
+      "id": "KI-COL-AGENTIC",
+      "title": "Machine-client semantics",
+      "categories": [
+        "Engineering",
+        "Normative"
+      ],
+      "sources": [
+        {
+          "path": "agentic/README.md"
+        },
+        {
+          "path": "agentic/operations.md"
+        },
+        {
+          "path": "agentic/effects.md"
+        },
+        {
+          "path": "agentic/safety.md"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "All 20 descriptor identities/purposes and operation references structurally inspected; README/safety/effect boundaries and selected examples reviewed, not an exhaustive semantic audit of every descriptor."
+    },
+    {
+      "id": "KI-COL-METHOD",
+      "title": "Evidence and maintenance methods",
+      "categories": [
+        "Engineering",
+        "Verification"
+      ],
+      "sources": [
+        {
+          "path": "experts/README.md"
+        },
+        {
+          "path": "experts/traceability.json"
+        },
+        {
+          "path": "experts/tools/README.md"
+        },
+        {
+          "path": "docs/tools/README.md"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "Shared comparison model, source-specific status boundaries and maintenance commands inspected; no independent financial review."
+    },
+    {
+      "id": "KI-COL-HISTORY",
+      "title": "Historical execution and scope",
+      "categories": [
+        "Institutional",
+        "Engineering"
+      ],
+      "sources": [
+        {
+          "path": "docs/releases/README.md"
+        },
+        {
+          "path": "docs/governance/license-history.md"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "Selected history and scope-transition commits inspected; removed code is historical and was not rebuilt or rerun."
+    },
+    {
+      "id": "KI-COL-INSTITUTION",
+      "title": "Institutional and participation knowledge",
+      "categories": [
+        "Institutional"
+      ],
+      "sources": [
+        {
+          "path": "docs/institutional/decision-log.md"
+        },
+        {
+          "path": "docs/institutional/positioning.md"
+        },
+        {
+          "path": "docs/institutional/audiences.md"
+        },
+        {
+          "path": "docs/institutional/communication-governance.md"
+        },
+        {
+          "path": "learn/network.html"
+        },
+        {
+          "path": "README.md"
+        },
+        {
+          "path": "BRANDING.md"
+        },
+        {
+          "path": "FOR_DESIGNERS.md"
+        },
+        {
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "path": ".github/CODEOWNERS"
+        }
+      ],
+      "coverage_status": "Reviewed",
+      "review_extent": "Accepted Milestone 01 foundation and current participation/communication surfaces inspected. Approval is not evidence validation or public migration."
+    },
+    {
+      "id": "KI-COL-REMOTE",
+      "title": "Public project discussions",
+      "categories": [
+        "Institutional",
+        "Implementation"
+      ],
+      "sources": [
+        {
+          "path": "agentic/effects.md"
+        }
+      ],
+      "coverage_status": "Partially reviewed",
+      "review_extent": "Cached public indexes and Discussions 29/42 read; issue bodies 15/16 and PR 48 inaccessible. Remote content is not commit-pinned."
+    }
+  ],
+  "assets": [
+    {
+      "id": "KI-ASSET-0001",
+      "title": "One amount, two explicit rounding policies",
+      "description": "The existing 10.005 EUR example exposes how an explicit policy changes a financial result.",
+      "collection": "KI-COL-CORE",
+      "categories": [
+        "Normative",
+        "Verification"
+      ],
+      "subcategory": "Money",
+      "domain": "Money",
+      "area": "Core",
+      "sources": [
+        {
+          "path": "spec/money/rounding.md",
+          "canonical_id": "MONEY-ROUNDING-003"
+        },
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "canonical_id": "CORE-001.2",
+          "anchor": "core-0012-exact-calculation-and-explicit-rounding"
+        },
+        {
+          "path": "conformance/money/rounding.json",
+          "canonical_id": "money.round.half-up.tie-positive-001",
+          "pointer": "/vectors/0",
+          "id_field": "id"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Stable Core 2.0.5 clauses and published cases.",
+      "context": "Declared scale 2 and named mode; exact finite values are not implicitly rounded.",
+      "limitations": [
+        "An illustrative case is not an implementation execution result; currency display scale is not automatic policy."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "General",
+        "Junior developers",
+        "Senior engineers",
+        "Accountants",
+        "Auditors"
+      ],
+      "accessibility": "Plain-language entry",
+      "visibility": "Direct README walkthrough and homepage rounding example.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "FinKore contract authors/contributors; inspect Git for individual changes.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0002",
+      "title": "Conservation does not settle who receives the remainder",
+      "description": "MoneyPHP and Core use distinguishable residual-allocation policies; conserved totals alone cannot establish equivalence.",
+      "collection": "KI-COL-CODE",
+      "categories": [
+        "Implementation",
+        "Verification"
+      ],
+      "subcategory": "Money",
+      "domain": "Money",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0001.json",
+          "canonical_id": "CE-FINDING-0001",
+          "pointer": "/evidence/0",
+          "id_field": "id"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Pending evaluation",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "alternative_policy; counterpoint; earlier static reading and separately dated execution summary.",
+      "context": "Pinned MoneyPHP edition; BCMath/GMP and integer-minor native profile.",
+      "limitations": [
+        "Alternative policy is not a general upstream defect. Retained 8/12 result includes three mismatches and one unsupported case; it was not rerun here."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0001"
+      ],
+      "audiences": [
+        "Senior engineers",
+        "Architects",
+        "CTOs",
+        "Accountants"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "MoneyPHP authors; attributed Codex comparisons and external evaluation in source record.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0003",
+      "title": "Exact storage can still cross multiple precision boundaries",
+      "description": "The selected MoneyPHP path has an intermediate scale boundary followed by integer-minor rounding.",
+      "collection": "KI-COL-CODE",
+      "categories": [
+        "Implementation",
+        "Engineering"
+      ],
+      "subcategory": "Money",
+      "domain": "Money",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0003.json",
+          "canonical_id": "CE-FINDING-0082",
+          "pointer": "/evidence/6",
+          "id_field": "id"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Pending evaluation",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "potential_conflict; static branch explanation plus dated bounded result.",
+      "context": "Selected BCMath calculator and supported native inputs.",
+      "limitations": [
+        "The retained 6/12 result is a selected profile, not whole-library quality. Alternative calculators and resource limits require separate evaluation."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0006"
+      ],
+      "audiences": [
+        "Senior engineers",
+        "Architects",
+        "CTOs"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "MoneyPHP authors and attributed source investigators.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0004",
+      "title": "Wire incompatibility and precision loss are different questions",
+      "description": "GoMoney default JSON has native numeric-minor amounts, while Core interchange uses exact decimal strings.",
+      "collection": "KI-COL-CODE",
+      "categories": [
+        "Implementation",
+        "Verification"
+      ],
+      "subcategory": "Money",
+      "domain": "Money",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0030.json",
+          "canonical_id": "CE-FINDING-0077",
+          "pointer": "/evidence/1",
+          "id_field": "id"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Pending evaluation",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "potential_conflict; static reading and separately dated codec assessment.",
+      "context": "Default callbacks only; custom callbacks and finer native representations differ.",
+      "limitations": [
+        "Retained 9/25 score includes mismatches and unsupported inputs; rejecting Core strings is a wire mismatch, not by itself observed numeric precision loss."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0010"
+      ],
+      "audiences": [
+        "Senior engineers",
+        "Architects",
+        "AI-assisted teams"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "GoMoney authors and attributed investigators.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0005",
+      "title": "A helper counterexample needs an applicable public path",
+      "description": "The GMP fractional-comparison observation is confined to a helper and does not establish failure for every integer-minor Money comparison.",
+      "collection": "KI-COL-CODE",
+      "categories": [
+        "Implementation",
+        "Engineering"
+      ],
+      "subcategory": "Money",
+      "domain": "Money",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0025.json",
+          "canonical_id": "CE-FINDING-0085",
+          "pointer": "/evidence/1",
+          "id_field": "id"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Inconclusive",
+        "normative": "No established normative relationship",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "suspected_defect; no conformance summary on this finding.",
+      "context": "Equal integer parts and fractional helper inputs under GMP.",
+      "limitations": [
+        "Static branch traced, not executed; applicability to public Money operations must be demonstrated before a defect claim."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Senior engineers",
+        "Researchers"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "MoneyPHP authors; attributed source analyst.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0006",
+      "title": "Calculation scale is not a currency-wide constant",
+      "description": "REV-0001 distinguishes an application quantum from the existing obligation to declare precision reduction.",
+      "collection": "KI-COL-RESEARCH",
+      "categories": [
+        "Research",
+        "Engineering"
+      ],
+      "subcategory": "Money",
+      "domain": "Money",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/research/allFindings.json",
+          "canonical_id": "REV-0001",
+          "pointer": "/reviews/76",
+          "id_field": "id"
+        },
+        {
+          "path": "experts/research/allFindings.md",
+          "canonical_id": "REV-0001",
+          "anchor": "rev-0001"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Supports a normative requirement",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "supported_with_limits; evidence_ready; source findings pending_validation.",
+      "context": "Existing critical consideration and EVD-0001 attribution; source not reopened.",
+      "limitations": [
+        "Equations and worked financial calculations were not independently validated. Findings remain pending_validation."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0001"
+      ],
+      "audiences": [
+        "Researchers",
+        "Senior engineers",
+        "Accountants"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Source authors as recorded in EVD-0001; distinguish their model from reviewer inference.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0007",
+      "title": "A rejected conflict is knowledge worth preserving",
+      "description": "REV-0011 rejects the proposed inference that an editing convenience establishes destructive historical rewriting.",
+      "collection": "KI-COL-RESEARCH",
+      "categories": [
+        "Research",
+        "Engineering"
+      ],
+      "subcategory": "Audit",
+      "domain": "Audit",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/research/allFindings.json",
+          "canonical_id": "REV-0011",
+          "pointer": "/reviews/86",
+          "id_field": "id"
+        },
+        {
+          "path": "experts/research/allFindings.md",
+          "canonical_id": "REV-0011",
+          "anchor": "rev-0011"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Contradicted",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Under investigation"
+      },
+      "source_status": "not_supported for proposed conflict; limited; not_recommended.",
+      "context": "Unspecified lifecycle/record status in the cited article.",
+      "limitations": [
+        "not_recommended for a positive source/Core conflict claim. DOI and source context need clarification; do not rehabilitate the hypothesis through this inventory."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0021"
+      ],
+      "audiences": [
+        "Researchers",
+        "Auditors",
+        "Contributors"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Original source authors and critical reviewer remain distinct.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0008",
+      "title": "A coherent snapshot can still be too old",
+      "description": "REV-0035 separates snapshot coherence, business freshness and supplied-observation checks.",
+      "collection": "KI-COL-RESEARCH",
+      "categories": [
+        "Research",
+        "Engineering"
+      ],
+      "subcategory": "Workflow",
+      "domain": "Workflow",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/research/allFindings.json",
+          "canonical_id": "REV-0035",
+          "pointer": "/reviews/109",
+          "id_field": "id"
+        },
+        {
+          "path": "experts/research/allFindings.md",
+          "canonical_id": "REV-0035",
+          "anchor": "rev-0035"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "supported_with_limits; evidence_ready; pending financial validation.",
+      "context": "TxCache discussion and reviewer-created financial scenarios.",
+      "limitations": [
+        "Partial source reading; no cache implementation/performance validation. No universal TTL or new Core freshness rule."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Researchers",
+        "Architects",
+        "Auditors"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "TxCache authors as recorded in EVD-0035; financial examples are reviewer inference.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0009",
+      "title": "A finite case set has a defined evidential scope",
+      "description": "REV-0025 explains why case existence, executed observations and universal correctness are different claims.",
+      "collection": "KI-COL-RESEARCH",
+      "categories": [
+        "Research",
+        "Verification"
+      ],
+      "subcategory": "Verification",
+      "domain": "Verification",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/research/allFindings.json",
+          "canonical_id": "REV-0025",
+          "pointer": "/reviews/100",
+          "id_field": "id"
+        },
+        {
+          "path": "experts/research/allFindings.md",
+          "canonical_id": "REV-0025",
+          "anchor": "rev-0025"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "supported_with_limits; evidence_ready; analogy explicitly reviewer-inferred.",
+      "context": "Benchmark discussion applied as a bounded methodological analogy.",
+      "limitations": [
+        "The notebook mentions 1,823 cases at its historical baseline; current manifest has 1,874. Do not rewrite the research source or present the old count as current."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0020"
+      ],
+      "audiences": [
+        "Researchers",
+        "CTOs",
+        "Auditors",
+        "Contributors"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Benchmark source authors; FinKore reviewer interpretation.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0010",
+      "title": "Overflow can lose magnitude rather than small change",
+      "description": "Elaine Richardson reports a COBOL overflow incident and its operational significance.",
+      "collection": "KI-COL-LEGACY",
+      "categories": [
+        "Historical and professional",
+        "Engineering"
+      ],
+      "subcategory": "Money",
+      "domain": "Money",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/legacy/interviews/001-elaine-richardson.md",
+          "anchor": "3-do-you-remember-any-strange-rules-unusual-code-or-unexpected-situations-that-taught-you-something-important-especially-things-that-might-look-unnecessary-today-but-had-a-very-good-reason-to-exist"
+        },
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0001"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Interview 001 approved by interviewee 2026-11-12; local mapping still pending_validation.",
+      "context": "Published first-person recollection; not a reproduced financial experiment.",
+      "limitations": [
+        "Do not reconstruct the omitted supplementary account or identify confidential systems. Historical claims remain attributable recollections."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0006"
+      ],
+      "audiences": [
+        "General",
+        "Legacy engineers",
+        "Mainframe specialists",
+        "Junior developers"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Elaine Richardson; FinKore editorial note is separate.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0011",
+      "title": "Retry and batch dependency are separate operational questions",
+      "description": "Elaine discusses duplicate risks on rerun and stale downstream inputs after a failed batch.",
+      "collection": "KI-COL-LEGACY",
+      "categories": [
+        "Historical and professional",
+        "Engineering"
+      ],
+      "subcategory": "Workflow",
+      "domain": "Workflow",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/legacy/interviews/001-elaine-richardson.md",
+          "anchor": "follow-up-questions"
+        },
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0006"
+        },
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0007"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Approved interview; reviewed local mappings, financial validation pending.",
+      "context": "Batch-operation experience, separate from per-operation failure atomicity.",
+      "limitations": [
+        "Do not generalize the opinion that real-time processing removes all these problems. No exactly-once or global freshness guarantee follows."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0008",
+        "KI-ASSET-0026"
+      ],
+      "audiences": [
+        "Legacy engineers",
+        "Mainframe specialists",
+        "Architects",
+        "Auditors"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Elaine Richardson; analyst relationships are separate.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0012",
+      "title": "Modernization preserves meaning, not just syntax",
+      "description": "Otilia Borges frames business-rule preservation and the ability to evaluate generated code as central modernization concerns.",
+      "collection": "KI-COL-LEGACY",
+      "categories": [
+        "Historical and professional",
+        "Engineering"
+      ],
+      "subcategory": "Modernization",
+      "domain": "Modernization",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/legacy/interviews/002-otilia-borges.md",
+          "anchor": "4-have-you-ever-been-involved-in-replacing-or-modernizing-an-old-financial-system-what-were-the-biggest-challenges-and-what-lessons-did-you-take-away"
+        },
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0008"
+        },
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0010"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Interview 002 approved for publication, maintainer-confirmed 2026-11-17.",
+      "context": "Interview questions 4–5; question 2 historical policy change and question 3 reporting incident provide separate context.",
+      "limitations": [
+        "No automatic COBOL-to-Java equivalence, AI reliability guarantee or independently verified chronology. Credentials remain the interviewee's own statements."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0019"
+      ],
+      "audiences": [
+        "General",
+        "Legacy engineers",
+        "Mainframe specialists",
+        "AI-assisted teams",
+        "CTOs"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Otilia Borges; do not transfer her credentials to the founder.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0013",
+      "title": "Department completion is not end-to-end completion",
+      "description": "Vandeir Silva's operational account illustrates why completion has to identify its scope.",
+      "collection": "KI-COL-REVIEWS",
+      "categories": [
+        "Specialist",
+        "Engineering"
+      ],
+      "subcategory": "Workflow",
+      "domain": "Workflow",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/reviews/reports/001-vandeir-silva.md",
+          "canonical_id": "ER-0001-F01",
+          "anchor": "er-0001-f01"
+        },
+        {
+          "path": "experts/reviews/traceability.json",
+          "canonical_id": "ER-0001-F01"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Supports a normative requirement",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Reviewed comparison; independent_validation pending_validation; publication status not_recorded in local comparison.",
+      "context": "Analytical comparison and interview answer 10; operational banking perspective.",
+      "limitations": [
+        "Does not define universal payment finality or settlement. Source biography is supplied; record publication_authorization is separate from existing Learn selection."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0015"
+      ],
+      "audiences": [
+        "General",
+        "Financial professionals",
+        "Auditors",
+        "CTOs"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Existing Reviews reader and selected rule cards; README lacks a direct Reviews route.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Vandeir Silva's account; FinKore analyst comparison and editorial translation.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0014",
+      "title": "Approval concerns identified facts and authority",
+      "description": "ER-0001-F07 relates adjustment authorization to an identifiable financial subject and content.",
+      "collection": "KI-COL-REVIEWS",
+      "categories": [
+        "Specialist",
+        "Engineering"
+      ],
+      "subcategory": "Approvals",
+      "domain": "Approvals",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/reviews/reports/001-vandeir-silva.md",
+          "canonical_id": "ER-0001-F07",
+          "anchor": "er-0001-f07"
+        },
+        {
+          "path": "experts/reviews/traceability.json",
+          "canonical_id": "ER-0001-F07"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Supports a normative requirement",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Reviewed comparison with pending independent validation.",
+      "context": "Answer 15 and comparison with CoreDoc approval rationale.",
+      "limitations": [
+        "One operational account does not certify a general approval system or establish every institution's policy."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0016"
+      ],
+      "audiences": [
+        "Accountants",
+        "Auditors",
+        "Financial professionals",
+        "Tech Leads"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Vandeir Silva; analyst interpretation kept distinct.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0015",
+      "title": "Declared guard dependencies are an explicit coverage boundary",
+      "description": "WORKFLOW-GUARD-004 has an existing obligation without a standardized portable dependency-declaration representation.",
+      "collection": "KI-COL-CORE",
+      "categories": [
+        "Normative",
+        "Verification",
+        "Engineering"
+      ],
+      "subcategory": "Workflow",
+      "domain": "Workflow",
+      "area": "Core",
+      "sources": [
+        {
+          "path": "spec/workflow/guards.md",
+          "canonical_id": "WORKFLOW-GUARD-004"
+        },
+        {
+          "path": "conformance/traceability.md",
+          "anchor": "interpreting-the-five-partial-requirements"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Stable requirement; PARTIAL portable artifact coverage.",
+      "context": "Same supplied facts, external dependence and definition context.",
+      "limitations": [
+        "PARTIAL does not waive the obligation. No new declaration schema, provider API or portable error is inferred."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Architects",
+        "Researchers",
+        "Senior engineers"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "FinKore contract authors/contributors.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0016",
+      "title": "Approval changes must retain their factual basis",
+      "description": "Current Approval validity and the worked example distinguish historical decisions from present effectiveness after relevant facts change.",
+      "collection": "KI-COL-CORE",
+      "categories": [
+        "Normative",
+        "Verification"
+      ],
+      "subcategory": "Approvals",
+      "domain": "Approvals",
+      "area": "Core",
+      "sources": [
+        {
+          "path": "spec/approvals/validity.md",
+          "canonical_id": "APPROVAL-VALIDITY-003"
+        },
+        {
+          "path": "docs/implementation-guide.md",
+          "anchor": "approval-effectiveness-after-a-fact-change"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Stable Core requirements; existing non-normative worked example.",
+      "context": "Declared context, scoped identity and material facts supplied by consuming policy.",
+      "limitations": [
+        "No universal materiality, authentication, delegation or approval migration policy."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Accountants",
+        "Auditors",
+        "Tech Leads",
+        "Fintech founders"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "FinKore contract contributors; consumers own business policies.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0017",
+      "title": "Redaction preserves evidence that history exists",
+      "description": "Audit redaction protects permitted content while retaining essential evidence and a redaction event.",
+      "collection": "KI-COL-CORE",
+      "categories": [
+        "Normative",
+        "Verification"
+      ],
+      "subcategory": "Audit",
+      "domain": "Audit",
+      "area": "Core",
+      "sources": [
+        {
+          "path": "spec/audit/redaction.md",
+          "canonical_id": "AUDIT-REDACTION-001"
+        },
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "canonical_id": "CORE-003.4",
+          "anchor": "core-0034-redaction-preserves-evidence-of-history"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Stable Core obligations and documented non-goals.",
+      "context": "Policy-authorized redaction within the portable Audit contract.",
+      "limitations": [
+        "No regulatory retention/disposal conclusion, legal compliance opinion or physical deletion architecture."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Auditors",
+        "Financial professionals",
+        "Architects"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "FinKore contract authors/contributors.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0018",
+      "title": "Four evolution verbs carry different obligations",
+      "description": "Correction, reversal, void and supersession preserve source facts while expressing distinct permitted evolution.",
+      "collection": "KI-COL-CORE",
+      "categories": [
+        "Normative",
+        "Verification"
+      ],
+      "subcategory": "Financial Entities",
+      "domain": "Financial Entities",
+      "area": "Core",
+      "sources": [
+        {
+          "path": "spec/entities/evolution.md",
+          "canonical_id": "ENTITY-EVOLUTION-004"
+        },
+        {
+          "path": "docs/implementation-guide.md",
+          "anchor": "four-distinct-entity-evolution-requests"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Stable financial contract; worked examples are non-normative.",
+      "context": "Explicit source/related identity, evolution kind, Audit evidence and failure observation.",
+      "limitations": [
+        "No ledger reversal entries, accounting dates, finality policy or inferred eligibility from a state label."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0017"
+      ],
+      "audiences": [
+        "Senior engineers",
+        "Accountants",
+        "Auditors",
+        "Fintech founders"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "FinKore contract authors/contributors.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0019",
+      "title": "Machine-readable semantics do not grant execution privileges",
+      "description": "The Agentic Contract makes operations discoverable and governable while consumers supply executable tools and authorization.",
+      "collection": "KI-COL-AGENTIC",
+      "categories": [
+        "Engineering"
+      ],
+      "subcategory": "Agentic",
+      "domain": "Agentic",
+      "area": "Core",
+      "sources": [
+        {
+          "path": "agentic/operations.md",
+          "canonical_id": "finkore.money.add",
+          "anchor": "finkoremoneyadd"
+        },
+        {
+          "path": "agentic/safety.md",
+          "anchor": "no-hidden-agent-mode"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Documentation contract available; executable integration external.",
+      "context": "20 canonical IDs and ordinary financial preconditions for machine clients.",
+      "limitations": [
+        "No hosted agent, demonstrated universal AI workflow, transport or financial correctness guarantee. Idempotency remains unspecified."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0020"
+      ],
+      "audiences": [
+        "AI-assisted teams",
+        "Architects",
+        "Senior engineers"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "FinKore contract contributors; consumer integrations remain consumer-owned.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0020",
+      "title": "Cases describe defect resistance, not executed outcomes",
+      "description": "Manifest discovery, paired controls, unchanged state and exact comparison encode useful verification knowledge independently of any runner.",
+      "collection": "KI-COL-CASES",
+      "categories": [
+        "Verification",
+        "Engineering"
+      ],
+      "subcategory": "Verification",
+      "domain": "Verification",
+      "area": "Core",
+      "sources": [
+        {
+          "path": "conformance/consumer-guide.md",
+          "anchor": "case-applicability"
+        },
+        {
+          "path": "conformance/money/rounded-division.json",
+          "canonical_id": "money.divide.negative-down-001"
+        },
+        {
+          "path": "conformance/money/rounded-division.json",
+          "canonical_id": "money.divide.negative-floor-001"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Published artifacts; coverage labels remain distinct from execution.",
+      "context": "DOWN/FLOOR negative pair and consumer-owned comparison/reporting.",
+      "limitations": [
+        "1,874 vectors are case designs, not 1,874 passing tests. Native ownership and diagnostic boundaries need other evidence."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Junior developers",
+        "Senior engineers",
+        "Auditors",
+        "AI-assisted teams"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "FinKore case designers and contributors.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0021",
+      "title": "Evidence has several independent approval states",
+      "description": "Collection curation, freshness, independent validation and editorial publication selection are separate states.",
+      "collection": "KI-COL-METHOD",
+      "categories": [
+        "Engineering",
+        "Verification"
+      ],
+      "subcategory": "Knowledge methodology",
+      "domain": "Knowledge methodology",
+      "area": "Cross-cutting",
+      "sources": [
+        {
+          "path": "experts/README.md"
+        },
+        {
+          "path": "experts/code-evidence/README.md",
+          "anchor": "traceability-and-freshness"
+        },
+        {
+          "path": "learn/evidence-selection.json"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Saved global index reports current; optional read-only recomputation detects stale Research/Legacy contract-revision metadata (55dd866 to b36794d). Independent validation and curation were not renewed.",
+      "context": "Global navigation derives from collection-local curation; Learn has an explicit selected snapshot.",
+      "limitations": [
+        "Current indexes do not renew financial validation or authorize new findings. Multiple links are not independent studies.",
+        "Optional shared-index synchronization does not pass at this baseline; source counts are persisted metadata, qualified by the recorded read-only comparison."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Researchers",
+        "Contributors",
+        "Auditors",
+        "Professional partners"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Collection authors and attributed reviewers; automated views add no authorship.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": true
+    },
+    {
+      "id": "KI-ASSET-0022",
+      "title": "The removal of maintained implementations clarified ownership",
+      "description": "The 0.9.8 scope transition separates contract maintenance from consumer-owned execution; older implementation results remain historical.",
+      "collection": "KI-COL-HISTORY",
+      "categories": [
+        "Institutional",
+        "Engineering"
+      ],
+      "subcategory": "Repository architecture",
+      "domain": "Repository architecture",
+      "area": "Cross-cutting",
+      "sources": [
+        {
+          "path": "docs/releases/README.md"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Deprecated or discontinued"
+      },
+      "source_status": "Historical implementation and verification surfaces discontinued.",
+      "context": "Git 64a5ad4 and subsequent stable contract publication.",
+      "limitations": [
+        "No current maintained reference implementation, language package or runner. Historical code not rebuilt; an external reference in a discussion remains externally owned."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Architects",
+        "CTOs",
+        "Recruiters",
+        "Contributors"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Git records Will Gittens as integrator; underlying work may be AI-assisted or collective.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0023",
+      "title": "Participation is available while several programs remain prospective",
+      "description": "Network provides discussion routes; Club activities are shaped, Contests has no open event, Angel has no funding/applications.",
+      "collection": "KI-COL-INSTITUTION",
+      "categories": [
+        "Institutional"
+      ],
+      "subcategory": "Participation",
+      "domain": "Participation",
+      "area": "Network",
+      "sources": [
+        {
+          "path": "learn/network.html"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Routes available; program stages distinct.",
+      "context": "Existing invitations and explicitly qualified program intentions.",
+      "limitations": [
+        "Do not count proposed events, grants or partnerships as operational; existing support acknowledgement has limited documented scope."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "General",
+        "Contributors",
+        "Professional partners",
+        "Fintech founders"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Project maintainer and actual participants; no membership/adoption count inferred.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0024",
+      "title": "Institutional identity has a bounded approval record",
+      "description": "Milestone 01 records the founder's acceptance of identity, architecture, tagline and positioning principles without changing the Core.",
+      "collection": "KI-COL-INSTITUTION",
+      "categories": [
+        "Institutional",
+        "Engineering"
+      ],
+      "subcategory": "Governance",
+      "domain": "Governance",
+      "area": "Cross-cutting",
+      "sources": [
+        {
+          "path": "docs/institutional/decision-log.md",
+          "canonical_id": "INST-D001",
+          "anchor": "approval-record"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "anchor": "open-contributions-and-maintainer-authority"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Supported within stated scope",
+        "normative": "Related but non-normative",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Accepted institutional baseline; technical authority unchanged.",
+      "context": "Founder acceptance on 2026-11-25 and existing final integration authority.",
+      "limitations": [
+        "Not external financial validation, credentials, legal incorporation or authorization to publish every asset."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0022"
+      ],
+      "audiences": [
+        "Recruiters",
+        "Professional partners",
+        "Contributors",
+        "CTOs"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Founder approval statement; inspectable documents integrated by Will Gittens, independent authorship not implied.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0025",
+      "title": "A day-count name does not determine all endpoint policy",
+      "description": "Existing day-count comparisons distinguish conventions, calendar assumptions and endpoints.",
+      "collection": "KI-COL-CODE",
+      "categories": [
+        "Implementation",
+        "Engineering"
+      ],
+      "subcategory": "Deferred financial domains",
+      "domain": "Deferred financial domains",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0004.json",
+          "canonical_id": "CE-FINDING-0038",
+          "pointer": "/evidence/2",
+          "id_field": "id"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Pending evaluation",
+        "normative": "No established normative relationship",
+        "publication": "Publicly available",
+        "institutional_maturity": "Under investigation"
+      },
+      "source_status": "alternative_policy; candidate family CE-RULE-0004.",
+      "context": "Compare declared day-count conventions at the pinned editions before inferring equivalence.",
+      "limitations": [
+        "This behavior is not currently defined by FinKore Core. The candidate does not add interest/day-count semantics to the Core."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Researchers",
+        "Accountants",
+        "Senior engineers"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Pinned upstream library authors and attributed source investigators.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0026",
+      "title": "Idempotent creation needs a bounded identity and effect",
+      "description": "CE-FINDING-0052 records request representation and replay scope as an investigation candidate.",
+      "collection": "KI-COL-CODE",
+      "categories": [
+        "Implementation",
+        "Engineering"
+      ],
+      "subcategory": "Deferred financial domains",
+      "domain": "Deferred financial domains",
+      "area": "Experts",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0027.json",
+          "canonical_id": "CE-FINDING-0052",
+          "pointer": "/evidence/0",
+          "id_field": "id"
+        }
+      ],
+      "external_sources": [],
+      "source_version": "c6441e7cc34e0d6b1592b5d906e2c4e403a53260",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Pending evaluation",
+        "normative": "No established normative relationship",
+        "publication": "Publicly available",
+        "institutional_maturity": "Under investigation"
+      },
+      "source_status": "not_critically_reviewed; candidate rule family.",
+      "context": "Pinned external java-payment-core path and recorded request scope.",
+      "limitations": [
+        "not_critically_reviewed; no new portable idempotency error, replay contract or concurrent-execution guarantee."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [
+        "KI-ASSET-0027"
+      ],
+      "audiences": [
+        "Architects",
+        "Senior engineers",
+        "Researchers"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "External implementation authors; source analyst attribution in canonical records.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    },
+    {
+      "id": "KI-ASSET-0027",
+      "title": "A public dialogue keeps idempotency limits visible",
+      "description": "Discussion 29 contains attributed implementation experience, maintainer questions and explicit uncertainty about portable guarantees.",
+      "collection": "KI-COL-REMOTE",
+      "categories": [
+        "Institutional",
+        "Implementation",
+        "Engineering"
+      ],
+      "subcategory": "Deferred financial domains",
+      "domain": "Deferred financial domains",
+      "area": "Network",
+      "sources": [],
+      "external_sources": [
+        "https://github.com/willgittens/FinKore/discussions/29"
+      ],
+      "source_version": "Cached public page inspected 2026-11-25; remote content not pinned to local Git.",
+      "classification": {
+        "investigation": "Investigated",
+        "evidence": "Inconclusive",
+        "normative": "No established normative relationship",
+        "publication": "Publicly available",
+        "institutional_maturity": "Available"
+      },
+      "source_status": "Public exploratory discussion, including attributed response from lmoraesdev.",
+      "context": "Cached public thread read on 2026-11-25; participants discuss commit effect, replay, conflict, retention and recovery.",
+      "limitations": [
+        "Not a normative decision or a maintained FinKore reference implementation. Remote thread not commit-pinned; later edits or additional comments are outside the snapshot."
+      ],
+      "contradictory_assets": [],
+      "related_assets": [],
+      "audiences": [
+        "Architects",
+        "Researchers",
+        "Senior engineers",
+        "Auditors"
+      ],
+      "accessibility": "Context needed",
+      "visibility": "Canonical collection index; significance requires contextual explanation.",
+      "editorial_potential": "Bounded explanatory use; see the editorial register for readiness and priority.",
+      "founder_relationship": "Project maintenance/integration context only; no exclusive authorship inferred. See founder-contributions.md.",
+      "attribution": "Will Gittens and Leandro Moraes / lmoraesdev; each retains their statements.",
+      "publication_restrictions": "Existing source availability is not authorization for new publication. Preserve attribution, source qualifications and existing editorial/participant selection; no new publication authorized here.",
+      "last_verified": "2026-11-25",
+      "flagship": false
+    }
+  ],
+  "relationships": [
+    {
+      "id": "KI-REL-0001",
+      "from": "KI-ASSET-0006",
+      "to": "KI-ASSET-0001",
+      "type": "Supports",
+      "confidence": "Existing explicitly documented relationship",
+      "rationale": "MAP-0001 links the source interpretation to CORE-001.2 and Money rounding requirements.",
+      "limitations": "Support is bounded; no universal quantum accepted.",
+      "sources": [
+        {
+          "path": "experts/research/traceability.json",
+          "canonical_id": "MAP-0001"
+        }
+      ],
+      "normative_effect": "none",
+      "existing_relationship_id": "MAP-0001"
+    },
+    {
+      "id": "KI-REL-0002",
+      "from": "KI-ASSET-0010",
+      "to": "KI-ASSET-0006",
+      "type": "Provides historical context",
+      "confidence": "Existing explicitly documented relationship",
+      "rationale": "LGC-0001 records complementary research MAP-0001.",
+      "limitations": "Not independent experimental corroboration.",
+      "sources": [
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0001"
+        }
+      ],
+      "normative_effect": "none",
+      "existing_relationship_id": "LGC-0001"
+    },
+    {
+      "id": "KI-REL-0003",
+      "from": "KI-ASSET-0011",
+      "to": "KI-ASSET-0008",
+      "type": "Contextualizes",
+      "confidence": "Existing explicitly documented relationship",
+      "rationale": "LGC-0007 records the snapshot coherence/freshness comparison to MAP-0035.",
+      "limitations": "Batch experience and research conditions are distinct.",
+      "sources": [
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0007"
+        }
+      ],
+      "normative_effect": "none",
+      "existing_relationship_id": "LGC-0007"
+    },
+    {
+      "id": "KI-REL-0004",
+      "from": "KI-ASSET-0002",
+      "to": "KI-ASSET-0001",
+      "type": "Questions",
+      "confidence": "Analyst-inferred relationship",
+      "rationale": "Allocation residual policy and rounding both expose explicit choices beyond a conserved amount.",
+      "limitations": "Different operations; editorial theme, not new cross-domain requirement.",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0001.json",
+          "canonical_id": "CE-FINDING-0001",
+          "pointer": "/evidence/0",
+          "id_field": "id"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0005",
+      "from": "KI-ASSET-0003",
+      "to": "KI-ASSET-0006",
+      "type": "Contextualizes",
+      "confidence": "Analyst-inferred relationship",
+      "rationale": "A capped intermediate path makes the distinction between exact value and declared precision reduction concrete.",
+      "limitations": "No independent validation of either source or equivalence asserted.",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0003.json",
+          "canonical_id": "CE-FINDING-0082",
+          "pointer": "/evidence/6",
+          "id_field": "id"
+        },
+        {
+          "path": "experts/research/allFindings.json",
+          "canonical_id": "REV-0001",
+          "pointer": "/reviews/76",
+          "id_field": "id"
+        },
+        {
+          "path": "experts/research/allFindings.md",
+          "canonical_id": "REV-0001",
+          "anchor": "rev-0001"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0006",
+      "from": "KI-ASSET-0004",
+      "to": "KI-ASSET-0010",
+      "type": "Illustrates",
+      "confidence": "Analyst-inferred relationship",
+      "rationale": "Storage/interchange narrowing and reported COBOL truncation illustrate distinct ways magnitude can be lost.",
+      "limitations": "Different mechanisms; the interview does not validate the Go codec finding.",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0030.json",
+          "canonical_id": "CE-FINDING-0077",
+          "pointer": "/evidence/1",
+          "id_field": "id"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0007",
+      "from": "KI-ASSET-0013",
+      "to": "KI-ASSET-0015",
+      "type": "Provides professional perspective",
+      "confidence": "Analyst-inferred relationship",
+      "rationale": "Operational state meaning can make the need for declared guard facts accessible.",
+      "limitations": "ER-0001-F01 binds CORE-002.1, not a new guard-dependency finding.",
+      "sources": [
+        {
+          "path": "experts/reviews/traceability.json",
+          "canonical_id": "ER-0001-F01"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0008",
+      "from": "KI-ASSET-0014",
+      "to": "KI-ASSET-0016",
+      "type": "Supports",
+      "confidence": "Existing explicitly documented relationship",
+      "rationale": "ER-0001-F07 binds CORE-004.1 and CORE-004.3 rationale; current Approval behavior refines that foundation.",
+      "limitations": "Rationale support is not complete implementation or financial sign-off.",
+      "sources": [
+        {
+          "path": "experts/reviews/traceability.json",
+          "canonical_id": "ER-0001-F07"
+        }
+      ],
+      "normative_effect": "none",
+      "existing_relationship_id": "ER-0001-F07"
+    },
+    {
+      "id": "KI-REL-0009",
+      "from": "KI-ASSET-0018",
+      "to": "KI-ASSET-0017",
+      "type": "Contextualizes",
+      "confidence": "Directly supported relationship",
+      "rationale": "Both owning specifications preserve committed original facts and require specific Audit evidence.",
+      "limitations": "Distinct operations; no ledger consequence or common new API inferred.",
+      "sources": [
+        {
+          "path": "spec/entities/evolution.md",
+          "canonical_id": "ENTITY-EVOLUTION-029"
+        },
+        {
+          "path": "spec/audit/redaction.md",
+          "canonical_id": "AUDIT-REDACTION-001"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0010",
+      "from": "KI-ASSET-0019",
+      "to": "KI-ASSET-0020",
+      "type": "Formalizes",
+      "confidence": "Directly supported relationship",
+      "rationale": "Machine-client descriptors reference specifications also exercised by manifest cases.",
+      "limitations": "Conformance-local labels are not automatically canonical; no executable integration is established.",
+      "sources": [
+        {
+          "path": "agentic/README.md"
+        },
+        {
+          "path": "conformance/README.md"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0011",
+      "from": "KI-ASSET-0007",
+      "to": "KI-ASSET-0021",
+      "type": "Illustrates",
+      "confidence": "Directly supported relationship",
+      "rationale": "The not_supported/not_recommended disposition demonstrates retaining negative findings rather than promoting all evidence.",
+      "limitations": "Do not publish the rejected conflict as a positive claim.",
+      "sources": [
+        {
+          "path": "experts/research/allFindings.json",
+          "canonical_id": "REV-0011",
+          "pointer": "/reviews/86",
+          "id_field": "id"
+        },
+        {
+          "path": "experts/research/allFindings.md",
+          "canonical_id": "REV-0011",
+          "anchor": "rev-0011"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0012",
+      "from": "KI-ASSET-0009",
+      "to": "KI-ASSET-0020",
+      "type": "Contextualizes",
+      "confidence": "Existing explicitly documented relationship",
+      "rationale": "MAP-0025 expressly distinguishes finite case evidence from universal proof.",
+      "limitations": "Benchmark-to-FinKore analogy is source reviewer inference; no implementation pass claimed.",
+      "sources": [
+        {
+          "path": "experts/research/traceability.json",
+          "canonical_id": "MAP-0025"
+        }
+      ],
+      "normative_effect": "none",
+      "existing_relationship_id": "MAP-0025"
+    },
+    {
+      "id": "KI-REL-0013",
+      "from": "KI-ASSET-0011",
+      "to": "KI-ASSET-0026",
+      "type": "Motivates",
+      "confidence": "Candidate relationship requiring review",
+      "rationale": "Batch retry risks and request replay identity suggest an investigation question.",
+      "limitations": "Operation identity, effect boundary and retained facts need independent matching.",
+      "sources": [
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0006"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0014",
+      "from": "KI-ASSET-0026",
+      "to": "KI-ASSET-0027",
+      "type": "Provides implementation evidence",
+      "confidence": "Candidate relationship requiring review",
+      "rationale": "The local candidate and the dialogue concern an externally owned payment implementation.",
+      "limitations": "Source edition/path and dialogue chronology must be checked before treating them as the same evaluated profile.",
+      "sources": [
+        {
+          "path": "experts/code-evidence/rules/CE-RULE-0027.json",
+          "canonical_id": "CE-FINDING-0052",
+          "pointer": "/evidence/0",
+          "id_field": "id"
+        }
+      ],
+      "normative_effect": "none"
+    },
+    {
+      "id": "KI-REL-0015",
+      "from": "KI-ASSET-0012",
+      "to": "KI-ASSET-0019",
+      "type": "Provides historical context",
+      "confidence": "Existing explicitly documented relationship",
+      "rationale": "LGC-0010 explicitly discusses evaluation of generated implementations against declared obligations.",
+      "limitations": "Contextual analogy, not a new AI-control requirement or safe-automation proof.",
+      "sources": [
+        {
+          "path": "experts/legacy/traceability.json",
+          "canonical_id": "LGC-0010"
+        }
+      ],
+      "normative_effect": "none",
+      "existing_relationship_id": "LGC-0010"
+    },
+    {
+      "id": "KI-REL-0016",
+      "from": "KI-ASSET-0024",
+      "to": "KI-ASSET-0022",
+      "type": "Provides historical context",
+      "confidence": "Directly supported relationship",
+      "rationale": "Accepted institutional direction retains the scope boundary established by historical implementation removal.",
+      "limitations": "No new scope expansion.",
+      "sources": [
+        {
+          "path": "docs/institutional/decision-log.md",
+          "canonical_id": "INST-D001"
+        },
+        {
+          "path": "docs/releases/README.md"
+        }
+      ],
+      "normative_effect": "none"
+    }
+  ],
+  "editorial": [
+    {
+      "id": "KI-EDIT-0001",
+      "title": "The last cent is a policy decision",
+      "assets": [
+        "KI-ASSET-0002",
+        "KI-ASSET-0001"
+      ],
+      "question": "Can two allocations conserve the total and still disagree?",
+      "interest": "A concrete counterpoint distinguishes recipient policy from arithmetic conservation.",
+      "audiences": [
+        "Senior engineers",
+        "Accountants",
+        "CTOs"
+      ],
+      "format": "Comparative explainer",
+      "background": "Ordered allocation and declared profiles.",
+      "area": "Experts + Core",
+      "coredoc_relationship": "CORE-001.4 contextual basis; no policy change.",
+      "priority": "High",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "Do not call a contextual policy difference a general library defect.",
+      "next_action": "Recheck pinned source and existing execution applicability; retain unsupported denominator.",
+      "attribution": "Credit MoneyPHP authors and attributed investigators.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "H",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "M",
+        "Intellectual depth": "H",
+        "Evidence strength": "M",
+        "Distinctiveness": "H",
+        "Timeliness": "M",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0002",
+      "title": "Exact in storage, rounded in transit",
+      "assets": [
+        "KI-ASSET-0003",
+        "KI-ASSET-0004",
+        "KI-ASSET-0006"
+      ],
+      "question": "Where does precision actually change?",
+      "interest": "Following the operation and wire boundaries avoids an oversimplified decimal-versus-float story.",
+      "audiences": [
+        "Senior engineers",
+        "Architects",
+        "AI-assisted teams"
+      ],
+      "format": "Technical deep dive",
+      "background": "Exact decimal and native profile concepts.",
+      "area": "Experts",
+      "coredoc_relationship": "CORE-001.2 and source comparisons; no architecture mandate.",
+      "priority": "High",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "Wire incompatibility, precision loss and unsupported representations must stay distinct.",
+      "next_action": "Review source profiles and source-specific result limits before new examples.",
+      "attribution": "Credit pinned project authors; review notes are not their endorsement.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "M",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "M",
+        "Intellectual depth": "H",
+        "Evidence strength": "M",
+        "Distinctiveness": "H",
+        "Timeliness": "H",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0003",
+      "title": "When overflow loses the millions",
+      "assets": [
+        "KI-ASSET-0010",
+        "KI-ASSET-0004"
+      ],
+      "question": "What can a reported overflow teach a modern API team?",
+      "interest": "A practitioner story opens a precise discussion of representable ranges and boundary evidence.",
+      "audiences": [
+        "General",
+        "Legacy engineers",
+        "Junior developers"
+      ],
+      "format": "Historical/engineering conversation",
+      "background": "No code required for entry.",
+      "area": "Experts",
+      "coredoc_relationship": "LGC-0001 already provides foundation context; codec analogy is inferred.",
+      "priority": "High",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "Do not reveal omitted material or treat the interview as reproduced runtime evidence.",
+      "next_action": "Confirm excerpt permission and distinguish recollection from modern analogy.",
+      "attribution": "Elaine Richardson; GoMoney authors for the separately qualified codec example.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "H",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "H",
+        "Intellectual depth": "M",
+        "Evidence strength": "M",
+        "Distinctiveness": "H",
+        "Timeliness": "M",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0004",
+      "title": "Modernization is a question of meaning",
+      "assets": [
+        "KI-ASSET-0012",
+        "KI-ASSET-0019"
+      ],
+      "question": "What must remain understandable when technology changes?",
+      "interest": "The interview supports an entry for experienced practitioners and AI-assisted teams without adopting Core.",
+      "audiences": [
+        "Legacy engineers",
+        "Mainframe specialists",
+        "AI-assisted teams",
+        "CTOs"
+      ],
+      "format": "Interview-led explainer",
+      "background": "Business-rule and evaluation concepts explained.",
+      "area": "Experts",
+      "coredoc_relationship": "LGC-0008/LGC-0010 are existing contextual links.",
+      "priority": "High",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "No automatic code extraction/equivalence or AI correctness guarantee.",
+      "next_action": "Preserve participant context and recheck any selected quotation.",
+      "attribution": "Otilia Borges; source authors and analyst interpretations separated.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "M",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "H",
+        "Intellectual depth": "H",
+        "Evidence strength": "M",
+        "Distinctiveness": "H",
+        "Timeliness": "H",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0005",
+      "title": "Done for whom?",
+      "assets": [
+        "KI-ASSET-0013",
+        "KI-ASSET-0014"
+      ],
+      "question": "Can an internal case be closed while the customer outcome remains unresolved?",
+      "interest": "The operational account makes declared state and approval scope understandable across disciplines.",
+      "audiences": [
+        "General",
+        "Financial professionals",
+        "Auditors",
+        "CTOs"
+      ],
+      "format": "Specialist perspective",
+      "background": "No implementation background.",
+      "area": "Experts",
+      "coredoc_relationship": "ER-0001-F01 and ER-0001-F07 existing rationale bindings.",
+      "priority": "High",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "No universal settlement/finality or whole-Core specialist endorsement.",
+      "next_action": "Check report translation, excerpt scope and actual publication authorization for the new channel.",
+      "attribution": "Vandeir Silva; distinguish supplied profile and editorial translation.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "H",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "H",
+        "Intellectual depth": "H",
+        "Evidence strength": "M",
+        "Distinctiveness": "H",
+        "Timeliness": "M",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0006",
+      "title": "A useful research result can be no",
+      "assets": [
+        "KI-ASSET-0007",
+        "KI-ASSET-0021"
+      ],
+      "question": "Why keep a hypothesis that the evidence did not support?",
+      "interest": "A negative disposition demonstrates the investigation method more credibly than a pile of citations.",
+      "audiences": [
+        "Researchers",
+        "Contributors",
+        "Auditors"
+      ],
+      "format": "Methodology note",
+      "background": "Explain hypothesis versus source claim.",
+      "area": "Experts",
+      "coredoc_relationship": "No positive source/Core conflict may be asserted.",
+      "priority": "High",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "not_recommended applies to the conflict claim; do not reverse the disposition.",
+      "next_action": "Resolve DOI/source-context issues before naming the article as positive evidence; a method brief can preserve this limit.",
+      "attribution": "Original article authors and reviewer; no accusation of destructive history.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "H",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "H",
+        "Intellectual depth": "H",
+        "Evidence strength": "M",
+        "Distinctiveness": "H",
+        "Timeliness": "H",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0007",
+      "title": "Fresh and coherent are separate questions",
+      "assets": [
+        "KI-ASSET-0008",
+        "KI-ASSET-0011",
+        "KI-ASSET-0015"
+      ],
+      "question": "Which facts formed the decision and are they suitable for its context?",
+      "interest": "Research, batch experience and the explicit PARTIAL boundary reveal different kinds of context dependence.",
+      "audiences": [
+        "Researchers",
+        "Architects",
+        "Auditors"
+      ],
+      "format": "Cross-disciplinary explainer",
+      "background": "Snapshots and supplied observations.",
+      "area": "Experts + Core",
+      "coredoc_relationship": "LGC-0007/MAP-0035; no new dependency schema.",
+      "priority": "Medium",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "No fixed TTL, live-data guarantee or claim that batch and cache evidence independently validate each other.",
+      "next_action": "Recheck source reading limits and distinguish existing mappings from new editorial links.",
+      "attribution": "Elaine Richardson, TxCache authors and source reviewers.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "M",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "M",
+        "Intellectual depth": "H",
+        "Evidence strength": "M",
+        "Distinctiveness": "H",
+        "Timeliness": "H",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0008",
+      "title": "Passing which cases?",
+      "assets": [
+        "KI-ASSET-0009",
+        "KI-ASSET-0020",
+        "KI-ASSET-0021"
+      ],
+      "question": "What does a conformance count actually describe?",
+      "interest": "The existing method offers an accessible way to separate cases, coverage, comparisons and proof.",
+      "audiences": [
+        "Auditors",
+        "CTOs",
+        "Contributors",
+        "Junior developers"
+      ],
+      "format": "Engineering methodology guide",
+      "background": "Explain exact comparison and applicability.",
+      "area": "Core + Experts",
+      "coredoc_relationship": "Finite-evidence limits do not weaken MUST obligations.",
+      "priority": "High",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "Historical notebook count differs from current manifest; never market case count as passed execution.",
+      "next_action": "Use the baseline snapshot units and update only new editorial prose, not historical findings.",
+      "attribution": "Case designers, benchmark authors and reviewer interpretation.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "M",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "H",
+        "Intellectual depth": "H",
+        "Evidence strength": "H",
+        "Distinctiveness": "M",
+        "Timeliness": "H",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0009",
+      "title": "Four ways to change a record without erasing its past",
+      "assets": [
+        "KI-ASSET-0018",
+        "KI-ASSET-0017",
+        "KI-ASSET-0016"
+      ],
+      "question": "How do correction, reversal, void and supersession differ?",
+      "interest": "Existing worked examples provide a real learning route without new article content.",
+      "audiences": [
+        "Accountants",
+        "Auditors",
+        "Senior engineers"
+      ],
+      "format": "Guided reading collection",
+      "background": "Identity and original facts explained.",
+      "area": "Core",
+      "coredoc_relationship": "CORE-003.3/003.4 and owning specifications.",
+      "priority": "Medium",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "No ledger entries, accounting dates or statutory retention interpretation.",
+      "next_action": "Verify source requirements and source-to-reader synchronization before distribution.",
+      "attribution": "FinKore contract contributors.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "M",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "M",
+        "Intellectual depth": "H",
+        "Evidence strength": "H",
+        "Distinctiveness": "M",
+        "Timeliness": "M",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0010",
+      "title": "An idempotency question is not yet a Core rule",
+      "assets": [
+        "KI-ASSET-0026",
+        "KI-ASSET-0027",
+        "KI-ASSET-0011"
+      ],
+      "question": "What is repeated: a request, a response or a financial effect?",
+      "interest": "An attributed dialogue exposes unresolved identity, retention and recovery boundaries.",
+      "audiences": [
+        "Architects",
+        "Researchers",
+        "Auditors"
+      ],
+      "format": "Open-question brief",
+      "background": "Commit/effect and replay scope.",
+      "area": "Network + Experts",
+      "coredoc_relationship": "Idempotency/distributed coordination remain outside current Core.",
+      "priority": "Hold",
+      "evidence_readiness": "Further investigation required",
+      "publication_readiness": "Hold for evidence review",
+      "risks": "Candidate reading is not_critically_reviewed; cached dialogue is not an immutable evaluation record.",
+      "next_action": "Recheck pinned source correspondence, author attribution and current discussion; do not invent portable errors.",
+      "attribution": "Leandro Moraes / lmoraesdev, Will Gittens and source analysts.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "H",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "M",
+        "Intellectual depth": "H",
+        "Evidence strength": "L",
+        "Distinctiveness": "H",
+        "Timeliness": "H",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0011",
+      "title": "A convention name is not its algorithm",
+      "assets": [
+        "KI-ASSET-0025"
+      ],
+      "question": "What else must be declared besides a day-count label?",
+      "interest": "Existing comparisons expose a future investigation route for finance and engineering.",
+      "audiences": [
+        "Accountants",
+        "Researchers",
+        "Senior engineers"
+      ],
+      "format": "Comparative technical research brief",
+      "background": "Day counts, endpoints and calendars.",
+      "area": "Experts",
+      "coredoc_relationship": "No established normative relationship; deferred domain.",
+      "priority": "Hold",
+      "evidence_readiness": "Further investigation required",
+      "publication_readiness": "Hold for evidence review",
+      "risks": "No new interest/day-count requirement or financial recommendation may be inferred.",
+      "next_action": "Specialist review of editions, assumptions and counterexamples before a comparative article.",
+      "attribution": "Pinned library authors and source investigators.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "M",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "L",
+        "Intellectual depth": "H",
+        "Evidence strength": "L",
+        "Distinctiveness": "H",
+        "Timeliness": "M",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "M"
+      }
+    },
+    {
+      "id": "KI-EDIT-0012",
+      "title": "The evidence behind a specification-first decision",
+      "assets": [
+        "KI-ASSET-0022",
+        "KI-ASSET-0024",
+        "KI-ASSET-0021"
+      ],
+      "question": "What does a maintainer choose to keep outside the repository?",
+      "interest": "A source-backed account of scope decisions can demonstrate judgment while crediting external knowledge.",
+      "audiences": [
+        "Recruiters",
+        "CTOs",
+        "Contributors"
+      ],
+      "format": "Attributable engineering decision case",
+      "background": "Contract versus implementation ownership.",
+      "area": "Cross-cutting",
+      "coredoc_relationship": "No financial behavior change.",
+      "priority": "Medium",
+      "evidence_readiness": "Sufficient for bounded explanation",
+      "publication_readiness": "Brief ready for review",
+      "risks": "Commit authorship establishes integration, not independent authorship of all underlying work.",
+      "next_action": "Check exact commit diffs and documented AI/collective attribution; no biography.",
+      "attribution": "Will Gittens as recorded integrator; external sources and AI-assisted investigators retain attribution.",
+      "publication_restrictions": "No new publication authorized. Recheck source/version, scope, consent and editorial selection before Milestone 08 distribution.",
+      "assessment": {
+        "Originality": "M",
+        "Practical relevance": "H",
+        "Educational value": "H",
+        "Audience accessibility": "H",
+        "Intellectual depth": "H",
+        "Evidence strength": "H",
+        "Distinctiveness": "M",
+        "Timeliness": "M",
+        "Cross-disciplinary relevance": "H",
+        "Discussion potential": "H",
+        "Methodology demonstration": "H",
+        "Founder contribution demonstration": "H"
+      }
+    }
+  ],
+  "source_validation": [
+    {
+      "command": "npm run code-evidence:check",
+      "result": "Passed",
+      "scope": "Code Evidence structure and synchronization; no financial execution."
+    },
+    {
+      "command": "python3 experts/research/tools/consolidate_research.py --check",
+      "result": "Passed",
+      "scope": "Research catalog snapshots/views; no original-source rereading or new validation."
+    },
+    {
+      "command": "python3 experts/tools/build_expert_traceability.py --check",
+      "result": "Failed — inherited metadata staleness",
+      "scope": "Read-only preview found only resolved.contract.repository_revision differs in Research and Legacy: stored 55dd866ff52bae25f126fd08ad83e197803e6fe0, computed b36794da5893e4170186adc416003e104f684170. No curations or binding contents differ in those local JSON previews. Source collections were not rebuilt."
+    }
+  ]
+}

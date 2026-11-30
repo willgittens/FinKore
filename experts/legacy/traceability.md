@@ -4,7 +4,7 @@ Non-normative analyst comparisons of approved public practitioner interviews. Th
 
 Publication approval applies to the interview text, not to these comparisons or future Learn pages. Speaker quotations, analyst interpretations, and editorial omissions remain separate. No private account was consulted or reconstructed.
 
-Baseline: FinKore Core 2.0.5; repository revision `55dd866ff52bae25f126fd08ad83e197803e6fe0`. 2 interview(s), 10 comparisons, 26 linked requirements.
+Baseline: FinKore Core 2.1.0; repository revision `f9dabcab3654caa3589db0de94f1b57ac504aad5`. 2 interview(s), 10 comparisons, 26 linked requirements.
 
 ## Interview inventory
 
