@@ -1,8 +1,8 @@
 # FinKore CoreDoc
 
-**CoreDoc version:** FinKore Core 2.0.5
-**Document date:** 2026-11-24
-**Status:** FinKore Core 2.0.5 stable
+**CoreDoc version:** FinKore Core 2.1.0
+**Document date:** 2026-11-30
+**Status:** FinKore Core 2.1.0 stable
 
 ## Purpose
 

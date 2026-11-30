@@ -2,7 +2,7 @@
 
 ## Status
 
-**FinKore Core 2.0.5 stable.**
+**FinKore Core 2.1.0 stable.**
 
 ## Purpose
 

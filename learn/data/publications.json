@@ -150,7 +150,7 @@
       "category": "project_release",
       "corrections": [],
       "credits": [],
-      "editorial_attribution": "FinKore project release",
+      "editorial_attribution": "FinKore — Editorial presentation; original source authors retain their credit",
       "href": "releases.html#finkore-core-205-2026-11-24",
       "id": "core-2.0.5",
       "language": "en",
@@ -159,7 +159,7 @@
       "publication_id": "PUB-0004",
       "reading_minutes": null,
       "related": [],
-      "review_status": "published",
+      "review_status": "Existing source limitations and pending independent validation remain unchanged",
       "revision_date": null,
       "source_authors": [],
       "source_path": "docs/releases/README.md",
@@ -167,7 +167,7 @@
       "summary": "Recorded Core release scope and compatibility history.",
       "superseded_by": null,
       "title": "FinKore Core 2.0.5",
-      "topic": "Core",
+      "topic": "architecture",
       "topics": [
         "architecture",
         "conformance"

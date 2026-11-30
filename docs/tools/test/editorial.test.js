@@ -52,4 +52,25 @@ test('review destination rejects a symlink ancestor pointing back into the publi
 test('stale restricted HTML is refused before a review tree copies any public content',t=>{const root=fixture(t);mutate(root,r=>{r.publications[8].visibility='restricted';r.publications[8].permission='restricted'});writeFileSync(join(root,'learn/article-last-cent-policy.html'),'RESTRICTED_STALE_HTML');assert.throws(()=>reviewTree(root),/Unregistered editorial output/)})
 test('publication gate checks current public article sources without making ordinary rendering require optional catalogs',t=>{const root=fixture(t);approve(root);const path='docs/institutional/research-methodology/cases.md';writeFileSync(join(root,path),read(root,path)+'\nChanged source scope.\n');assert.doesNotThrow(()=>buildPortal(root));assert.throws(()=>validatePublicEditorialSources(root),/Editorial source changed/);assert.throws(()=>validateReleaseContent(root),/Editorial source changed/)})
 
+test('historical release navigation and synchronized evaluation examples do not excuse stale current claims',t=>{
+ const root=fixture(t);approve(root,'PUB-0016');buildPortal(root)
+ const errors=()=>{try{validateReleaseContent(root);return ''}catch(error){return error.message}}
+ const article='learn/article-inspectable-conformance-claim.html',index='learn/publications.html'
+ const originalArticle=read(root,article),originalIndex=read(root,index)
+ assert.match(originalArticle,/A hypothetical report could say:[\s\S]*was evaluated against Core 2\.0\.5 using/)
+ assert.match(originalIndex,/<a href="releases\.html#finkore-core-205-2026-11-24">FinKore Core 2\.0\.5<\/a>/)
+ assert.doesNotMatch(errors(),/learn\/(?:article-inspectable-conformance-claim|publications|topic-architecture|topic-conformance)\.html: stale or contradictory Core status/)
+ for(const changed of [
+  originalArticle.replace('was evaluated against Core 2.0.5 using','was evaluated against Core 2.0.4 using'),
+  originalArticle.replace('A hypothetical report could say:','The current release is:'),
+  originalArticle.replace('</main>','<p>FinKore Core 2.0.5 stable</p></main>'),
+ ]){writeFileSync(join(root,article),changed);assert.match(errors(),/article-inspectable-conformance-claim\.html: stale or contradictory Core status/)}
+ writeFileSync(join(root,article),originalArticle)
+ for(const changed of [
+  originalIndex.replace('>FinKore Core 2.0.5</a>','>FinKore Core 2.0.4</a>'),
+  originalIndex.replace('releases.html#finkore-core-205-2026-11-24','releases.html#unregistered-release'),
+  originalIndex.replace('</main>','<p>FinKore Core 2.0.5 stable</p></main>'),
+ ]){writeFileSync(join(root,index),changed);assert.match(errors(),/publications\.html: stale or contradictory Core status/)}
+})
+
 test('superseded articles link a public successor and retain identity plus feed notice',t=>{const root=fixture(t);approve(root);mutate(root,r=>{const p=r.publications[8];p.status='published';p.publication_date='2026-11-25';p.history.push({from:'approved',to:'published',date:'2026-11-25',by:'Fixture human',reason:'Fixture event'});p.status='superseded';p.superseded_by='PUB-0001';p.revision_date='2026-11-25';p.corrections.push({date:'2026-11-25',kind:'supersession',summary:'Fixture successor notice'});p.history.push({from:'published',to:'superseded',date:'2026-11-25',by:'Fixture human',reason:'Fixture supersession'});receipt(root,p,read(root,p.body))});const out=buildPortal(root).outputs;assert.match(out.get('learn/article-last-cent-policy.html'),/Superseded interpretation[\s\S]*href="finding-allocation.html"/);assert.match(out.get('learn/feed.xml'),/finkore-publication-PUB-0009[\s\S]*Status: superseded/);assert.match(out.get('learn/article-last-cent-policy.html'),/A payment of 10.00/)})

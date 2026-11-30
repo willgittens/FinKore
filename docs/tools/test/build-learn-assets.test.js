@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
@@ -11,6 +11,7 @@ import { LEARN_PAGES, LEARN_EDITORIAL_PAGES } from '../build-learn-pages.js'
 import { PORTAL_PATHS } from '../learn-portal-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from '../build-learn-assets.js'
 import { comparisonFingerprint } from '../build-learn-evidence.js'
+import { approvalFingerprint } from '../editorial-publications.js'
 
 const repository = new URL('../../../', import.meta.url)
 const releaseNegative = JSON.parse(readFileSync(new URL('docs/tools/test/fixtures/release-content-negative.json', repository), 'utf8'))
@@ -34,6 +35,46 @@ function fixture(t) {
 }
 const run = (root, command) => execFileSync('npm', ['run', command], { cwd: root, encoding: 'utf8', stdio: 'pipe' })
 const snapshot = root => pages.map(path => readFileSync(join(root, path), 'utf8'))
+
+function stablePublicationFixture(root) {
+  // Deployment tests need a proposed stable tree even while the checkout is
+  // unpublished. Promote only this disposable fixture and bind synthetic
+  // receipts to its changed source bytes; real approval records stay untouched.
+  for (const path of ['README.md', 'docs/coreDoc', 'spec', 'conformance', 'agentic', 'learn/index.html']) {
+    const promote = path => {
+      const location = join(root, path)
+      if (!existsSync(location)) return
+      if (statSync(location).isDirectory()) {
+        for (const name of readdirSync(location)) promote(path + '/' + name)
+        return
+      }
+      if (!/\.(?:md|html)$/.test(path)) return
+      const source = readFileSync(location, 'utf8')
+      writeFileSync(location, source.replaceAll('FinKore Core 2.1.0 release preparation (unpublished)', 'FinKore Core 2.1.0 stable'))
+    }
+    promote(path)
+  }
+  const registryPath = join(root, 'docs/institutional/editorial/publications.json')
+  const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
+  const receipts = []
+  for (const publication of registry.publications) {
+    let changed = false
+    for (const source of publication.sources) {
+      if (!existsSync(join(root, source.path))) continue
+      const digest = createHash('sha256').update(readFileSync(join(root, source.path))).digest('hex')
+      if (digest !== source.sha256) { source.sha256 = digest; changed = true }
+    }
+    if (changed && publication.format === 'article' && publication.visibility === 'public') {
+      const fingerprint = approvalFingerprint(publication, readFileSync(join(root, publication.body), 'utf8'))
+      publication.approval = { ...publication.approval, by: 'Synthetic fixture human approver',
+        reference: 'docs/institutional/decision-log.md#fixture-stable-source-receipts', fingerprint }
+      receipts.push(publication.id + ': ' + fingerprint)
+    }
+  }
+  writeFileSync(registryPath, JSON.stringify(registry))
+  const log = join(root, 'docs/institutional/decision-log.md')
+  writeFileSync(log, readFileSync(log, 'utf8') + '\n## Fixture stable source receipts\n\n' + receipts.join('\n') + '\n')
+}
 
 function publicationEvidenceFixture(root) {
   // Derive test comparisons from the independent published snapshot, never
@@ -123,6 +164,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
           !(basename(source) === 'analyses' && basename(dirname(source)) === 'code-evidence') &&
           !source.endsWith('.json'))) })
   }
+  stablePublicationFixture(root)
   publicationEvidenceFixture(root)
   // This isolated publication fixture intentionally replaces the public evidence
   // snapshot with one report. Portal publication integrity is tested separately

@@ -11,16 +11,44 @@ current execution evidence.
 
 ## Unreleased
 
-Learn presents selected evidence in full-width cards with visible rule-local
-evidence counts and aggregate selected-case assessments. Evidence and
-implementation disclosures start closed; finding scores and details remain
-inside their cards when expanded.
-Source selection, result denominators, financial behavior and the 2.0.5 tag
-are unchanged.
+No unreleased changes.
 
-Correct conformance traceability prose that still described the 51 cases added
-in 2.0.5 as unreleased. Published cases, coverage classifications and financial
-requirements are unchanged.
+## FinKore Core 2.1.0 — 2026-11-30
+
+Compatible minor release, with its scope and publication authorized by the
+maintainer on 2026-11-30. GitHub publication and website deployment are separate
+execution steps; this entry records the finalized release scope.
+
+FinKore now presents the accepted independent research and engineering initiative
+through Experts, Core and Network. The release includes the accepted research
+methodology 0.1.0, knowledge inventory, contributor/governance guidance, founder
+portfolio, 64 defined public metrics and the editorial source/permission workflow.
+Learn expands to 98 static HTML routes with the redesigned discovery portal,
+local search, selected findings, six approved article manuscripts and a copyable
+reading-prompt library. Two derivative manuscripts remain on permission hold.
+
+Financial behavior is unchanged from tag `2.0.5`: the same 447 specification
+requirements, 32 cataloged portable errors, 20 canonical Agentic operations and
+1,874 vectors in 47 manifest-listed files remain. The Agentic registry references
+24 of those error codes; that is a different unit from the full error catalog.
+Conformance formats remain `0.1` and the private maintenance package `0.1.0`.
+Consumers need no financial data migration or changed operation dispatch.
+
+Evidence cards expose rule-local selected-evidence counts and aggregate selected
+case assessments, with details initially closed and finding-specific scores kept
+inside their cards. Traceability correctly identifies the 51 cases introduced in
+2.0.5 as published existing-behavior cases. These presentation and metadata changes
+do not accept new requirements, execute financial behavior or establish specialist
+sign-off. New release declarations, reviewed source receipts and generated public
+readers are aligned without renewing source-reading dates or participant consent.
+
+Local verification passed 184 maintenance-tool tests, 24 metrics tests, 48 Code
+Evidence tests and 18 shared Experts tests. A fresh npm advisory query on
+2026-11-30 reported zero vulnerabilities across the five locked maintenance
+dependencies. These checks validate repository artifacts, not financial execution
+or external implementation conformance. Existing article approvals and the two
+derivative permission holds retain their scope; no new article publication date,
+participant permission or website deployment is inferred.
 
 ## FinKore Core 2.0.5 — 2026-11-24
 

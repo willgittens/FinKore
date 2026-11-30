@@ -17,13 +17,16 @@ import { PORTAL_PATHS } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
 import { readLearnAssetVersion } from './build-learn-assets.js'
+import { renderArticle } from './render-editorial.js'
 
 const LOCAL_STATE = new Set(['.git', '.tools', 'node_modules', '.npm-cache', 'coverage', 'dist', 'reports'])
 const NEGATIVE_FIXTURE = 'docs/tools/test/fixtures/release-content-negative.json'
 const REQUIRED = ['README.md', 'docs/coreDoc/core-doc.md', 'spec/README.md', 'conformance/README.md', 'agentic/README.md']
 const DOMAINS = ['money', 'workflow', 'audit', 'approvals', 'entities']
-export const TARGET_CORE_VERSION = '2.0.5'
-const TARGET_CORE_BASELINE = TARGET_CORE_VERSION.split('.').slice(0, 2).join('.')
+export const TARGET_CORE_VERSION = '2.1.0'
+// Core 2.1 preserves the financial compatibility boundary introduced in 2.0.
+// Scope wording may retain that baseline; stable declarations must match the target.
+const COMPATIBLE_CORE_BASELINE = '2.0'
 const PLAN_REFERENCE = /docs[/\\]plans\b|\bplan-\d+(?:\.\d+)*\b/i
 const SUPPLEMENT_REFERENCE = /boundary097-cases\.json|readSupplementary[C]ases|SUPPLEMENTARY[_]CASES|manifest\/supplementary/i
 const FREEZE_REFERENCE = /SPEC-FREEZE-\d+|release[\s-]+candidate\s+freeze/i
@@ -128,7 +131,7 @@ function hasStaleCoreStatus(text) {
   if ([...text.matchAll(/\bFinKore Core (\d+\.\d+(?:\.\d+)?) (?:is )?stable\b/gi)]
     .some((match) => match[1] !== TARGET_CORE_VERSION)) return true
   return [...text.matchAll(/\bCore (\d+\.\d+(?:\.\d+)?)\b/gi)]
-    .some((match) => match[1] !== TARGET_CORE_VERSION && match[1] !== TARGET_CORE_BASELINE)
+    .some((match) => match[1] !== TARGET_CORE_VERSION && match[1] !== COMPATIBLE_CORE_BASELINE)
 }
 
 function plain(text) {
@@ -138,6 +141,35 @@ function plain(text) {
 function currentDocument(path) {
   return path === 'README.md' || path === 'docs/implementation-guide.md' ||
     /^(?:spec|agentic|conformance|docs\/coreDoc)\/.*\.md$/i.test(path) || /\.html?$/i.test(path)
+}
+
+function historicalEditorialStatusText(root, path, text, publications) {
+  const releases = publications.filter(p => p.type === 'project_update' && p.publication_date &&
+    /^FinKore Core \d+\.\d+\.\d+$/.test(p.title) && p.href.startsWith('releases.html#'))
+  const article = publications.find(p => p.format === 'article' && path === 'learn/' + p.href)
+  if (article) {
+    const body = renderArticle(root, article, publications).body
+    // Preserve an approved, source-synchronized historical evaluation example.
+    // Only its explicit comparison target is excluded, never a stable claim or
+    // another paragraph added to the generated HTML.
+    if (text.includes(body)) {
+      let historical = body
+      for (const release of releases) {
+        const version = release.title.slice('FinKore Core '.length)
+        historical = historical.replace(/<p>A hypothetical report could say:[\s\S]*?<\/p>/g,
+          paragraph => paragraph.replace('was evaluated against Core ' + version + ' using ',
+            'was evaluated against the recorded release ' + version + ' using '))
+      }
+      text = text.replace(body, historical)
+    }
+  }
+  for (const release of releases) {
+    // An exact link to an inventoried, dated release is historical navigation.
+    // Bare old versions, changed labels and stable declarations remain checked.
+    text = text.replaceAll(`<a href="${release.href}">${release.title}</a>`,
+      `<a href="${release.href}">Recorded release ${release.title.slice('FinKore Core '.length)}</a>`)
+  }
+  return text
 }
 
 function retirementNote(paragraph) {
@@ -319,7 +351,8 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
 }
 
 export function validateReleaseContent(repositoryRoot = process.cwd()) {
-  const editorial = existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json')) ? {routes:new Set(editorialRoutes(repositoryRoot)),citations:new Map(publicEditorial(repositoryRoot).publications.filter(p=>p.format==='article').map(p=>['learn/'+p.href,new Set(p.external_sources)]))} : {routes:new Set(),citations:new Map()}
+  const publications = existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json')) ? publicEditorial(repositoryRoot).publications : []
+  const editorial = publications.length ? {routes:new Set(editorialRoutes(repositoryRoot)),citations:new Map(publications.filter(p=>p.format==='article').map(p=>['learn/'+p.href,new Set(p.external_sources)]))} : {routes:new Set(),citations:new Map()}
   if (existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json'))) validatePublicEditorialSources(repositoryRoot)
   const root = resolve(repositoryRoot)
   const errors = []
@@ -425,7 +458,8 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
     if (!currentDocument(sourcePath)) continue
     const current = path.startsWith('docs/coreDoc/') ? text.split('\n').filter((line) =>
       !/^\*\*(?:Introduced|Last updated|Last updated on):\*\*/.test(line)).join('\n') :
-      path === 'learn/coredoc.html' ? text.replace(/<p class="core-governance"><strong>(?:Introduced|Last updated|Last updated on):<\/strong>[^<]*<\/p>/g, '') : policyText
+      path === 'learn/coredoc.html' ? text.replace(/<p class="core-governance"><strong>(?:Introduced|Last updated|Last updated on):<\/strong>[^<]*<\/p>/g, '') :
+      /\.html?$/i.test(path) ? historicalEditorialStatusText(root, path, policyText, publications) : policyText
     const normalized = plain(decodeEntities(current))
     if (hasStaleCoreStatus(normalized)) errors.push(`${path}: stale or contradictory Core status in current content`)
     if ((REQUIRED.includes(path) || path.startsWith('spec/') || path === 'learn/index.html' || path === 'learn/coredoc.html') && !STABLE.test(normalized)) {

@@ -67,7 +67,7 @@ bounded specialist accounts. Vandeir Silva's banking-operations report connects
 reconciliation and accounting adjustments to identity, approval and preserved evidence.
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `0af2f1155fae` (content fingerprint; no financial execution).
+Source snapshot `e1ace42cb047` (content fingerprint; no financial execution).
 
 **38 / 115 (33.04%)** [completed scoped readings among registered editions](docs/institutional/metrics/metric-definitions.md#code-scoped-reading-ratio) · **403** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **38** [current critical research considerations](docs/institutional/metrics/metric-definitions.md#research-current-considerations) · **2** [approved public interviews](docs/institutional/metrics/metric-definitions.md#legacy-interviews) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
 
@@ -128,8 +128,9 @@ Source review, financial acceptance and permission to publish are separate decis
 ## The FinKore Core
 
 **CRUD is easy. Financial CRUD isn't.** Core addresses amounts, controlled changes,
-history, decisions and identity. Its current baseline is **FinKore Core 2.0.5 stable**;
-see [status](./spec/README.md#status) and
+history, decisions and identity. The current baseline is
+**FinKore Core 2.1.0 stable**. Its financial behavior
+is unchanged from the published `2.0.5` tag. See [status](./spec/README.md#status) and
 [release notes](./docs/releases/README.md). Research collections have their own
 records and format versions.
 

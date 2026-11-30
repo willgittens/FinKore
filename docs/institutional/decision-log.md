@@ -452,6 +452,15 @@ The manuscript and bound editorial/source metadata are approved for the local
 publication-ready artifact. No actual publication date, independent financial
 validation, deployment or external posting is established by this receipt.
 
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `spec/money/allocation.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `2f359bc6377e1e71d58392b7610b8941d18af70fa98bd8fc247d6ed1321a8a9e`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
 ### PUB-0010 approval
 
 **Approver:** Founder / lead maintainer, current task conversation.
@@ -464,6 +473,15 @@ The manuscript and bound editorial/source metadata are approved for the local
 publication-ready artifact. No actual publication date, independent financial
 validation, deployment or external posting is established by this receipt.
 
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `spec/money/rounding.md`, `spec/money/arithmetic.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `397ac8e15a3c3fead79c16d3260c26adb4b5e522135f679bd6c2c08736a5c70e`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
 ### PUB-0012 approval
 
 **Approver:** Founder / lead maintainer, current task conversation.
@@ -475,6 +493,15 @@ validation, deployment or external posting is established by this receipt.
 The manuscript and bound editorial/source metadata are approved for the local
 publication-ready artifact. No actual publication date, independent financial
 validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `spec/money/rounding.md`, `spec/money/arithmetic.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `3558c009072551ec273f0cad6629e6cd90c6b73455fa69e7c59a79a1fbe146ad`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
 
 ### PUB-0014 approval
 
@@ -500,6 +527,15 @@ The manuscript and bound editorial/source metadata are approved for the local
 publication-ready artifact. No actual publication date, independent financial
 validation, deployment or external posting is established by this receipt.
 
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `conformance/consumer-guide.md`, `agentic/README.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `7e4a63445be1ded2830d3990fc28a940e0c75633c1acd12a529915731276b7e7`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
+
 ### PUB-0016 approval
 
 **Approver:** Founder / lead maintainer, current task conversation.
@@ -511,6 +547,15 @@ validation, deployment or external posting is established by this receipt.
 The manuscript and bound editorial/source metadata are approved for the local
 publication-ready artifact. No actual publication date, independent financial
 validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-11-30:** Codex /root compared the
+changed sources for the finalized 2.1.0 release: `conformance/consumer-guide.md`, `conformance/conventions.md`.
+Only the Core version/status declaration changed. The manuscript, financial
+clauses, byline, interpretation, permission and original human approval remain
+unchanged. The metadata-aligned fingerprint is `bd3149db0994b4913a85b4dd55a4288d87a0ccd84d5eee0119702b17cea6d0df`;
+the original reviewed fingerprint above remains historical. This maintenance
+records an exact source comparison, not a new human approval, source reading,
+specialist validation or publication event.
 
 ## M09 relaunch review items
 
@@ -633,3 +678,42 @@ endorsements. The source register retains firsthand provenance and limitations.
 **Execution boundary:** Local source/renderer/style updates and generated readers
 are within this request. It does not authorize remote deployment, profile editing,
 contact, posting, push or merge, and establishes no independent source validation.
+
+
+## Core 2.1.0 release preparation
+
+**Requester:** Founder / project maintainer, current task conversation.
+**Date:** 2026-11-30 (Europe/Berlin).
+**Authorization reference:** “Faz sentido, entao vamos de 2.1”.
+
+The maintainer selected the compatible `2.1.0` target after reviewing the branch
+against `2.0.5`: the institutional, research, governance, editorial and portal
+changes do not change the financial contract. This authorizes local release
+preparation within the already accepted milestone/content scopes. It does not
+supply a publication date, tag, remote action or new article/participant approval.
+
+Version/status/document-date alignment and the consolidated Unreleased entry
+retain all financial clauses, portable errors, operation contracts, vector bodies
+and CoreDoc evolution metadata. Source-receipt maintenance must compare the exact
+changed sources and preserve original article bodies, approval dates, attribution,
+source-reading dates, independent-validation states and permission holds. Any
+substantive source or article change follows its existing approval workflow.
+
+
+## Core 2.1.0 publication authorization
+
+**Requester:** Founder / project maintainer, current task conversation.
+**Date:** 2026-11-30 (Europe/Berlin).
+**Authorization references:** “OK, Publicar” and the subsequent instruction to
+perform only the local commit and provide the GitHub publication commands.
+
+The maintainer authorizes finalizing the reviewed compatible 2.1.0 release scope,
+stable declarations, release entry and metadata-only source-receipt alignment.
+The contract, original manuscripts, attribution, source-reading dates, independent
+validation and participant permissions remain unchanged. The six existing article
+approvals and two derivative permission holds retain their original scope; no
+new article publication event is recorded.
+
+Execution by this agent is limited to final local validation and commits. The
+maintainer will perform the remote push, tagging and GitHub release publication.
+This record does not claim that a remote release or website deployment occurred.

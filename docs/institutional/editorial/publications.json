@@ -323,7 +323,7 @@
           "path": "docs/releases/README.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "d62716a354cbb871db283f53c8fb8767676f58719229b74447691471dc69f206"
+          "sha256": "b477247f9d03e3a0c4770f2e7aad20679ea61bf3234103e4534fdc56b53cd949"
         }
       ],
       "related": [],
@@ -637,7 +637,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-11-26",
         "reference": "docs/institutional/decision-log.md#pub-0009-approval",
-        "fingerprint": "e35f8947f0733f861ae32a66ddc389f26bbbc2693202c128b7a44f44c14352f2"
+        "fingerprint": "2f359bc6377e1e71d58392b7610b8941d18af70fa98bd8fc247d6ed1321a8a9e"
       },
       "publication_date": null,
       "revision_date": null,
@@ -665,7 +665,7 @@
           "path": "spec/money/allocation.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "02ff61e662151332c401fc5a665892a80746a888d38d42ac703253d1607df508"
+          "sha256": "42ba0dca27d274700410a2e6e39d88e1e05a374c9325c23c9a7fabccd2da1fce"
         }
       ],
       "related": [
@@ -754,7 +754,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-11-26",
         "reference": "docs/institutional/decision-log.md#pub-0010-approval",
-        "fingerprint": "003bdaee6d62a1e813cb943ae85513fbf78b0e0b4b385bc8292d082dec7fbe71"
+        "fingerprint": "397ac8e15a3c3fead79c16d3260c26adb4b5e522135f679bd6c2c08736a5c70e"
       },
       "publication_date": null,
       "revision_date": null,
@@ -782,13 +782,13 @@
           "path": "spec/money/rounding.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "3bdea5c4503070370dd48fe003d515071ea8e7619940937d8cca81d1785704d0"
+          "sha256": "d7d0555bc5a209607d8bce570ac23066b1f0e5d34056376fb21add0d42658c33"
         },
         {
           "path": "spec/money/arithmetic.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "2a711cda3e06c85b93775059d3b4081187c8dad85a2618774a5b8813ed8babca"
+          "sha256": "d7471d483d26490d5492060d69cb6936badeeed83dc9a0a4f51617e1f20759ee"
         }
       ],
       "related": [
@@ -978,7 +978,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-11-26",
         "reference": "docs/institutional/decision-log.md#pub-0012-approval",
-        "fingerprint": "9b86190033cafd28fc88c73bef88b822f87a9ab58bd3401935c54d6ef9a1b176"
+        "fingerprint": "3558c009072551ec273f0cad6629e6cd90c6b73455fa69e7c59a79a1fbe146ad"
       },
       "publication_date": null,
       "revision_date": null,
@@ -994,13 +994,13 @@
           "path": "spec/money/rounding.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "3bdea5c4503070370dd48fe003d515071ea8e7619940937d8cca81d1785704d0"
+          "sha256": "d7d0555bc5a209607d8bce570ac23066b1f0e5d34056376fb21add0d42658c33"
         },
         {
           "path": "spec/money/arithmetic.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "2a711cda3e06c85b93775059d3b4081187c8dad85a2618774a5b8813ed8babca"
+          "sha256": "d7471d483d26490d5492060d69cb6936badeeed83dc9a0a4f51617e1f20759ee"
         },
         {
           "path": "conformance/money/rounding.json",
@@ -1121,13 +1121,13 @@
           "path": "spec/workflow/guards.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "3e5c280e5916dcbe25bb99a1cb9ce56365d5fe8b941ab8bc686f8af20e8d8146"
+          "sha256": "ac67d19d1aeb9ed5691d04aa857604f03fd94a744672924d374e4456ceca629e"
         },
         {
           "path": "conformance/traceability.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "4bd5e7e626bf959bde1e7aa6af949ab90b0c3c82fcd0e95b31187421a134a6c9"
+          "sha256": "0420f96293384ce5151b3723ddfb7a75de863d8db466209ad36d490a97b22093"
         }
       ],
       "related": [
@@ -1324,7 +1324,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-11-26",
         "reference": "docs/institutional/decision-log.md#pub-0015-approval",
-        "fingerprint": "4a9d40e62bdae6f78a99a367e79cc99a96df0368280d176bad2a3953681c3ec2"
+        "fingerprint": "7e4a63445be1ded2830d3990fc28a940e0c75633c1acd12a529915731276b7e7"
       },
       "publication_date": null,
       "revision_date": null,
@@ -1346,7 +1346,7 @@
           "path": "conformance/consumer-guide.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "e2faa3138656b041f2214f4d10590b8d28e97ade606a951df727aaed93a03c20"
+          "sha256": "d6a1beeeaa4277e1f2c9f3ae4d98ae63c0575048062800559fe8e35687750a0e"
         },
         {
           "path": "docs/implementation-guide.md",
@@ -1358,7 +1358,7 @@
           "path": "agentic/README.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "5fbc9f7cb669717d12b4853e90ce740465cd3517b4e4b9c1ab609da1bcade188"
+          "sha256": "adaf36a1fdb57e963cb27a9a7e42938ee6696e804586166bd7a297836ca81675"
         }
       ],
       "related": [
@@ -1445,7 +1445,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-11-26",
         "reference": "docs/institutional/decision-log.md#pub-0016-approval",
-        "fingerprint": "07a6de2ed537ee9c9c6987c89dc2dcb49eeb628813f5a6a2f0f580c370ff6bd5"
+        "fingerprint": "bd3149db0994b4913a85b4dd55a4288d87a0ccd84d5eee0119702b17cea6d0df"
       },
       "publication_date": null,
       "revision_date": null,
@@ -1461,13 +1461,13 @@
           "path": "conformance/consumer-guide.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "e2faa3138656b041f2214f4d10590b8d28e97ade606a951df727aaed93a03c20"
+          "sha256": "d6a1beeeaa4277e1f2c9f3ae4d98ae63c0575048062800559fe8e35687750a0e"
         },
         {
           "path": "conformance/conventions.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "d237fcb75dc5e5a69755c1205a71113f12d2ea171c5f0d58dbf552163c859ba5"
+          "sha256": "96d7ecf62ebb2a34262c73c57334f1f9372c2464501b0a651bdc9fb521324280"
         },
         {
           "path": "conformance/money/rounded-division.json",

@@ -298,14 +298,18 @@ prose, including inline scope wording. It reads text and paths without financial
 execution, mutation, or network access.
 
 The publication checker exports the deliberately selected target
-`TARGET_CORE_VERSION`, currently `2.0.5`; maintainers must review and update that
+`TARGET_CORE_VERSION`, currently `2.1.0`; maintainers must review and update that
 value for a later Core release. README, CoreDoc, each specification document,
 conformance and Agentic READMEs, and any retained Learn index must explicitly
-declare `FinKore Core 2.0.5 stable` (or `FinKore Core 2.0.5 is stable`). CoreDoc's
+declare `FinKore Core 2.1.0 stable` (or `FinKore Core 2.1.0 is stable`). CoreDoc's
 version and status fields must agree. Matching every document to an arbitrary
 different version does not satisfy the selected release target.
-For a patch target, unqualified major-minor wording may still describe the
-compatible major baseline, but it cannot serve as the current stable declaration.
+Unqualified `Core 2.0` wording may still describe the financial compatibility
+boundary preserved by 2.1.0, but it cannot serve as the current stable declaration.
+Exact links to registered, dated editorial release records retain their historical
+titles. An approved article's hypothetical evaluation may identify that recorded
+release only inside its exactly synchronized rendered body. Changed link labels,
+unregistered destinations, stale declarations and HTML-only edits remain rejected.
 Historical release versions and CoreDoc evolution metadata remain historical;
 schema syntax, maintenance-package versions, and stable vector IDs are not Core
 status. The only removed-rule exceptions are one concise retirement paragraph
@@ -328,7 +332,7 @@ or unregistered archives fail. Historical staging directories are not required,
 and source snapshots are never rewritten to satisfy this gate.
 
 During preparation, current declarations use
-`FinKore Core 2.0.5 release preparation (unpublished)`. CoreDoc's version and
+`FinKore Core 2.1.0 release preparation (unpublished)`. CoreDoc's version and
 document date identify the prepared document, while its status remains
 unpublished. Keep release notes under Unreleased and describe maintainer
 acceptance and pending specialist consultation accurately. The stable gate
@@ -339,7 +343,7 @@ For the disposable rehearsal, copy every intended tracked file from the actual
 working tree, including modified content, plus any intended new files. Do not
 use an archive of HEAD alone. Exclude temporary plans and references while
 preserving their original files locally. In that copy only, replace the exact
-preparation declaration above with `FinKore Core 2.0.5 stable`, regenerate Learn,
+preparation declaration above with `FinKore Core 2.1.0 stable`, regenerate Learn,
 and run locked installation, ordinary verification, and the stable gate. A
 temporary Git repository with the original HEAD as its comparison baseline
 allows the ordinary whitespace check to inspect the proposed edits too.

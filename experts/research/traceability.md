@@ -2,7 +2,7 @@
 
 This is a non-normative research index. Source statements, reviewer inferences, contract scope, and editorial readiness remain separate. No rule is accepted or changed here. Academic sources were not reopened by this indexing stage.
 
-Baseline: FinKore Core 2.0.5; repository revision `55dd866ff52bae25f126fd08ad83e197803e6fe0`. 38 considerations; 61 explicitly linked targets; 23 eligible for editorial review. Status counts: not_recommended: 1, pending_evidence: 14, reviewed: 23.
+Baseline: FinKore Core 2.1.0; repository revision `b36794da5893e4170186adc416003e104f684170`. 38 considerations; 61 explicitly linked targets; 23 eligible for editorial review. Status counts: not_recommended: 1, pending_evidence: 14, reviewed: 23.
 
 All original findings remain `pending_validation`. A reviewed mapping is a bounded comparison with current text, not specialist sign-off or evidence that FinKore historically adopted a paper's argument. `learn_eligible` permits editorial consideration only.
 
