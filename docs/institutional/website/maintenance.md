@@ -78,12 +78,22 @@ selections in presentation templates; canonical Markdown and technical body
 headings retain their original content and reading hierarchy.
 
 Editorial calls to action use the shared `split-panel` component in `design.css`:
-the Home investigation and participation panels, and the Founder's contact panel.
+the Home participation panel and the Founder's contact panel.
 Use a light heading area, a lavender content area with an inclined division,
 blue heading accents and a blue primary button. A second action uses an outlined
 button. The two areas stack on small screens. Apply this component to future
 panels rather than introducing a separate solid-blue banner style; keep the
 original wording, links and anchor IDs in the owning presentation template.
+
+The Home prompt library reads its four non-normative prompts from
+[`prompt-library.md`](prompt-library.md). `learn/js/prompts.js` switches topics
+and copies only the selected visible prompt text on visitor request. All prompts
+remain readable without JavaScript; denied clipboard access offers manual
+selection of the prompt text. Its script and eight controls have their own exact
+Home interaction profile; Search's profile remains separate. The library appears
+immediately after the Home opening, replacing the former investigation feature.
+The initial topic is FinKore core, with the prompt “How can I use FinKore in my
+project?”. The section uses no illustration.
 
 When canonical metadata or metrics change, regenerate M05 first, then readers:
 

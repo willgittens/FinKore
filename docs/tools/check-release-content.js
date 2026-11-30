@@ -239,12 +239,29 @@ export function hasUnsupportedLearnInteraction(path,text) {
     searchControls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding, mainframes or MONEY-ROUNDING-003" />' &&
     searchControls[2] === '<select id="search-collection" name="collection">' && searchControls[3] === '<button type="submit">' &&
     ['search-form','search-query','search-collection','search-status','search-results'].every(id => htmlAttributes(markup,new Set(['id'])).includes(id))
-  const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') : markup
+  const promptScript = '<script src="js/prompts.js" defer></script>'
+  const promptSection = markup.match(/<section class="container prompt-library" id="prompt-library" aria-labelledby="prompt-library-title">[\s\S]*?<\/section>/)?.[0] ?? ''
+  const promptControls = [
+    '<button type="button" class="prompt-category" aria-pressed="true" aria-controls="prompt-core">',
+    '<button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-rules">',
+    '<button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-investigations">',
+    '<button type="button" class="prompt-category" aria-pressed="false" aria-controls="prompt-contribute">',
+    ...['FinKore core','Financial rules','Investigations','Contribute'].map(label => `<button type="button" class="prompt-copy" aria-label="Copy ${label} prompt" hidden>`)
+  ]
+  const actualPromptControls = [...promptSection.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
+  const promptIds = htmlAttributes(promptSection, new Set(['id']))
+  const promptsEnabled = path === 'learn/index.html' && scripts.length === 1 && scripts[0][0] === promptScript &&
+    actualPromptControls.length === promptControls.length && actualPromptControls.every((tag,i) => tag === promptControls[i]) &&
+    ['prompt-library','prompt-library-title','prompt-rules','prompt-investigations','prompt-core','prompt-contribute'].every(id => promptIds.filter(value => value === id).length === 1) &&
+    promptSection.includes('<div class="prompt-categories" role="group" aria-label="Prompt topics" hidden>') &&
+    promptSection.includes('<p class="prompt-status" role="status" aria-live="polite">')
+  const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') :
+    promptsEnabled ? markup.replace(promptScript, '').replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup
   return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
 }
 
 function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial } = {}) {
-  // Only the declared CoreDoc and search interaction profiles are allowed.
+  // Only the declared CoreDoc, search and Home prompt interaction profiles are allowed.
   // Keep inline/other scripts and unrelated controls outside these profiles.
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
   if (hasUnsupportedLearnInteraction(path,text)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)

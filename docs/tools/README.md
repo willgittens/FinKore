@@ -376,11 +376,15 @@ external websites or establish their availability. Original portraits and
 attribution remain intact. The former partner presentation is now a restrained
 visual-identity acknowledgment.
 
-Only two pages load JavaScript. CoreDoc permits its exact deferred
+Only three pages load JavaScript. CoreDoc permits its exact deferred
 `js/coredoc.js` disclosure helper. Search permits its exact deferred
 `js/search.js`, registered same-page GET form, labeled query and collection
-controls, submit button and result/status targets. Other pages cannot inherit
-this exception. Inline scripts and event handlers, remote resources, tracking,
+controls, submit button and result/status targets. Home permits only its exact
+deferred `js/prompts.js`, four topic selectors, four copy buttons and the
+registered prompt cards and live status within `#prompt-library`. Copying is
+visitor-initiated and includes only the visible prompt text. Without
+JavaScript all four prompts remain readable. Other pages
+cannot inherit these exceptions. Inline scripts and event handlers, remote resources, tracking,
 additional forms and playback controls remain rejected. Search uses a public
 same-site index and safe DOM text, with explicit loading and unavailable states.
 

@@ -69,7 +69,7 @@ test('all previous routes and original editorial anchors survive; canonical gene
  assert.doesNotMatch(home,/Previously shared reading paths|class="compatibility-links"/)
  assert.match(result.outputs.get('learn/network.html'),/Previously shared reading paths/)
  for(const route of migration.routes){const html=result.outputs.get(route.path)??read(root,route.path);for(const id of route.anchors)assert.ok(html.includes(`id="${id}"`),`${route.path}#${id}`);assert.ok(result.outputs.get('learn/sitemap.xml').includes(route.path==='learn/index.html'?'https://finkore.dev/':`https://finkore.dev/${route.path.split('/').at(-1)}`))}
- for(const page of PORTAL_PAGES){const html=result.outputs.get(page.path);assert.equal((html.match(/rel="canonical"/g)??[]).length,1);assert.match(html,/<meta name="description" content="[^"\n]+"/);assert.doesNotMatch(html,/<script(?! src="js\/search.js" defer)/)}
+ for(const page of PORTAL_PAGES){const html=result.outputs.get(page.path);assert.equal((html.match(/rel="canonical"/g)??[]).length,1);assert.match(html,/<meta name="description" content="[^"\n]+"/);assert.equal(hasUnsupportedLearnInteraction(page.path,html),false,page.path)}
 })
 test('search covers later catalog records and academic findings with their actual collection',t=>{
  const root=fixture(t),result=buildPortal(root),index=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries,projection=json(root,PROJECTION)
@@ -115,6 +115,24 @@ test('release interaction profile permits only the exact search page, script, ta
  for(const source of invalid)assert.equal(hasUnsupportedLearnInteraction('learn/search.html',source),true)
  assert.equal(hasUnsupportedLearnInteraction('learn/founder.html',html),true)
  assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html.replace('<script src="js/search.js" defer></script>','')),true)
+})
+
+test('Home prompt controls cannot authorize scripts or controls elsewhere',()=>{
+ const html=read(ROOT,'learn/index.html')
+ assert.equal(hasUnsupportedLearnInteraction('learn/index.html',html),false)
+ for(const invalid of [
+  html.replace('js/prompts.js','js/search.js'),
+  html.replace('<script src="js/prompts.js" defer></script>',''),
+  html.replace('</head>','<script>unsafe()</script></head>'),
+  html.replace('id="prompt-rules"','id="missing-prompt"'),
+  html.replace('id="prompt-contribute"','id="missing-contribute"'),
+  html.replace('aria-controls="prompt-rules"','aria-controls="main"'),
+  html.replace('aria-label="Copy Financial rules prompt"','aria-label="Copy Financial rules prompt" onclick="bad()"'),
+  html.replace('</main>','<button type="button">Unrelated action</button></main>'),
+  html.replace('role="status" aria-live="polite"','role="note"')
+ ])assert.equal(hasUnsupportedLearnInteraction('learn/index.html',invalid),true)
+ assert.equal(hasUnsupportedLearnInteraction('learn/founder.html',html),true)
+ assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html),true)
 })
 
 test('publication metadata derives the canonical release and does not invent finding dates',t=>{

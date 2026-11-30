@@ -38,7 +38,7 @@ captures and final comparisons are linked from the report.
 ## Runtime and build architecture
 
 The runtime remains static HTML, CSS, local images and fonts. Only CoreDoc's
-existing disclosure helper and the new search page load JavaScript. There is no
+existing disclosure helper, the search page and the Home prompt library load JavaScript. There is no
 framework, application server, database, runtime financial calculation, analytics
 or new production dependency. Node 24 maintains artifacts; it is not a hosting
 requirement. The loopback preview uses Node's built-in HTTP module.
@@ -79,7 +79,7 @@ governance, transparency, contribution, licensing and privacy.
 
 | Page type | Available routes and responsibility |
 | --- | --- |
-| Institutional opening | `index.html`: investigation feature, findings, four evidence collections, approved Legacy account, CoreDoc reading index, founder and participation. |
+| Institutional opening | `index.html`: copyable reading prompts after the opening, findings, four evidence collections, approved Legacy account, CoreDoc reading index, founder and participation. |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
 | Professional archive | Existing `legacy.html`, two interview readers, `reviews.html` and existing specialist report. Original narratives and approval boundaries remain. |
