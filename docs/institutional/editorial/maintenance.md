@@ -17,6 +17,12 @@ and institutional/source approval limits remain authoritative.
 3. Write canonical English Markdown under `articles/PUB-NNNN.md` and a strict
    registry record. Distinguish the institutional byline, original authors,
    investigator/translator, founder responsibility and AI assistance.
+   The accepted Applied knowledge model has two exact exceptions: PUB-0017 uses
+   `website/applied/auditability.md` and `applied-auditability.html`; PUB-0018 uses
+   `website/applied/monetary-integrity.md` and `applied-monetary-integrity.html`.
+   Both remain article-format records using the same source hashes, permissions,
+   approval fingerprints, correction and deployment boundaries. Other source/route
+   combinations cannot inherit these exceptions. Review trees remain outside `learn/`.
 4. Keep visibility `review` or `restricted`. Missing participant/derivative scope
    is a permission hold. Source availability is not permission. Do not add a first-person
    founder story merely because a technical case already exists.
@@ -25,6 +31,35 @@ and institutional/source approval limits remain authoritative.
    actually known and what evidence would reopen the claim.
 6. Run the separate editorial source/schema check and generate a review preview.
    Prepare selected distribution variants as internal drafts; no tool posts them.
+
+## Static checklist resource
+
+PUB-0022 is a separate sixteen-question review resource in the existing article
+workflow. Its canonical Markdown, source receipts, exact human approval, dates and
+visibility use the ordinary registry rules. It is not a third new flagship article,
+a financial implementation or an accepted assessment methodology. Question IDs
+`CHECK-01`–`CHECK-16` and matching fragments identify editorial questions, not
+normative requirements. Every item keeps its question, evidence/purpose, source
+and limitation/consumer owner together.
+
+The export design is printable HTML plus a canonical Markdown source link; JSON
+and answer export are not selected. No browser answer fields, storage, submission,
+telemetry or aggregate score are added. Use the browser's native Print/Save as PDF;
+temporary PDFs used in local review are not maintained public exports. Verify that
+all question/source/limitation fields survive print and enlarged/reflowed reading.
+Shared print styles hide the fixed skip-navigation link along with site chrome
+and keep article headings with following content. After a stylesheet change,
+regenerate the shared asset version through `learn:build`, then check the resulting
+PDF visually as well as checking that source and limitation text is retained.
+
+The auditability guide's body, metadata and original receipt remain unchanged.
+Its separately reviewed “Review checklist” component reverses only PUB-0022's
+explicit editorial relation to PUB-0017. `render-editorial.js` shows it only when
+the checklist is approved/public/cleared (or in an explicit private review).
+Draft, held, withdrawn and superseded resources do not appear in public discovery.
+Keep the checklist's original contributor credit, AI assistance, uncertainty states
+and no-audit/no-certification limits. Substantive changes require the ordinary
+impact review and applicable renewed approval, never automatic receipt refresh.
 
 ## Commands and isolated preview
 
@@ -81,6 +116,40 @@ this module rejects article-only states on them. New interviews or specialist
 source readers continue through their owning collection registration, with an
 explicit reuse-profile review after actual permissions; they must not be
 misclassified as a new article to bypass that source workflow.
+
+## Register an already published Core release
+
+The publication registry is the single explicit release-discovery selection.
+PUB-0004 retains the original existing-reader profile, `core-2.0.5` identity and
+`finkore-core-2.0.5` GUID. PUB-0021 adds `core-2.1.0` through the separate bounded
+`release` format; it is not an article or a general existing-reader exemption.
+
+Before adding another release, verify its actual official publication event
+read-only and record the tag, UTC `published_at` and versioned GitHub release URL
+in its `release` object. A dated heading alone is insufficient. Reuse the canonical
+title, opening paragraph, date and exact reader anchor from `docs/releases/README.md`;
+use a null body, project attribution and a source receipt. Record the authorized
+selection and fingerprint in the existing decision log. Its fingerprint binds
+the consequential metadata, event and canonical release section. The 2.1.0
+[selection receipt](../decision-log.md#pub-0021-release-discovery-selection) records
+the actual event separately from catalog maintenance and article approval dates.
+
+Validation rejects changed events, invented summaries, article bodies, missing
+receipts, nonofficial release URLs and unsupported reader aliases. The latest
+dated release must match the stable declaration in `spec/README.md` and must have
+a public registry selection; future headings or omission fail before public
+writes. Future release preparation must update these canonical owners through
+the existing release workflow; it must not change the financial declaration just
+to satisfy editorial checks. Source changes require impact review before receipt
+maintenance. These checks are offline and do not authenticate a human statement
+or independently prove a remote publication event.
+
+The public manifest remains 1.1.0; it exposes the release date and stable public
+identity. The exact observed event instant remains in the canonical registry and
+receipt. RSS uses one `finkore-core-<version>` GUID per selected dated release,
+without inventing a midnight `pubDate` or changing historical IDs.
+
+## Record an article publication event
 
 An approved local article may have an unknown actual publication date. Keep it
 null until an authorized publication event actually occurs. Then record the real
@@ -166,3 +235,46 @@ No portraits, stock finance imagery, fabricated chart data or trust badges are m
 Before external distribution, verify article approval, participant scope, live
 canonical URL, exact adaptation/byline, visual, account/category and the explicit
 posting instruction. A distribution draft is never a queued automatic action.
+
+
+## Publication-date and identity inventory — 2026-12-01
+
+This read-only metadata inventory supported technical discovery work. It did not
+re-read underlying studies, renew source/review dates, grant permission or approve a
+manuscript. Existing original author roles and exact human approval receipts remain
+canonical in `publications.json`; source credit is not an editorial-author reassignment.
+Approval/review dates below are metadata already recorded, not new independent review.
+All sixteen publication records were inspected:
+
+| Record | Status / visibility | Original publication date | Revision date | Approval date | Recorded review date |
+| --- | --- | --- | --- | --- | --- |
+| PUB-0001 | approved / public | Unrecorded | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0002 | approved / public | Unrecorded | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0003 | approved / public | Unrecorded | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0004 | approved / public | 2026-11-24 | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0005 | approved / public | Unrecorded | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0006 | approved / public | Unrecorded | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0007 | approved / public | Unrecorded | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0008 | approved / public | Unrecorded | Unrecorded | 2026-11-25 | 2026-11-25 |
+| PUB-0009 | approved / public | Unrecorded | Unrecorded | 2026-11-26 | 2026-11-26 |
+| PUB-0010 | approved / public | Unrecorded | Unrecorded | 2026-11-26 | 2026-11-26 |
+| PUB-0011 | awaiting_permission / review | Unrecorded | Unrecorded | Unrecorded | 2026-11-26 |
+| PUB-0012 | approved / public | Unrecorded | Unrecorded | 2026-11-26 | 2026-11-26 |
+| PUB-0013 | awaiting_permission / review | Unrecorded | Unrecorded | Unrecorded | 2026-11-26 |
+| PUB-0014 | approved / public | Unrecorded | Unrecorded | 2026-11-26 | 2026-11-26 |
+| PUB-0015 | approved / public | Unrecorded | Unrecorded | 2026-11-26 | 2026-11-26 |
+| PUB-0016 | approved / public | Unrecorded | Unrecorded | 2026-11-26 | 2026-11-26 |
+
+Thirteen of fourteen selected public entries have no recorded original publication
+date; that is legitimate missingness, not a bulk backfill opportunity. Six approved
+article manuscripts remain undated; both held derivatives retain review-only visibility.
+PUB-0004 is the preserved historical 2.0.5 release identity with its actual 2026-11-24
+date/GUID. The canonical release history and public API separately establish 2.1.0;
+adding that current release to editorial/feed discovery remains a distinct correction,
+with historical PUB/GUID compatibility preserved. Do not relabel PUB-0004 or treat
+approval, Git, HTTP Last-Modified, build or local preview as the publication event.
+
+Article microdata now reflects the existing FinKore editorial-author identity and
+source-backed dates only when actually recorded. The [website discovery contract](../website/discovery.md)
+defines that bounded presentation. No Article metadata here establishes peer review,
+financial correctness, regulatory compliance or a new source reuse permission.

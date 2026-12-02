@@ -11,8 +11,8 @@
     if(state!=='ready'){status.textContent=state==='failed'?'Search is unavailable. Browse the public collections below; missing data is not a zero-result search.':'Search is loading the public index. Browse the collections below while it loads.';return}
     const terms=normalize(input.value).trim().split(/\s+/).filter(Boolean),chosen=collection.value
     const matches=entries.filter(e=>(!chosen||e.collection===chosen)&&terms.every(term=>normalize([e.title,e.excerpt,e.keywords].join(' ')).includes(term)))
-    results.replaceChildren();status.textContent=`${matches.length} matching public ${matches.length===1?'page':'pages'}${matches.length>40?'; showing the first 40. Refine your query.':'.'}`
-    if(!matches.length){const p=document.createElement('p');p.textContent='No matching public pages. Try a broader subject or another collection.';results.append(p);return}
+    results.replaceChildren();status.textContent=`${matches.length} matching ${matches.length===1?'result':'results'}${matches.length>40?'; showing the first 40. Refine your query.':'.'}`
+    if(!matches.length){const p=document.createElement('p');p.textContent='No matching results. Try a broader subject or another collection.';results.append(p);return}
     for(const e of matches.slice(0,40)){
       const article=document.createElement('article'),meta=document.createElement('p'),title=document.createElement('h2'),anchor=document.createElement('a'),excerpt=document.createElement('p')
       meta.className='meta';meta.textContent=e.collection;anchor.href=e.href;anchor.textContent=e.title;title.append(anchor);excerpt.textContent=e.excerpt;article.append(meta,title,excerpt);results.append(article)

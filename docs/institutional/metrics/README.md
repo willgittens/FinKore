@@ -24,6 +24,7 @@ collection. Generated values never amend that knowledge or the financial contrac
 | [Architecture and sources](architecture-and-sources.md) | Authority, collection semantics, duplicate handling, discovery and discrepancies. |
 | [Website and history](website-and-history.md) | Static consumption, availability, freshness, snapshots and comparison. |
 | [Maintenance](maintenance.md) | Generation, validation, changes, snapshots and CI. |
+| [Optional AI visibility method](ai-visibility/README.md) | Protocol 1.0.0 and worked rubric [accepted](../decision-log.md#ai-visibility-protocol-approval); exact cohort/access still pending. Versioned queries, private-record schema and local denominator checks; no consumer baseline, provider call or public metric selection. |
 | [Milestone report](milestone-05-report.md) | Actual delivery, verification, review, decisions, handoff and requested checklist. |
 
 ## Questions about the numbers

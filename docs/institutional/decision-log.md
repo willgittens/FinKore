@@ -717,3 +717,206 @@ new article publication event is recorded.
 Execution by this agent is limited to final local validation and commits. The
 maintainer will perform the remote push, tagging and GitHub release publication.
 This record does not claim that a remote release or website deployment occurred.
+
+## PUB-0017 approval
+
+**Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
+conversation answer “Aprovar os dois guias” to the exact M04 review packet.
+
+PUB-0017 — Financial software auditability. Canonical manuscript: `docs/institutional/website/applied/auditability.md`.
+
+Approval fingerprint: `9259cac855fb9a49081b7c3356c756933069f80c5789fd1aeeb0c8bde9c853c1`.
+
+This accepts the bounded editorial guide and its recorded project-source selection
+for local public-eligible generation. It is not independent financial validation,
+a source-review renewal, participant derivative permission, a recorded publication
+date, external distribution or deployment authorization. The guide remains distinct
+from the two planned new editorial articles.
+
+## PUB-0018 approval
+
+**Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
+conversation answer “Aprovar os dois guias” to the exact M04 review packet.
+
+PUB-0018 — Monetary integrity in financial software. Canonical manuscript: `docs/institutional/website/applied/monetary-integrity.md`.
+
+Approval fingerprint: `cc2e8a88786e8c349840b23c51386702551ec3d8f22b25b4975a2d0a040887c5`.
+
+This accepts the bounded editorial guide and its recorded project-source selection
+for local public-eligible generation. It is not independent financial validation,
+a source-review renewal, participant derivative permission, a recorded publication
+date, external distribution or deployment authorization. The guide remains distinct
+from the two planned new editorial articles.
+
+## Financial responsibilities chapter approval
+
+**Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
+conversation answer “Aprovar o capítulo” to the concrete prerequisite chapter review.
+
+Canonical source: `docs/institutional/website/responsibilities.md`; SHA-256: `55dcba7749cc91f93e2553034c5b97a1fba947d3308102856b573784f48eda49`.
+
+This accepts the unnamed non-normative responsibility view, two explanatory text
+diagrams, consumer boundaries and local `responsibilities.html` reader registration.
+It does not amend CoreDoc or the specification, establish an architecture pattern,
+financial execution, independent validation or regulatory compliance, or authorize
+remote deployment/distribution. The two applied guides cite this exact chapter.
+
+## PUB-0019 approval
+
+**Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
+conversation answer “Aprovar os dois artigos” to the exact M07 manuscript packet.
+
+PUB-0019 — Audit logs and financial audit history. Canonical manuscript: `docs/institutional/editorial/articles/PUB-0019.md`.
+
+Approval fingerprint: `ad03a48c8fda2ac6abcd9319c550d81283f51a2bb11fe8095905aaebe22faed0`.
+
+This accepts the exact bounded editorial interpretation, registered project-source
+selection, contributor attribution and stated AI assistance for local public-eligible
+generation. It does not establish independent specialist validation, financial
+execution, a renewed source assessment, participant derivative permission, an actual
+publication date, deployment or external distribution authorization. The two existing
+derivative manuscripts remain on permission hold.
+
+## PUB-0020 approval
+
+**Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
+conversation answer “Aprovar os dois artigos” to the exact M07 manuscript packet.
+
+PUB-0020 — When does an approval stop being effective?. Canonical manuscript: `docs/institutional/editorial/articles/PUB-0020.md`.
+
+Approval fingerprint: `e0a8376df81443ec0bc774b0cf3bdc9000a13054afdc2020c3209deb564f6223`.
+
+This accepts the exact bounded editorial interpretation, registered project-source
+selection, contributor attribution and stated AI assistance for local public-eligible
+generation. It does not establish independent specialist validation, financial
+execution, a renewed source assessment, participant derivative permission, an actual
+publication date, deployment or external distribution authorization. The two existing
+derivative manuscripts remain on permission hold.
+
+## PUB-0021 release discovery selection
+
+**Selection authorized on 2026-12-01 (Europe/Berlin)** by the maintainer’s
+instruction “OK, rode M07”, whose T002 explicitly corrects discovery of the already
+published 2.1.0 release. This reuses the release scope previously accepted under
+[Core 2.1.0 publication authorization](#core-210-publication-authorization).
+It does not authorize a new release, remote publication or deployment.
+
+PUB-0021 preserves `core-2.1.0` as its public release identity and reuses the
+canonical title, opening paragraph, dated heading and reader anchor from
+`docs/releases/README.md`. PUB-0004 and `finkore-core-2.0.5` remain unchanged.
+
+Recorded publication event: `2026-11-30T21:14:12Z`; tag `2.1.0`;
+non-draft and non-prerelease. Read-only inspection on 2026-12-01 of the
+[official release API](https://api.github.com/repos/willgittens/FinKore/releases/tags/2.1.0)
+returned the [published release](https://github.com/willgittens/FinKore/releases/tag/2.1.0). This is an actual historical
+release event, separate from today’s catalog maintenance or article approvals.
+
+Selection fingerprint: `297d9a613e47f45f8002d0f81558b768be8e5d0fbd911cd2b0b248fe68cf24b4`.
+
+This receipt binds the catalog metadata, recorded event and canonical release
+section. It grants no article or participant reuse permission, source-review
+renewal, independent financial validation, new tag or deployment authorization.
+
+## Knowledge Explorer selection approval
+
+**Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
+conversation answer “Aprovar o Explorer e as sete relações” to the exact M08
+preview and selected links.
+
+Public reader: `knowledge.html`. Selection owner:
+`docs/institutional/website/knowledge-selection.json`. The adapter binds the
+resolved records, original direction/types/reasons/limits, source snapshot and
+clause receipts, Core version and rendered explanatory body.
+
+Approval fingerprint: `107e8bc708522e3d339e16545379f447d8ab5e06fbb65dec5e448ed9e2c3e487`.
+
+Accepted links: MAP-0001 → CORE-001.2; MAP-0001 → MONEY-ROUNDING-001;
+CE-FINDING-0001 → CORE-001.4; CORE-001.2 → MONEY-ROUNDING-001;
+`money.divide.rounded-third-half-up-001` → MONEY-ROUNDING-001;
+PUB-0017 → PUB-0016; PUB-0018 → PUB-0012.
+
+This accepts the exact static Explorer explanation and seven-link selection for
+local public-eligible generation. Reverse browsing retains each original arrow.
+It does not accept a new requirement, establish independent financial validation
+or implementation execution, renew source-reading dates, authorize new Legacy or
+Reviews relationships/participant reuse, or authorize deployment or external
+distribution. Code Evidence retains the selected historical publication separately
+from current curation; the two existing derivative manuscript holds remain.
+
+## PUB-0022 approval
+
+**Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
+conversation answer “Aprovar checklist, exportação e link” to the exact M09 packet.
+
+PUB-0022 — Auditability review checklist. Canonical source:
+`docs/institutional/editorial/articles/PUB-0022.md`.
+
+Approval fingerprint: `962563595bd5b30bc425ce0818833ba5d0f57633e93910979b1220fbd199ed1d`.
+
+The acceptance covers the sixteen unscored questions, explicit uncertainty, sources
+and consumer limits; printable HTML and canonical Markdown, without JSON or answer
+collection; and the contextual “Review checklist / Auditability review checklist”
+link on PUB-0017, using the checklist’s approved title/summary and directed editorial
+relation. The guide’s original body, metadata and receipt remain unchanged, as do
+the Explorer’s exact seven-link selection and all earlier publication receipts.
+
+This permits local public-eligible generation. It is not an audit, certification,
+regulatory assessment, independent specialist validation, financial execution,
+source-reading renewal, participant derivative permission, actual publication date,
+deployment or external distribution authorization. The two derivative holds remain.
+
+## Engineering prompt library approval
+
+**Accepted on 2026-12-01 (Europe/Berlin). Approver: Founder / lead maintainer.**
+Source: the maintainer’s explicit conversation answer “Aprovar os prompts e o
+modelo proposto” to the exact M10 source/model/static-review packet.
+
+Reader: `engineering-prompts.html`. Canonical source:
+`docs/institutional/website/prompt-library.md`.
+
+Approval fingerprint: `e3e5665b4db8ee201302f5f51652d311cc8694ef20d4a8cd1524d17c6f020eff`.
+
+This binds the single canonical source, retained/new identities/revisions, Core
+version and ten original source-file receipts. It accepts PROMPT-AUDITABILITY,
+PROMPT-APPROVAL-CHANGES and PROMPT-AI-BOUNDARIES, the source model, the bounded
+static adversarial rubric/dispositions in prompt-maintenance.md and a static
+manual-selection reader without JSON or new controls. Four original prompt texts,
+Home’s eight controls/default Core selection and existing copy behavior remain.
+The accepted placements are one native Home link and contextual prompt links on
+PUB-0017, PUB-0018 and PUB-0020; their canonical bodies, metadata and receipts
+remain unchanged. Other publication and Explorer selections retain their scope.
+
+This allows local public-eligible generation. Static review is not an observed
+model response, reliability claim, specialist validation, financial execution,
+provider-trial authorization, spontaneous visibility benchmark, source-reading
+renewal, new participant reuse, actual publication date, deployment or external
+distribution authorization. No universal authorization/confirmation policy follows.
+
+## AI visibility protocol approval
+
+**Date:** 2026-12-01 (Europe/Berlin). **Authority:** Founder / lead maintainer,
+current conversation, explicit answer “Aprovar o protocolo proposto”.
+
+The question named the concrete method/rubric/schema/query version 1.0.0 in
+[the protocol](metrics/ai-visibility/README.md), including worked scoring examples,
+nine unbranded primary questions, two separate diagnostics, a target of 36 primary
+plus four diagnostic slots, fresh manual sessions, zero new spending and minimal
+private evidence without full response copies. The exact prepared source receipts
+at this acceptance are:
+
+| Accepted method artifact | SHA-256 |
+| --- | --- |
+| `docs/institutional/metrics/ai-visibility/README.md` | `7bc01b44de53f403b8e3386c58a7b96a3a9c51defb44835e051f4298fd4d2ca9` |
+| `docs/institutional/metrics/ai-visibility/method.json` | `331ff42e5b83e1c2ce742c4f345d8e56000d166d41da240c72d0bcba11a51a7b` |
+| `docs/institutional/metrics/ai-visibility/queries.json` | `c49038dbb60a0dbda09d77fce5334aec177779369948fb5b35889bdf2f25510e` |
+| `docs/institutional/metrics/ai-visibility/observations.schema.json` | `8cbc25a24773fb2ea1ce4d8bdaa2e6d7dfd54949cf414b5c5574d3a8d37c33fe` |
+
+This accepts the protocol/sample/privacy proposal and worked rubric examples.
+Actual consumer products, usable account/mode/region/settings/quota and operator
+conditions still need confirmation. No specific cohort was frozen and no provider
+response, human scoring of real observations or measured baseline was accepted.
+No reduced feasibility scope, API substitution, new spending/account, automated
+extraction, public result selection, baseline waiver, deployment or external
+distribution follows. The required actual pre-change baseline and its separate
+human review remain pending. A real collection must receive its prospective
+exact cohort receipt; later baseline acceptance binds the actual reviewed data.

@@ -13,6 +13,31 @@ supports links with commentary; its preview guidance describes a 1200×627 frame
 FinKore's existing 1200×630 format remains the reusable master, with safe margins
 and a real preview check before posting. No reach or engagement outcome is promised.
 
+## FK22-M12 reuse selection and holds
+
+The [operating strategy](../../relaunch/operating-model.md#conditional-distribution-and-review-strategy-fk22-m12)
+owns channel priorities, shared human capacity and the only conditional calendar.
+It selects existing copy for review rather than creating another distribution
+catalog or approving a remote draft. No T0 for the 2.2 website candidate, posting
+account access, specific recipient, action authorization or new external event
+has been recorded by this preparation.
+
+| Optional packet | Canonical copy and useful destination | Present disposition / owner |
+| --- | --- | --- |
+| Announcement | [Accepted institutional announcement](../../relaunch/communication-package.md#institutional-primary-announcement); Home and Research & Evidence after verified delivery. | Prepared copy only. Lead maintainer selects the actual LinkedIn account/audience/message/preview and authorizes one action after T0. |
+| Follow-up explanation | [PUB-0012 LinkedIn draft](#pub-0012), or substitute the [substantive DEV adaptation](dev-rounding.md), linked to the actually live rounding-boundaries article. | Prepared copy only. Lead maintainer reviews current source/version, byline and platform requirements; one format/channel per cycle. No auto-cross-post or remote draft. |
+| Review invitation | [Discussion 3](discussions.md#discussion-3) plus REVPK-07 / ADOPT-02; substitute the existing financial-professional request / REVPK-03 only for a relevant willing audience. | Prepared copy only. Lead maintainer selects actual destination/package/depth, relationship/compensation/consent and exact action. Reviewer participation/results are unknown. |
+
+DEV requires [substantive topical content](https://dev.to/terms); the technical
+adaptation cannot be replaced with a link-only promotional post. Its canonical
+metadata must point to a verified live original. Review the existing artifact and
+approval/rights record before each chosen reuse; new personal wording or extracts
+need their own applicable review. The exact accepted paragraphs below and both
+technical adaptations remain unchanged. PUB-0011/PUB-0013 retain their derivative
+permission holds; a public original interview does not clear them. Newer approved
+guides/articles/checklists do not acquire a social adaptation or distribution
+permission merely by appearing in the public registry.
+
 ## PUB-0009
 
 **Channel/reader:** Founder-account LinkedIn draft for engineers, accountants and

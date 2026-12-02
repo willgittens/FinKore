@@ -6,7 +6,8 @@
       "id": "ED-KI-EDIT-0001",
       "priority": "High",
       "publication_ids": [
-        "PUB-0009"
+        "PUB-0009",
+        "PUB-0018"
       ],
       "publication_readiness": "Brief ready for review",
       "reason": "Existing curated editorial opportunity; not a new research finding.",
@@ -22,7 +23,8 @@
       "id": "ED-KI-EDIT-0002",
       "priority": "High",
       "publication_ids": [
-        "PUB-0010"
+        "PUB-0010",
+        "PUB-0018"
       ],
       "publication_readiness": "Brief ready for review",
       "reason": "Existing curated editorial opportunity; not a new research finding.",
@@ -115,7 +117,8 @@
       "priority": "High",
       "publication_ids": [
         "PUB-0012",
-        "PUB-0016"
+        "PUB-0016",
+        "PUB-0017"
       ],
       "publication_readiness": "Brief ready for review",
       "reason": "Existing curated editorial opportunity; not a new research finding.",
@@ -130,7 +133,11 @@
       "evidence_readiness": "Sufficient for bounded explanation",
       "id": "ED-KI-EDIT-0009",
       "priority": "Medium",
-      "publication_ids": [],
+      "publication_ids": [
+        "PUB-0019",
+        "PUB-0020",
+        "PUB-0022"
+      ],
       "publication_readiness": "Brief ready for review",
       "reason": "Existing curated editorial opportunity; not a new research finding.",
       "review_status": "triage_required",
@@ -173,7 +180,8 @@
       "id": "ED-KI-EDIT-0012",
       "priority": "Medium",
       "publication_ids": [
-        "PUB-0015"
+        "PUB-0015",
+        "PUB-0017"
       ],
       "publication_readiness": "Brief ready for review",
       "reason": "Existing curated editorial opportunity; not a new research finding.",

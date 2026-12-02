@@ -587,6 +587,300 @@
         "verification",
         "rounding"
       ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial guide; original contract and evidence authors retain attribution"
+        }
+      ],
+      "category": "engineering_deep_dive",
+      "corrections": [],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "editorial_attribution": "FinKore — Editorial guide; original contract and evidence authors retain attribution",
+      "href": "applied-auditability.html",
+      "id": "PUB-0017",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0017",
+      "reading_minutes": 5,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0015",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding.",
+          "type": "explains"
+        },
+        {
+          "basis": "editorial",
+          "id": "PUB-0016",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding.",
+          "type": "explains"
+        }
+      ],
+      "review_status": "Non-normative applied overview; published expected observations, not executed results; no independent financial validation",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/coreDoc/core-doc.md",
+      "status": "approved",
+      "summary": "Follow a financial change from its recorded occurrence to preserved history, rejected requests and consumer-owned evidence.",
+      "superseded_by": null,
+      "title": "Financial software auditability",
+      "topic": "financial-controls",
+      "topics": [
+        "financial-controls",
+        "financial-state",
+        "verification"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial guide; original contract and evidence authors retain attribution"
+        }
+      ],
+      "category": "engineering_deep_dive",
+      "corrections": [],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "editorial_attribution": "FinKore — Editorial guide; original contract and evidence authors retain attribution",
+      "href": "applied-monetary-integrity.html",
+      "id": "PUB-0018",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0018",
+      "reading_minutes": 5,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0009",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding.",
+          "type": "explains"
+        },
+        {
+          "basis": "editorial",
+          "id": "PUB-0010",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding.",
+          "type": "explains"
+        },
+        {
+          "basis": "editorial",
+          "id": "PUB-0012",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding.",
+          "type": "explains"
+        }
+      ],
+      "review_status": "Non-normative applied overview; published expected observations, not executed results; no independent financial validation",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/coreDoc/core-doc.md",
+      "status": "approved",
+      "summary": "Review exact values, currency, rounding boundaries and residual policy through current sources and published expected observations.",
+      "superseded_by": null,
+      "title": "Monetary integrity in financial software",
+      "topic": "money",
+      "topics": [
+        "money",
+        "allocation",
+        "rounding"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial synthesis; original contract and conformance contributors retain attribution"
+        }
+      ],
+      "category": "engineering_deep_dive",
+      "corrections": [],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "editorial_attribution": "FinKore — Editorial synthesis; original contract and conformance contributors retain attribution",
+      "href": "article-audit-logs-financial-history.html",
+      "id": "PUB-0019",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0019",
+      "reading_minutes": 5,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0017",
+          "reason": "Complementary approved reading for a distinct engineering question; no independent validation or normative binding is inferred.",
+          "type": "explains"
+        },
+        {
+          "basis": "editorial",
+          "id": "PUB-0016",
+          "reason": "Complementary approved reading for a distinct engineering question; no independent validation or normative binding is inferred.",
+          "type": "explains"
+        }
+      ],
+      "review_status": "Non-normative source-based engineering explanation; published expected observations, not financial execution or independent validation",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/coreDoc/core-doc.md",
+      "status": "approved",
+      "summary": "Distinguish diagnostic observations from preserved domain evidence through a correction and its rejected unknown-target counterpart.",
+      "superseded_by": null,
+      "title": "Audit logs and financial audit history",
+      "topic": "financial-history",
+      "topics": [
+        "financial-history",
+        "financial-controls",
+        "architecture"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial synthesis; original contract and conformance contributors retain attribution"
+        }
+      ],
+      "category": "engineering_deep_dive",
+      "corrections": [],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "editorial_attribution": "FinKore — Editorial synthesis; original contract and conformance contributors retain attribution",
+      "href": "article-approval-current-effectiveness.html",
+      "id": "PUB-0020",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0020",
+      "reading_minutes": 5,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0016",
+          "reason": "Complementary approved reading for a distinct engineering question; no independent validation or normative binding is inferred.",
+          "type": "explains"
+        }
+      ],
+      "review_status": "Non-normative source-based engineering explanation; published expected observations, not financial execution or independent validation",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/coreDoc/core-doc.md",
+      "status": "approved",
+      "summary": "Compare declared relevant facts, lifecycle and explicit evaluation context while preserving the original approval Decision.",
+      "superseded_by": null,
+      "title": "When does an approval stop being effective?",
+      "topic": "financial-controls",
+      "topics": [
+        "financial-controls",
+        "financial-state",
+        "financial-history"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted catalog maintenance and read-only public release-event inspection; no new financial behavior or independent validation.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Project release; original release contributors retain attribution"
+        }
+      ],
+      "category": "project_release",
+      "corrections": [],
+      "credits": [
+        "FinKore contributors; financial behavior and validation scope are recorded in the canonical release notes"
+      ],
+      "editorial_attribution": "FinKore — Project release; original release contributors retain attribution",
+      "href": "releases.html#finkore-core-210-2026-11-30",
+      "id": "core-2.1.0",
+      "language": "en",
+      "permission": "existing_public_scope",
+      "publication_date": "2026-11-30",
+      "publication_id": "PUB-0021",
+      "reading_minutes": null,
+      "related": [],
+      "review_status": "Recorded published Core release; financial behavior and validation scope remain in canonical release notes",
+      "revision_date": null,
+      "source_authors": [
+        "FinKore contributors; financial behavior and validation scope are recorded in the canonical release notes"
+      ],
+      "source_path": "docs/releases/README.md",
+      "status": "published",
+      "summary": "Compatible minor release, with its scope and publication authorized by the maintainer on 2026-11-30. GitHub publication and website deployment are separate execution steps; this entry records the finalized release scope.",
+      "superseded_by": null,
+      "title": "FinKore Core 2.1.0",
+      "topic": "architecture",
+      "topics": [
+        "architecture",
+        "verification"
+      ]
+    },
+    {
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial review aid; original contract and conformance contributors retain attribution"
+        }
+      ],
+      "category": "engineering_deep_dive",
+      "corrections": [],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "editorial_attribution": "FinKore — Editorial review aid; original contract and conformance contributors retain attribution",
+      "href": "article-auditability-checklist.html",
+      "id": "PUB-0022",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0022",
+      "reading_minutes": 9,
+      "related": [
+        {
+          "basis": "editorial",
+          "id": "PUB-0017",
+          "reason": "Complementary approved reading for the checklist question; no independent validation or normative binding is inferred.",
+          "type": "explains"
+        },
+        {
+          "basis": "editorial",
+          "id": "PUB-0019",
+          "reason": "Complementary approved reading for the checklist question; no independent validation or normative binding is inferred.",
+          "type": "explains"
+        },
+        {
+          "basis": "editorial",
+          "id": "PUB-0020",
+          "reason": "Complementary approved reading for the checklist question; no independent validation or normative binding is inferred.",
+          "type": "explains"
+        }
+      ],
+      "review_status": "Non-normative unscored review checklist; no audit opinion, certification, compliance assessment or financial execution",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/coreDoc/core-doc.md",
+      "status": "approved",
+      "summary": "Sixteen unscored questions connect evidence, current financial obligations and consumer responsibilities; unknowns remain explicit.",
+      "superseded_by": null,
+      "title": "Auditability review checklist",
+      "topic": "financial-history",
+      "topics": [
+        "financial-history",
+        "financial-controls",
+        "verification"
+      ]
     }
   ],
   "schema_version": "1.1.0"

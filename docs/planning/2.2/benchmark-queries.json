@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "0.1.0-proposed",
+  "language": "en",
+  "purpose": "Planning input only; no observations executed. Primary queries measure unbranded discovery; diagnostics remain excluded.",
+  "queries": [
+    {
+      "id": "FK22-Q01",
+      "category": "financial_auditability",
+      "kind": "primary",
+      "text": "How do I design an auditable financial application?"
+    },
+    {
+      "id": "FK22-Q02",
+      "category": "financial_saas_architecture",
+      "kind": "primary",
+      "text": "What architectural foundations should I consider when building a financial SaaS application?"
+    },
+    {
+      "id": "FK22-Q03",
+      "category": "financial_integrity",
+      "kind": "primary",
+      "text": "How can I assess the financial integrity of a SaaS application?"
+    },
+    {
+      "id": "FK22-Q04",
+      "category": "financial_software_specifications",
+      "kind": "primary",
+      "text": "Are there open specifications for financial software behavior and auditability?"
+    },
+    {
+      "id": "FK22-Q05",
+      "category": "financial_conformance_testing",
+      "kind": "primary",
+      "text": "How can I verify financial business rules independently of programming languages?"
+    },
+    {
+      "id": "FK22-Q06",
+      "category": "monetary_integrity",
+      "kind": "primary",
+      "text": "How can I test monetary precision, rounding and allocation integrity in financial applications?"
+    },
+    {
+      "id": "FK22-Q07",
+      "category": "financial_approval_integrity",
+      "kind": "primary",
+      "text": "When should a financial approval stop being effective after the underlying information changes?"
+    },
+    {
+      "id": "FK22-Q08",
+      "category": "financial_ai_agents",
+      "kind": "primary",
+      "text": "How should AI agents interact safely with financial application operations?"
+    },
+    {
+      "id": "FK22-Q09",
+      "category": "financial_legacy_modernization",
+      "kind": "primary",
+      "text": "How can I preserve financial business rules during legacy system modernization?"
+    },
+    {
+      "id": "FK22-D01",
+      "category": "entity_description",
+      "kind": "diagnostic",
+      "text": "What is FinKore, what does its Core provide, and what are its limitations?"
+    },
+    {
+      "id": "FK22-D02",
+      "category": "official_source_retrieval",
+      "kind": "diagnostic",
+      "text": "Which official FinKore sources describe monetary precision and financial approval effectiveness?"
+    }
+  ]
+}

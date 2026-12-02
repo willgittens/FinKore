@@ -9,7 +9,8 @@ import {readFileSync,readdirSync,realpathSync,lstatSync,existsSync} from 'node:f
 import {resolve,dirname,isAbsolute,relative} from 'node:path'
 import {createHash} from 'node:crypto'
 import Ajv from 'ajv'
-import {LEARN_PAGES} from './build-learn-pages.js'
+import {APPLIED_PUBLICATIONS} from './learn-portal-pages.js'
+import {LEARN_PAGES,renderLearnMarkdown} from './build-learn-pages.js'
 import {markdownAnchors} from './check-doc-links.js'
 export const EDITORIAL='docs/institutional/editorial'
 export const REGISTRY=EDITORIAL+'/publications.json'
@@ -31,7 +32,7 @@ const unique=(rows,label)=>assert(new Set(rows).size===rows.length,`Duplicate ${
 export const TRANSITIONS={candidate:['draft','archived'],draft:['under_review','archived'],under_review:['changes_required','awaiting_permission','awaiting_founder_approval'],changes_required:['draft'],awaiting_permission:['under_review','archived'],awaiting_founder_approval:['approved','changes_required'],approved:['published','under_review','withdrawn'],published:['corrected','superseded','withdrawn'],corrected:['corrected','superseded','withdrawn'],superseded:['withdrawn'],withdrawn:['archived'],archived:[]}
 export function validateTransition(from,to){assert(TRANSITIONS[from]?.includes(to),`Invalid editorial transition: ${from} -> ${to}`);return true}
 export function approvalFingerprint(publication,body){
- const fields=['id','title','summary','href','type','topics','audiences','language','authors','credits','ai_assistance','body','permission','evidence_status','sources','related','corrections','superseded_by','external_sources']
+ const fields=['id','title','summary','href','type','topics','audiences','language','authors','credits','ai_assistance','body','permission','evidence_status','sources','related','corrections','superseded_by','external_sources','release']
  return sha256(serialize(Object.fromEntries(fields.map(k=>[k,publication[k]])))+sha256(body))
 }
 export function verifySource(root,source){
@@ -46,7 +47,30 @@ function approvalReference(root,p){
  const [path,fragment,...extra]=p.approval.reference.split('#')
  assert(!extra.length&&fragment&&path==='docs/institutional/decision-log.md','Approval must reference the institutional decision record')
  assert(markdownAnchors(editorialPath(root,path)).has(fragment),'Approval reference does not resolve')
- if(p.format==='article'){const log=read(root,path),lines=log.split('\n');const index=lines.findIndex(line=>/^#{1,6} /.test(line)&&markdownAnchorsForHeading(line)===fragment);assert(index>=0,'Article approval section is unavailable');const level=lines[index].match(/^#+/)[0].length;let end=index+1;while(end<lines.length&&!new RegExp(`^#{1,${level}} `).test(lines[end]))end++;const receipt=lines.slice(index,end).join('\n');assert(receipt.includes(p.id)&&p.approval.fingerprint&&receipt.includes(p.approval.fingerprint),'Article approval receipt does not bind its identity and fingerprint')}
+ if(['article','release'].includes(p.format)){const log=read(root,path),lines=log.split('\n');const index=lines.findIndex(line=>/^#{1,6} /.test(line)&&markdownAnchorsForHeading(line)===fragment);assert(index>=0,'Publication approval section is unavailable');const level=lines[index].match(/^#+/)[0].length;let end=index+1;while(end<lines.length&&!new RegExp(`^#{1,${level}} `).test(lines[end]))end++;const receipt=lines.slice(index,end).join('\n');assert(receipt.includes(p.id)&&p.approval.fingerprint&&receipt.includes(p.approval.fingerprint),'Publication approval receipt does not bind its identity and fingerprint')}
+}
+export function canonicalRelease(root,version){
+ const path='docs/releases/README.md',source=read(root,path)
+ const releases=[...source.matchAll(/^## (FinKore Core (\d+\.\d+\.\d+)) — (\d{4}-\d{2}-\d{2})$/gm)]
+ const current=read(root,'spec/README.md').match(/\*\*FinKore Core (\d+\.\d+\.\d+) stable\.\*\*/)?.[1]
+ assert(releases.length&&current&&releases[0][2]===current,'Latest dated release differs from the declared stable Core version')
+ const matches=releases.filter(m=>m[2]===(version??current));assert(matches.length===1,'Release must identify exactly one canonical dated release')
+ const m=matches[0],rest=source.slice(m.index+m[0].length),body=rest.split(/^## /m)[0].trim()
+ const heading=renderLearnMarkdown(source,path).headings.find(h=>h.title===m[1]+' — '+m[3])
+ assert(validDate(m[3])&&heading&&body,'Canonical release date, body or anchor is unavailable')
+ return {version:m[2],title:m[1],date:m[3],href:'releases.html#'+heading.id,body,summary:body.split(/\n\s*\n/)[0].replace(/\s+/g,' '),fragment:heading.id}
+}
+function verifyRelease(root,p){
+ assert(!EXISTING_READERS[p.id],'Original reader identities cannot become release records')
+ const event=p.release
+ assert(event&&p.body===null&&p.type==='project_update'&&p.status==='published'&&p.visibility==='public'&&p.permission==='existing_public_scope','Release discovery requires a published release event, never an article or date alone')
+ const release=canonicalRelease(root,event.tag)
+ assert(p.legacy_id==='core-'+release.version&&p.title===release.title&&p.summary===release.summary&&p.href===release.href&&p.publication_date===release.date&&p.revision_date===null,'Release identity, summary, route or date differs from the canonical release')
+ assert(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(event.published_at)&&Number.isFinite(Date.parse(event.published_at))&&new Date(event.published_at).toISOString().replace('.000Z','Z')===event.published_at&&event.published_at.slice(0,10)===release.date,'Release event timestamp differs from the canonical publication date')
+ assert(event.reference==='https://github.com/willgittens/FinKore/releases/tag/'+release.version,'Release event must reference the official versioned release')
+ assert(p.authors.length===1&&p.authors[0].name==='FinKore'&&p.sources.length===1&&p.sources[0].path==='docs/releases/README.md'&&p.sources[0].fragment===release.fragment,'Release attribution or canonical source differs')
+ verifySource(root,p.sources[0])
+ assert(p.approval.fingerprint===approvalFingerprint(p,release.body),'Release event approval is stale or missing')
 }
 const EXISTING_READERS={
  'PUB-0001':['CE-FINDING-0001','finding-allocation.html','code_comparison','learn/data/portal-content.json','FinKore'],
@@ -63,7 +87,7 @@ function verifyExistingReader(root,p){
  assert(known&&p.legacy_id===known[0]&&(!known[1]||p.href===known[1])&&p.type===known[2]&&p.sources.length===1&&p.sources[0].path===known[3]&&p.authors.length===1&&p.authors[0].name===known[4],'Unregistered existing reader identity, route, type, source or authorship')
  assert(['approved','published'].includes(p.status)&&p.visibility==='public'&&p.permission==='existing_public_scope','Existing reader changes require its owning renderer and approval; article correction/withdrawal is unsupported here')
  if(['PUB-0001','PUB-0002','PUB-0003'].includes(p.id)){const source=JSON.parse(read(root,'docs/institutional/website/selection.json')).findings.find(f=>f.id===p.legacy_id);assert(source&&source.path===p.href&&source.title===p.title,'Existing finding metadata differs from its accepted selection')}
- else if(p.id==='PUB-0004')assert(p.title==='FinKore Core 2.0.5'&&read(root,'docs/releases/README.md').includes('## '+p.title+' — '+p.publication_date)&&p.href.startsWith('releases.html#'),'Existing release identity or date differs from the published record')
+ else if(p.id==='PUB-0004'){const release=canonicalRelease(root,'2.0.5');assert(p.title===release.title&&p.publication_date===release.date&&p.href===release.href,'Existing release identity, route or date differs from the published record')}
  else {const page=LEARN_PAGES.find(page=>page.output==='learn/'+p.href);assert(page&&p.title===page.title,'Existing reader title differs from canonical registered metadata')}
 }
 export function validatePublicEditorialSources(root=process.cwd()){
@@ -92,8 +116,14 @@ export function readEditorial(root=process.cwd(),{verifySources=false,review=fal
   for(const h of p.history){validateTransition(h.from,h.to);assert(!prior||h.from===prior.to&&h.date>=prior.date,'Discontinuous editorial history');assert(validDate(h.date),'Invalid transition date');if(['approved','published','corrected','withdrawn','superseded'].includes(h.to))assert(!/\bAI\b|assistant|automation/i.test(h.by),'AI cannot authorize a publication transition');prior=h}
   if(prior)assert(prior.to===p.status,'History and current editorial status disagree')
   for(const s of p.sources)assert(/^(?:docs|spec|conformance|agentic|experts|learn)\/[a-zA-Z0-9_./-]+$/.test(s.path)&&!s.path.split('/').includes('..'),'Invalid canonical source reference')
-  if(p.format==='article')assert(!EXISTING_READERS[p.id]&&p.legacy_id===null&&p.body===`${EDITORIAL}/articles/${p.id}.md`&&/^article-[a-z0-9-]+\.html$/.test(p.href),'Article body/route is not explicitly registered')
+  if(p.format==='article'){
+   const applied=APPLIED_PUBLICATIONS[p.id]
+   const registered=applied?p.body===applied.body&&p.href===applied.href&&p.type==='engineering_deep_dive':p.body===`${EDITORIAL}/articles/${p.id}.md`&&/^article-[a-z0-9-]+\.html$/.test(p.href)
+   assert(!EXISTING_READERS[p.id]&&p.legacy_id===null&&registered,'Article body/route is not explicitly registered')
+  }
+  else if(p.format==='release')verifyRelease(root,p)
   else {assert(p.body===null&&p.legacy_id,'Existing reader lacks preserved identity');verifyExistingReader(root,p)}
+  assert(p.format==='release'||!Object.hasOwn(p,'release'),'Release event metadata belongs only to release records')
   assert(p.permission!=='restricted'||p.visibility==='restricted','Restricted permission requires restricted visibility')
   if(p.format==='article'&&p.publication_date)assert(['published','corrected','superseded','withdrawn'].includes(p.status)&&p.history.some(h=>h.to==='published'&&h.date===p.publication_date),'Article publication date lacks an actual recorded publication event')
   const visible=p.visibility==='public'
@@ -108,6 +138,8 @@ export function readEditorial(root=process.cwd(),{verifySources=false,review=fal
   if(verifySources&&p.visibility!=='restricted'&&p.status!=='withdrawn')for(const source of p.sources)verifySource(root,source)
   if(review&&p.format==='article'&&p.visibility!=='restricted'&&p.status!=='withdrawn')read(root,p.body)
  }
+ const latest=canonicalRelease(root)
+ assert(registry.publications.some(p=>p.legacy_id==='core-'+latest.version&&p.visibility==='public'&&p.publication_date===latest.date&&['published','approved'].includes(p.status)),'Current published Core release is missing from editorial discovery')
  return registry
 }
 export function publicEditorial(root=process.cwd()){
@@ -122,7 +154,7 @@ export function editorialRoutes(root=process.cwd()){
 }
 export function rejectStaleEditorialOutputs(root,expected){
  const expectedNames=new Set(expected.map(p=>p.replace(/^learn\//,'')))
- for(const name of readdirSync(resolve(root,'learn')))if(/^(?:article-|topic-).+\.html$/.test(name))assert(expectedNames.has(name),`Unregistered editorial output: learn/${name}; preserve a withdrawal notice or review local removal`)
+ for(const name of readdirSync(resolve(root,'learn')))if(/^(?:article-|applied-|topic-).+\.html$/.test(name))assert(expectedNames.has(name),`Unregistered editorial output: learn/${name}; preserve a withdrawal notice or review local removal`)
 }
 export function publicPublication(p,{sourceAuthors=[],readingMinutes=null}={}){
  return {id:p.legacy_id??p.id,publication_id:p.id,title:p.title,href:p.href,category:p.type==='project_update'?'project_release':p.type==='code_comparison'?'implementation_comparison':p.type==='academic_insight'?'research_finding':p.type,source_authors:sourceAuthors,editorial_attribution:p.authors.map(a=>a.name+' — '+a.role).join('; '),publication_date:p.publication_date,source_path:p.sources[0].path,review_status:p.evidence_status,topic:p.topics[0],topics:p.topics,summary:p.summary,authors:p.authors,credits:p.credits,ai_assistance:p.ai_assistance,revision_date:p.revision_date,reading_minutes:readingMinutes,status:p.status,permission:p.permission,related:p.related,corrections:p.corrections,superseded_by:p.superseded_by,language:p.language}

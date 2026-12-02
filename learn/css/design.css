@@ -433,8 +433,9 @@ p, li, dd { overflow-wrap: break-word; }
 @media print {
   .image-placeholder { display: none; }
   .reader-opening, .design-hero { display: block; }
-  .site-header, .site-footer { display: none; }
+  .site-header, .site-footer, .skip-link { display: none !important; }
   .core-reader-layout, .article-layout { display: block; }
+  .article-layout h2, .article-layout h3 { break-after: avoid-page; page-break-after: avoid; }
 }
 
 

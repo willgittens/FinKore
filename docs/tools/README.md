@@ -19,6 +19,8 @@ execute financial-domain behavior.
 | `learn-presentation.js` | Render shared collection illustrations and decorative image slots with explicit intrinsic dimensions; preserve canonical text and write nothing. | Used by the Learn generators |
 | `check-release-content.js` | Inspect a proposed stable publication tree for obsolete artifacts, coherent Core status, and static HTML content and links. | `npm run release:check` |
 | `build-learn-portal.js`, `learn-portal-pages.js` | Generate selected institutional discovery, search, metadata and saved public projection; no financial execution or publication approval. | `npm run website:build`, `npm run website:content:build`, `npm run website:content:check` |
+| `learn-knowledge.js` | Resolve only exact approved relationship selections into a static Explorer; preserve original directions, permissions, source receipts and historical/current distinctions. No financial execution or source curation. | Used by `website:build`; [selection ownership](../institutional/website/knowledge.md) |
+| `learn-prompts.js` | Read the single canonical seven-prompt source; check versions, official resources, visible copy text and exact human acceptance. No model connection or financial execution. | Used by reader/publication checks; [prompt ownership](../institutional/website/prompt-maintenance.md) |
 | `preview-learn.js` | Serve the existing public tree on loopback for local review. | `npm run website:preview` |
 | `editorial-publications.js`, `render-editorial.js`, `editorial.js` | Validate structured publication permissions/source receipts, generate discovery and isolated local draft review; no approval or external posting. | `npm run editorial:check`, `npm run editorial:scan`, `npm run editorial:preview` |
 | `metrics.js` | Derive public metadata, bounded README sections, audit and explicit snapshots from canonical records; non-writing check remains independent of Core verification. | `npm run metrics:build`, `npm run metrics:check`, `npm run metrics:test`, `npm run metrics:snapshot`, `npm run metrics:compare` |
@@ -782,3 +784,23 @@ Use `npm run editorial:scan` for derived candidate/backlog views and
 serves it only on loopback port 8766. It does not modify the deployable Learn tree.
 The registry is editable; the public publication manifest 1.1.0 is derived.
 Canonical financial content, deployment workflow and source permissions are unchanged.
+
+## Generated discovery validation
+
+The optional [AI visibility method](../institutional/metrics/ai-visibility/README.md)
+uses `node docs/tools/ai-visibility.js --check` for method/query/schema validation
+and `--records /explicit/private/observations.json` for read-only scoped counts.
+Its synthetic tests run separately under `docs/institutional/metrics/ai-visibility/test/`.
+It contacts no provider, writes no public output and does not define financial
+behavior. Provider records and baseline collection remain outside Core verification;
+do not treat readiness, synthetic fixtures or web-search results as consumer responses.
+
+`learn-discovery.js` validates the full registered Learn candidate tree during portal
+build/check, reached through `npm run website:build`, `npm run learn:check` and ordinary
+`npm run verify`. It checks metadata, current robots policy, sitemap membership,
+internal HTML/fragments/reachability and the supported microdata subset without
+network access, financial execution, source approval or a dependency on active plans.
+See the [website discovery contract](../institutional/website/discovery.md). This
+bounded validator complements the existing source/permission and exact interaction
+checks; it does not certify general Schema.org validity, live crawler passage or
+indexing. No new runtime dependency or JSON-LD script exception is introduced.

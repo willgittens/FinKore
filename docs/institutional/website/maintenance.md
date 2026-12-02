@@ -4,6 +4,27 @@ The site is generated from explicit canonical sources. Start with the
 [architecture and source mapping](README.md) and preserve the accepted
 institutional direction, source authorship and existing technical gates.
 
+## Knowledge Explorer selections
+
+The [model crosswalk](knowledge.md) and [selection](knowledge-selection.json)
+own the static Explorer's seven approved links. Edit selectors only after checking
+the owning directed record, source rights, exact clause/record receipts and the
+public projection. Do not copy current collection curation over a selected historical
+publication or add participant-derived links by discovery. For review, resolve the
+candidate with `readKnowledge(root, {review: true})` from `docs/tools/learn-knowledge.js`
+and render its body only into a temporary local tree outside `learn/`, with a draft
+label, no canonical URL and noindex/nofollow. This API grants no public eligibility.
+
+After exact human acceptance, record the selection fingerprint and scope in the
+existing decision log and update `approval` in the selection. The public builder
+requires that receipt; there is no public include-drafts switch. Run `website:build`,
+`website:content:check`, `editorial:check`, `npm run verify` and the separate
+`experts:check` / `learn:evidence:check` where source evidence is involved. The
+publication gate also checks exact approved Explorer content. Missing selected
+public records and stale targets stop generation; missing optional raw catalogs
+do not become a Core dependency. Source review dates and participant permissions
+are never refreshed by a build. Deployment remains separately authorized.
+
 ## Local build and review
 
 Use Node `>=24.11.0 <25` from the machine or repository-local `.tools`, as described
@@ -95,6 +116,22 @@ immediately after the Home opening, replacing the former investigation feature.
 The initial topic is FinKore core, with the prompt “How can I use FinKore in my
 project?”. The section uses no illustration.
 
+The same canonical file owns all seven prompt identities, revisions, metadata and
+texts. The approved `engineering-prompts.html` reader adds three source-checking
+prompts for auditability, changed approval facts and financial AI boundaries.
+Visitors select those texts manually; metadata stays outside the selectable prompt
+blocks. The reader has no script, copy button or model connection. A native Home
+link and contextual links from PUB-0017, PUB-0018 and PUB-0020 provide discovery
+without changing the original Home texts, script or eight-control profile.
+
+Follow [prompt maintenance](prompt-maintenance.md) for category dispositions,
+revision/source checks and the accepted static adversarial rubric. The generator
+checks the exact human receipt against the canonical source and ten referenced
+CoreDoc/specification/Agentic files; source changes require review before a public
+rebuild. No separate JSON prompt catalog is maintained. Static review and local
+browser checks do not establish model response quality or independent validation;
+optional provider trials remain separate from spontaneous M13 visibility measures.
+
 When canonical metadata or metrics change, regenerate M05 first, then readers:
 
 ```bash
@@ -120,6 +157,16 @@ Code interpretations through the existing `historical_publications` mechanism;
 it must not replace them with a newer explanation merely to pass a check.
 
 ## Content changes
+
+The Applied knowledge area's professional-account links select only existing
+reader records PUB-0005–PUB-0008 with matching registered routes, public visibility,
+active approved/published/corrected status and existing public-scope/cleared
+permission. Titles and author/role labels come from the publication registry;
+there is no separate biography or interview-summary source. Read the complete
+linked account for source attribution, AI assistance, consent and limitations.
+Keep the original reader/source unchanged when adjusting navigation. New excerpts,
+profiles, historical events or personal wording need their own applicable review
+and permission; an editorial link is not a new evidence binding or endorsement.
 
 | Change | Required path |
 | --- | --- |
@@ -197,3 +244,13 @@ neither a transactional release nor a deletion/migration mechanism. Confirm
 protocol, destination and credentials through existing controls at deployment,
 repeat the final-tree gates, and check the deployed site afterward. Do not treat
 local success as deployment evidence.
+
+## Technical discovery checks
+
+The [discovery contract](discovery.md) defines metadata, typed identity, crawler-purpose
+separation and the exact unchanged robots policy. `website:build` and `learn:check`
+validate the full registered candidate HTML tree before writes or successful checks,
+including sitemap parity, reachable internal routes/fragments and the supported
+microdata subset. Use `npm run verify` for the same offline regression gate in CI.
+Owner-verified Search Console/Bing setup remains a separate external operation; follow
+the checklist in that contract without committing credentials or inventing index data.

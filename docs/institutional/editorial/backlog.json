@@ -8,12 +8,13 @@
       "opportunity_id": "KI-EDIT-0001",
       "title": "The last cent is a policy decision",
       "publication_ids": [
-        "PUB-0009"
+        "PUB-0009",
+        "PUB-0018"
       ],
       "priority": "High",
       "reader_value": "A concrete counterpoint distinguishes recipient policy from arithmetic conservation.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "publication_readiness": "Existing manuscripts and the separate Applied knowledge guide are approved local artifacts; deployment/distribution remain separate.",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -21,26 +22,27 @@
         "Founder approval",
         "Participant permission where applicable"
       ],
-      "dependencies": "Recheck pinned source and existing execution applicability; retain unsupported denominator.",
+      "dependencies": "Recheck pinned source and existing execution applicability; retain unsupported denominator. New overview is a separate guide with exact approval recorded on 2026-12-01.",
       "window": "Weeks 1–2",
       "channels": [
         "Canonical website",
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "manuscripts_approved",
+      "approval_status": "manuscripts_and_guide_approved",
       "relevance": "Version-specific comparison"
     },
     {
       "opportunity_id": "KI-EDIT-0002",
       "title": "Exact in storage, rounded in transit",
       "publication_ids": [
-        "PUB-0010"
+        "PUB-0010",
+        "PUB-0018"
       ],
       "priority": "High",
       "reader_value": "Following the operation and wire boundaries avoids an oversimplified decimal-versus-float story.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "publication_readiness": "Existing manuscripts and the separate Applied knowledge guide are approved local artifacts; deployment/distribution remain separate.",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -48,14 +50,14 @@
         "Founder approval",
         "Participant permission where applicable"
       ],
-      "dependencies": "Review source profiles and source-specific result limits before new examples.",
+      "dependencies": "Review source profiles and source-specific result limits before new examples. New overview is a separate guide with exact approval recorded on 2026-12-01.",
       "window": "Weeks 9–10 or reserve",
       "channels": [
         "Canonical website",
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "manuscripts_approved",
+      "approval_status": "manuscripts_and_guide_approved",
       "relevance": "Version-specific comparison"
     },
     {
@@ -194,12 +196,13 @@
       "title": "Passing which cases?",
       "publication_ids": [
         "PUB-0012",
-        "PUB-0016"
+        "PUB-0016",
+        "PUB-0017"
       ],
       "priority": "High",
       "reader_value": "The existing method offers an accessible way to separate cases, coverage, comparisons and proof.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Approved local manuscripts; actual publication and distribution remain separately authorized",
+      "publication_readiness": "Existing manuscripts and the separate Applied knowledge guide are approved local artifacts; deployment/distribution remain separate.",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -207,24 +210,28 @@
         "Founder approval",
         "Participant permission where applicable"
       ],
-      "dependencies": "Use the baseline snapshot units and update only new editorial prose, not historical findings.",
+      "dependencies": "Use the baseline snapshot units and update only new editorial prose, not historical findings. New overview is a separate guide with exact approval recorded on 2026-12-01.",
       "window": "Weeks 3–4; open-question follow-up as capacity permits",
       "channels": [
         "Canonical website",
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "manuscripts_approved",
+      "approval_status": "manuscripts_and_guide_approved",
       "relevance": "Evergreen within stated evidence scope"
     },
     {
       "opportunity_id": "KI-EDIT-0009",
       "title": "Four ways to change a record without erasing its past",
-      "publication_ids": [],
+      "publication_ids": [
+        "PUB-0019",
+        "PUB-0020",
+        "PUB-0022"
+      ],
       "priority": "Medium",
-      "reader_value": "Existing worked examples provide a real learning route without new article content.",
+      "reader_value": "Two focused explanations and a separate sixteen-question checklist distinguish preserved history, current approval effectiveness and evidence still owned by consumers.",
       "evidence_readiness": "Sufficient for bounded explanation",
-      "publication_readiness": "Brief ready for review",
+      "publication_readiness": "PUB-0019/0020 and the separate static checklist PUB-0022 have exact human receipts; deployment and external distribution remain separate.",
       "owner_role": "Founder / lead maintainer, with AI editorial assistance",
       "required_review": [
         "Source and attribution check",
@@ -232,14 +239,14 @@
         "Founder approval",
         "Participant permission where applicable"
       ],
-      "dependencies": "Verify source requirements and source-to-reader synchronization before distribution.",
-      "window": "Reserve: existing reading route before a new article",
+      "dependencies": "Keep all accepted bodies, sources and receipts intact. Checklist HTML/Markdown without JSON and its contextual guide link were accepted on 2026-12-01; no financial runtime or score.",
+      "window": "Completed human manuscript acceptance; any external delivery uses separately authorized capacity, without a recurring commitment",
       "channels": [
         "Canonical website",
         "RSS for actual dated publications",
         "Selected LinkedIn or technical discussion draft"
       ],
-      "approval_status": "not_approved",
+      "approval_status": "articles_and_checklist_approved",
       "relevance": "Evergreen within stated evidence scope"
     },
     {

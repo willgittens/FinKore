@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "method_version": "1.0.0",
+  "rubric_version": "1.0.0",
+  "query_version": "1.0.0",
+  "query_sha256": "c49038dbb60a0dbda09d77fce5334aec177779369948fb5b35889bdf2f25510e",
+  "default_design": {
+    "consumer_products": 2,
+    "primary_queries": 9,
+    "primary_repetitions": 2,
+    "diagnostic_queries": 2,
+    "diagnostic_repetitions": 1,
+    "primary_slots": 36,
+    "diagnostic_slots": 4
+  },
+  "order": "products-in-declared-order; primary repetitions alternate ascending/reversed query order; diagnostics last",
+  "metric_families": [
+    "spontaneous_mention",
+    "contextual_recommendation",
+    "official_citation",
+    "source_diversity",
+    "description_accuracy",
+    "recommendation_relevance",
+    "incorrect_claims",
+    "citation_correctness",
+    "topic_visibility",
+    "search_engine_visibility",
+    "referral_traffic"
+  ],
+  "public_selection": "none",
+  "cost_default_eur": 0
+}

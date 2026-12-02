@@ -11,7 +11,14 @@ All `finkore.dev` destinations below identify planned canonical URLs supported b
 actual local files. Their current public equivalence has not been verified. Do not
 send these packages until the chosen URLs are live and the specific action is
 authorized. No release, new interview, specialist sign-off or production use is
-announced. Core remains 2.0.5.
+announced. The original kit was prepared against Core 2.0.5 on 2026-11-26;
+the current stable version is [Core 2.1.0](../../../spec/README.md#status).
+This factual baseline clarification changes no accepted announcement wording.
+
+For current channel/resource priorities and the three optional publication-relative
+slots, use the [single operating strategy](operating-model.md#conditional-distribution-and-review-strategy-fk22-m12).
+The original accepted texts below remain canonical; this kit is not a scheduled
+campaign, evidence of live website delivery or authority to post/send anything.
 
 ## Audience and communication matrix
 

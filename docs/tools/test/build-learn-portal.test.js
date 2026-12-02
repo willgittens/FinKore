@@ -7,7 +7,7 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSy
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import vm from 'node:vm'
-import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION} from '../build-learn-portal.js'
+import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading} from '../build-learn-portal.js'
 import {PORTAL_PAGES} from '../learn-portal-pages.js'
 import {previewServer} from '../preview-learn.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
@@ -106,6 +106,36 @@ test('search renders text safely, supports identifiers/filtering/empty states an
  b.ids['search-query'].value='no-such-term';b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/0 matching/);assert.match(b.ids['search-results'].children[0].textContent,/No matching/)
  b.ids['search-query'].value='';b.ids['search-collection'].value='Core';b.ids['search-collection'].events.change();assert.match(b.ids['search-status'].textContent,/1 matching/)
  const unsafe=browser();unsafe.load({schema_version:'1.0.0',entries:[{title:'bad',excerpt:'bad',collection:'Core',keywords:'bad',href:'../private.html'}]});await flush();assert.match(unsafe.ids['search-status'].textContent,/unavailable/)
+})
+
+test('search counts records pointing to pages and fragments as results rather than distinct pages',async()=>{
+ const b=browser()
+ b.load({schema_version:'1.0.0',entries:[{title:'Reference',excerpt:'A public page',collection:'Core',keywords:'',href:'spec-money.html'},{title:'Reference section',excerpt:'A section of that page',collection:'Core',keywords:'',href:'spec-money.html#requirements'}]})
+ await flush()
+ assert.equal(b.ids['search-status'].textContent,'2 matching results.')
+ assert.equal(b.ids['search-results'].children.length,2)
+ b.ids['search-query'].value='Reference section';b.ids['search-query'].events.input()
+ assert.equal(b.ids['search-status'].textContent,'1 matching result.')
+})
+
+test('Applied knowledge links only eligible existing readings and explicitly selected future guide routes',()=>{
+ const p={id:'FIXTURE-GUIDE',title:'Guide <example>',summary:'Interpretation & limits',href:'applied-auditability.html',format:'article',visibility:'public',status:'approved',permission:'cleared'}
+ const html=appliedReading([p])
+ assert.match(html,/href="applied-auditability.html"/)
+ assert.match(html,/Guide &lt;example&gt;/)
+ assert.doesNotMatch(html,/applied-monetary-integrity\.html/)
+ assert.equal(html.includes('href="knowledge.html"'),PORTAL_PAGES.some(p=>p.path==='learn/knowledge.html'))
+ for(const change of [{status:'draft'},{status:'withdrawn'},{status:'superseded'},{visibility:'review'},{permission:'restricted'},{href:'unselected-application.html'}])assert.doesNotMatch(appliedReading([{...p,...change}]),/href="(?:applied-auditability|applied-monetary-integrity|unselected-application)\.html"/)
+ // Human-source navigation must retain the original registry credit and eligibility.
+ const accounts=json(ROOT,'docs/institutional/editorial/publications.json').publications.filter(p=>['PUB-0005','PUB-0006','PUB-0007','PUB-0008'].includes(p.id))
+ const readings=appliedReading(accounts)
+ assert.match(readings,/id="professional-accounts"/)
+ for(const account of accounts){
+  assert.ok(readings.includes(`href="${account.href}"`))
+  for(const author of account.authors)assert.ok(readings.includes(author.name+' — '+author.role))
+  for(const change of [{status:'draft'},{status:'withdrawn'},{status:'superseded'},{visibility:'review'},{permission:'pending'},{permission:'restricted'},{href:'unselected-person.html'},{format:'article'}])assert.doesNotMatch(appliedReading([{...account,...change}]),/id="professional-accounts"/)
+ }
+ assert.doesNotMatch(appliedReading([{...accounts[0],id:'UNSELECTED'}]),/id="professional-accounts"/)
 })
 
 test('release interaction profile permits only the exact search page, script, targets and controls',()=>{

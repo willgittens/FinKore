@@ -18,6 +18,8 @@ import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
 import { readLearnAssetVersion } from './build-learn-assets.js'
 import { renderArticle } from './render-editorial.js'
+import { readKnowledge } from './learn-knowledge.js'
+import { readPromptLibrary } from './learn-prompts.js'
 
 const LOCAL_STATE = new Set(['.git', '.tools', 'node_modules', '.npm-cache', 'coverage', 'dist', 'reports'])
 const NEGATIVE_FIXTURE = 'docs/tools/test/fixtures/release-content-negative.json'
@@ -201,7 +203,7 @@ function htmlAttributes(text, names) {
 
 const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
 
-function isAllowedExternalLink(path, tag, href, codeLinks, editorial) {
+function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks) {
   const destinations = {
     'learn/index.html': ['https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
     'learn/about.html': ['https://finkore.dev', 'https://savoiabarker.com/'],
@@ -252,6 +254,11 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial) {
   const targets = htmlAttributes(tag, new Set(['target']))
   const relationships = htmlAttributes(tag, new Set(['rel']))
   const tokens = relationships.length === 1 ? relationships[0].split(/\s+/) : []
+  // The exact approved Explorer uses same-window original-source citations.
+  // Permit only resolved, receipt-bound repository URLs on that page; the caller
+  // still validates their local file/fragment. Other external profiles retain
+  // their existing new-window requirements.
+  if(path==='learn/knowledge.html'&&knowledgeLinks?.has(href)&&href.startsWith(GITHUB_FILE_BASE_URL)&&targets.length===0&&relationships.length===0)return htmlAttributes(tag,new Set(['href'])).length===1&&htmlAttributes(tag,new Set(['src'])).length===0
   return htmlAttributes(tag, new Set(['href'])).length === 1 &&
     htmlAttributes(tag, new Set(['src'])).length === 0 &&
     targets.length === 1 && targets[0] === '_blank' &&
@@ -292,7 +299,7 @@ export function hasUnsupportedLearnInteraction(path,text) {
   return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
 }
 
-function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial } = {}) {
+function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial, knowledgeLinks } = {}) {
   // Only the declared CoreDoc, search and Home prompt interaction profiles are allowed.
   // Keep inline/other scripts and unrelated controls outside these profiles.
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
@@ -314,7 +321,7 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
     const canonicalUrl = 'https://finkore.dev/' + (path === 'learn/index.html' ? '' : path.slice('learn/'.length))
     const allowedCanonical = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && /^<link\b/i.test(tag) && href === canonicalUrl &&
       htmlAttributes(tag,new Set(['rel'])).join('') === 'canonical' && htmlAttributes(tag,new Set(['href'])).length === 1 && htmlAttributes(tag,new Set(['src'])).length === 0
-    const allowedExternal = allowedCanonical || isAllowedExternalLink(path, tag, href, codeLinks, editorial)
+    const allowedExternal = allowedCanonical || isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks)
     if (allowedExternal && !href.startsWith(GITHUB_FILE_BASE_URL)) continue
     // Validate GitHub file paths and fragments against the local release
     // tree, keeping this publication check deterministic and offline.
@@ -351,9 +358,16 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
 }
 
 export function validateReleaseContent(repositoryRoot = process.cwd()) {
+  if(existsSync(join(repositoryRoot,'learn/engineering-prompts.html')))readPromptLibrary(repositoryRoot)
   const publications = existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json')) ? publicEditorial(repositoryRoot).publications : []
   const editorial = publications.length ? {routes:new Set(editorialRoutes(repositoryRoot)),citations:new Map(publications.filter(p=>p.format==='article').map(p=>['learn/'+p.href,new Set(p.external_sources)]))} : {routes:new Set(),citations:new Map()}
   if (existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json'))) validatePublicEditorialSources(repositoryRoot)
+  const knowledgeLinks=new Set()
+  if (existsSync(join(repositoryRoot, 'learn/knowledge.html'))) {
+    const knowledge = readKnowledge(repositoryRoot)
+    if (!readFileSync(join(repositoryRoot, 'learn/knowledge.html'), 'utf8').includes(knowledge.body)) throw new Error('Knowledge Explorer public reader differs from its exact approved selection')
+    for(const edge of knowledge.edges){knowledgeLinks.add(GITHUB_FILE_BASE_URL+edge.locator);for(const node of [edge.source,edge.target])if(node.href.startsWith(GITHUB_FILE_BASE_URL))knowledgeLinks.add(node.href)}
+  }
   const root = resolve(repositoryRoot)
   const errors = []
   const files = new Map()
@@ -454,7 +468,7 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
     }
     const freezeText = sourcePath === 'docs/releases/README.md' ? paragraphs.filter((p) => !retirementNote(p)).join('\n\n') : policyText
     if (FREEZE_REFERENCE.test(freezeText)) errors.push(`${path}: retired freeze definition or reference is forbidden`)
-    if (/\.html?$/i.test(path)) htmlLinkCount += checkHtml(root, path, text, errors, { codeLinks, editorial, verifiedResearch: path === 'learn/research.html' && synchronizedPages.get(path) === 'learn/research.md' })
+    if (/\.html?$/i.test(path)) htmlLinkCount += checkHtml(root, path, text, errors, { codeLinks, editorial, knowledgeLinks, verifiedResearch: path === 'learn/research.html' && synchronizedPages.get(path) === 'learn/research.md' })
     if (!currentDocument(sourcePath)) continue
     const current = path.startsWith('docs/coreDoc/') ? text.split('\n').filter((line) =>
       !/^\*\*(?:Introduced|Last updated|Last updated on):\*\*/.test(line)).join('\n') :
