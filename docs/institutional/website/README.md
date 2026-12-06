@@ -58,7 +58,7 @@ flowchart TD
 ```
 
 `build-learn-pages.js` owns complete Markdown readers and shared navigation.
-`learn-portal-pages.js` declares portal routes and three additional document
+`learn-portal-pages.js` declares portal routes and additional document
 readers. `build-learn-portal.js` owns bounded editorial templates and generated
 search/SEO assets. `selection.json` chooses three finding presentations, headline
 metric IDs and six founder contribution IDs. `url-migration.json` inventories all
@@ -68,7 +68,26 @@ M07 delivered 17 portal pages and 80 total HTML routes, preserving all 62 earlie
 paths. M08 adds content-driven publication metadata and 12 populated topic routes
 without changing the existing paths. Six M08 manuscripts were approved on
 2026-11-26 and now have local article routes; two remain held review drafts.
-The local tree has 98 HTML routes. See [editorial architecture](../editorial/README.md).
+The local tree at that handoff had 98 HTML routes. See [editorial architecture](../editorial/README.md).
+
+## Unified About presentation — 2026-12-06
+
+`about.html` is the single illustrated What/Who/How presentation, combining the
+accepted institutional identity, founder assets and governance explanation. It
+reuses `initiative.jpg`, the approved founder portrait and `governance.jpg`, with
+short visible sections, native section links and optional professional/technical
+details. The complete repository introduction remains inside the technical notes,
+preserving its original anchors and attribution. It is now portal-owned rather
+than a separate complete Markdown reader; canonical Markdown remains authoritative.
+
+`founder.html`, `governance.html` and `initiative.html` are finite static compatibility
+routes, with exact HTML refresh destinations to `about.html#who`, `#how` and `#what`,
+canonical About URLs, noindex/follow and native fallback links. No server redirect
+or JavaScript is required. They stay callable but are excluded from sitemap and
+search; Who/How/What search entries point to About fragments. Discovery and release
+checks reject redirects outside those exact three routes/destinations. Stable
+Organization/Person identities, selected career wording, source credit and
+publication/validation limits remain separate from this presentation change.
 
 ## Selected relationship Explorer (FK22-M08)
 
@@ -89,7 +108,7 @@ content; optional raw catalogs remain outside Core verification dependencies.
 
 ## Human knowledge reading paths (FK22-M11)
 
-The Applied knowledge area on Core, Research & Evidence and Publications links
+The Applied knowledge area on Core and Research & Evidence links
 the complete approved Elaine Richardson and Otilia Borges interviews, Vandeir
 Silva report and six inspectable case studies. The existing publication registry
 owns their titles, original author/role labels, status, visibility and permission;
@@ -134,14 +153,14 @@ governance, transparency, contribution, licensing and privacy.
 
 | Page type | Available routes and responsibility |
 | --- | --- |
-| Institutional opening | `index.html`: four original copyable reading prompts after the opening, native engineering-prompt link, findings, four evidence collections, approved Legacy account, CoreDoc reading index, founder and participation. |
+| Institutional opening | `index.html`, in order: Hero, Prompt Library (including its native engineering-prompt link), Explore the CoreDoc, Four ways into the evidence, From the Legacy Archive, Find a way to contribute, and Founder. The visual identity acknowledgment section is removed from Home; canonical source attribution remains in the repository introduction. |
 | Engineering prompts | `engineering-prompts.html`: four retained texts and three approved source-checking prompts from the single [canonical library](prompt-library.md), with identity/revision/Core-version metadata. New prompts use manual selection without scripts or new controls; see [static review and maintenance](prompt-maintenance.md). Contextual links from PUB-0017, PUB-0018 and PUB-0020 preserve their approved bodies. |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
 | Professional archive | Existing `legacy.html`, two interview readers, `reviews.html` and existing specialist report. Original narratives and approval boundaries remain. |
 | Technical foundation | `core.html`, `coredoc.html`, `specification.html`, 47 specification readers, `conformance.html`, `agentic.html`, existing starting/implementation guidance and `releases.html`. |
-| Institutional reference | `initiative.html`, `methodology.html`, `transparency.html`, `governance.html`, `network.html`, existing `about.html`, contribution and licensing readers. |
-| Founder | `founder.html` and `founder-cases.html`: accepted introduction, first-person narrative, six contributions and six cases. |
+| Institutional reference | `about.html#what` / `#who` / `#how`, `methodology.html`, `transparency.html`, `network.html`, contribution and licensing readers. The three superseded institutional URLs remain compatibility routes. |
+| Founder | `about.html#who` and `founder-cases.html`: approved biography and optional professional background, selected work links and the existing six cases. |
 | Discovery and site information | `publications.html`, `search.html`, `privacy.html`; `feed.xml`, `sitemap.xml`, `robots.txt`, public search and publication JSON. |
 
 These pages are implemented. No empty destination is created for a future
@@ -183,7 +202,7 @@ publication permission, participant consent or independent validation.
 ### Applied knowledge model — accepted 2026-12-01
 
 The label **Applied knowledge** was accepted on 2026-12-01. It is a contextual
-reading path under Core, Research & Evidence and Publications, not a new primary
+reading path under Core and Research & Evidence, not a new primary
 menu or a claim that FinKore supplies applications. Current links lead only to
 already approved publications. The maintainer accepted the source/template model
 below with “Aprovar o modelo proposto”. The two exact guides were subsequently
@@ -224,7 +243,7 @@ and PUB-0018. Unknown applied paths, swapped identities, aliases and type change
 fail. Existing containment, source freshness and exact human receipts apply to
 both guides; the mapping is not a new approval lifecycle or directory discovery.
 
-Reuse the existing article reader, visible breadcrumbs, source/attribution profile,
+Reuse the existing article reader, shared navigation, source/attribution profile,
 related-reading layout and temporary editorial preview outside `learn/`. The
 manuscript supplies the ordered sections above rather than a new executable
 application or financial calculator. Require fresh source/permission checks and
@@ -261,3 +280,27 @@ production deployment workflow, hosting protocol and credentials are unchanged.
 M07 adds no domain, remote service, secret or automatic publication. Review items
 [WEBSITE-D001 and WEBSITE-D002](../decision-log.md#m07-website-review-items)
 record design acceptance separately from pending deployment authorization.
+
+## Internal presentation — 2026-12-06
+
+Internal pages omit breadcrumb navigation and BreadcrumbList metadata. Section top
+padding is zero, while Home retains its approved spacing. Existing page indexes,
+source fragments and primary navigation remain available.
+
+`renderRecommendedReading` in `learn-presentation.js` owns the one reusable
+`.reading-note` template: heading, grouped responsive reading cards, original link
+labels/descriptions/attribution and scope note. Each page contains at most one such
+block. Core/Evidence consolidate Applied knowledge and professional
+accounts; Publications retains its complete publication index without this block; other existing contextual reading selections and article relationships
+use the same renderer. Corrections, supersession, review guidance and metric limits
+remain distinct visible content, rather than recommendation components. Source
+permissions, publication identities and financial semantics are unchanged.
+
+The recommended-reading presentation uses an editorial Bento composition for
+explicitly featured application guides, two-column professional accounts and
+lightweight supporting links. Group categories use native anchors when there is
+more than one populated group. Source order, labels, descriptions and disclaimer
+remain unchanged; the two existing guide routes own featured status. Existing
+local artwork is optional decoration. Container-aware columns and balanced final
+rows support narrow article readers and variable selections without a new runtime,
+dependency, financial claim or alternate publication registry.

@@ -12,7 +12,7 @@ import {buildPortal} from '../build-learn-portal.js'
 import {validateReleaseContent} from '../check-release-content.js'
 const ROOT=resolve(import.meta.dirname,'../../..')
 const read=(root,path)=>readFileSync(join(root,path),'utf8')
-function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-knowledge-test-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});const code='experts/code-evidence/rules/CE-RULE-0001.json';mkdirSync(dirname(join(root,code)),{recursive:true});cpSync(join(ROOT,code),join(root,code));return root}
+function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-knowledge-test-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['README.md','docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});const code='experts/code-evidence/rules/CE-RULE-0001.json';mkdirSync(dirname(join(root,code)),{recursive:true});cpSync(join(ROOT,code),join(root,code));return root}
 function mutate(root,path,change){const value=JSON.parse(read(root,path));change(value);writeFileSync(join(root,path),JSON.stringify(value));return value}
 function approve(root){const k=readKnowledge(root,{review:true});mutate(root,KNOWLEDGE_SELECTION,s=>{s.approval={state:'recorded',by:'Synthetic fixture human',date:'2026-12-01',reference:'docs/institutional/decision-log.md#fixture-knowledge-selection',fingerprint:k.fingerprint}});writeFileSync(join(root,'docs/institutional/decision-log.md'),read(root,'docs/institutional/decision-log.md')+'\n## Fixture knowledge selection\n\nknowledge.html '+k.fingerprint+'\n')}
 test('seven selected links retain their families, direction and explicit missing reverse directions',()=>{
@@ -62,12 +62,13 @@ test('rendering escapes source text while original arrows and source locators st
 })
 test('approved static Explorer, stable fragments and contextual discovery share the exact selected model',()=>{
  const k=readKnowledge(ROOT),out=buildPortal(ROOT,{check:true}).outputs,html=out.get('learn/knowledge.html')
- assert.ok(Buffer.byteLength(html)<64*1024);assert.equal((html.match(/<h1\b/g)??[]).length,1);assert.equal((html.match(/aria-label="Breadcrumb"/g)??[]).length,1)
- assert.doesNotMatch(html,/<script\b|<button\b|noindex/);assert.match(html,/Research &amp; Evidence/)
+ assert.ok(Buffer.byteLength(html)<64*1024);assert.equal((html.match(/<h1\b/g)??[]).length,1);assert.equal((html.match(/aria-label="Breadcrumb"/g)??[]).length,0)
+ assert.doesNotMatch(html,/<script\b|<button\b|noindex/);assert.match(html,/Research &(?:amp;)? Evidence/)
  assert.match(out.get('learn/sitemap.xml'),/https:\/\/finkore.dev\/knowledge.html/)
  const entries=JSON.parse(out.get('learn/data/search-index.json')).entries
  for(const e of k.edges){assert.ok(html.includes('id="'+e.id+'"'));assert.ok(entries.some(x=>x.href==='knowledge.html#'+e.id));assert.ok(html.includes(e.source.id+' → '+e.target.id))}
- for(const page of ['core','evidence','publications'])assert.ok(out.get('learn/'+page+'.html').includes('href="knowledge.html"'))
+ for(const page of ['core','evidence'])assert.ok(out.get('learn/'+page+'.html').includes('href="knowledge.html"'))
+ assert.doesNotMatch(out.get('learn/publications.html'),/id="recommended-reading"/)
 })
 test('publication refuses changed Explorer text or a selected article made review-only',t=>{
  const root=fixture(t),path='learn/knowledge.html',original=read(root,path)

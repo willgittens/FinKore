@@ -4,6 +4,13 @@
  * reads explicit publication declarations without changing repository sources.
  * It writes nothing and does not define or execute financial behavior.
  */
+// Finite static compatibility routes; never a general redirect configuration.
+export const ABOUT_ALIASES=Object.freeze({
+  'learn/founder.html':'about.html#who',
+  'learn/governance.html':'about.html#how',
+  'learn/initiative.html':'about.html#what'
+})
+export const aboutHref=href=>{const [path,fragment]=href.split('#');const target=ABOUT_ALIASES['learn/'+path];return target?(fragment&&path==='founder.html'?'about.html#'+fragment:target):href}
 export const KNOWLEDGE_PAGE=Object.freeze({path:'learn/knowledge.html',title:'Knowledge Explorer',description:'Follow selected relationships between public evidence, financial obligations, acceptance cases and related reading.',kind:'knowledge'})
 export const PORTAL_PAGES = [
   ['index.html','Financial software, open to investigation','An independent research and engineering initiative investigating financial software knowledge and developing explicit, verifiable foundations.','home'],
@@ -18,11 +25,12 @@ export const PORTAL_PAGES = [
   ['transparency.html','What the numbers can tell you','Inspect canonical project metrics, counting units, availability, source baselines and historical measurement limits.','transparency'],
   ['founder.html','Will Gittens — professional profile','Explore front-end engineering, financial workflows, career progression and technical leadership alongside FinKore’s founder contributions.','founder'],
   ['governance.html','Decisions, open to challenge','Understand current project authority, proportional review, attribution, corrections and founder-led governance.','governance'],
+  ['about.html','About FinKore: financial software, open to investigation','The initiative, the people and how FinKore investigates, preserves and develops financial software foundations.','about'],
   ['initiative.html','An open inquiry into financial software','FinKore’s accepted purpose, mission, values, institutional responsibilities and independence boundaries.','about'],
   ['publications.html','Published work & reading paths','Find existing investigations, approved interviews, technical cases and project releases with accurate attribution.','publications'],
   ['search.html','Find a question, source or rule','Search the public site locally by subject, collection, title or technical identifier.','search'],
   ['network.html','Contribute a perspective','Share engineering knowledge, a source, professional experience or a correction through existing participation routes.','network'],
-].map(([path,title,description,kind])=>({path:`learn/${path}`,title,description,kind})).concat(KNOWLEDGE_PAGE)
+].map(([path,title,description,kind])=>({path:`learn/${path}`,title,description,kind,...(path==='about.html'?{label:'About'}:{})})).concat(KNOWLEDGE_PAGE)
 export const PORTAL_PATHS = PORTAL_PAGES.map(p=>p.path)
 // Exact approved-model source/route pairs. Registration alone grants no public eligibility.
 export const APPLIED_PUBLICATIONS = Object.freeze({

@@ -13,7 +13,7 @@ import {validateReleaseContent} from '../check-release-content.js'
 import {readKnowledge,KNOWLEDGE_SELECTION} from '../learn-knowledge.js'
 const ROOT=resolve(import.meta.dirname,'../../..')
 const read=(root,p)=>readFileSync(join(root,p),'utf8'),json=(root,p)=>JSON.parse(read(root,p))
-function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-editorial-test-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});const registry=json(ROOT,REGISTRY);for(const p of registry.publications)for(const s of p.sources)if(s.path.startsWith('experts/')){mkdirSync(dirname(join(root,s.path)),{recursive:true});cpSync(join(ROOT,s.path),join(root,s.path))}
+function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-editorial-test-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['README.md','docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});const registry=json(ROOT,REGISTRY);for(const p of registry.publications)for(const s of p.sources)if(s.path.startsWith('experts/')){mkdirSync(dirname(join(root,s.path)),{recursive:true});cpSync(join(ROOT,s.path),join(root,s.path))}
  // Permission/approval boundary tests use a controlled pre-acceptance fixture,
  // independent of the actual project approval history and generated public pages.
  const pending=json(root,REGISTRY)
@@ -24,6 +24,9 @@ function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-editorial-test
   rmSync(join(root,'learn',p.href),{force:true})
  }
  writeFileSync(join(root,REGISTRY),JSON.stringify(pending))
+ // With the contextual guide articles intentionally hidden, keep the static
+ // prompt reader reachable through this fixture's repository introduction.
+ writeFileSync(join(root,'README.md'),read(root,'README.md')+'\n[Engineering prompts fixture](docs/institutional/website/prompt-library.md)\n')
  // This pre-acceptance fixture has no approved article endpoints. Its synthetic
  // human selection narrows the Explorer to public evidence/contract links only.
  const knowledge=json(root,KNOWLEDGE_SELECTION);knowledge.selection=knowledge.selection.filter(s=>s.family!=='editorial');writeFileSync(join(root,KNOWLEDGE_SELECTION),JSON.stringify(knowledge))

@@ -43,7 +43,7 @@ test('approved static reader, exact Home profile and contextual links use the sa
  const model=readPromptLibrary(ROOT),out=buildPortal(ROOT,{check:true}).outputs,reader=read(ROOT,'learn/engineering-prompts.html'),home=out.get('learn/index.html')
  assert.equal((home.match(/class="prompt-copy"/g)??[]).length,4);assert.equal((home.match(/class="prompt-category"/g)??[]).length,4);assert.equal(hasUnsupportedLearnInteraction('learn/index.html',home),false)
  assert.equal(hasUnsupportedLearnInteraction('learn/engineering-prompts.html',reader),false);assert.doesNotMatch(reader,/<script\b|<form\b|<input\b|<button\b/)
- assert.ok(home.includes('href="engineering-prompts.html"'))
+ assert.ok(!home.includes('href="engineering-prompts.html"'))
  for(const [id,path]of [['prompt-auditability','applied-auditability.html'],['prompt-approval-changes','article-approval-current-effectiveness.html'],['prompt-ai-boundaries','applied-monetary-integrity.html']]){assert.ok(out.get('learn/'+path).includes('engineering-prompts.html#'+id));assert.ok(reader.includes('id="'+id+'"'))}
  const entries=JSON.parse(out.get('learn/data/search-index.json')).entries;assert.ok(entries.some(e=>e.href==='engineering-prompts.html'));assert.equal(entries.filter(e=>e.href.startsWith('engineering-prompts.html#')).length,model.applied.length)
 })

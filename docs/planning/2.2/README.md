@@ -4,6 +4,86 @@
 
 Mission: make the knowledge FinKore genuinely possesses easier to discover, understand, verify, apply and reference. Preserve **Financial software. Open to investigation.**, the independent open research/engineering identity, Experts/Core/Network responsibilities, accepted methodology, attribution and visual identity. Search or AI citation outcomes are never promised.
 
+## Local Home revision — 2026-12-04
+
+The maintainer requested seven sections in this exact order: Hero, Prompt Library,
+Explore the CoreDoc, Four ways into the evidence, From the Legacy Archive, Founder,
+and Find a way to contribute. The portal template owns this revision. Existing
+prompt behavior, CoreDoc content, participant/founder copy and images remain;
+findings stay on Research & Evidence and the original visual identity credit moves
+to the Home footer with its anchors. This local revision does not close M13/M14
+or authorize a deployment; M14 will validate the resulting candidate.
+
+Verification passed: 224 maintenance tests, source/content/metrics/planning checks,
+and five local browser samples (390/768/1440 pixels, no-JS and enlarged reflow).
+The seven-block order, native CoreDoc keyboard navigation, unchanged prompt profile
+and footer credit were checked; only Home HTML and its search entry changed publicly.
+
+## Unified About and Home follow-up — 2026-12-06
+
+The maintainer removed the Home visual identity acknowledgment and placed the
+existing biography after the Network invitation. This supersedes the 2026-12-04
+ordering/credit placement. Old Home fragment IDs remain as unobtrusive compatibility
+anchors; source artwork attribution remains in the repository introduction.
+
+The requested unified `about.html` presents What/Who/How with existing illustrations,
+the approved portrait and concise source-backed sections. Accepted career/profile
+and repository material remains available through optional native details. No new
+personal credential, participant quotation, financial rule or remote authority is
+introduced. Founder/governance/initiative URLs are finite static compatibility
+routes, excluded from search/sitemap and forwarding to the corresponding About
+section. Primary navigation and internal reading links use About directly. Original
+Organization/Person identities, source fragments and the separate case reader remain.
+
+Final complete verification passed 226 maintenance tests, including two new
+regressions for consolidation and restricted redirects. Source/content/metrics,
+evidence, documentation and planning checks passed. Five final browser samples
+covered 390/768/1440 pixels, no-JS and enlarged reflow, ten native About anchor
+actions, ten optional-detail keyboard openings and fifteen compatibility journeys,
+without observed document overflow or automatic third-party resources. Desktop/mobile
+screenshots were inspected. Initial fixture failures were corrected for portal-owned
+About and its preserved fragments; production gates were not weakened.
+
+All 64 metric rows remain unchanged; canonical generation updates only source
+provenance to `777ff0207759`. The CSS build refreshed the shared version consistently.
+There are still 106 callable HTML routes, now 103 sitemap content routes and three
+compatibility routes; search has 254 page/section records. Source/participant
+approvals, publication registry and public evidence selection retain their scope.
+This remains local work; it neither closes M13/M14 nor authorizes deployment.
+
+A subsequent Home adjustment removes the standalone engineering-prompts link;
+the reader remains discoverable through Search and its existing contextual links.
+Participation's extra margin moves above the banner on desktop/mobile, preserving
+the requested invitation-before-biography order.
+
+## Internal layout follow-up — 2026-12-06
+
+The maintainer requested breadcrumb removal, zero section top padding on internal
+pages, and one shared recommended-reading component per page. Original content,
+source fragments, correction notices and publication permissions stay separate
+from the presentation. Home's accepted order and spacing are preserved. This
+local refinement does not complete M13/M14 or authorize remote delivery.
+
+The subsequent context-panel refinement reuses Home's participation layout for
+all six `.reading-context` blocks across five internal pages, preserving their
+complete copy, links and scope anchor. Recommended reading remains a distinct,
+single component per page.
+
+The subsequent recommended-reading redesign applies the shared editorial Bento
+layout to all 15 existing sections, with explicit guide highlights, native category
+anchors, separate account/context layouts and optional existing decorative assets.
+It preserves source/keyboard order and all public copy, destinations and disclaimers.
+The scope remains local presentation; no milestone, publication or deployment state
+is promoted by this change.
+
+The next maintainer adjustment removes recommended reading from Publications
+and gives Network's two context blocks a plain editorial text layout. The other
+reading components, full publication index, guidance copy and scope anchor remain.
+
+The following article-width refinement removes the internal portal prose/heading
+line-length caps within articles, allowing the content to fill its assigned column
+while preserving padding, grid/sidebar structure and the accepted Home layout.
+
 ## Start here
 
 | Need | Artifact |

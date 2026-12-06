@@ -116,12 +116,35 @@ immediately after the Home opening, replacing the former investigation feature.
 The initial topic is FinKore core, with the prompt “How can I use FinKore in my
 project?”. The section uses no illustration.
 
+Home's content order is Hero → Prompt Library → Explore the CoreDoc → Four ways
+into the evidence → From the Legacy Archive → Find a way to contribute → Founder.
+The selected findings remain available through Research & Evidence; their former
+introduction is not a Home section. The Home visual-identity acknowledgment has been
+removed; source attribution remains in the repository introduction. Preserve original
+fragment compatibility when changing this sequence. The old rounding
+and foundation entry fragments now lead into the CoreDoc index. Edit the portal
+template and regenerate rather than hand-editing `learn/index.html`. Participation's
+extra outer spacing belongs above the banner (5rem desktop, 3rem mobile), with no
+extra bottom margin before Founder.
+
+About is a portal composition of approved sources, not another biography or
+governance authority. Edit its selected presentation in `build-learn-portal.js`;
+the accepted personal assets, contributor authority and source restrictions remain
+canonical. Use native details for deeper career/repository material and preserve
+What/Who/How and old source fragments. Internal navigation goes directly to About;
+the three exact legacy routes in `ABOUT_ALIASES` provide static refresh/fallback
+only and cannot authorize new redirect destinations or client scripts. Keep them
+out of search/sitemap while validating their callable targets. CSS changes require
+the complete `learn:build`, followed by deterministic checks and mobile/keyboard/no-JS
+review of both content and compatibility routes. Local generation is not deployment.
+
 The same canonical file owns all seven prompt identities, revisions, metadata and
 texts. The approved `engineering-prompts.html` reader adds three source-checking
 prompts for auditability, changed approval facts and financial AI boundaries.
 Visitors select those texts manually; metadata stays outside the selectable prompt
-blocks. The reader has no script, copy button or model connection. A native Home
-link and contextual links from PUB-0017, PUB-0018 and PUB-0020 provide discovery
+blocks. The reader has no script, copy button or model connection. The separate
+Home link was removed at the maintainer's request on 2026-12-06. Search and
+contextual links from PUB-0017, PUB-0018 and PUB-0020 provide discovery
 without changing the original Home texts, script or eight-control profile.
 
 Follow [prompt maintenance](prompt-maintenance.md) for category dispositions,
@@ -254,3 +277,60 @@ including sitemap parity, reachable internal routes/fragments and the supported
 microdata subset. Use `npm run verify` for the same offline regression gate in CI.
 Owner-verified Search Console/Bing setup remains a separate external operation; follow
 the checklist in that contract without committing credentials or inventing index data.
+
+## Internal layout and recommended reading
+
+Breadcrumbs were removed on 2026-12-06; do not generate a hidden BreadcrumbList.
+Keep native page indexes, return links and original anchors. Internal `section`
+elements have no top padding; the Home layout retains its own spacing.
+
+Use `renderRecommendedReading(groups)` from `learn-presentation.js` for every
+`.reading-note`. Supply plain-text titles, descriptions and original credit
+through its item fields; the renderer owns the shared HTML and safe destinations.
+Consolidate all groups into one block per page. Portal selections retain their
+explicit eligibility filters; article recommendations retain their registered
+relationship reasons/basis. Never treat a link selection as new evidence or source
+permission. Keep correction/supersession notices and other necessary explanation
+in the content, outside this recommendation class. Rebuild the full Learn tree
+for CSS changes and check desktop/mobile, keyboard, no-JS and publication states.
+
+Recommendation groups declare `layout` (`applied`, `accounts`, `context` or
+`related`) and retain their existing IDs. Multiple populated groups expose native
+category anchors; a single group omits this navigation. These are reading links,
+not JavaScript filters. The current category follows the target fragment.
+
+Applied knowledge explicitly features the two already selected application guides,
+identified by the existing guide-route selection. Article type and array position
+do not establish priority. Existing `transparency` and `specification` artwork is
+optional decoration, hidden from assistive technologies; omit `illustration` when
+it adds no value. Do not select or publish other evidence through image discovery.
+
+The shared template keeps source order. Two leading featured guides occupy tall
+columns beside the compact pair, followed by balanced supporting rows; one-guide
+and non-featured selections fall back without holes or invented priorities. The
+component uses its own available width: two columns from 38rem, three from the
+existing 1050px desktop threshold, and a single column below that reading width.
+Row spans apply only to the wide Applied layout. Accounts use two columns and
+supporting sources use compact navigation cards. Browser validation includes
+one/two/three/four/five/seven/nine/thirteen items, long copy, missing groups/art,
+all current routes, original link order, no-JS, keyboard, reduced motion and
+contrast. Keep screenshots outside the published tree.
+
+Context explanations use the shared `readingContext` template in
+`build-learn-portal.js`: `.reading-context.split-panel`, a `.feature-heading` and
+`.feature-summary`, reusing the Home participation panel's light/lavender split
+and mobile stacking. Keep the complete text, links, metadata and `scoped-review`
+anchor. These explanatory panels remain separate from the single recommended
+reading block. The Academic Research panel spans the content width below its
+introductory text and reading-extent key.
+
+Network uses the template's `plain` variant: a readable text column with the
+heading above its paragraphs, without split-panel surfaces or decorative division.
+Its complete guidance, original link and `scoped-review` anchor remain. Publications
+omits recommended reading; its complete publication index and topic navigation
+remain the discovery paths. Core and Research & Evidence retain Applied knowledge.
+
+Internal portal articles fill their assigned grid columns. Paragraphs, headings
+and nested prose use the article's available content width; padding retains the
+inner inset. Keep hero widths, Home composition, sidebar columns, local table
+scrolling and the separate Network guidance column independent of this rule.

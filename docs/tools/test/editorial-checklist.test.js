@@ -39,7 +39,7 @@ test('companion checklist discovery is explicit and cannot expose draft, held or
  const escaped=companionChecklist(guide,[{...candidate,title:'<unsafe>',summary:'Evidence & limits'}]);assert.match(escaped,/&lt;unsafe&gt;/);assert.match(escaped,/Evidence &amp; limits/)
 })
 test('a checklist receipt cannot authorize added scores, certification claims or restricted sources',t=>{
- const root=mkdtempSync(join(tmpdir(),'finkore-checklist-test-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true})
+ const root=mkdtempSync(join(tmpdir(),'finkore-checklist-test-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['README.md','docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true})
  const registry=JSON.parse(read(root,REGISTRY)),p=registry.publications.find(p=>p.id==='PUB-0022')
  if(p.status!=='approved')p.history.push({from:'awaiting_founder_approval',to:'approved',date:'2026-12-01',by:'Synthetic fixture human',reason:'Fixture only; no approval of real content'})
  p.status='approved';p.visibility='public';p.approval={state:'recorded',by:'Synthetic fixture human',date:'2026-12-01',reference:'docs/institutional/decision-log.md#fixture-checklist-approval',fingerprint:approvalFingerprint(p,read(root,p.body))}

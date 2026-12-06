@@ -5,9 +5,10 @@ import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {validateLearnDiscovery} from '../learn-discovery.js'
-import {renderLearnOpenGraph,renderLearnBreadcrumbs,LEARN_PAGES} from '../build-learn-pages.js'
-import {PORTAL_PATHS} from '../learn-portal-pages.js'
+import {renderLearnOpenGraph,LEARN_PAGES} from '../build-learn-pages.js'
+import {PORTAL_PATHS,ABOUT_ALIASES} from '../learn-portal-pages.js'
 import {publicEditorial} from '../editorial-publications.js'
+import {renderRecommendedReading} from '../learn-presentation.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
 const ROOT=resolve(import.meta.dirname,'../../..'),read=path=>readFileSync(resolve(ROOT,path),'utf8')
 function fixture(){
@@ -18,21 +19,19 @@ function fixture(){
 const validate=f=>validateLearnDiscovery(f.pages,f.options)
 const mutate=(f,path,change)=>f.pages.set(path,change(f.pages.get(path)))
 test('all registered generator families satisfy discovery metadata and are reachable',()=>{
- const f=fixture(),result=validate(f);assert.equal(result.pages,f.options.routes.length);assert.equal(result.reachable,result.pages)
+ const f=fixture(),result=validate(f);assert.equal(result.pages,f.options.routes.length);assert.equal(result.reachable,result.pages-Object.keys(ABOUT_ALIASES).length)
 })
 
-test('every non-home page has one typed visible breadcrumb ending at its own route',()=>{
+test('all pages omit breadcrumbs and expose at most one consistent recommendation block',()=>{
  const f=fixture()
  for(const [path,html] of f.pages){
-  const paths=[...html.matchAll(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/g)]
-  if(path==='learn/index.html'){assert.equal(paths.length,0);continue}
-  assert.equal(paths.length,1,path)
-  assert.match(paths[0][0],/itemtype="https:\/\/schema.org\/BreadcrumbList"/)
-  const links=[...paths[0][1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
-  assert.equal(links[0][1],'index.html',path)
-  assert.equal(links.at(-1)[1],path.slice(6),path)
-  assert.match(links.at(-1)[0],/aria-current="page"/)
+  assert.doesNotMatch(html,/aria-label="Breadcrumb"|schema.org\/BreadcrumbList|legacy-breadcrumb/,path)
+  const blocks=[...html.matchAll(/class="reading-note"/g)]
+  assert.ok(blocks.length<=1,path)
+  if(blocks.length){assert.match(html,/id="recommended-reading-title">Recommended reading<\/h2>/);assert.match(html,/class="reading-note-grid"/);assert.match(html,/class="reading-note-card"/)}
  }
+ const duplicate=fixture();mutate(duplicate,'learn/core.html',html=>html.replace('</main>','<section class="reading-note"></section></main>'));assert.throws(()=>validate(duplicate),/multiple recommended reading/)
+ const breadcrumb=fixture();mutate(breadcrumb,'learn/core.html',html=>html.replace('</main>','<nav aria-label="Breadcrumb"></nav></main>'));assert.throws(()=>validate(breadcrumb),/removed breadcrumb/)
 })
 
 test('current public routes are reachable within three links and Applied knowledge stays contextual',()=>{
@@ -42,9 +41,10 @@ test('current public routes are reachable within three links and Applied knowled
   const path='learn/'+match[1].split('#')[0]
   if(f.pages.has(path)&&!distance.has(path)){distance.set(path,distance.get(queue[i])+1);queue.push(path)}
  }
- assert.equal(distance.size,f.pages.size)
+ assert.equal(distance.size,f.pages.size-Object.keys(ABOUT_ALIASES).length)
  for(const [path,hops] of distance)assert.ok(hops<=3,`${path}: ${hops} links`)
- for(const path of ['learn/core.html','learn/evidence.html','learn/publications.html']){
+ assert.doesNotMatch(f.pages.get('learn/publications.html'),/id="recommended-reading"/)
+ for(const path of ['learn/core.html','learn/evidence.html']){
   const html=f.pages.get(path)
   assert.match(html,/id="applied-knowledge"/)
   assert.doesNotMatch(html.match(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/)[0],/Applied knowledge/)
@@ -78,19 +78,20 @@ test('missing fragments and real orphan routes fail independently of sitemap mem
  const f=fixture();mutate(f,'learn/index.html',s=>s.replace('href="core.html"','href="core.html#does-not-exist"'));assert.throws(()=>validate(f),/missing fragment/)
  const g=fixture();const path='learn/core.html';for(const [p,html] of g.pages)g.pages.set(p,html.replace(/href="core\.html(?:#[^"]*)?"/g,'href="index.html"'));assert.throws(()=>validate(g),/orphan/)
 })
-test('malformed structured identity, author, dates and breadcrumb order fail',()=>{
+test('malformed structured identity, author and dates fail',()=>{
  const path='learn/article-rounding-boundaries.html'
- for(const change of [s=>s.replace('https://schema.org/Article','https://schema.org/Rating'),s=>s.replace('itemprop="author"','data-removed="author"'),s=>s.replace('itemprop="position" content="2"','itemprop="position" content="9"'),s=>s.replace('No publication date asserted','<time itemprop="datePublished" datetime="2026-02-31">2026-02-31</time>'),s=>s.replace('https://finkore.dev/article-rounding-boundaries.html#article','https://unrelated.example/article')]){
+ for(const change of [s=>s.replace('https://schema.org/Article','https://schema.org/Rating'),s=>s.replace('itemprop="author"','data-removed="author"'),s=>s.replace('No publication date asserted','<time itemprop="datePublished" datetime="2026-02-31">2026-02-31</time>'),s=>s.replace('https://finkore.dev/article-rounding-boundaries.html#article','https://unrelated.example/article')]){
   const f=fixture();mutate(f,path,change);assert.throws(()=>validate(f),/microdata|author|breadcrumb|datePublished|identity/)
  }
 })
-test('metadata and breadcrumb text escape payloads without permitting executable markup',()=>{
+test('metadata and recommended reading escape payloads without permitting executable markup',()=>{
  const payload='\"><script>alert(1)</script>&'
  const graph=renderLearnOpenGraph({title:payload,description:payload,path:'about.html'})
  assert.ok(graph.includes('&lt;script&gt;'));assert.ok(!graph.includes('<script>'))
- const breadcrumbs=renderLearnBreadcrumbs([['index.html','FinKore'],['publications.html',payload]])
- assert.ok(!breadcrumbs.includes('<script>'));assert.ok(breadcrumbs.includes('&lt;script&gt;'))
- assert.throws(()=>renderLearnBreadcrumbs([['index.html','FinKore'],['javascript:alert(1)','Bad']]),/Unsupported breadcrumb/)
+ const reading=renderRecommendedReading([{label:payload,items:[{href:'publications.html',title:payload,description:payload,meta:payload}]}])
+ assert.ok(!reading.includes('<script>'));assert.ok(reading.includes('&lt;script&gt;'))
+ for(const href of ['javascript:alert(1)','data:text/html,bad','https://user:password@example.org/'])assert.throws(()=>renderRecommendedReading([{label:'Unsafe',items:[{href,title:'Bad'}]}]))
+ assert.equal(renderRecommendedReading([{label:'Empty',items:[]}]),'')
  const html=read('learn/article-rounding-boundaries.html')
  assert.equal(hasUnsupportedLearnInteraction('learn/article-rounding-boundaries.html',html.replace('</head>','<script type="application/ld+json">{"@type":"Article"}</script></head>')),true)
 })
@@ -103,4 +104,18 @@ test('public article dates follow actual source records and About uses accepted 
  }
  assert.match(f.pages.get('learn/about.html'),/<title>About FinKore: financial software, open to investigation/)
  assert.ok([...f.pages.values()].every(s=>!s.includes('content="FinKore — Define once. Build many times."')))
+})
+
+test('only the three explicit About aliases can redirect or use compatibility indexing',()=>{
+ const f=fixture();validate(f)
+ for(const [path,target]of Object.entries(ABOUT_ALIASES)){
+  assert.ok(f.pages.get(path).includes('content="0; url='+target+'"'))
+  assert.equal(hasUnsupportedLearnInteraction(path,f.pages.get(path)),false)
+  assert.ok(!f.options.sitemap.includes('https://finkore.dev/'+path.slice(6)))
+  for(const change of [s=>s.replace('0; url='+target,'0; url=https://unapproved.example/'),s=>s.replace('noindex, follow','index, follow'),s=>s.replace('href="https://finkore.dev/about.html"','href="https://finkore.dev/'+path.slice(6)+'"')]){
+   const bad=fixture();mutate(bad,path,change);assert.throws(()=>validate(bad),/redirect|indexing|canonical/)
+  }
+ }
+ const unexpected=fixture();mutate(unexpected,'learn/core.html',s=>s.replace('</head>','<meta http-equiv="refresh" content="0; url=about.html" /></head>'));assert.throws(()=>validate(unexpected),/unapproved redirect/)
+ assert.equal(hasUnsupportedLearnInteraction('learn/core.html',unexpected.pages.get('learn/core.html')),true)
 })

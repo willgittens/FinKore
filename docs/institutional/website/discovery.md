@@ -47,7 +47,7 @@ npm run editorial:check
 Negative fixtures cover all current generator families, missing/duplicate metadata,
 wrong origin/language, unexpected noindex, changed robots policy, sitemap mismatch,
 unregistered/restricted routes, broken fragments, orphan routes, malformed typed
-identity/authors/dates/breadcrumb positions and escaped payloads. Normal generation
+identity/authors/dates, duplicate recommendation blocks and escaped payloads. Normal generation
 validates candidates before writes; check mode also detects stale committed output.
 Header directives at the host/CDN remain a separate live inspection. The local preview
 sets content type/length, no-store and nosniff; it does not simulate production headers,
@@ -55,16 +55,15 @@ compression, WAF rules or indexing. No local production-header file is introduce
 
 ## Reading hierarchy and contextual discovery
 
-The shared `renderLearnPageBreadcrumbs` model gives every non-home reader one visible,
-typed breadcrumb from Home to its current route. Specification readers pass through
-Core, Specifications and their owning domain; evidence readers through Research &
-Evidence and their actual collection; editorial topics/articles through Publications;
-founder readers through About. This is a reading hierarchy, not a financial or evidence
-relationship. Preserve original source text, fragments and collection return/participation
-links alongside it. Do not infer attribution or normative authority from a breadcrumb.
+Breadcrumb navigation and its BreadcrumbList microdata were removed at the
+maintainer's request on 2026-12-06. Shared primary navigation, source-specific
+indexes, collection return links, contextual recommendations and original fragments
+retain discovery paths. Canonical and Article/Organization/Person metadata remain;
+no hidden breadcrumb replacement is emitted.
 
-Core, Research & Evidence and Publications expose contextual **Applied knowledge**
-reading paths without adding a primary menu. They link approved guide readers
+Core and Research & Evidence expose contextual **Applied knowledge**
+reading paths without adding a primary menu. Publications retains its complete
+publication index without a recommended-reading block. They link approved guide readers
 PUB-0017/PUB-0018, complementary PUB-0012/PUB-0015/PUB-0016 and the separately
 approved responsibility chapter. The existing public editorial filter and source
 checks remain authoritative. The two applied routes are explicitly registered;
@@ -79,7 +78,7 @@ collection links remain the no-JavaScript fallback; missing data is still an una
 search rather than a zero-result observation. No new scripts, tracking or taxonomy
 are introduced by contextual discovery.
 
-Local discovery tests check one breadcrumb per non-home route, current-route identity,
+Local discovery tests check absent breadcrumbs, at most one recommendation block,
 the existing public graph's maximum three-link distance from Home and exclusion of
 unimplemented guide/Explorer destinations. Future routes and new prompts need the
 owning milestone's validation plus the final audience walkthrough; the current graph
@@ -99,7 +98,6 @@ remain separate from FinKore's editorial responsibility.
 | Website | `https://finkore.dev/#website`; WebSite name and root URL | Shared portal identity; page canonical remains page-specific. No invented site-search service or action schema. |
 | Founder | `https://finkore.dev/founder.html#person`; Person name, profile URL and existing approved LinkedIn sameAs | Accepted founder evidence register, communication assets and existing visible link. No new biography, credential or institutional relationship. |
 | Current editorial articles | Canonical article URL plus `#article`; Article headline, description, actual typed FinKore editorial author, source-backed visible dates when present | Existing approved registry author is FinKore. Outside source credit stays visible in its original role; it is not silently made a coauthor. New author identities need an explicit appropriate type/owner mapping. |
-| Article breadcrumb | Visible Home → Publications → current article; BreadcrumbList and ordered ListItem name/item/position | Existing navigation hierarchy only, not evidence, causality, review or normative traceability. Labels and links stay ordinary accessible HTML. |
 
 Microdata is retained. Article social previews use `og:type="article"`; other current
 pages retain website previews. TechArticle is optional and is not required for all

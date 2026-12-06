@@ -13,7 +13,7 @@ import { gunzipSync } from 'node:zlib'
 import { markdownAnchors } from './check-doc-links.js'
 import { buildLearnCoreDoc } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
-import { PORTAL_PATHS } from './learn-portal-pages.js'
+import { PORTAL_PATHS, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
 import { readLearnAssetVersion } from './build-learn-assets.js'
@@ -206,7 +206,7 @@ const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 
 function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks) {
   const destinations = {
     'learn/index.html': ['https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
-    'learn/about.html': ['https://finkore.dev', 'https://savoiabarker.com/'],
+    'learn/about.html': ['https://finkore.dev', 'https://savoiabarker.com/', 'https://www.linkedin.com/in/will-gittens/'],
     'learn/founder.html': ['https://www.linkedin.com/in/will-gittens/'],
     'learn/finding-precision.html': ['https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf'],
     'learn/finding-freshness.html': ['https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf'],
@@ -267,6 +267,9 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
 
 export function hasUnsupportedLearnInteraction(path,text) {
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
+  const refresh = [...markup.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).filter(tag=>htmlAttributes(tag,new Set(['http-equiv'])).some(v=>v.toLowerCase()==='refresh'))
+  const aboutAlias=ABOUT_ALIASES[path]
+  if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
   const readerScript = '<script src="js/coredoc.js" defer></script>'
   const readerEnabled = path === 'learn/coredoc.html' && scripts.length === 1 &&
@@ -318,7 +321,7 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
     htmlAttributes(tag, new Set(['href', 'src'])).map(href => ({ tag, href })))
   for (const { tag, href } of links) {
     count += 1
-    const canonicalUrl = 'https://finkore.dev/' + (path === 'learn/index.html' ? '' : path.slice('learn/'.length))
+    const canonicalUrl = 'https://finkore.dev/' + (ABOUT_ALIASES[path] ? 'about.html' : path === 'learn/index.html' ? '' : path.slice('learn/'.length))
     const allowedCanonical = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && /^<link\b/i.test(tag) && href === canonicalUrl &&
       htmlAttributes(tag,new Set(['rel'])).join('') === 'canonical' && htmlAttributes(tag,new Set(['href'])).length === 1 && htmlAttributes(tag,new Set(['src'])).length === 0
     const allowedExternal = allowedCanonical || isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks)

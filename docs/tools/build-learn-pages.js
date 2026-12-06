@@ -12,13 +12,12 @@ import { posix, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readLearnAssetVersion, versionLearnStylesheets } from './build-learn-assets.js'
 import { SPECIFICATION_PAGES } from './learn-specifications.js'
-import { PORTAL_DOCUMENTS, APPLIED_PUBLICATIONS } from './learn-portal-pages.js'
+import { PORTAL_DOCUMENTS, APPLIED_PUBLICATIONS, aboutHref } from './learn-portal-pages.js'
 import { decorateSpecification, loadLearnEvidence } from './learn-evidence.js'
 
 export const LEARN_PAGES = [
   ...PORTAL_DOCUMENTS,
   { source: 'docs/where-to-start.md', output: 'learn/where-to-start.html', label: 'Where to start', title: 'Start with FinKore: from a financial rule to its cases', description: 'Choose a reading path and follow one rounding example from its financial principle to the specification and portable acceptance cases.' },
-  { source: 'README.md', output: 'learn/about.html', label: 'About the project', title: 'About FinKore: financial software, open to investigation', description: 'Explore an independent, open research and engineering initiative connecting financial software knowledge, professional experience and explicit, verifiable foundations.' },
   { source: 'LICENSING.md', output: 'learn/licensing.html', label: 'Licensing', title: 'Licensing: using FinKore materials in your project', description: 'Read the MPL-2.0 policy, practical examples of using repository materials and the distinction between covered files and your own implementation.' },
   { source: 'CONTRIBUTING.md', output: 'learn/contributing.html', label: 'Contribute', title: 'Contribute: help clarify and review financial rules', description: 'Find your first contribution, locate the right source files and learn how to propose changes, regenerate readers and verify your work.' },
   { source: 'docs/implementation-guide.md', output: 'learn/implementation-guide.html', label: 'Implementation guide', title: 'Implementing FinKore in your own language and stack', description: 'Follow the implementation reading order and worked examples for Money, Approvals and Entities, with guidance on errors, state and deterministic behavior.' },
@@ -43,12 +42,13 @@ export const LEARN_PAGES = [
 export const LEARN_EDITORIAL_PAGES = ['learn/index.html', 'learn/network.html']
 const destinations = new Map(LEARN_PAGES.map(page => [page.source, page.output]))
 for (const page of Object.values(APPLIED_PUBLICATIONS)) destinations.set(page.body, 'learn/'+page.href)
+destinations.set('README.md', 'learn/about.html')
 destinations.set('docs/coreDoc/core-doc.md', 'learn/coredoc.html')
 export const GITHUB_PROJECT_URL = 'https://github.com/willgittens/FinKore'
 export const GITHUB_FILE_BASE_URL = `${GITHUB_PROJECT_URL}/blob/main/`
 
 export function renderLearnNavigation({ current } = {}) {
-  const items = [['evidence','evidence.html','Research & Evidence'],['core','core.html','Core'],['publications','publications.html','Publications'],['about','initiative.html','About'],['network','network.html','Network'],['search','search.html','Search']]
+  const items = [['evidence','evidence.html','Research & Evidence'],['core','core.html','Core'],['publications','publications.html','Publications'],['about','about.html','About'],['network','network.html','Network'],['search','search.html','Search']]
   const links = items.map(([id,href,label]) => `<li><a href="${href}"${current === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') + `<li><a href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`
   return `<nav aria-label="Primary navigation"><ul class="nav-list nav-desktop">${links}</ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list">${links}</ul></details></nav>`
 }
@@ -78,37 +78,6 @@ export function renderLearnOpenGraph({ title, description, path, type = 'website
 }
 
 
-// Navigation hierarchy only; this introduces no evidentiary or normative relationship.
-export function renderLearnBreadcrumbs(items, { container = true } = {}) {
-  if (!items.every(([href,label]) => typeof label === 'string' && label.trim() && /^[a-z0-9][a-z0-9-]*\.html(?:#[a-zA-Z0-9_.-]+)?$/.test(href))) throw new Error('Unsupported breadcrumb destination or label')
-  return '<nav class="'+(container?'container':'legacy-breadcrumb')+'" aria-label="Breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList"><p class="meta">' + items.map(([href,label],index) => '<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="'+escapeHtml(href)+'"'+(index===items.length-1?' aria-current="page"':'')+'><span itemprop="name">'+escapeHtml(label)+'</span></a><meta itemprop="position" content="'+(index+1)+'" /></span>').join(' <span aria-hidden="true">/</span> ') + '</p></nav>'
-}
-
-// Breadcrumbs express reading hierarchy, not evidence bindings or financial authority.
-export function renderLearnPageBreadcrumbs(page, options) {
-  const path = posix.basename(page.output ?? page.path)
-  if (path === 'index.html') return ''
-  const items = [['index.html','FinKore']]
-  const add = (href,label) => { if (href !== path && !items.some(item => item[0] === href)) items.push([href,label]) }
-  if (/^spec-|^specification\.html$/.test(path)) {
-    add('core.html','Core'); add('specification.html','Specifications')
-    const domain = path.match(/^spec-(money|workflow|audit|approvals|entities)(?:-|\.html)/)?.[1]
-    if (domain) add('spec-'+domain+'.html', {money:'Money',workflow:'Workflow',audit:'Audit',approvals:'Approvals',entities:'Financial Entities'}[domain])
-  } else if (['coredoc.html','conformance.html','agentic.html','implementation-guide.html','where-to-start.html','responsibilities.html','engineering-prompts.html'].includes(path)) add('core.html','Core')
-  else if (/^(legacy|research|reviews|review-|code-evidence|academic|finding-)|^knowledge\.html$/.test(path)) {
-    add('evidence.html','Research & Evidence')
-    if (path.startsWith('legacy-')) add('legacy.html','Legacy Archive')
-    if (path.startsWith('review-')) add('reviews.html','Expert Reviews')
-    if (path.startsWith('finding-')) add(path==='finding-allocation.html'?'code-evidence.html':'academic.html',path==='finding-allocation.html'?'Code Evidence':'Academic Research')
-  } else if (/^topic-/.test(path)) add('publications.html','Publications')
-  else if (['founder.html','founder-cases.html','about.html','methodology.html','governance.html','transparency.html'].includes(path)) {
-    add('initiative.html','About')
-    if (path==='founder-cases.html') add('founder.html','Founder')
-  }
-  items.push([path,page.label ?? page.title])
-  return renderLearnBreadcrumbs(items, options)
-}
-
 // Only registered readers are redirected. Conformance and other repository
 // references retain their original destinations and fragments.
 // Learn is the published site root. Keep readers and assets inside it local;
@@ -122,7 +91,7 @@ export function learnLink(source, href) {
   if (target === '..' || target.startsWith('../')) throw new Error(`Escaping Learn link: ${href}`)
   const destination = destinations.has(target) ? posix.relative('learn', destinations.get(target)) :
     target.startsWith('learn/') ? posix.relative('learn', target) : GITHUB_FILE_BASE_URL + target
-  return destination + (fragment === undefined ? '' : `#${fragment}`)
+  return aboutHref(destination + (fragment === undefined ? '' : `#${fragment}`))
 }
 const linkAttributes = (source, href) => {
   const destination = learnLink(source, href)
@@ -328,7 +297,7 @@ function renderLegacyArchive(doc) {
     return `<section class="legacy-section legacy-${section.id}"><div class="container">${content}</div></section>`
   }).join('\n')
   return `<header class="legacy-archive-hero"><div class="container">
-    <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="network.html#legacy">FinKore Experts</a><span aria-hidden="true">/</span><span>Legacy Archive</span></nav>
+
     ${renderExpertsNavigation('legacy')}
     <p class="eyebrow">An oral history of financial software</p>
     <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">The people behind<br /><span>financial software.</span></h1><div><p class="legacy-deck">Real stories from the people who built and maintained financial software.</p><p>Careers, unexpected incidents, difficult decisions, and lessons that deserve to outlive the systems themselves.</p><div class="actions"><a class="button" href="#interviews">Meet the people <span aria-hidden="true">↓</span></a><a class="text-link" href="#share-your-story">Share your story <span aria-hidden="true">↗</span></a></div></div>${renderLearnCollectionImage('legacy')}</div>
@@ -375,7 +344,7 @@ function renderResearchArchive(doc) {
   const waiting = [...pending.body.matchAll(/<td>Needs more evidence<\/td>/g)].length
   const excluded = [...pending.body.matchAll(/<td>Not recommended for reuse<\/td>/g)].length
   return `<header class="legacy-archive-hero research-hero"><div class="container">
-    <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="network.html#contributors">FinKore Experts</a><span aria-hidden="true">/</span><span>Research</span></nav>
+
     ${renderExpertsNavigation('research')}
     <p class="eyebrow">FinKore Experts / Research</p>
     <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Research behind<br /><span>the rules.</span></h1><div><p class="legacy-deck">Read the findings.<br />Follow the evidence.</p><p>Explore what published work can contribute to predictable, auditable financial software. Source passages, their context, and their relevance to FinKore, together in one place.</p><div class="actions"><a class="button" href="#findings">Explore the findings <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading-the-evidence">How to read the evidence</a></div></div>${renderLearnCollectionImage('academic')}</div>
@@ -402,7 +371,7 @@ function renderLegacyInterview(page, markdown, doc) {
   const portrait = interview.portrait ? `<img class="legacy-portrait" src="${escapeHtml(interview.portrait)}" alt="Portrait of ${escapeHtml(interview.name)}" width="600" height="600" decoding="async" />` : ''
   const body = sections.map(section => `<section class="legacy-conversation"><h2 id="${section.id}">${section.title}</h2>${section.body.replace(/(<h3\b[\s\S]*?)(?=<h3\b|<hr \/>|$)/g, '<section class="legacy-question">$1</section>')}</section>`).join('\n')
   return `<header class="legacy-interview-hero"><div class="container">
-    <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="legacy.html#interviews">Back to the Legacy Archive</a><span aria-hidden="true">/</span><span>Interview ${escapeHtml(interview.number)}</span></nav>
+
     <div class="legacy-interview-heading"><div class="legacy-interview-profile">${portrait}<div class="legacy-interview-info"><p class="eyebrow">FinKore Legacy Archive / No. ${escapeHtml(interview.number)}</p><h1 id="${escapeHtml(doc.titleId)}">${escapeHtml(interview.name)}</h1><p class="legacy-deck">${escapeHtml(interview.introduction)}</p>${legacyTags(interview.topics)}<p class="legacy-byline">A conversation from the FinKore Legacy Archive <span aria-hidden="true">·</span> About ${readingMinutes} min read${profile ? ` <span aria-hidden="true">·</span> <a ${linkAttributes(page.source, profile)}>LinkedIn profile ↗</a>` : ''}</p><a class="text-link" href="#the-interview">Start reading <span aria-hidden="true">↓</span></a></div></div>
     <figure class="legacy-pullquote"><span aria-hidden="true">“</span><blockquote><p>${escapeHtml(interview.quote)}</p></blockquote><figcaption>${escapeHtml(interview.name)}<span>From the interview</span></figcaption></figure></div>
   </div></header>
@@ -446,7 +415,7 @@ function renderReviewArchive(doc) {
     return `<section class="legacy-section ${extraClass}"><div class="container"><h2 id="${item.id}">${alias ? `<span id="${alias}"></span>` : ''}${item.title}</h2><div class="legacy-prose">${item.body}</div></div></section>`
   }
   return `<header class="legacy-archive-hero"><div class="container">
-    <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="network.html#expert-review">FinKore Experts</a><span aria-hidden="true">/</span><span>Reviews</span></nav>${renderExpertsNavigation('reviews')}
+    ${renderExpertsNavigation('reviews')}
     <p class="eyebrow">Specialist experience / Financial controls</p><div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Experience that<br /><span>explains the rules.</span></h1><div><p class="legacy-deck">Professional experience, connected to the financial principles it helps explain.</p><p>Meet the specialists, follow the comparisons and read the complete conversations.</p><div class="actions"><a class="button" href="#reports">Explore the reports</a><a class="text-link" href="#expert-review-areas-title">Contribute your expertise</a></div></div>${renderLearnCollectionImage('reviews')}</div>
   </div></header>
   <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="reports">${renderLearnHeading('From practice to principle.')}</h2></div><p>Professional context.<br />Explicit connections. Complete interviews.</p></div>${cards}</div></section>
@@ -470,7 +439,7 @@ function renderReviewReport(page, markdown, doc) {
   const start = doc.headings.find(heading => heading.level === 2)?.id
   const body = doc.html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/, '')
   return `<header class="legacy-interview-hero"><div class="container">
-    <nav class="legacy-breadcrumb" aria-label="Breadcrumb"><a href="reviews.html#reports">Back to Reviews</a><span aria-hidden="true">/</span><span>${escapeHtml(review.id)}</span></nav>${renderExpertsNavigation('reviews')}
+    ${renderExpertsNavigation('reviews')}
     <div class="review-report-heading"><p class="eyebrow">FinKore Expert Reviews / ${escapeHtml(review.id)}</p><h1 id="${escapeHtml(doc.titleId)}">${escapeHtml(title)}</h1><p class="review-specialist">${escapeHtml(review.name)}<span>${escapeHtml(review.role)}</span></p><p class="legacy-deck">${escapeHtml(review.introduction)}</p>${legacyTags(review.topics)}<div class="actions"><a class="button" href="#${escapeHtml(start)}">Read the report</a><a class="text-link" href="#interview">Read the complete interview</a></div></div>
   </div></header>
   <div class="container legacy-reading-layout"><aside class="legacy-chapters"><p class="eyebrow">In this report</p><nav aria-label="Report navigation">${contents}</nav><a class="legacy-all-interviews" href="reviews.html#reports">All specialist reports</a></aside>
@@ -481,7 +450,7 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
   const research = page.presentation === 'research-archive'
   const reviews = page.presentation.startsWith('review-')
   const original = research ? renderResearchArchive(doc) : page.presentation === 'review-archive' ? renderReviewArchive(doc) : page.presentation === 'review-report' ? renderReviewReport(page, markdown, doc) : page.presentation === 'legacy-archive' ? renderLegacyArchive(doc) : renderLegacyInterview(page, markdown, doc)
-  const content = original.replace(/<nav class="legacy-breadcrumb" aria-label="Breadcrumb">[\s\S]*?<\/nav>/, renderLearnPageBreadcrumbs(page, { container: false }))
+  const content = original
   return versionLearnStylesheets(`<!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <!-- Generated from ${page.source} by npm run learn:build. Do not edit this file directly. -->
@@ -548,7 +517,6 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence } = {})
     </div>
   </header>
   <main id="main">
-    ${renderLearnPageBreadcrumbs(page)}
     <header class="container core-reader-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">${escapeHtml(page.label)}</p>

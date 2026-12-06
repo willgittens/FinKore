@@ -9,7 +9,7 @@ import {renderLearnCollectionImage,renderLearnHeading} from './learn-presentatio
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { GITHUB_FILE_BASE_URL, learnLink, renderLearnNavigation, renderLearnOpenGraph, renderLearnPageBreadcrumbs } from './build-learn-pages.js'
+import { GITHUB_FILE_BASE_URL, learnLink, renderLearnNavigation, renderLearnOpenGraph } from './build-learn-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from './build-learn-assets.js'
 import { loadLearnEvidence, requirementClauses, renderRelatedEvidence } from './learn-evidence.js'
 
@@ -148,7 +148,6 @@ export function renderReader(doc, assetVersion, { evidence, clauses } = {}) {
     </div>
   </header>
   <main id="main">
-    ${renderLearnPageBreadcrumbs({ output: READER, label: 'CoreDoc' })}
     <header class="container core-reader-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">The principles behind the rules</p>

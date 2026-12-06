@@ -7,8 +7,8 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
-import { LEARN_PAGES, LEARN_EDITORIAL_PAGES } from '../build-learn-pages.js'
-import { PORTAL_PATHS } from '../learn-portal-pages.js'
+import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnMarkdown } from '../build-learn-pages.js'
+import { PORTAL_PATHS, ABOUT_ALIASES } from '../learn-portal-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from '../build-learn-assets.js'
 import { comparisonFingerprint } from '../build-learn-evidence.js'
 import { approvalFingerprint } from '../editorial-publications.js'
@@ -20,7 +20,7 @@ const pages = ['learn/index.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  const sources = ['package.json', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', ...LEARN_PAGES.map(page => page.source),
+  const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', ...LEARN_PAGES.map(page => page.source),
     'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
@@ -183,6 +183,15 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   // against a complete selected snapshot, including its no-catalog control.
   for (const page of [...new Set(PORTAL_PATHS.concat('learn/privacy.html'))]) {
     if (['learn/index.html','learn/network.html'].includes(page)) continue
+    if(ABOUT_ALIASES[page]){
+      writeFileSync(join(root,page),`<!doctype html><html lang="en"><head><title>Fixture compatibility destination</title><meta http-equiv="refresh" content="0; url=${ABOUT_ALIASES[page]}" /></head><body><h1>Continue to About</h1></body></html>`);continue
+    }
+    if(page==='learn/about.html'){
+      // Portal-owned About keeps these actual source anchors in its technical notes.
+      const source=renderLearnMarkdown(readFileSync(join(root,'README.md'),'utf8'),'README.md')
+      const ids=[...new Set(['what','who','how','finkore',...source.headings.map(h=>h.id)])]
+      writeFileSync(join(root,page),'<!doctype html><html lang="en"><head><title>Fixture About destination</title></head><body><h1>Public reading destination</h1>'+ids.map(id=>`<span id="${id}"></span>`).join('')+'</body></html>');continue
+    }
     if(page==='learn/knowledge.html'){writeFileSync(join(root,page),'<!doctype html><html lang="en"><head><title>Fixture Explorer</title></head><body>'+explorer.body+'</body></html>');continue}
     // Minimal destinations keep this single-report fixture isolated from other
     // publication selections. Complete portal rendering has its own tests.

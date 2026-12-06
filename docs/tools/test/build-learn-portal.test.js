@@ -13,7 +13,7 @@ import {previewServer} from '../preview-learn.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
 const ROOT=resolve(import.meta.dirname,'../../..')
 const read=(root,path)=>readFileSync(join(root,path),'utf8'),json=(root,path)=>JSON.parse(read(root,path))
-function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-portal-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});return root}
+function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-portal-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['README.md','docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});return root}
 function mutate(root,path,fn){const data=json(root,path);fn(data);writeFileSync(join(root,path),JSON.stringify(data))}
 test('complete public projection excludes review reuse and preserves selected historical code interpretation',()=>{
  const result=createPublicProjection(ROOT),source=result.sources.find(s=>s.id==='CE-FINDING-0001')
@@ -200,13 +200,13 @@ test('Network offers scoped review and separate reuse choices without publishing
 })
 
 // The Founder reader consumes only authorized profile sections and the approved career asset.
-test('Founder profile renders the approved career, professional focus and discoverable public text',t=>{
- const root=fixture(t),result=buildPortal(root),html=result.outputs.get('learn/founder.html')
+test('unified About renders the approved career, professional focus and discoverable public text',t=>{
+ const root=fixture(t),result=buildPortal(root),html=result.outputs.get('learn/about.html')
  for(const id of ['professional-journey','expertise','work','connect'])assert.match(html,new RegExp(`id="${id}"`))
  for(const phrase of ['In the early years','franchise-network operations','Since 2022','React, Vue and TypeScript','LLM-assisted requirements engineering','teams in the US and UK','film studios and global film','consumers own implementations'])assert.ok(html.includes(phrase),phrase)
  assert.match(html,/href="https:\/\/www.linkedin.com\/in\/will-gittens\/"/)
  assert.equal((html.match(/<h1\b/g)??[]).length,1)
- const entry=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries.find(e=>e.href==='founder.html')
+ const entry=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries.find(e=>e.href==='about.html#who')
  assert.match(entry.keywords,/TypeScript/);assert.match(entry.keywords,/LLM-assisted requirements/)
 })
 test('Founder profile cannot inherit authorization from M06 or expose unselected profile material',t=>{
@@ -218,4 +218,18 @@ test('Founder profile cannot inherit authorization from M06 or expose unselected
  writeFileSync(join(root,log),read(ROOT,log))
  writeFileSync(join(root,assets),read(ROOT,assets).replace('**Approval:** Accepted scope on 2026-11-26; English rendering of BIO-FINANCE-PT','**Approval:** Proposed scope; English rendering of BIO-FINANCE-PT'))
  assert.throws(()=>buildPortal(root),/asset approval is unavailable/)
+})
+
+test('About owns What/Who/How while Home ends with participation then the existing biography',t=>{
+ const root=fixture(t),out=buildPortal(root).outputs,about=out.get('learn/about.html'),home=out.get('learn/index.html')
+ for(const id of ['what','who','how'])assert.ok(about.includes('id="'+id+'"'))
+ for(const image of ['initiative.jpg','bio-will-gittens.jpg','governance.jpg'])assert.ok(about.includes('img/'+image))
+ assert.ok(about.includes('itemid="https://finkore.dev/#initiative"'));assert.ok(about.includes('itemid="https://finkore.dev/founder.html#person"'))
+ assert.doesNotMatch(about,/<script\b|<form\b|<input\b|<button\b/)
+ assert.ok(home.indexOf('participation split-panel')<home.indexOf('founder-summary'))
+ assert.doesNotMatch(home,/Visual identity acknowledgment|savoiabarker\.com/)
+ assert.ok(home.includes('id="partners"'));assert.ok(about.includes('savoiabarker.com'))
+ const entries=JSON.parse(out.get('learn/data/search-index.json')).entries
+ assert.ok(entries.some(e=>e.href==='about.html#who'&&e.collection==='Founder'))
+ assert.ok(entries.every(e=>!['founder.html','governance.html','initiative.html'].includes(e.href)))
 })

@@ -4,11 +4,12 @@
  * This developer tool reads supplied public HTML/XML/text without changing them,
  * writes nothing and contacts no service. It does not define or execute financial behavior.
  */
+import {ABOUT_ALIASES} from './learn-portal-pages.js'
 const fail = message => { throw new Error(`Learn discovery: ${message}`) }
 const requireValue = (ok, message) => { if (!ok) fail(message) }
 const decode = value => String(value).replace(/&#(x[0-9a-f]+|[0-9]+);|&(amp|quot|apos|lt|gt);/gi, (_, number, named) => number ? String.fromCodePoint(Number.parseInt(number.replace(/^x/i, ''), /^x/i.test(number) ? 16 : 10)) : ({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'}[named.toLowerCase()]))
 const VOID = new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'])
-const TYPES = new Set(['WebSite','Organization','Person','Article','TechArticle','BreadcrumbList','ListItem'])
+const TYPES = new Set(['WebSite','Organization','Person','Article','TechArticle'])
 function attributes(source) {
   const result = {}, pattern = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g
   let match
@@ -66,11 +67,7 @@ function validateMicrodata(doc,path) {
       requireValue(/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date,`${path}: invalid ${name}`)
       requireValue(n.tag==='time' && doc.text(n).includes(date),`${path}: ${name} is not visible source-backed time markup`)
     }
-    if(type==='BreadcrumbList') {
-      const entries=props.get('itemListElement')??[]
-      requireValue(entries.length>=2,`${path}: breadcrumb requires a visible path`)
-      entries.forEach((entry,index)=>{const p=properties(entry);requireValue(entry.attrs.itemtype==='https://schema.org/ListItem'&&p.has('name')&&p.has('item')&&value(p.get('position')?.[0]??{attrs:{},children:[],text:''})===String(index+1),`${path}: invalid breadcrumb order or item`);requireValue(doc.text(entry).trim(),`${path}: invisible breadcrumb label`)})
-    }
+
   }
 }
 export function validateLearnDiscovery(pages,{routes,sitemap,robots}) {
@@ -86,13 +83,23 @@ export function validateLearnDiscovery(pages,{routes,sitemap,robots}) {
     requireValue(title&&!titles.has(title),`${path}: missing or duplicate title`);titles.add(title)
     requireValue(description&&!descriptions.has(description),`${path}: missing or duplicate description`);descriptions.add(description)
     requireValue(once(nodes.filter(n=>n.tag==='html'),'HTML root').attrs.lang==='en',`${path}: missing or incorrect language`)
-    const canonical='https://finkore.dev/'+(path==='learn/index.html'?'':path.slice('learn/'.length))
+    const alias=ABOUT_ALIASES[path]
+    const canonical='https://finkore.dev/'+(alias?'about.html':path==='learn/index.html'?'':path.slice('learn/'.length))
     requireValue(once(nodes.filter(n=>n.tag==='link'&&n.attrs.rel==='canonical'),'canonical').attrs.href===canonical,`${path}: incorrect canonical`)
     for(const name of ['og:title','og:description','og:image','og:image:alt','og:url','twitter:card','twitter:title','twitter:description'])requireValue(once(meta(name),name).attrs.content?.trim(),`${path}: empty ${name}`)
     requireValue(meta('og:url')[0].attrs.content===canonical,`${path}: Open Graph URL differs from canonical`)
     requireValue(meta('og:title')[0].attrs.content===title&&meta('og:description')[0].attrs.content===description,`${path}: inconsistent social metadata`)
-    requireValue(nodes.every(n=>n.tag!=='meta'||!['robots','googlebot','bingbot'].includes(n.attrs.name?.toLowerCase())||!/(?:noindex|none|nosnippet)/i.test(n.attrs.content??'')),`${path}: unexpected indexing directive`)
+    const refresh=nodes.filter(n=>n.tag==='meta'&&n.attrs['http-equiv']?.toLowerCase()==='refresh')
+    if(alias){
+      requireValue(refresh.length===1&&refresh[0].attrs.content==='0; url='+alias,`${path}: invalid About compatibility redirect`)
+      requireValue(meta('robots').length===1&&meta('robots')[0].attrs.content==='noindex, follow',`${path}: invalid compatibility indexing directive`)
+    }else requireValue(refresh.length===0,`${path}: unapproved redirect`)
+    requireValue(nodes.every(n=>n.tag!=='meta'||!['robots','googlebot','bingbot'].includes(n.attrs.name?.toLowerCase())||(alias&&n.attrs.name==='robots'&&n.attrs.content==='noindex, follow')||!/(?:noindex|none|nosnippet)/i.test(n.attrs.content??'')),`${path}: unexpected indexing directive`)
     const ids=nodes.filter(n=>n.attrs.id).map(n=>n.attrs.id);requireValue(new Set(ids).size===ids.length,`${path}: duplicate fragment ID`)
+    requireValue(!nodes.some(n=>n.attrs['aria-label']==='Breadcrumb'),`${path}: removed breadcrumb navigation`)
+    const readings=nodes.filter(n=>(n.attrs.class??'').split(/\s+/).includes('reading-note'))
+    requireValue(readings.length<=1,`${path}: multiple recommended reading blocks`)
+    if(readings.length)requireValue(readings[0].tag==='section'&&readings[0].attrs.id==='recommended-reading'&&readings[0].attrs['aria-labelledby']==='recommended-reading-title'&&nodes.some(n=>n.tag==='h2'&&n.attrs.id==='recommended-reading-title'&&text(n)==='Recommended reading'),`${path}: inconsistent recommended reading block`)
     validateMicrodata(doc,path);edges.set(path,new Set())
   }
   for(const [path,doc] of docs)for(const node of doc.nodes.filter(n=>n.tag==='a'&&n.attrs.href)) {
@@ -107,10 +114,10 @@ export function validateLearnDiscovery(pages,{routes,sitemap,robots}) {
   }
   const reached=new Set(),queue=['learn/index.html']
   while(queue.length){const path=queue.pop();if(reached.has(path))continue;reached.add(path);queue.push(...(edges.get(path)??[]))}
-  requireValue([...expected].every(p=>reached.has(p)),'orphan public HTML route')
+  requireValue([...expected].every(p=>reached.has(p)||ABOUT_ALIASES[p]),'orphan public HTML route')
   const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>decode(m[1]))
   requireValue(/^<\?xml[^>]+>\s*<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">[\s\S]*<\/urlset>\s*$/.test(sitemap), 'invalid sitemap structure')
-  const expectedURLs=routes.map(p=>'https://finkore.dev/'+(p==='learn/index.html'?'':p.slice(6)))
+  const expectedURLs=routes.filter(p=>!ABOUT_ALIASES[p]).map(p=>'https://finkore.dev/'+(p==='learn/index.html'?'':p.slice(6)))
   requireValue(locations.length===expectedURLs.length&&new Set(locations).size===locations.length&&expectedURLs.every(u=>locations.includes(u)), 'sitemap differs from registered public routes')
   // Exact current policy: changing training-related permissions needs a separate maintainer decision.
   requireValue(robots==='User-agent: *\nAllow: /\nSitemap: https://finkore.dev/sitemap.xml\n','robots differs from reviewed wildcard policy')

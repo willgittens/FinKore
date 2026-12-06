@@ -323,6 +323,9 @@ test('publication accepts synchronized release history but rejects changed histo
   assert.match(diagnostics(), /Learn pages are out of date/)
   assert.match(diagnostics(), /learn\/releases.html: stale or contradictory/)
   writeFileSync(join(root, page.output), html)
+  // About is now portal-owned; retain its actual output for external-link checks.
+  put(root, 'README.md', readFileSync(new URL('README.md', repository), 'utf8'))
+  put(root, 'learn/about.html', readFileSync(new URL('learn/about.html', repository), 'utf8'))
   const aboutPath = join(root, 'learn/about.html')
   const about = readFileSync(aboutPath, 'utf8')
   for (const changed of [about.replace('href="https://finkore.dev"', 'href="https://example.org"'), about.replace('target="_blank"', 'target="_self"')]) {

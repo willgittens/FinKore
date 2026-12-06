@@ -60,7 +60,7 @@ labels, no canonical URL and noindex/nofollow.
 
 Once approved, `website:build` owns `knowledge.html`, its search entry and sitemap
 membership. Contextual Applied knowledge sections supply discovery without a new
-primary menu. The shared breadcrumb places the reader under Research & Evidence.
+primary menu. Contextual links place the reader within Research & Evidence.
 The existing Search page handles `q` and `collection`; the Explorer adds no script,
 backend, filter state, graph library, new font or image. Existing editorial layouts
 and assets remain authoritative. The reader is limited to 64 KiB of HTML as a
