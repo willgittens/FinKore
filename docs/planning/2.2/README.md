@@ -357,3 +357,103 @@ with ten separate optional visibility tests. Method/schema, source/content, metr
 planning, documentation, licenses and whitespace checks passed. All 173 snapshotted
 public/query/registry files and 64 public metric rows remain unchanged at source
 baseline `66b38b7808e9`. This verifies the method/tooling, not a consumer baseline.
+
+## M14 local preparation handoff
+
+Local scope assembly, regression and scoped risk-review tasks T001–T003 are complete on 2026-12-06.
+The existing release criteria record 424 layout checks, 22-family no-JS/AX/native
+200% zoom samples, nine Orca paths, 48 final lab runs and the Search/CSS fixes.
+All six comparable performance budgets pass; the 528 checked CSSOM rules retain
+exact semantics. These observations do not establish financial execution, field
+performance or formal human accessibility validation. No new public copy, metrics
+value, financial requirement or dependency was introduced.
+
+T003 local source/rights/privacy/security checks and the fresh five-dependency
+advisory query passed. The maintainer accepted retaining FTP with its stated risks;
+the bounded receipt is in the existing decision log and deployment procedure.
+The complete disposable candidate excludes the 31 plan files; actual plan removal
+and final publication remain pending. ChatGPT/Gemini consumer web-search access
+and Germany were confirmed and the exact 36+4 manual schedule supplied. T003/T004
+of M13 await exact collection conditions and actual responses; no baseline exists.
+The accepted WWW redirect, exact release/delivery authorization and live T0 are
+still pending, without reopening the accepted hostname choice or optional webmaster
+setup. The program now has 42 done tasks, two awaiting human input, one externally
+blocked, six planned, seventeen optional and ten deferred.
+
+## Private operator intake after M14 local QA
+
+On 2026-12-06 the maintainer supplied private consumer-product material and
+confirmed batch submission in new incognito chats, ChatGPT/Gemini identity and
+automatic translation when present. The private exploratory comparison is prepared;
+raw responses, derived result counts, source-destination details and candidate
+claim judgments are not selected for public reuse or committed here.
+
+This intake does not meet the approved one-question-per-fresh-session design.
+Do not convert answer subsections into separate eligible observations, fabricate
+mode/model/response timestamps or receipts, reconstruct a prospective cohort
+approval, or silently reduce/redefine the approved sample. T003/T004 remain awaiting
+human sampling/condition disposition and T005 remains planned. A fresh compliant
+collection or an explicit bounded exception to the pre-delivery baseline gate is
+still needed before treating that gate as satisfied or waived. Existing M14 local
+QA and the separate deployment/hostname/transfer authorizations retain their scope.
+
+## Accepted qualitative intake and current-delivery waiver
+
+On 2026-12-06 the maintainer explicitly accepted the private qualitative diagnosis
+and waived the quantitative baseline before this delivery. The enduring receipt
+lives in the existing institutional decision log. This supersedes the earlier
+pending sampling decision and required-baseline handoffs for the current candidate.
+No quantitative rates, actual cohort freeze, human scoring receipts or public
+provider-result selection are claimed. The approved protocol files are unchanged.
+
+M13-T003/T006 are Extended/P2/deferred; M13-T004/T005 are Extended/P2/excluded from
+this candidate, not completed. The current program has 47 Foundation/MVP tasks:
+44 preparation/checks, two delivery/live-verification tasks and one monitoring
+handoff. Across all 78 tasks there are 42 done, one externally blocked, four planned,
+17 optional, twelve deferred and two excluded. M02-T005 and M14-T004 no longer
+require M13-T005. Accepted WWW direction still needs hosting execution/verification;
+actual final-tree preparation, exact deployment authorization, live T0 and monitoring
+retain their separate scope. No deployment was performed by this decision.
+
+Validation after the accepted waiver passed: `npm ci --no-audit`, full
+`npm run verify` (230 tool tests), ten separate visibility-method tests, content,
+editorial, metrics, planning, documentation and whitespace checks. The complete
+646-file disposable tree excluding the 31 plan files again passed `release:check`
+(570 text files, 7315 HTML links). Original approved method/query/schema bytes,
+all 64 corpus metrics/source provenance and financial artifacts remain unchanged.
+Read-only HTTP recheck still found HTTPS WWW returning 200 with no redirect;
+hosting mechanism/access is the outstanding external input. No deployment,
+provider execution or public response disclosure occurred in this intake review.
+
+## Hostinger preparation handoff — 2026-12-07
+
+Hostinger shared hosting is now confirmed by the maintainer. A concrete WWW-only
+`.htaccess` proposal and backup/recovery/live-check instructions are in existing
+website discovery guidance. The live file contents/absence are requested before
+integration to preserve hosting settings. No runtime config or deploy was introduced;
+M02-T005 and the dependent M14 final-tree/delivery tasks remain unfinished. The
+accepted hostname direction and bounded quantitative-baseline waiver are unchanged.
+
+## Source-controlled Hostinger redirect — 2026-12-07
+
+The maintainer reported that hosting contains workflow-delivered repository content.
+A new `learn/.htaccess` is therefore prepared for the accepted WWW → non-www HTTPS
+redirect, preserving original path/query with a fixed destination. This reports
+operator-provided parity, not a remote-file inspection. No Actions change, upload,
+HTTPS/certificate change or live success is claimed.
+
+Delivery sequencing now reflects actual activation: M14-T004 local final tree →
+M14-T005 authorized upload → M02-T005 hostname checks → M14-T006 full live acceptance
+→ M14-T007 handoff. All checks remain; the task DAG is acyclic. T004 is in progress;
+there are 42 done, one externally blocked, one in progress, three planned, 17 optional,
+twelve deferred and two excluded tasks. Actual plan removal, final source and exact
+external authorization remain outstanding. Rollback of a newly deployed `.htaccess`
+requires explicit block/file removal or restoration, since upload does not delete.
+
+Final-tree scope is the Learn website delivery with current Core 2.1.0 preserved;
+no new Core release/tag or normative-version promotion is selected. Existing release
+history is itself an approved publication source and stays byte-identical; no
+source receipt is silently renewed to insert a website-only note. Enduring technical
+change/procedure details remain in website/deployment guidance. The approved
+scope/content/FTP decisions and the quantitative-baseline waiver are preserved in
+the existing institutional decision log before planning removal.

@@ -1,6 +1,6 @@
 # FK22-M14 — Quality Assurance & Release 2.2
 
-**Status:** Proposed active execution contract; no task in this milestone was executed by the planning session. Planning date: 2026-12-01 (Europe/Berlin).
+**Status:** Local preparation executed on 2026-12-06 (Europe/Berlin). T001–T003 are complete, including the maintainer’s bounded FTP risk acceptance; the maintainer waived the quantitative M13 prerequisite for this delivery; accepted M02 host execution and action-specific publication authorization remain pending. No delivery or final-tree completion is claimed.
 
 ## 1. Milestone identifier and title
 
@@ -28,7 +28,7 @@ No release/tag/version/workflow changes in this planning session; no claimed con
 
 ## 7. Dependencies
 
-`FK22-M01-T003`, `FK22-M01-T005`, `FK22-M02-T002`, `FK22-M02-T003`, `FK22-M02-T004`, `FK22-M02-T005`, `FK22-M03-T005`, `FK22-M04-T003`, `FK22-M05-T002`, `FK22-M07-T004`, `FK22-M08-T003`, `FK22-M09-T003`, `FK22-M10-T004`, `FK22-M11-T001`, `FK22-M12-T001`, `FK22-M13-T005`
+`FK22-M01-T003`, `FK22-M01-T005`, `FK22-M02-T002`, `FK22-M02-T003`, `FK22-M02-T004`, `FK22-M02-T005`, `FK22-M03-T005`, `FK22-M04-T003`, `FK22-M05-T002`, `FK22-M07-T004`, `FK22-M08-T003`, `FK22-M09-T003`, `FK22-M10-T004`, `FK22-M11-T001`, `FK22-M12-T001`
 
 Task dependencies below are authoritative; a milestone need not wait for all tasks in another milestone, especially its deferred work. See the [dependency map](../DEPENDENCY-MAP.md).
 
@@ -48,13 +48,13 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 ### FK22-M14-T001
 
-- [ ] **Assemble the MVP candidate and requirement-to-check map**
+- [x] **Assemble the MVP candidate and requirement-to-check map**
 
 **Tier:** Foundation  
 **Priority:** P0  
 **Complexity:** M  
 **Owner:** CODEX  
-**Status:** planned  
+**Status:** done
 **Dependencies:** FK22-M01-T005, FK22-M02-T002, FK22-M02-T004, FK22-M03-T005, FK22-M04-T003, FK22-M05-T002, FK22-M07-T004, FK22-M08-T003, FK22-M09-T003, FK22-M10-T004, FK22-M11-T001, FK22-M12-T001
 
 **Description:** Confirm the selected Foundation/MVP deliverables are implemented/reviewed and map each release requirement to a check.
@@ -75,13 +75,13 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 ### FK22-M14-T002
 
-- [ ] **Run artifact, UX, accessibility and performance regressions**
+- [x] **Run artifact, UX, accessibility and performance regressions**
 
 **Tier:** Foundation  
 **Priority:** P0  
 **Complexity:** L  
 **Owner:** HYBRID  
-**Status:** planned  
+**Status:** done
 **Dependencies:** FK22-M14-T001, FK22-M01-T003, FK22-M02-T003
 
 **Description:** Run existing gates plus targeted new-reader/SEO/explorer/checklist/prompt regressions and repeat baseline browser conditions.
@@ -102,13 +102,13 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 ### FK22-M14-T003
 
-- [ ] **Review financial boundaries, privacy, security and source rights**
+- [x] **Review financial boundaries, privacy, security and source rights**
 
 **Tier:** Foundation  
 **Priority:** P0  
 **Complexity:** M  
 **Owner:** HYBRID  
-**Status:** planned  
+**Status:** done
 **Dependencies:** FK22-M14-T001
 
 **Description:** Perform a focused adversarial review of all new public claims, data exports, interactions and dependencies.
@@ -135,8 +135,8 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 **Priority:** P0  
 **Complexity:** L  
 **Owner:** HYBRID  
-**Status:** planned  
-**Dependencies:** FK22-M14-T002, FK22-M14-T003, FK22-M13-T005, FK22-M02-T005
+**Status:** in_progress
+**Dependencies:** FK22-M14-T002, FK22-M14-T003
 
 **Description:** Finalize actual release declarations only after maintainer acceptance; remove this active package before final publication checks.
 
@@ -189,8 +189,8 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 **Priority:** P0  
 **Complexity:** M  
 **Owner:** HYBRID  
-**Status:** planned  
-**Dependencies:** FK22-M14-T005
+**Status:** planned
+**Dependencies:** FK22-M14-T005, FK22-M02-T005
 
 **Description:** Check HTTP content after delivery against the exact released artifacts and confirm the canonical/host/metadata/profile expectations.
 
@@ -251,7 +251,7 @@ Check Node `>=24.11.0 <25` before Node commands; use existing supported toolchai
 
 ## 14. Definition of Done
 
-All selected tasks meet their own acceptance/verification with actual evidence; mandatory prerequisites and material defects are resolved; relevant canonical documentation and generated readers agree; no unsupported source/validation/consent claim is introduced. Human-dependent unfinished work remains explicitly pending. Optional/deferred work is excluded unless separately selected. For M13, distinguish baseline readiness from later post-release comparative completion.
+All selected tasks meet their own acceptance/verification with actual evidence; mandatory prerequisites and material defects are resolved; relevant canonical documentation and generated readers agree; no unsupported source/validation/consent claim is introduced. Human-dependent unfinished work remains explicitly pending. Optional/deferred work is excluded unless separately selected. For this delivery the accepted M13 baseline waiver applies; deferred/excluded quantitative work is not marked performed.
 
 Selected Foundation/MVP release-program tasks: FK22-M14-T001, FK22-M14-T002, FK22-M14-T003, FK22-M14-T004, FK22-M14-T005, FK22-M14-T006. Post-delivery follow-up tasks are explicitly identified in the [scope](../SCOPE-AND-PRIORITIES.md).
 
@@ -292,3 +292,22 @@ and is not a candidate/release prerequisite. T001 no longer depends on it. This 
 not assert indexing/ownership success or weaken actual artifact, host/crawler,
 security/source-permission or pre-change benchmark requirements. Owner-console data
 remain unavailable until the separate optional action is performed.
+
+## Current AI-baseline waiver — 2026-12-06
+
+The maintainer explicitly accepted a private qualitative diagnosis and waived the
+quantitative pre-change baseline for this delivery. The enduring decision log owns
+the bounded receipt. T004 no longer depends on M13-T005; the M02 host task remains
+an actual external prerequisite. No method/validator weakening, quantitative rates,
+public result disclosure or publication authority follows. Keep all existing local,
+source/rights/security/final-tree, host/recovery and exact external-action gates.
+
+## Hostinger source-controlled redirect sequence — 2026-12-07
+
+`learn/.htaccess` is prepared from the already accepted hostname direction under
+the maintainer's reported repo/server parity. The unchanged Actions workflow
+uploads the tracked file with the exact authorized website source. M14-T004 local
+final-tree preparation proceeds after T002/T003; M14-T005 upload activates the host
+rule, M02-T005 then verifies it, and M14-T006 requires that host verification before
+live acceptance. T004 is in progress, not complete: actual plan removal and final
+source/publication checks remain. No host change or deploy has been performed.

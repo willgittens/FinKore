@@ -1,6 +1,6 @@
 # FK22-M13 — AI Visibility Benchmark
 
-**Status:** T001/T002 complete with protocol 1.0.0 and worked rubric approval on 2026-12-01. T003 awaits actual product/access confirmation; T004 is blocked on that permitted consumer path. No baseline collected/frozen; T005 and post-delivery T006 remain pending. M13 is not complete.
+**Status:** T001/T002 are complete. On 2026-12-06 the maintainer accepted the supplied material only as a private qualitative diagnosis and explicitly waived the quantitative baseline before this delivery. T003/T006 are deferred Extended work; T004/T005 are excluded from this candidate, not completed. No quantitative baseline/rates or matched improvement is claimed; protocol 1.0.0 remains unchanged.
 
 ## 1. Milestone identifier and title
 
@@ -104,11 +104,11 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 - [ ] **Confirm permitted provider access, cost and retention**
 
-**Tier:** Foundation  
-**Priority:** P0  
+**Tier:** Extended
+**Priority:** P2
 **Complexity:** S  
 **Owner:** MAINTAINER  
-**Status:** awaiting_human  
+**Status:** deferred
 **Dependencies:** FK22-M13-T001, FK22-M01-T005
 
 **Description:** Choose at least two actually available consumer search products for the initial cohort, or explicitly approve a smaller labeled feasibility sample before any deploy.
@@ -131,18 +131,18 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 - [ ] **Capture the actual pre-change baseline**
 
-**Tier:** Foundation  
-**Priority:** P0  
+**Tier:** Extended
+**Priority:** P2
 **Complexity:** L  
 **Owner:** HYBRID  
-**Status:** blocked_external  
+**Status:** excluded
 **Dependencies:** FK22-M13-T002, FK22-M13-T003, FK22-M01-T002
 
 **Description:** Run approved unbranded queries in fresh independent sessions before host/crawler or content changes become public.
 
 **Motivation:** Baseline cannot be reconstructed honestly after discovery improvements are deployed.
 
-**Current implementation evidence:** This planning session observed HTTP/API state only; it did not measure AI spontaneous discovery. No rates are currently known.
+**Current implementation evidence:** Private operator material has been received and compared with current project sources. The maintainer confirmed batch submission in new incognito chats and automatic translation when present. A batch's answer sections are not separate fresh-session observations. Exact mode/model/time/source-link records and prospective cohort freeze are not supplied. Findings remain private and exploratory; no protocol-conforming rates, human scores or acceptance are inferred. The maintainer subsequently accepted only a private qualitative diagnosis and waived this prerequisite; T004 is excluded from this candidate, without a measured baseline or public result selection.
 
 **Expected implementation:** Target nine questions × two consumer products × two fresh sessions = 36 primary responses, plus two diagnostics per product kept separate. Record website/tag state, date, locale/mode, order, limitations and failures. Split collection/review over available human blocks; no context that primes FinKore.
 
@@ -158,11 +158,11 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 - [ ] **Review and freeze the baseline summary**
 
-**Tier:** Foundation  
-**Priority:** P0  
+**Tier:** Extended
+**Priority:** P2
 **Complexity:** M  
 **Owner:** HYBRID  
-**Status:** planned  
+**Status:** excluded
 **Dependencies:** FK22-M13-T004
 
 **Description:** Human-review source correctness and descriptions, reconcile missingness and freeze the pre-change summary before release preparation.
@@ -185,11 +185,11 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 - [ ] **Repeat matched observations after indexing and report limits**
 
-**Tier:** MVP  
-**Priority:** P1  
+**Tier:** Extended
+**Priority:** P2
 **Complexity:** L  
 **Owner:** HYBRID  
-**Status:** planned  
+**Status:** deferred
 **Dependencies:** FK22-M13-T005, FK22-M14-T006
 
 **Description:** Run a matched post-delivery sample and compare it with baseline without demanding positive visibility growth.
@@ -253,7 +253,7 @@ Check Node `>=24.11.0 <25` before Node commands; use existing supported toolchai
 
 All selected tasks meet their own acceptance/verification with actual evidence; mandatory prerequisites and material defects are resolved; relevant canonical documentation and generated readers agree; no unsupported source/validation/consent claim is introduced. Human-dependent unfinished work remains explicitly pending. Optional/deferred work is excluded unless separately selected. For M13, distinguish baseline readiness from later post-release comparative completion.
 
-Selected Foundation/MVP release-program tasks: FK22-M13-T001, FK22-M13-T002, FK22-M13-T003, FK22-M13-T004, FK22-M13-T005. Post-delivery follow-up tasks are explicitly identified in the [scope](../SCOPE-AND-PRIORITIES.md).
+Selected Foundation/MVP release-program tasks: FK22-M13-T001, FK22-M13-T002. The accepted current-delivery waiver excludes T004/T005 and defers T003/T006 to separately selected Extended work. Post-delivery follow-up tasks are explicitly identified in the [scope](../SCOPE-AND-PRIORITIES.md).
 
 ## 15. Maintainer approval requirements
 
@@ -381,3 +381,16 @@ counts are repository metadata, not AI discovery observations. No ordinary comma
 ran a provider or created a baseline. Actual stable-tree publication remains a
 separate later gate. M13 remains incomplete solely for the outstanding actual
 access/cohort, baseline collection/review and post-delivery comparison work.
+
+## Current delivery waiver disposition — 2026-12-06
+
+The enduring receipt is [the bounded maintainer decision](../../../institutional/decision-log.md#website-ai-baseline-waiver).
+This supersedes earlier mandatory pre-change-baseline statements for this delivery.
+T003/T006 move to Extended/P2/deferred; T004/T005 move to Extended/P2/excluded from
+this candidate. Their original task identities/design remain for history, without
+marking collection/review complete. A later selected study needs a prospective
+cohort and honest new time boundary; this waived pre-change state cannot be
+reconstructed after delivery. Private records and candidate judgments stay outside
+the repository; public reuse remains unauthorized. Method/query/schema/calculator
+and exact protocol approval hashes are unchanged. M02-T005 and M14-T004 no longer
+depend on T005; hosting, financial/security/source and exact release gates remain.

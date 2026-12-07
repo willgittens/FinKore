@@ -1,6 +1,111 @@
 # Release, delivery and planning quality criteria
 
+## M14 candidate scope and check map — 2026-12-06
+
+The requested local candidate starts from clean commit
+`402f1b7c3b283e570f2750d51312a101aa5dd9e0` on `feature/finkore-seo-part2`.
+Core remains 2.1.0; the 2.2 initiative/site program does not define a new financial
+contract. The complete diff against tag `2.1.0` is empty for `docs/coreDoc`, `spec`,
+`conformance` and `agentic`, including their status/governance metadata.
+
+| Delivered scope | Canonical evidence and check | Accountable disposition |
+| --- | --- | --- |
+| Two application guides | PUB-0017/PUB-0018 in the existing publication registry; exact receipts and source freshness through `editorial:check` | Maintainer's exact approvals retained; CODEX verifies generated readers. |
+| Two new manuscripts | PUB-0019/PUB-0020; existing article renderer, rights/assistance/source fields and exact approval receipts | Existing approvals retained; no independent validation or new publication dates. |
+| Responsibility view | `docs/institutional/website/responsibilities.md`; registered reader, accessible textual diagrams and consumer-owned execution boundaries | Existing exact chapter acceptance retained; HYBRID checks rendering. |
+| Explorer, checklist and prompts | Existing seven-link selection; PUB-0022 HTML/Markdown checklist; canonical seven-record prompt library | Existing exact approvals retained; artifact/negative fixtures, no-JS/print/clipboard checks. |
+| Human knowledge and distribution | Existing approved complete accounts/cases and M12 operating strategy | Original attribution/rights retained; no new outreach, event, adoption or participant reuse. |
+| Final presentation/discovery | 106 callable HTML routes, three finite About aliases, 103 sitemap content routes; approved Home/About/internal refinements | Source/metadata/fragment/search checks and representative browser regression; no new primary navigation or crawler policy. |
+| Public eligibility | Existing registry has 22 records, 20 public; PUB-0011/PUB-0013 remain held | `editorial:check`, public projection and publication-gate negative fixtures; no promotion by build. |
+| Financial/privacy/security boundaries | Empty normative-tree diff; existing interaction/export/link profiles and fresh scoped npm advisory query | CODEX prepares review; maintainer owns unresolved operational risk/authorization. |
+
+All T001 implementation dependencies are done. M02-T006 and other unselected
+Extended/Future work remain excluded. The maintainer explicitly waived the quantitative baseline/review prerequisite
+for this delivery, accepting only a private qualitative diagnosis. Final-tree preparation and exact release/deployment action remain unresolved
+preparation/action gates; hostname verification (M02-T005) follows that upload and
+remains required for live acceptance with their existing owners. Candidate assembly does not close those tasks.
+
+The disposable rehearsal includes the complete intended working tree and omits
+only the 31 active-plan files. The actual plan is retained until its prerequisites
+and final release scope can be accepted; no version, tag, remote configuration,
+upload, or actual final-tree success is inferred from this preparation.
+
 This defines future acceptance; it does not announce a release, update versions, authorize production or create a release summary. Actual concise release history belongs only in `docs/releases/README.md`. Current Core remains **2.1.0** throughout planning. P0/material defects require correction or explicit exclusion of the affected feature with a coherent approved slice; no marketing/discovery goal overrides financial correctness or permission.
+
+## M14 local regression and remaining dispositions — 2026-12-06
+
+T001–T003 are complete within local candidate scope. Browser checks cover all
+106 callable routes at 320/390/768/1440 pixels (424 layout observations), with no
+page overflow, missing alt, broken loaded image, missing/duplicate H1 or JS exception.
+Twenty-two representative families retained text/source access without JavaScript
+and passed accessibility-tree and 200%-equivalent layout samples. A separate
+private Xephyr/Chrome/Orca run operated native browser zoom to 200% (DPR 2,
+1439 → 719 CSS pixels) on those 22 families, and sampled nine actual Orca paths.
+Generated utterances include heading levels, skip/navigation links and labeled
+Search entry/combobox/button. Speech and braille were disabled; this is not audible,
+tactile, human assistive-user or formal accessibility certification.
+
+Native keyboard skip/main/menu Enter/Space order, the four Home prompts/eight
+controls, denied clipboard selection/announcement, ten URL-filtered Search results
+and unavailable-index fallback passed. The checklist retains all sixteen questions
+in print and its canonical Markdown link, without answer fields or JSON. Twenty-two
+family network/storage samples showed same-site resources, empty local/session
+storage and no document cookies; host logs/settings were not audited. Sixteen
+viewport captures were kept outside the repository, with representative desktop
+and mobile frames visually inspected.
+
+The initial repeated lab sample exposed unsolicited Search results moving the
+browse fallback (CLS delta +0.03005) and Legacy LCP +13.28%. Search now waits for
+URL/input/filter/submit intent, including intent queued during loading. A meaningful
+regression test covers arrival stability, explicit empty submit, deep links and
+queued intent; the existing record-count test now submits explicitly. Two CSS
+sources lose only formatting whitespace (6743 bytes saved); all 168 base and 360
+shared-design top-level CSSOM rules compare exactly before/after. Generated readers
+share cache version `16379f4b-e1ee-452b-9c42-f3ed6d1adfd2`. No accepted text, source
+selection, brand asset, financial rule or dependency changed.
+
+Forty-eight final cold lab runs (six comparable and ten new families, three each)
+use the original Chrome 146 method; all six comparable budgets pass:
+
+| Route | Median LCP (ms) / change | Transfer change | CLS change |
+| --- | ---: | ---: | ---: |
+| Home | 1016 / −0.39% | +0.12% | 0 |
+| Search | 844 / +1.44% | +3.22% | −0.00911 |
+| Article | 824 / +1.48% | +3.36% | +0.00053 |
+| Specification | 1768 / +0.91% | +1.37% | +0.00009 |
+| Legacy | 1008 / +4.56% | +1.21% | +0.00270 |
+| CoreDoc | 4612 / +0.52% | +0.47% | 0 |
+
+New-family observations have no invented comparison baseline; static MVP readers
+have no added JS. No field INP/CWV or production-compression result is inferred.
+The enduring method/reference budgets are now in existing website maintenance
+guidance, independent of this planning package.
+
+T003's local review finds no normative/ID/operation/error/governance-date changes
+against 2.1.0, no newly exposed drafts, participant reuse or tracking, and no new
+financial execution surface. A fresh network-backed npm audit on 2026-12-06
+returned zero advisories across five locked development dependencies. Existing
+negative fixtures exercise unsafe URLs/HTML, unauthorized projections/publications
+and page-specific interaction boundaries. Source/rights/metrics/evidence/engagement
+checks pass; 64 metrics retain source `cf78d4e4e940`. Empty engagement registries
+mean no recorded events, not universal inactivity. The maintainer explicitly accepted retaining the existing unencrypted FTP with
+non-atomic/non-deleting upload; the bounded receipt now lives in the existing
+institutional decision log and deployment procedure. No production Environment,
+account restriction or backup was inspected. The workflow remains unchanged and
+exact deployment consent/recovery verification remain separate.
+
+Read-only public HTTP observations at 2026-12-06T21:57:55Z found HTTP upgrade on
+each same hostname, HTTPS WWW still returning 200 (including the path/query
+sample), and both HTTPS roots serving the same 25242-byte Home, SHA-256
+`aff2aca54c50a038f15cbccea021462ee701d2d9d2f6ac6ed777ac0fbba1f465`.
+Robots/sitemap returned 200; no sampled X-Robots-Tag. This is the still-old public
+state for prospective baseline collection, not delivery, verified crawler passage
+or indexing. The approved WWW permanent-redirect policy remains unexecuted.
+ChatGPT/Gemini, Germany and fresh web-search conversation access were self-reported;
+exact prompts/schedule were supplied, but no real response, cohort freeze or
+baseline approval exists in this execution. T004–T007 retain their prerequisites;
+actual plan removal, final commit/version/tag, exact delivery/recovery authorization,
+live parity/T0 and assigned monitoring cannot be claimed now.
 
 ## Candidate requirements and accountable owners
 
@@ -20,7 +125,7 @@ This defines future acceptance; it does not announce a release, update versions,
 | Accessibility | No material regression in keyboard/skip/menu/focus/status/labels, no-JS, responsive/200% zoom, representative screen-reader paths; new content has readable text/diagrams/print | M01 baseline vs M14 checks at 320/390/768/1440; HYBRID. No formal certification inferred. |
 | Performance | Comparable three-run mobile lab medians, initial transfer and JS reviewed for every changed family; proposed budget <=10% median LCP/transfer regression from M01 sample, no new layout shift >0.02, no added JS for static MVP readers | Agree/refine budgets at M01 from actual sample; justified exception needs owner acceptance; CODEX prepares/HYBRID observes. Do not invent field INP/CWV. |
 | Privacy/security | No confidential source/response/token leakage, XSS/URL/projection/script-boundary regression or unexpected tracking/storage; zero unresolved critical security finding | Negative fixtures + actual network/storage inspection + scoped fresh release dependency audit; HYBRID. Hosting protocol risk explicitly reviewed. |
-| Baseline | Actual permitted initial query cohort observed and reviewed before significant public changes, diagnostics separated, all attempts accounted for | M13 source-backed records and cohort decision; MAINTAINER/HYBRID. No invented percentages. |
+| Visibility scope | Accepted private qualitative diagnosis; quantitative baseline explicitly waived for this delivery, all quantitative rates unmeasured | Enduring bounded maintainer receipt; no batch-to-session conversion, retrospective baseline or matched-improvement claim. |
 | Stable publication | All enduring procedures migrated to existing owners; **entire active package removed**; no dependency or copied archive; actual final-tree `release:check` passes | Disposable proposed-tree rehearsal, then actual final gate; CODEX prepares/MAINTAINER authorizes scope. |
 | Delivery/recovery | Exact commit/tag/action/destination/protocol/recovery authorized; transfer results plus live bytes/metadata/404/search checked; non-atomic/non-deleting limits explicit | Existing workflow and public HTTP/browser checks; MAINTAINER action, HYBRID verification. |
 | Monitoring | Actual verified T0, first-week owner and matched +28/+56-day conditional comparison responsibility stored outside planning before deletion | M14-T007/M13-T006, existing M09/metrics owners; MAINTAINER. Positive growth is not an acceptance criterion. |
@@ -109,3 +214,57 @@ on it is removed. Earlier M02 handoff text records the initial pending state; th
 later instruction supersedes its mandatory priority only, without marking ownership,
 inspection or indexing verified. The M13 initial baseline and host/crawler task remain
 required before significant public changes.
+
+### Final local gates and transfer disposition
+
+`npm ci --no-audit` and full `npm run verify` passed in the working tree and the
+complete disposable tree, each with 230 passing tool tests. The disposable tree
+contains all 646 intended non-plan files and excludes exactly the 31 plan files;
+its final `release:check` passed with 570 text files and 7315 HTML links, including
+the bounded transfer receipt. Final documentation/source/editorial/reader checks
+also passed after that receipt. The candidate matches all 646 intended non-plan
+files byte for byte; no actual plan removal, release or delivery is claimed. All 106 generated
+HTML differences against source HEAD are solely the shared CSS cache UUID; the
+528 CSSOM rules compare exactly and all 64 public metric values/provenance remain
+unchanged. The final planning verifier and whitespace checks pass.
+
+Subsequent private operator material was supplied after local QA. The maintainer
+confirmed batch submission; the approved fresh-session sampling design was not
+met. Intake alone does not close or waive the pre-change baseline gate. Candidate
+findings and source records remain outside the repository pending a sampling
+scope decision and any separately required human/publication approval.
+
+## Accepted current-delivery baseline waiver — 2026-12-06
+
+The maintainer explicitly chose “Aceitar o diagnóstico qualitativo e dispensar o
+baseline antes desta entrega”. The enduring institutional decision log owns the
+bounded receipt. This supersedes earlier quantitative pre-change prerequisite
+language for this delivery; the supplied material remains private and qualitative,
+with no formal rates, human scoring receipts or quantitative baseline fabricated.
+M13-T003/T006 are deferred Extended work; M13-T004/T005 are excluded from this
+candidate. M02-T005 and M14-T004 drop only the M13-T005 dependency. Existing
+hosting/recovery, source/financial/privacy/security, plan-free final-tree and exact
+action/live-verification gates remain. Protocol 1.0.0 and its exact approval hashes
+are unchanged; a future study must be prospectively defined and cannot recover
+this waived pre-change state. M14 T001–T003 stay done; T004–T007 retain their actual
+host/final-tree/authorization/delivery/monitoring prerequisites.
+
+Post-waiver checks passed on the updated scope: full local verify with 230 tests,
+ten separate protocol tests and the independent source/rights/metrics checks.
+The final complete disposable candidate still has 646 intended files, no copied
+provider material or plan package, and passes the 570-text-file/7315-HTML-link
+publication gate. Current public HTTPS WWW still returns 200; actual host-rule
+execution/verification remains pending confirmed hosting controls and its applicable
+authorization. Local final-tree rehearsal is not actual plan removal or live T0.
+
+## Hostinger rule delivery and acceptance order — 2026-12-07
+
+The new repository-owned `learn/.htaccess` implements only the accepted WWW
+hostname direction. The maintainer reported that the host follows repository
+uploads; actual remote absence was not inspected. The unchanged workflow uploads
+tracked dotfiles without merging or deletion. Include the file in the exact
+committed delivery and retain the documented restore/remove-block recovery path.
+T004 local preparation no longer waits on T005 host observation; actual upload
+(M14-T005) activates the rule, M02-T005 verifies it, and M14-T006 explicitly requires
+those host checks before recording verified live availability/T0. No live check or
+authorization is replaced by local pattern review or the repository-file assertion.

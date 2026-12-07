@@ -15,7 +15,7 @@ Foundation and MVP are the proposed release slice; Extended is optional; Future 
 | [x] [FK22-M02-T002](milestones/M02-technical-seo.md#fk22-m02-t002) | Correct stale reader and social-preview wording | MVP | P1 | S | CODEX | done | FK22-M02-T001, FK22-M03-T001 |
 | [x] [FK22-M02-T003](milestones/M02-technical-seo.md#fk22-m02-t003) | Extend SEO regressions across the complete public tree | Foundation | P0 | M | CODEX | done | FK22-M02-T001 |
 | [x] [FK22-M02-T004](milestones/M02-technical-seo.md#fk22-m02-t004) | Complete accurate entity and content structured data | MVP | P1 | M | CODEX | done | FK22-M02-T001, FK22-M03-T002, FK22-M07-T001 |
-| [ ] [FK22-M02-T005](milestones/M02-technical-seo.md#fk22-m02-t005) | Resolve hostname and live crawler-access decisions after baseline | Foundation | P0 | M | HYBRID | blocked_external | FK22-M02-T001, FK22-M13-T005 |
+| [ ] [FK22-M02-T005](milestones/M02-technical-seo.md#fk22-m02-t005) | Resolve hostname and live crawler-access decisions under accepted scope | Foundation | P0 | M | HYBRID | blocked_external | FK22-M02-T001, FK22-M14-T005 |
 | [ ] [FK22-M02-T006](milestones/M02-technical-seo.md#fk22-m02-t006) | Set up owner-verified webmaster inspection | Extended | P2 | S | MAINTAINER | deferred | FK22-M01-T005, FK22-M02-T001 |
 | [ ] [FK22-M02-T007](milestones/M02-technical-seo.md#fk22-m02-t007) | Add a curated documentation discovery index if useful | Extended | P2 | S | CODEX | optional | FK22-M02-T003, FK22-M03-T003 |
 | [ ] [FK22-M02-T008](milestones/M02-technical-seo.md#fk22-m02-t008) | Evaluate IndexNow against demonstrated freshness needs | Future | P3 | S | MAINTAINER | deferred | FK22-M02-T006, FK22-M14-T006 |
@@ -72,17 +72,17 @@ Foundation and MVP are the proposed release slice; Extended is optional; Future 
 | [ ] [FK22-M12-T005](milestones/M12-external-authority.md#fk22-m12-t005) | Support one voluntary consumer attempt | Extended | P2 | L | HYBRID | optional | FK22-M12-T001, FK22-M05-T002, FK22-M14-T006 |
 | [x] [FK22-M13-T001](milestones/M13-ai-visibility.md#fk22-m13-t001) | Define benchmark methodology and metric denominators | Foundation | P0 | M | CODEX | done | FK22-M01-T001, FK22-M01-T004 |
 | [x] [FK22-M13-T002](milestones/M13-ai-visibility.md#fk22-m13-t002) | Prepare versioned queries and an observation schema | Foundation | P0 | M | CODEX | done | FK22-M13-T001 |
-| [ ] [FK22-M13-T003](milestones/M13-ai-visibility.md#fk22-m13-t003) | Confirm permitted provider access, cost and retention | Foundation | P0 | S | MAINTAINER | awaiting_human | FK22-M13-T001, FK22-M01-T005 |
-| [ ] [FK22-M13-T004](milestones/M13-ai-visibility.md#fk22-m13-t004) | Capture the actual pre-change baseline | Foundation | P0 | L | HYBRID | blocked_external | FK22-M13-T002, FK22-M13-T003, FK22-M01-T002 |
-| [ ] [FK22-M13-T005](milestones/M13-ai-visibility.md#fk22-m13-t005) | Review and freeze the baseline summary | Foundation | P0 | M | HYBRID | planned | FK22-M13-T004 |
-| [ ] [FK22-M13-T006](milestones/M13-ai-visibility.md#fk22-m13-t006) | Repeat matched observations after indexing and report limits | MVP | P1 | L | HYBRID | planned | FK22-M13-T005, FK22-M14-T006 |
+| [ ] [FK22-M13-T003](milestones/M13-ai-visibility.md#fk22-m13-t003) | Confirm permitted provider access, cost and retention | Extended | P2 | S | MAINTAINER | deferred | FK22-M13-T001, FK22-M01-T005 |
+| [ ] [FK22-M13-T004](milestones/M13-ai-visibility.md#fk22-m13-t004) | Capture the actual pre-change baseline | Extended | P2 | L | HYBRID | excluded | FK22-M13-T002, FK22-M13-T003, FK22-M01-T002 |
+| [ ] [FK22-M13-T005](milestones/M13-ai-visibility.md#fk22-m13-t005) | Review and freeze the baseline summary | Extended | P2 | M | HYBRID | excluded | FK22-M13-T004 |
+| [ ] [FK22-M13-T006](milestones/M13-ai-visibility.md#fk22-m13-t006) | Repeat matched observations after indexing and report limits | Extended | P2 | L | HYBRID | deferred | FK22-M13-T005, FK22-M14-T006 |
 | [ ] [FK22-M13-T007](milestones/M13-ai-visibility.md#fk22-m13-t007) | Add a small visibility report or dashboard only if useful | Extended | P2 | M | CODEX | optional | FK22-M13-T005, FK22-M02-T006 |
-| [ ] [FK22-M14-T001](milestones/M14-release.md#fk22-m14-t001) | Assemble the MVP candidate and requirement-to-check map | Foundation | P0 | M | CODEX | planned | FK22-M01-T005, FK22-M02-T002, FK22-M02-T004, FK22-M03-T005, FK22-M04-T003, FK22-M05-T002, FK22-M07-T004, FK22-M08-T003, FK22-M09-T003, FK22-M10-T004, FK22-M11-T001, FK22-M12-T001 |
-| [ ] [FK22-M14-T002](milestones/M14-release.md#fk22-m14-t002) | Run artifact, UX, accessibility and performance regressions | Foundation | P0 | L | HYBRID | planned | FK22-M14-T001, FK22-M01-T003, FK22-M02-T003 |
-| [ ] [FK22-M14-T003](milestones/M14-release.md#fk22-m14-t003) | Review financial boundaries, privacy, security and source rights | Foundation | P0 | M | HYBRID | planned | FK22-M14-T001 |
-| [ ] [FK22-M14-T004](milestones/M14-release.md#fk22-m14-t004) | Prepare and verify the actual stable tree without active plans | Foundation | P0 | L | HYBRID | planned | FK22-M14-T002, FK22-M14-T003, FK22-M13-T005, FK22-M02-T005 |
+| [x] [FK22-M14-T001](milestones/M14-release.md#fk22-m14-t001) | Assemble the MVP candidate and requirement-to-check map | Foundation | P0 | M | CODEX | done | FK22-M01-T005, FK22-M02-T002, FK22-M02-T004, FK22-M03-T005, FK22-M04-T003, FK22-M05-T002, FK22-M07-T004, FK22-M08-T003, FK22-M09-T003, FK22-M10-T004, FK22-M11-T001, FK22-M12-T001 |
+| [x] [FK22-M14-T002](milestones/M14-release.md#fk22-m14-t002) | Run artifact, UX, accessibility and performance regressions | Foundation | P0 | L | HYBRID | done | FK22-M14-T001, FK22-M01-T003, FK22-M02-T003 |
+| [x] [FK22-M14-T003](milestones/M14-release.md#fk22-m14-t003) | Review financial boundaries, privacy, security and source rights | Foundation | P0 | M | HYBRID | done | FK22-M14-T001 |
+| [ ] [FK22-M14-T004](milestones/M14-release.md#fk22-m14-t004) | Prepare and verify the actual stable tree without active plans | Foundation | P0 | L | HYBRID | in_progress | FK22-M14-T002, FK22-M14-T003 |
 | [ ] [FK22-M14-T005](milestones/M14-release.md#fk22-m14-t005) | Authorize and perform the exact release and website delivery | Foundation | P0 | M | MAINTAINER | planned | FK22-M14-T004 |
-| [ ] [FK22-M14-T006](milestones/M14-release.md#fk22-m14-t006) | Verify live delivery and recover material regressions | Foundation | P0 | M | HYBRID | planned | FK22-M14-T005 |
+| [ ] [FK22-M14-T006](milestones/M14-release.md#fk22-m14-t006) | Verify live delivery and recover material regressions | Foundation | P0 | M | HYBRID | planned | FK22-M14-T005, FK22-M02-T005 |
 | [ ] [FK22-M14-T007](milestones/M14-release.md#fk22-m14-t007) | Hand off monitoring and post-release comparison | MVP | P1 | S | MAINTAINER | planned | FK22-M14-T006 |
 
 ## Task statistics

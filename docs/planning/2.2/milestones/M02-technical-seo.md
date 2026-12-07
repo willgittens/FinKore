@@ -1,6 +1,6 @@
 # FK22-M02 — Technical SEO & AI Discoverability
 
-**Status:** Local implementation complete on 2026-12-01: T001–T004 done. T005 waits for the actual M13 pre-change baseline; T006 is explicitly deferred by the maintainer and no longer gates implementation or M02 completion. Optional T007 and deferred T008 were not executed. This milestone is not fully complete.
+**Status:** Local implementation complete on 2026-12-01: T001–T004 done. The maintainer waived the quantitative pre-change baseline on 2026-12-06; T005 has a repository-owned Hostinger redirect prepared and awaits the authorized M14 upload followed by actual live host verification; T006 is explicitly deferred by the maintainer and no longer gates implementation or M02 completion. Optional T007 and deferred T008 were not executed. This milestone is not fully complete.
 
 ## 1. Milestone identifier and title
 
@@ -28,7 +28,7 @@ No ranking guarantees, crawler-training permission changes, fabricated dates, ri
 
 ## 7. Dependencies
 
-`FK22-M01-T001`, `FK22-M01-T004`, `FK22-M01-T005`, `FK22-M03-T001`, `FK22-M03-T002`, `FK22-M03-T003`, `FK22-M07-T001`, `FK22-M13-T005`, `FK22-M14-T006`
+`FK22-M01-T001`, `FK22-M01-T004`, `FK22-M01-T005`, `FK22-M03-T001`, `FK22-M03-T002`, `FK22-M03-T003`, `FK22-M07-T001`, `FK22-M14-T005`, `FK22-M14-T006`
 
 Task dependencies below are authoritative; a milestone need not wait for all tasks in another milestone, especially its deferred work. See the [dependency map](../DEPENDENCY-MAP.md).
 
@@ -156,14 +156,14 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 ### FK22-M02-T005
 
-- [ ] **Resolve hostname and live crawler-access decisions after baseline**
+- [ ] **Resolve hostname and live crawler-access decisions under accepted scope**
 
 **Tier:** Foundation  
 **Priority:** P0  
 **Complexity:** M  
 **Owner:** HYBRID  
-**Status:** blocked_external  
-**Dependencies:** FK22-M02-T001, FK22-M13-T005
+**Status:** blocked_external
+**Dependencies:** FK22-M02-T001, FK22-M14-T005
 
 **Description:** Maintainer decides whether to retain canonical consolidation or authorize a host redirect; inspect actual crawler access and any WAF/CDN restrictions.
 
@@ -171,7 +171,7 @@ When instructed to execute this milestone, revalidate its evidence and prerequis
 
 **Current implementation evidence:** HTTP redirects once to HTTPS on the same host; HTTPS www remains 200 with canonical to non-www; a deliberately missing route returns 404.
 
-**Expected implementation:** D004 hostname direction is accepted: non-www is primary and WWW is retained only for a permanent equivalent-path/query redirect. After the actual pre-change baseline, maintainer/host applies the bounded adjustment using confirmed hosting controls and Codex verifies paths/query preservation, TLS, no loops and missing-route 404. Follow the enduring discovery checklist. Keep current training directives unchanged; do not ask for the accepted hostname choice again or claim the pending redirect exists.
+**Expected implementation:** D004 hostname direction is accepted: non-www is primary and WWW is retained only for a permanent equivalent-path/query redirect. Under the accepted current-delivery baseline waiver and maintainer-reported repository/server parity, the existing Actions delivery uploads the prepared learn/.htaccess; Codex then verifies paths/query preservation, TLS, no loops and missing-route 404. Hosting absence was reported, not remotely inspected. Follow the enduring discovery checklist. Keep current training directives unchanged; do not ask for the accepted hostname choice again or claim the pending redirect exists.
 
 **Affected files/directories:** Existing website maintenance guidance; hosting controls external; no deployment-workflow change assumed.
 
@@ -394,3 +394,28 @@ Nothing is marked verified or done, and no account, token, DNS or production cha
 authorized by deferral. M02 now has five mandatory tasks: T001–T004 are done; T005 still
 awaits the actual M13 initial baseline and resulting host/crawler disposition. This
 decision does not waive, perform or alter that measurement requirement.
+
+## Hostinger mechanism identified — 2026-12-07
+
+The maintainer reported Hostinger shared hosting. The enduring discovery guide
+now contains a concrete `.htaccess` integration proposal, provider/Apache primary
+references, backup and live-verification procedure. The current live `.htaccess`
+contents/absence and competing HTTPS/redirect rule order still require inspection.
+No runtime configuration was added to `learn/`, upload/hosting mutation performed,
+or successful WWW redirect claimed. T005 remains blocked on that actual external
+integration/verification, without reopening hostname choice or the waived AI gate.
+
+## Repository-owned redirect preparation — 2026-12-07
+
+The maintainer stated that a file absent from `learn/` is absent from the host
+because hosting content is delivered by the existing Actions script. On that
+reported basis, `learn/.htaccess` now contains only the approved WWW → non-www
+HTTPS redirect. No other host/runtime behavior is selected. Actual remote absence
+and a successful redirect are not inferred. The workflow already includes tracked
+dotfiles and is unchanged. Exact delivery must commit/include the new file.
+
+T005 now depends on M14-T005 upload and stays unfinished until real host checks
+pass. M14-T004 no longer waits for a redirect that activates only during upload;
+M14-T006 now explicitly waits for T005. Verification remains required before
+claiming availability. Rollback must restore the original or remove the managed
+block/file, since re-upload does not delete it.

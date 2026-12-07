@@ -4,7 +4,7 @@ This file prepares execution; it authorizes **no contact, posting, account creat
 
 | Dependency | Existing state / unknown | Concrete preparation and human/service action | Owner / task | Blocking scope |
 | --- | --- | --- | --- | --- |
-| Canonical domain/www/HTTP | Sampled 200 equal content and correct canonical; WWW redirect is not yet deployed. D004 now accepts non-www primary and WWW only as a permanent redirect | After actual pre-change baseline, apply the accepted equivalent-path/query redirect using confirmed hosting controls and saved rollback settings; verify HTTPS/Location/no loops/404 using the enduring discovery checklist | HYBRID / MAINTAINER host action, M02-T005 | Policy accepted; baseline, concrete hosting adjustment and live verification remain pending. |
+| Canonical domain/www/HTTP | Maintainer identified Hostinger shared hosting on 2026-12-07; maintainer reports server content follows the repository; remote absence is uninspected. Repository-owned learn/.htaccess is prepared. Sampled 200 equal content and correct canonical; WWW redirect is not yet deployed. D004 now accepts non-www primary and WWW only as a permanent redirect | Under the accepted current-delivery baseline waiver, deliver the repository-owned equivalent-path/query redirect with the exact authorized site upload, then perform actual host checks and retain rollback settings; verify HTTPS/Location/no loops/404 using the enduring discovery checklist | HYBRID / MAINTAINER host action, M02-T005 | Policy accepted and quantitative baseline waived for this delivery; concrete hosting adjustment and live verification remain pending. |
 | Verified crawler/WAF/CDN | robots allows; actual verified-provider access/logs unknown | Inspect owner logs/URL inspection, verified provider identity/IP guidance and restrictions; ordinary UA fetch is only a probe | HYBRID / EXTERNAL_SERVICE hosting, M02-T005 | Demonstrated material block/regression needs correction; unknown labeled. |
 | Google Search Console | Existing ownership/coverage/reporting not inspected | Owner checks existing properties, verifies permitted DNS/URL-prefix method and submits sitemap after live checks; inspect sample canonical/index state and current AI controls if offered | MAINTAINER, M02-T006 | Account-dependent reporting unavailable until access; no invented traffic. |
 | Bing Webmaster Tools | Ownership/coverage not inspected | Owner verifies/imports permitted property and canonical sitemap; inspect real status | MAINTAINER, M02-T006 | Same access limitation; no new account without approval. |
@@ -43,3 +43,14 @@ on it is removed. Earlier M02 handoff text records the initial pending state; th
 later instruction supersedes its mandatory priority only, without marking ownership,
 inspection or indexing verified. The M13 initial baseline and host/crawler task remain
 required before significant public changes.
+
+## Current-delivery qualitative acceptance — 2026-12-06
+
+The maintainer accepted a private qualitative diagnosis and explicitly waived the
+quantitative baseline prerequisite for this delivery. This supersedes earlier
+required-pre-change-sample statements in this matrix for the current candidate.
+No formal visibility rates or matched before/after result exists. Future quantitative
+provider activity remains separately selected and prospectively scoped; no new
+account, payment, automated extraction, public response reuse or posting is allowed
+by this waiver. Accepted WWW direction still needs actual confirmed hosting controls,
+rollback and live verification. Exact release/deploy permission remains separate.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "active-m13-method-approved-consumer-access-pending",
+  "status": "active-m14-source-controlled-hostinger-redirect-final-tree-preparation",
   "baseline_commit": "ee7938731f2e132c08936852c6c9203785f0c634",
   "planning_date": "2026-12-01",
   "milestones": [
@@ -199,14 +199,14 @@
     {
       "id": "FK22-M02-T005",
       "milestone": "FK22-M02",
-      "title": "Resolve hostname and live crawler-access decisions after baseline",
+      "title": "Resolve hostname and live crawler-access decisions under accepted scope",
       "tier": "Foundation",
       "priority": "P0",
       "complexity": "M",
       "owner": "HYBRID",
       "dependencies": [
         "FK22-M02-T001",
-        "FK22-M13-T005"
+        "FK22-M14-T005"
       ],
       "status": "blocked_external"
     },
@@ -996,22 +996,22 @@
       "id": "FK22-M13-T003",
       "milestone": "FK22-M13",
       "title": "Confirm permitted provider access, cost and retention",
-      "tier": "Foundation",
-      "priority": "P0",
+      "tier": "Extended",
+      "priority": "P2",
       "complexity": "S",
       "owner": "MAINTAINER",
       "dependencies": [
         "FK22-M13-T001",
         "FK22-M01-T005"
       ],
-      "status": "awaiting_human"
+      "status": "deferred"
     },
     {
       "id": "FK22-M13-T004",
       "milestone": "FK22-M13",
       "title": "Capture the actual pre-change baseline",
-      "tier": "Foundation",
-      "priority": "P0",
+      "tier": "Extended",
+      "priority": "P2",
       "complexity": "L",
       "owner": "HYBRID",
       "dependencies": [
@@ -1019,34 +1019,34 @@
         "FK22-M13-T003",
         "FK22-M01-T002"
       ],
-      "status": "blocked_external"
+      "status": "excluded"
     },
     {
       "id": "FK22-M13-T005",
       "milestone": "FK22-M13",
       "title": "Review and freeze the baseline summary",
-      "tier": "Foundation",
-      "priority": "P0",
+      "tier": "Extended",
+      "priority": "P2",
       "complexity": "M",
       "owner": "HYBRID",
       "dependencies": [
         "FK22-M13-T004"
       ],
-      "status": "planned"
+      "status": "excluded"
     },
     {
       "id": "FK22-M13-T006",
       "milestone": "FK22-M13",
       "title": "Repeat matched observations after indexing and report limits",
-      "tier": "MVP",
-      "priority": "P1",
+      "tier": "Extended",
+      "priority": "P2",
       "complexity": "L",
       "owner": "HYBRID",
       "dependencies": [
         "FK22-M13-T005",
         "FK22-M14-T006"
       ],
-      "status": "planned"
+      "status": "deferred"
     },
     {
       "id": "FK22-M13-T007",
@@ -1084,7 +1084,7 @@
         "FK22-M11-T001",
         "FK22-M12-T001"
       ],
-      "status": "planned"
+      "status": "done"
     },
     {
       "id": "FK22-M14-T002",
@@ -1099,7 +1099,7 @@
         "FK22-M01-T003",
         "FK22-M02-T003"
       ],
-      "status": "planned"
+      "status": "done"
     },
     {
       "id": "FK22-M14-T003",
@@ -1112,7 +1112,7 @@
       "dependencies": [
         "FK22-M14-T001"
       ],
-      "status": "planned"
+      "status": "done"
     },
     {
       "id": "FK22-M14-T004",
@@ -1124,11 +1124,9 @@
       "owner": "HYBRID",
       "dependencies": [
         "FK22-M14-T002",
-        "FK22-M14-T003",
-        "FK22-M13-T005",
-        "FK22-M02-T005"
+        "FK22-M14-T003"
       ],
-      "status": "planned"
+      "status": "in_progress"
     },
     {
       "id": "FK22-M14-T005",
@@ -1152,7 +1150,8 @@
       "complexity": "M",
       "owner": "HYBRID",
       "dependencies": [
-        "FK22-M14-T005"
+        "FK22-M14-T005",
+        "FK22-M02-T005"
       ],
       "status": "planned"
     },

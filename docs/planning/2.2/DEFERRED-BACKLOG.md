@@ -44,3 +44,20 @@ The task documents own requirements. These are **not release prerequisites** and
 New ledger posting, tax, FX sourcing, reconciliation, settlement, workflow migration/distributed coordination, distributed audit total ordering, general authorization/delegation/escalation and concrete correction/reversal accounting effects remain deferred Core topics. No SEO/application resource may define them opportunistically. A demonstrated defect is routed separately through owning CoreDoc/spec/compatibility/conformance/Agentic governance. Do not invent a defect ticket or financial requirement merely because a broad article topic needs it.
 
 PUB-0011 and PUB-0013 retain their existing derivative-permission holds. Existing original approved interviews remain useful and public within their actual scope. An old project does not become an adopted consumer or an independent reviewer because it appears in an evidence collection. Historical/accepted records stay canonical. Completed/superseded plans stay in Git history, never a copied archive. Enduring future opportunities are carried through ordinary existing contribution/backlog mechanisms only when selected/authorized.
+
+## Quantitative visibility branch after accepted current-delivery waiver
+
+The maintainer accepted only a private qualitative diagnosis and waived the
+quantitative pre-change prerequisite on 2026-12-06. These tasks move to Extended/P2;
+none is marked done or remains a release dependency:
+
+| Task | Current disposition | Re-entry condition |
+| --- | --- | --- |
+| FK22-M13-T003 | Deferred | A separately selected prospective quantitative study with actual mode/model/access/cost/retention conditions. |
+| FK22-M13-T004 | Excluded from this candidate | The waived pre-change state cannot be reconstructed after publication; a later study needs an honest new time boundary. |
+| FK22-M13-T005 | Excluded from this candidate | No frozen quantitative baseline exists to approve; no retrospective receipt is permitted. |
+| FK22-M13-T006 | Deferred | A genuine prospectively collected comparable baseline and separately selected later observation; no matched improvement from the qualitative intake. |
+
+The method/query/schema/calculator stay unchanged. Current public corpus metrics
+retain their scope and do not acquire visibility counts. Raw and derived provider
+results remain private without separate public selection.

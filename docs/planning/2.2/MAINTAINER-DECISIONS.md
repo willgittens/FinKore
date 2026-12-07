@@ -7,11 +7,11 @@
 | FK22-D001 | Accept Foundation + MVP as the 52-task release program (48 pre-publication preparation/verification tasks, two release/delivery tasks, two post-delivery follow-ups), with a five-hour human-review scenario and two applications/two new articles | Explicitly choose a smaller coherent slice and update all affected tiers/dependencies/criteria; Extended/Future remains excluded. No normative expansion | M01-T004/T005, substantive milestone execution; MAINTAINER. |
 | FK22-D002 | Use **Applied knowledge** as contextual discovery under existing Core/Research/Publications, preserving primary navigation | “Applications” may imply software products, “Use Cases” adoption, “Applied Engineering” a new discipline label. Select source/approval model and exact reader name/location before template implementation | M04-T001 and M03 linking; MAINTAINER. |
 | FK22-D003 | Begin with a descriptive **financial integrity responsibility view** in existing guidance; use **Financial Integrity Layer** only if a primary-source/claim comparison shows it clarifies a proposed non-normative term | Retain label with explicit proposed usage/consumer ownership, or omit. No named established pattern/framework/runtime is inferred | M05-T001/T002; MAINTAINER with appropriate scoped review. |
-| FK22-D004 — accepted direction | Use `https://finkore.dev/` as primary; retain WWW only for a permanent redirect to the equivalent non-www HTTPS path/query. Existing crawler/training permissions remain unchanged | Current HTTPS WWW still returns 200 with a non-www canonical; redirect execution is pending the actual pre-change baseline and confirmed hosting controls. No new crawler permission or broader deployment authorization | M02-T005 after baseline; MAINTAINER/hosting owner. |
+| FK22-D004 — accepted direction | Use `https://finkore.dev/` as primary; retain WWW only for a permanent redirect to the equivalent non-www HTTPS path/query. Existing crawler/training permissions remain unchanged | Current HTTPS WWW still returns 200 with a non-www canonical; quantitative baseline prerequisite was waived for this delivery on 2026-12-06; redirect execution still needs confirmed hosting controls and verification. No new crawler permission or broader deployment authorization | M02-T005 after baseline; MAINTAINER/hosting owner. |
 | FK22-D005 | Keep llms.txt/curated machine index Extended; require concrete reader/tool value and approved source selection | Implement a small generated link index only if selected; omit without affecting MVP. IndexNow remains Future. No training/ranking benefit assumed | Optional M02-T007/T008 selection; MAINTAINER. |
-| FK22-D006 — protocol approved; actual cohort pending | Accepted protocol 1.0.0 and no-new-spending sample/privacy proposal; actual product/mode/access is still unconfirmed: nine unbranded questions, two actually available consumer search products, two fresh sessions, 36 primary responses plus four separate diagnostics; minimal factual/private permitted evidence | Before collection, explicitly reduce to a limited feasibility cohort if access/review capacity requires it; report reduced coverage honestly. Do not waive actual pre-change baseline or replace unavailable products with API results | M13-T003/T004 and before public host/content changes; MAINTAINER. |
+| FK22-D006 — private qualitative diagnosis accepted; current-delivery baseline waived | Protocol 1.0.0 remains unchanged. The maintainer explicitly accepted a private qualitative diagnosis and waived the quantitative pre-delivery prerequisite on 2026-12-06. Quantitative visibility remains unmeasured | M13-T003/T006 are deferred Extended work; T004/T005 excluded from this candidate. No retrospective cohort/score/baseline receipt or public reuse. Future study needs prospective conditions | M02 host/recovery and M14 exact final-tree/delivery/live gates remain; MAINTAINER. |
 | FK22-D007 | Use existing human manuscript/source approval and static unscored checklist; exclude broad unsettled financial claims and restricted derivatives | Additional consequential interpretation requires competent review or narrowing; no forced endorsement. New substantive application/chapter/prompt/article wording needs exact review; accepted unchanged copy does not | New public eligibility in M04/M05/M07/M09/M10; MAINTAINER plus applicable actual source/reviewer permissions. |
-| FK22-D008 | Retain existing publication/deploy procedures and require action-specific authorization on a concrete final commit with recovery source and protocol/security disposition | Choose actual version/tag/date only at accepted release preparation; confirm real production safeguards and current plain-FTP risk rather than silently changing protocol. Outreach, deposits, accounts, service purchases, private feedback disclosure and new tracking each need their own exact scope | M14-T005 and any selected M12 external action; MAINTAINER. |
+| FK22-D008 | Retain existing publication/deploy procedures and require action-specific authorization on a concrete final commit with recovery source and protocol/security disposition | Choose actual version/tag/date only at accepted release preparation; FTP risk retention was accepted on 2026-12-06; confirm real production safeguards and exact action/recovery separately without silently changing protocol. Outreach, deposits, accounts, service purchases, private feedback disclosure and new tracking each need their own exact scope | M14-T005 and any selected M12 external action; MAINTAINER. |
 
 ## Decision recording procedure
 
@@ -208,9 +208,49 @@ the prepared source files and bounded scope: nine unchanged primary questions,
 two separate diagnostics, 36+4 target, fresh manual sessions, zero new spending
 and minimal private evidence without full response copies.
 
-D006 remains incomplete for actual consumer product/mode/access, region/settings,
-quota and prospective exact cohort freeze. The access question has not been
-answered; no reduction, API substitution, new spending, automated collection,
-public reuse, measured baseline or release-before-baseline waiver is accepted.
-T001/T002 are complete; T003 awaits human confirmation; T004 remains blocked on
-the real permitted consumer execution path, and T005/T006 are pending.
+At the M13 handoff D006 still required actual consumer products/modes, access,
+region/settings, quota and a prospective exact cohort freeze. Protocol acceptance
+did not authorize reduction, API substitution, new spending, automated collection,
+public reuse, a measured baseline or a release-before-baseline waiver. The M14
+follow-up below records subsequent access confirmation; collection and baseline
+review remain unfinished.
+
+## M14 consumer-product selection — 2026-12-06
+
+During M14 preparation the maintainer answered “Chatgpt e Gemini” to the question
+about two accessible search-capable consumer products without new cost. This
+selects the intended pair and records self-reported access; it does not assert
+that a search mode, account settings, model or region has been inspected. The
+operator still needs to confirm those conditions, prospectively approve the exact
+cohort and collect actual permitted fresh-session responses. No API/web-search
+tool substitution, baseline acceptance, publication or release-before-baseline
+waiver follows. No connected document session was available in this execution.
+
+The maintainer then confirmed Germany and the ability to open fresh conversations
+with web search in both products, requesting the exact prompts. All eleven
+unchanged version-1.0.0 questions and the 36+4 schedule were supplied in the
+conversation. Actual visible mode/model labels, account/personalization limits,
+prospective exact cohort receipt/freeze and private observed responses remain to
+be recorded. An absent model label must be captured as unknown, not guessed.
+
+## M14 bounded transfer-risk decision — 2026-12-06
+
+The maintainer answered “Manter FTP com o risco registrado” after the actual
+workflow's unencrypted transport, non-atomic upload and non-deleting behavior
+were presented. The enduring receipt is in the existing institutional decision
+log and deployment procedure. This completes the risk disposition for M14-T003;
+D008 exact commit/version/action/destination/recovery authorization remains open.
+No deployment, Environment/account inspection or hosting change is implied.
+
+## Current-delivery quantitative-baseline waiver — 2026-12-06
+
+The maintainer explicitly answered “Aceitar o diagnóstico qualitativo e dispensar
+o baseline antes desta entrega”. The exact bounded receipt is in the existing
+institutional decision log. Current release scope has 47 Foundation/MVP tasks;
+the four quantitative-collection/comparison tasks move to Extended/P2, with
+T003/T006 deferred and T004/T005 excluded from this candidate. No quantitative
+observation, score, prospective approval or measured rate is inferred. Only the
+pre-delivery quantitative prerequisite is waived; host/recovery, financial/source/
+security, actual final-tree and exact external-action gates remain. Private source
+material is not selected for disclosure. Earlier baseline-required statements
+record the superseded scope, not a continuing blocker for this delivery.
