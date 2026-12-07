@@ -24,8 +24,19 @@ collection. Generated values never amend that knowledge or the financial contrac
 | [Architecture and sources](architecture-and-sources.md) | Authority, collection semantics, duplicate handling, discovery and discrepancies. |
 | [Website and history](website-and-history.md) | Static consumption, availability, freshness, snapshots and comparison. |
 | [Maintenance](maintenance.md) | Generation, validation, changes, snapshots and CI. |
-| [Optional AI visibility method](ai-visibility/README.md) | Protocol 1.0.0 and worked rubric [accepted](../decision-log.md#ai-visibility-protocol-approval); exact cohort/access still pending. Versioned queries, private-record schema and local denominator checks; no consumer baseline, provider call or public metric selection. |
+| [Optional AI visibility method](ai-visibility/README.md) | Protocol 1.0.0 and worked rubric [accepted](../decision-log.md#ai-visibility-protocol-approval); exact cohort/access still pending. Versioned queries, private-record schema and local denominator checks; no frozen quantitative baseline or public metric selection. |
 | [Milestone report](milestone-05-report.md) | Actual delivery, verification, review, decisions, handoff and requested checklist. |
+
+## Current website visibility scope
+
+For the current website candidate, the maintainer [accepted a private qualitative
+diagnosis and waived the quantitative pre-delivery baseline](../decision-log.md#website-ai-baseline-waiver)
+on 2026-12-06. Protocol 1.0.0 remains unchanged for any selected quantitative study;
+batched answer sections do not become separate eligible observations. No consumer
+visibility rates or public result summary are produced. The 64 corpus indicators
+retain their definitions, source checks and units. A future study needs prospective
+conditions and actual records; it cannot retrospectively measure the waived
+pre-change state or claim a matched improvement from this diagnosis.
 
 ## Questions about the numbers
 

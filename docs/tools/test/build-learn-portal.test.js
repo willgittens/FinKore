@@ -86,15 +86,28 @@ test('dangling file/directory symlinks and traversal cannot supply or receive po
  symlinkSync(join(outside,'absent'),join(root,'external'))
  assert.throws(()=>contained(root,'external/file.json',{missing:true}),/symlink/)
 })
-function browser(){
+function browser(query=''){
  class Element{constructor(tag='div'){this.tagName=tag;this.children=[];this.events={};this.value='';this.options=[];this.textContent=''}append(...children){this.children.push(...children)}replaceChildren(...children){this.children=children}addEventListener(event,fn){this.events[event]=fn}set innerHTML(_){throw new Error('Unsafe HTML assignment')}}
  const ids=Object.fromEntries(['search-form','search-query','search-collection','search-results','search-status'].map(id=>[id,new Element()]));ids['search-collection'].options=[{value:''},{value:'Core'}]
  let resolveFetch,rejectFetch;const promise=new Promise((resolve,reject)=>{resolveFetch=resolve;rejectFetch=reject})
- const context={URLSearchParams,location:{search:''},document:{getElementById:id=>ids[id],createElement:tag=>new Element(tag)},fetch:()=>promise}
+ const context={URLSearchParams,location:{search:query},document:{getElementById:id=>ids[id],createElement:tag=>new Element(tag)},fetch:()=>promise}
  vm.runInNewContext(read(ROOT,'learn/js/search.js'),context)
  return {ids,load:data=>resolveFetch({ok:true,json:async()=>data}),fail:()=>rejectFetch(new Error('Unavailable'))}
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve))
+test('search keeps browse links stable on arrival and honors URL and queued user requests',async()=>{
+ const index={schema_version:'1.0.0',entries:[{title:'Reference',excerpt:'Public reference',collection:'Core',keywords:'Money',href:'spec-money.html'}]}
+ const idle=browser();idle.load(index);await flush()
+ assert.equal(idle.ids['search-results'].children.length,0)
+ idle.ids['search-form'].events.submit({preventDefault(){}})
+ assert.equal(idle.ids['search-results'].children.length,1)
+ for(const query of ['?q=Money','?collection=Core']){
+  const linked=browser(query);linked.load(index);await flush()
+  assert.equal(linked.ids['search-status'].textContent,'1 matching result.')
+ }
+ const queued=browser();queued.ids['search-query'].value='Money';queued.ids['search-query'].events.input()
+ queued.load(index);await flush();assert.equal(queued.ids['search-results'].children.length,1)
+})
 test('search loading and failed fetch states cannot become a misleading zero-result count',async()=>{
  const b=browser();b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/loading/)
  b.fail();await flush();b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/unavailable/);assert.doesNotMatch(b.ids['search-status'].textContent,/0 matching/)
@@ -112,6 +125,7 @@ test('search counts records pointing to pages and fragments as results rather th
  const b=browser()
  b.load({schema_version:'1.0.0',entries:[{title:'Reference',excerpt:'A public page',collection:'Core',keywords:'',href:'spec-money.html'},{title:'Reference section',excerpt:'A section of that page',collection:'Core',keywords:'',href:'spec-money.html#requirements'}]})
  await flush()
+ b.ids['search-form'].events.submit({preventDefault(){}})
  assert.equal(b.ids['search-status'].textContent,'2 matching results.')
  assert.equal(b.ids['search-results'].children.length,2)
  b.ids['search-query'].value='Reference section';b.ids['search-query'].events.input()

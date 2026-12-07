@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MPL-2.0
+# Canonicalizes the approved WWW host; no financial behavior is defined or executed.
+# BEGIN FinKore canonical WWW redirect
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.finkore\.dev(?::(?:80|443))?$ [NC]
+RewriteCond %{THE_REQUEST} "\s(/[^\s?]*)"
+RewriteRule ^ https://finkore.dev%1 [R=301,L,NE]
+# END FinKore canonical WWW redirect

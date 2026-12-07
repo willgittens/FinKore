@@ -72,6 +72,13 @@ directory listings, and files travel without encryption. `FTP_HOST` can be
 `185.166.188.109` or `ftp.finkore.dev`; omit the `ftp://` prefix. Use port `21`.
 An Environment Variable named `FTP_PROTOCOL` is not read by this workflow.
 
+On 2026-12-06 the maintainer explicitly accepted retaining this unencrypted FTP
+workflow with its non-atomic and non-deleting upload risks for the current website
+candidate; see the [bounded decision receipt](../docs/institutional/decision-log.md#website-transfer-risk-acceptance).
+This does not authorize an actual deployment. Confirm the exact source/destination,
+account restrictions, recovery source and applicable production approval before
+executing the existing transfer procedure.
+
 The transfer code also supports `ftps` (explicit TLS) and `sftp`; selecting one
 requires editing the workflow's `FTP_PROTOCOL` value and configuring its port
 and trust requirements. These modes never fall back to plain FTP. SFTP and
@@ -154,6 +161,18 @@ credential files, private-key/certificate bundles, and common temporary files
 are excluded. Nothing from `.github/` or outside `learn/` is uploaded. Staging
 and host-key files are removed on normal completion or failure; the hosted
 runner is disposable.
+
+The repository-owned `learn/.htaccess` adds the accepted WWW → non-www HTTPS
+redirect, preserving the original path and query. It is source-controlled and
+uploaded through the same file selection; the workflow is unchanged. The maintainer
+reported that the host contains only workflow-delivered content; a remote absence
+check was not performed. Verify the redirect after actual delivery. This is part
+of exact deployment scope, not a separately claimed live change. The uploader
+replaces a matching remote `.htaccess` without merging it. Since upload does not
+delete files, restoring a Git tree without this file will not undo a newly installed
+redirect: the hosting owner must restore the saved original or remove the managed
+block/file, then recheck HTTP/HTTPS WWW and non-www paths. See
+[hosting verification](../docs/institutional/website/discovery.md#hostinger-shared-hosting-preparation).
 
 The client checks access to required subdirectories before attempting to create
 them, processing parents before children. Existing accessible directories are

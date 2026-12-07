@@ -72,6 +72,12 @@ appears only when its `knowledge.html` route is explicitly registered and genera
 No empty planned route is linked or added to the sitemap. See the accepted
 [source and approval model](README.md#applied-knowledge-model).
 
+An unqueried Search arrival keeps the collection directory in place while the
+index loads. Results appear for URL queries/filters or an explicit input, filter
+change or submit; a request made during loading is honored when the index is ready.
+An explicit empty submit can browse the first 40 records without making the initial
+page insert them automatically.
+
 Search counts matching index records as **results**, including page and section
 destinations. It does not label the record count as distinct public pages. Its static
 collection links remain the no-JavaScript fallback; missing data is still an unavailable
@@ -192,10 +198,12 @@ the path and query. This is the accepted direction, not a claim that the redirec
 already exists. The observed HTTPS WWW response is still 200 with a non-www canonical.
 Current robots and training-related permissions remain unchanged.
 
-The hosting adjustment follows the actual pre-change M13 sample and confirmation of
-the existing hosting controls. No host configuration or deployment was changed while
-recording this decision. The baseline remains pending; do not make a public host
-change first or ask again for the already accepted hostname direction.
+The maintainer [waived the quantitative pre-change baseline for this delivery](../decision-log.md#website-ai-baseline-waiver)
+on 2026-12-06 and accepted only a private qualitative diagnosis. That baseline no
+longer blocks this hosting adjustment. Confirm the existing hosting mechanism and
+preserve rollback settings before execution; the waiver is not hosting or deployment
+authorization. No configuration change or successful redirect is inferred from this
+record. Do not ask again for the already accepted hostname direction.
 
 The hosting owner can apply the following bounded change using the existing host/CDN
 controls, without introducing an application server or a second site:
@@ -220,6 +228,63 @@ controls, without introducing an application server or a second site:
 If the proposed rule fails those checks, restore the saved settings and investigate.
 An accepted policy does not mark its pending deployment or the actual AI baseline
 complete. Crawler permission changes retain their separate decision scope.
+
+<a id="hostinger-shared-hosting-preparation"></a>
+## Hostinger shared-hosting preparation — 2026-12-07
+
+The maintainer identified the provider as Hostinger shared hosting. Hostinger's
+[File Manager/.htaccess instructions](https://www.hostinger.com/support/1583307-how-to-create-an-htaccess-file-at-hostinger/)
+confirm support for these per-directory rules. Open the selected finkore.dev site
+in File Manager and find its actual document root, containing `index.html`;
+Hostinger normally calls this folder `public_html`. An FTP login may expose the
+same folder as a virtual `/`; do not change the existing deployment destination
+from the File Manager label alone.
+
+`learn/.htaccess` now owns the bounded WWW redirect and travels through the
+existing GitHub Actions upload. On 2026-12-07 the maintainer stated that the hosting
+contents come from that workflow and that a missing repository file is absent
+there. This is the maintainer's reported state, not a remote file inspection.
+The uploader overwrites matching tracked files and does not delete remote extras;
+no automatic merge with hosting-generated configuration occurs.
+
+The selected block below targets only the approved WWW hostname and redirects
+to a fixed non-www HTTPS authority. It uses the original escaped request path;
+the original query string passes through unchanged. Its presence in the checkout
+does not mean it is installed or live-verified on the host:
+
+```apache
+# BEGIN FinKore canonical WWW redirect
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.finkore\.dev(?::(?:80|443))?$ [NC]
+RewriteCond %{THE_REQUEST} "\s(/[^\s?]*)"
+RewriteRule ^ https://finkore.dev%1 [R=301,L,NE]
+# END FinKore canonical WWW redirect
+
+```
+
+[Apache's rewrite variable reference](https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html)
+distinguishes the original, undecoded `THE_REQUEST` from the decoded path variables
+and documents default query-string preservation. The
+[NE flag](https://httpd.apache.org/docs/2.4/rewrite/flags.html#flag_ne) keeps the already
+escaped path from being escaped a second time. No query-string append/discard flag
+is used. Keep this rule in the repository-owned file; do not generate or edit a
+second copy during the build. The existing workflow includes tracked dotfiles, so
+this file must be committed with the exact source approved for delivery. If a
+pre-existing server copy is discovered, preserve it in a private local backup and
+review competing rules before that exact delivery; do not store public `.bak` files.
+If the file is newly installed, rollback removes its managed block/file through
+the hosting owner: re-uploading a previous Git tree alone will not delete it.
+
+After an authorized integration, apply the HTTP/HTTPS WWW/deep-path/query/missing-
+path checks above. Confirm that non-www remains served normally, encoded query
+values and repeated parameters remain intact, and no redirect loop exists. If a
+host-level Force HTTPS rule runs before `.htaccess`, an extra hop may remain;
+inspect that setting before changing it, without disabling HTTPS or certificate
+coverage. Keep the saved original file/settings available for rollback. File
+preparation does not close M02 host execution or authorize website delivery.
+Because this file is delivered with the website, M02 host verification follows the
+actual authorized upload and remains a dependency of M14 live-delivery acceptance;
+it is not a prerequisite for preparing the local final tree.
 
 ## Owner setup checklist: Search Console and Bing Webmaster Tools
 

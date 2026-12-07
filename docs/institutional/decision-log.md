@@ -920,3 +920,60 @@ extraction, public result selection, baseline waiver, deployment or external
 distribution follows. The required actual pre-change baseline and its separate
 human review remain pending. A real collection must receive its prospective
 exact cohort receipt; later baseline acceptance binds the actual reviewed data.
+
+
+<a id="website-transfer-risk-acceptance"></a>
+## Website transfer risk acceptance — 2026-12-06
+
+**Status:** Accepted by the maintainer during local website release preparation.
+
+The maintainer answered “Manter FTP com o risco registrado” to the concrete
+choice between requiring FTPS/SFTP and retaining the existing unencrypted FTP
+workflow. The presented scope explicitly included credentials/files in transit,
+non-atomic upload and no automatic removal of excess remote files.
+
+This records acceptance of retaining the existing Learn transfer workflow with
+those operational risks for the current website candidate. The workflow and
+hosting configuration are unchanged. Production Environment/account restrictions,
+actual destination, available backup and recovery source have not been inspected
+or confirmed by this acceptance. Exact final commit/version/tag, destination,
+release/deployment action and recovery authorization remain separate; this is not
+permission to upload, merge, publish a release or change the accepted hostname
+policy. No security assurance, encrypted transport or verified delivery is claimed.
+See the [existing deployment procedure](../../.github/DEPLOYMENT.md).
+
+
+<a id="website-ai-baseline-waiver"></a>
+## Website AI baseline prerequisite waiver — 2026-12-06
+
+**Status:** Accepted by the maintainer for the current website delivery candidate.
+
+The maintainer explicitly chose “Aceitar o diagnóstico qualitativo e dispensar o
+baseline antes desta entrega” after reviewing the distinction between the supplied
+batched consumer-product material and the approved one-question-per-fresh-session
+benchmark. The presented decision kept quantitative visibility metrics unmeasured
+and did not authorize deployment or disclosure of responses.
+
+The supplied material is accepted only as a private exploratory diagnosis. Its
+answer subsections are not separate eligible observations under protocol 1.0.0.
+No formal mention/recommendation/citation rates, response timestamps, mode/model
+labels, exact source URLs, prospective cohort freeze or human scoring receipts are
+inferred or reconstructed. No raw material or derived result summary is selected
+for public reuse by this decision.
+
+For this delivery only, the quantitative pre-change collection and reviewed/frozen
+baseline cease to be prerequisites for hostname adjustment and final website
+preparation. This explicitly supersedes that release-timing requirement in the
+[existing visibility guidance](metrics/ai-visibility/README.md); the scientific
+method, exact questions, schema, calculator and their approval receipts remain
+unchanged. Current quantitative visibility measures remain unmeasured, not zero.
+No retrospective baseline or matched before/after improvement can be claimed from
+this material. A later quantitative study needs its own prospectively confirmed
+cohort, actual individual fresh-session records and applicable human review; it
+cannot recreate this candidate's waived pre-change sample after publication.
+
+The already accepted hostname direction, concrete hosting control/recovery checks,
+financial/source/privacy/security gates, final-tree verification, exact delivery
+commit/action/destination authorization and verified live T0 remain separate. This
+waiver grants no upload, release, merge, external posting, account, provider call,
+new spending or participant/source reuse permission.

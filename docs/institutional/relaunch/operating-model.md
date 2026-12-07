@@ -88,8 +88,12 @@ was investigated; those remain conditional checks for an actually selected actio
 T0 is the recorded instant of an **authorized and publicly verified delivery of
 the selected website candidate**, under the existing deployment procedure. It is
 not a local build, content approval, GitHub Core release date or this preparation
-date. No T0 has been recorded for this 2.2 candidate. Before T0, the pending M13
-actual pre-change baseline and M02 hosting checks retain their release dependencies.
+date. No T0 has been recorded for this 2.2 candidate. The maintainer
+[waived its quantitative pre-change baseline](../decision-log.md#website-ai-baseline-waiver)
+on 2026-12-06, accepting a private qualitative diagnosis with no measured visibility
+rates. Hosting/recovery checks and exact delivery authorization remain prerequisites.
+A future quantitative study requires a prospectively selected cohort; no matched
+before/after comparison can use the waived baseline.
 Do not post the new local presentation as already live to create a distribution
 event. There is no scheduled date, posting quota, deadline or automation below.
 

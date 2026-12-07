@@ -25,6 +25,40 @@ public records and stale targets stop generation; missing optional raw catalogs
 do not become a Core dependency. Source review dates and participant permissions
 are never refreshed by a build. Deployment remains separately authorized.
 
+## Browser regression method and reference budgets
+
+The accepted development baseline was sampled on 2026-12-01 with isolated Chrome
+146.0.7680.177, a 390 × 844 CSS-pixel viewport, device scale 1, desktop emulation,
+4× CPU slowdown, 150 ms network latency, 200000 bytes/s download and 93750 bytes/s
+upload. Each route had three cold-cache loopback runs without production compression;
+observation continued through load, font readiness and 1350 ms of stabilization.
+These are local laboratory observations, not mobile-device measurements or field CWV.
+
+| Reference route | Median LCP (ms) | Initial transfer (bytes) | CLS |
+| --- | ---: | ---: | ---: |
+| `index.html` | 1020 | 2092683 | 0.002997 |
+| `search.html` | 832 | 931721 | 0.012053 |
+| `article-rounding-boundaries.html` | 812 | 131170 | 0.003136 |
+| `spec-money-rounding.html` | 1752 | 299450 | 0.001122 |
+| `legacy.html` | 964 | 332948 | 0.026567 |
+| `coredoc.html` | 4588 | 882810 | 0.000742 |
+
+Repeat three comparable runs for each affected family. The reference acceptance
+limits are at most 10% growth in median LCP and initial transfer, at most 0.02
+additional CLS, and no new JavaScript for static readers. Investigate regressions;
+a material exception requires an explicit justified maintainer disposition.
+New families without a comparable baseline get reported observations, not an
+invented improvement. Keep raw samples and captures in the local review context,
+not the public reader tree; publication checks do not depend on these samples.
+
+Review layout at 320/390/768/1440 CSS pixels, text and source access with JavaScript
+disabled, native keyboard/skip/menu/focus behavior, search ready/unavailable states,
+clipboard denial and representative accessibility-tree/screen-reader paths. A
+720-pixel layout equivalent to a 1440-pixel desktop at 200% zoom must be identified
+as emulation unless browser-UI zoom was actually operated. Generated screen-reader
+utterances with speech/braille disabled do not establish audible/tactile delivery,
+real-user usability or formal accessibility conformance.
+
 ## Local build and review
 
 Use Node `>=24.11.0 <25` from the machine or repository-local `.tools`, as described
