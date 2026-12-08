@@ -1520,6 +1520,975 @@
       ],
       "distribution": "docs/institutional/editorial/distribution/packages.md#pub-0016",
       "external_sources": []
+    },
+    {
+      "id": "PUB-0017",
+      "legacy_id": null,
+      "title": "Financial software auditability",
+      "summary": "Follow a financial change from its recorded occurrence to preserved history, rejected requests and consumer-owned evidence.",
+      "href": "applied-auditability.html",
+      "type": "engineering_deep_dive",
+      "topics": [
+        "financial-controls",
+        "financial-state",
+        "verification"
+      ],
+      "audiences": [
+        "Developers",
+        "Architects",
+        "Product teams",
+        "IT auditors",
+        "Financial specialists"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial guide; original contract and evidence authors retain attribution"
+        }
+      ],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "format": "article",
+      "body": "docs/institutional/website/applied/auditability.md",
+      "status": "approved",
+      "visibility": "public",
+      "permission": "cleared",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-12-01",
+        "reference": "docs/institutional/decision-log.md#pub-0017-approval",
+        "fingerprint": "9259cac855fb9a49081b7c3356c756933069f80c5789fd1aeeb0c8bde9c853c1"
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Non-normative applied overview; published expected observations, not executed results; no independent financial validation",
+      "review": {
+        "date": "2026-12-01",
+        "editorial": "Maintainer explicitly accepted this exact guide on 2026-12-01: Aprovar os dois guias. Deployment remains separate.",
+        "technical": "Current contract and published cases inspected internally; no independent specialist sign-off or financial implementation execution.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "f8c616d1948fab2bf7aa82ae2aee9acd2712008720c84cd724b12074c61b1fac"
+        },
+        {
+          "path": "spec/audit/README.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "9bda9830cea1f66c8d3b45baa48966f2d13d3fb90872555cb8c40225ffe91290"
+        },
+        {
+          "path": "spec/audit/append-only.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "c903c580ed13487f214e25479924f2a75ba627116bafeb1eba823d8db9560887"
+        },
+        {
+          "path": "conformance/audit/history.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "4bc9655e8432dbbb59e6eb182a3b7ed9b277b604bb2bb27a24038c1306ca3ab5"
+        },
+        {
+          "path": "spec/audit/relationships.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "78ea66678639dfc26f0daeca9f2e3883103d9bc264a066d64f83cf1867a1b70e"
+        },
+        {
+          "path": "conformance/audit/relationships.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "c4d1179352c3e5e43225fdd3109ff582cf21d67046854d7e5c8a029e3e204c0f"
+        },
+        {
+          "path": "spec/audit/events.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "442f2024c8b1d69e2044152cdc8342934a33f63d48aab9458a76808486367bd0"
+        },
+        {
+          "path": "spec/audit/actors.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "9c955c4db258853e116ab9375ab7b82654279478e2c1ced6935ed66868b6e0a1"
+        },
+        {
+          "path": "spec/audit/redaction.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "2b3a7b90e0bbb7fcc5349e9758f450947472f42e356b5aa2420a336c19cd12ea"
+        },
+        {
+          "path": "spec/audit/errors.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "44b3ff11c759303c723df6d2df49ebaec9b158746555b2b4186dc85bf1a7d8a8"
+        },
+        {
+          "path": "docs/institutional/website/responsibilities.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "55dcba7749cc91f93e2553034c5b97a1fba947d3308102856b573784f48eda49"
+        },
+        {
+          "path": "conformance/manifest.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bbe35a5783274530f5e913c6a99d62343bfb75e70cb5d2e4acf623441792652f"
+        },
+        {
+          "path": "conformance/consumer-guide.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d6a1beeeaa4277e1f2c9f3ae4d98ae63c0575048062800559fe8e35687750a0e"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0015",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding."
+        },
+        {
+          "id": "PUB-0016",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "New guide drafted from current project sources; not public approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Internal source and scope review; no independent validation."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Concrete guide submitted for human approval; excluded from public build."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-12-01",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit current-conversation answer: Aprovar os dois guias. Exact reviewed content and metadata fingerprint; not deployment or independent validation."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0008",
+        "KI-EDIT-0012"
+      ],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0018",
+      "legacy_id": null,
+      "title": "Monetary integrity in financial software",
+      "summary": "Review exact values, currency, rounding boundaries and residual policy through current sources and published expected observations.",
+      "href": "applied-monetary-integrity.html",
+      "type": "engineering_deep_dive",
+      "topics": [
+        "money",
+        "allocation",
+        "rounding"
+      ],
+      "audiences": [
+        "Developers",
+        "Architects",
+        "Product teams",
+        "IT auditors",
+        "Financial specialists"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial guide; original contract and evidence authors retain attribution"
+        }
+      ],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "format": "article",
+      "body": "docs/institutional/website/applied/monetary-integrity.md",
+      "status": "approved",
+      "visibility": "public",
+      "permission": "cleared",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-12-01",
+        "reference": "docs/institutional/decision-log.md#pub-0018-approval",
+        "fingerprint": "cc2e8a88786e8c349840b23c51386702551ec3d8f22b25b4975a2d0a040887c5"
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Non-normative applied overview; published expected observations, not executed results; no independent financial validation",
+      "review": {
+        "date": "2026-12-01",
+        "editorial": "Maintainer explicitly accepted this exact guide on 2026-12-01: Aprovar os dois guias. Deployment remains separate.",
+        "technical": "Current contract and published cases inspected internally; no independent specialist sign-off or financial implementation execution.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "f8c616d1948fab2bf7aa82ae2aee9acd2712008720c84cd724b12074c61b1fac"
+        },
+        {
+          "path": "spec/money/README.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "4b70b9073dbdf883376416cd5237eeb7dc37acd6c4a0868251404423786c6d66"
+        },
+        {
+          "path": "conformance/money/allocation.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "4fa0fb032047058dcf3df762d0d5f130143ed1fe27135cefc4c6ab757225b8ce"
+        },
+        {
+          "path": "spec/money/allocation.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "42ba0dca27d274700410a2e6e39d88e1e05a374c9325c23c9a7fabccd2da1fce"
+        },
+        {
+          "path": "spec/money/representation.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "1a6cf7a1cf80cc9528ce38991955afa3bb6b09d3be271bfe44c59c5158e690e9"
+        },
+        {
+          "path": "spec/money/currency.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "f95b981defbd77a09a9d36374cc6ecb9026489b08a17c5fb43b3e33754893edc"
+        },
+        {
+          "path": "spec/money/arithmetic.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d7471d483d26490d5492060d69cb6936badeeed83dc9a0a4f51617e1f20759ee"
+        },
+        {
+          "path": "spec/money/rounding.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d7d0555bc5a209607d8bce570ac23066b1f0e5d34056376fb21add0d42658c33"
+        },
+        {
+          "path": "conformance/money/rounded-division.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bc125c19e56e6192b7983616aeedc4ea27f426cf0919ba0d923d61070de5ed73"
+        },
+        {
+          "path": "docs/institutional/website/responsibilities.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "55dcba7749cc91f93e2553034c5b97a1fba947d3308102856b573784f48eda49"
+        },
+        {
+          "path": "conformance/manifest.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bbe35a5783274530f5e913c6a99d62343bfb75e70cb5d2e4acf623441792652f"
+        },
+        {
+          "path": "conformance/consumer-guide.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d6a1beeeaa4277e1f2c9f3ae4d98ae63c0575048062800559fe8e35687750a0e"
+        },
+        {
+          "path": "learn/data/portal-content.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0009",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding."
+        },
+        {
+          "id": "PUB-0010",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding."
+        },
+        {
+          "id": "PUB-0012",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the bounded question; this editorial link creates no normative or independent-evidence binding."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "New guide drafted from current project sources; not public approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Internal source and scope review; no independent validation."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Concrete guide submitted for human approval; excluded from public build."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-12-01",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit current-conversation answer: Aprovar os dois guias. Exact reviewed content and metadata fingerprint; not deployment or independent validation."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0001",
+        "KI-EDIT-0002"
+      ],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0019",
+      "title": "Audit logs and financial audit history",
+      "summary": "Distinguish diagnostic observations from preserved domain evidence through a correction and its rejected unknown-target counterpart.",
+      "href": "article-audit-logs-financial-history.html",
+      "topics": [
+        "financial-history",
+        "financial-controls",
+        "architecture"
+      ],
+      "audiences": [
+        "Developers",
+        "Architects",
+        "IT auditors"
+      ],
+      "legacy_id": null,
+      "type": "engineering_deep_dive",
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial synthesis; original contract and conformance contributors retain attribution"
+        }
+      ],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0019.md",
+      "status": "approved",
+      "visibility": "public",
+      "permission": "cleared",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-12-01",
+        "reference": "docs/institutional/decision-log.md#pub-0019-approval",
+        "fingerprint": "ad03a48c8fda2ac6abcd9319c550d81283f51a2bb11fe8095905aaebe22faed0"
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Non-normative source-based engineering explanation; published expected observations, not financial execution or independent validation",
+      "review": {
+        "date": "2026-12-01",
+        "editorial": "Founder / lead maintainer explicitly accepted this exact manuscript and registered project-source selection on 2026-12-01: Aprovar os dois artigos. Independent validation and deployment remain separate.",
+        "technical": "Current CoreDoc, owning specifications and manifest-listed expected cases inspected internally, including negative interpretations. No independent specialist sign-off or financial implementation execution.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "f8c616d1948fab2bf7aa82ae2aee9acd2712008720c84cd724b12074c61b1fac"
+        },
+        {
+          "path": "spec/audit/events.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "442f2024c8b1d69e2044152cdc8342934a33f63d48aab9458a76808486367bd0"
+        },
+        {
+          "path": "spec/audit/append-only.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "c903c580ed13487f214e25479924f2a75ba627116bafeb1eba823d8db9560887"
+        },
+        {
+          "path": "spec/audit/relationships.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "78ea66678639dfc26f0daeca9f2e3883103d9bc264a066d64f83cf1867a1b70e"
+        },
+        {
+          "path": "spec/audit/redaction.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "2b3a7b90e0bbb7fcc5349e9758f450947472f42e356b5aa2420a336c19cd12ea"
+        },
+        {
+          "path": "conformance/audit/relationships.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "c4d1179352c3e5e43225fdd3109ff582cf21d67046854d7e5c8a029e3e204c0f"
+        },
+        {
+          "path": "conformance/manifest.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bbe35a5783274530f5e913c6a99d62343bfb75e70cb5d2e4acf623441792652f"
+        },
+        {
+          "path": "conformance/consumer-guide.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d6a1beeeaa4277e1f2c9f3ae4d98ae63c0575048062800559fe8e35687750a0e"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0017",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for a distinct engineering question; no independent validation or normative binding is inferred."
+        },
+        {
+          "id": "PUB-0016",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for a distinct engineering question; no independent validation or normative binding is inferred."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Manuscript drafted from current project sources and its question-specific brief; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Internal source-first and adversarial interpretation review recorded in the existing briefs and claim map."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Concrete internally checked candidate prepared for M07 human review; excluded from public output."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-12-01",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit current-conversation answer: Aprovar os dois artigos. Accepts the exact bounded editorial interpretation, attribution, AI assistance and registered project sources for local generation; not deployment or independent validation."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0009"
+      ],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0020",
+      "title": "When does an approval stop being effective?",
+      "summary": "Compare declared relevant facts, lifecycle and explicit evaluation context while preserving the original approval Decision.",
+      "href": "article-approval-current-effectiveness.html",
+      "topics": [
+        "financial-controls",
+        "financial-state",
+        "financial-history"
+      ],
+      "audiences": [
+        "Developers",
+        "Financial specialists",
+        "Product teams"
+      ],
+      "legacy_id": null,
+      "type": "engineering_deep_dive",
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial synthesis; original contract and conformance contributors retain attribution"
+        }
+      ],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0020.md",
+      "status": "approved",
+      "visibility": "public",
+      "permission": "cleared",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-12-01",
+        "reference": "docs/institutional/decision-log.md#pub-0020-approval",
+        "fingerprint": "e0a8376df81443ec0bc774b0cf3bdc9000a13054afdc2020c3209deb564f6223"
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Non-normative source-based engineering explanation; published expected observations, not financial execution or independent validation",
+      "review": {
+        "date": "2026-12-01",
+        "editorial": "Founder / lead maintainer explicitly accepted this exact manuscript and registered project-source selection on 2026-12-01: Aprovar os dois artigos. Independent validation and deployment remain separate.",
+        "technical": "Current CoreDoc, owning specifications and manifest-listed expected cases inspected internally, including negative interpretations. No independent specialist sign-off or financial implementation execution.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "f8c616d1948fab2bf7aa82ae2aee9acd2712008720c84cd724b12074c61b1fac"
+        },
+        {
+          "path": "spec/approvals/decisions.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "38d7784ffcc4ad423774c5e8f26685cc1ad67e5c5ac99f2b0144540e6ef5f20b"
+        },
+        {
+          "path": "spec/approvals/validity.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "149454663b590a6440ae2b6f0dc77f819acf41669fdd04e7fd9da50f77883b07"
+        },
+        {
+          "path": "spec/approvals/conditions.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "9a2445dbb780147d125d486db5bd98f7a060bce681cc33ed2561a49f649ab9b8"
+        },
+        {
+          "path": "spec/approvals/requirements.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "7cc8cf2c5f1fde8a043f7ed249b06aaea7698f975f9bfb044b4bec6f386bbfb7"
+        },
+        {
+          "path": "spec/conventions.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "aa4e15e4ec05ac768e010aeee718b5aeb9c162b63163a3331750f269b271d926"
+        },
+        {
+          "path": "conformance/approvals/validity.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "865c829d2cc7bc4884c4035d0121fa3b6e6a914a790e6ee51c0e42bd5ee5e664"
+        },
+        {
+          "path": "conformance/manifest.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bbe35a5783274530f5e913c6a99d62343bfb75e70cb5d2e4acf623441792652f"
+        },
+        {
+          "path": "agentic/operations.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "a72ca5ab5a862675a965159c59bb15f60e9c7aa236c47176ff65a258d61bec3c"
+        },
+        {
+          "path": "docs/institutional/website/responsibilities.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "55dcba7749cc91f93e2553034c5b97a1fba947d3308102856b573784f48eda49"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0016",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for a distinct engineering question; no independent validation or normative binding is inferred."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Manuscript drafted from current project sources and its question-specific brief; not human approval."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Internal source-first and adversarial interpretation review recorded in the existing briefs and claim map."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Concrete internally checked candidate prepared for M07 human review; excluded from public output."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-12-01",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit current-conversation answer: Aprovar os dois artigos. Accepts the exact bounded editorial interpretation, attribution, AI assistance and registered project sources for local generation; not deployment or independent validation."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0009"
+      ],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0021",
+      "legacy_id": "core-2.1.0",
+      "title": "FinKore Core 2.1.0",
+      "summary": "Compatible minor release, with its scope and publication authorized by the maintainer on 2026-11-30. GitHub publication and website deployment are separate execution steps; this entry records the finalized release scope.",
+      "href": "releases.html#finkore-core-210-2026-11-30",
+      "type": "project_update",
+      "topics": [
+        "architecture",
+        "verification"
+      ],
+      "audiences": [
+        "Developers",
+        "Architects",
+        "Researchers"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Project release; original release contributors retain attribution"
+        }
+      ],
+      "credits": [
+        "FinKore contributors; financial behavior and validation scope are recorded in the canonical release notes"
+      ],
+      "ai_assistance": "AI-assisted catalog maintenance and read-only public release-event inspection; no new financial behavior or independent validation.",
+      "format": "release",
+      "release": {
+        "tag": "2.1.0",
+        "published_at": "2026-11-30T21:14:12Z",
+        "reference": "https://github.com/willgittens/FinKore/releases/tag/2.1.0"
+      },
+      "body": null,
+      "status": "published",
+      "visibility": "public",
+      "permission": "existing_public_scope",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-12-01",
+        "reference": "docs/institutional/decision-log.md#pub-0021-release-discovery-selection",
+        "fingerprint": "297d9a613e47f45f8002d0f81558b768be8e5d0fbd911cd2b0b248fe68cf24b4"
+      },
+      "publication_date": "2026-11-30",
+      "revision_date": null,
+      "evidence_status": "Recorded published Core release; financial behavior and validation scope remain in canonical release notes",
+      "review": {
+        "date": "2026-12-01",
+        "editorial": "M07 execution authorizes correcting discovery of the already published release; canonical title, opening paragraph, date and route reused.",
+        "technical": "Read-only GitHub release API confirms stable non-draft publication at the recorded instant; local canonical release identity and date agree. No financial execution.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/releases/README.md",
+          "source_id": null,
+          "fragment": "finkore-core-210-2026-11-30",
+          "sha256": "b477247f9d03e3a0c4770f2e7aad20679ea61bf3234103e4534fdc56b53cd949"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": []
+    },
+    {
+      "id": "PUB-0022",
+      "legacy_id": null,
+      "title": "Auditability review checklist",
+      "summary": "Sixteen unscored questions connect evidence, current financial obligations and consumer responsibilities; unknowns remain explicit.",
+      "href": "article-auditability-checklist.html",
+      "type": "engineering_deep_dive",
+      "topics": [
+        "financial-history",
+        "financial-controls",
+        "verification"
+      ],
+      "audiences": [
+        "Developers",
+        "Architects",
+        "IT auditors",
+        "Financial specialists"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "FinKore",
+          "role": "Editorial review aid; original contract and conformance contributors retain attribution"
+        }
+      ],
+      "credits": [
+        "FinKore Core and conformance contributors; original source authors retain their own attribution"
+      ],
+      "ai_assistance": "AI-assisted drafting and internal source checks. Exact human approval is recorded separately; independent specialist validation and financial execution are not established.",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0022.md",
+      "status": "approved",
+      "visibility": "public",
+      "permission": "cleared",
+      "approval": {
+        "state": "recorded",
+        "by": "Founder / lead maintainer",
+        "date": "2026-12-01",
+        "reference": "docs/institutional/decision-log.md#pub-0022-approval",
+        "fingerprint": "962563595bd5b30bc425ce0818833ba5d0f57633e93910979b1220fbd199ed1d"
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Non-normative unscored review checklist; no audit opinion, certification, compliance assessment or financial execution",
+      "review": {
+        "date": "2026-12-01",
+        "editorial": "Founder / lead maintainer explicitly accepted exact checklist wording, HTML/Markdown without JSON and the contextual PUB-0017 link on 2026-12-01: Aprovar checklist, exportação e link. Deployment and independent validation remain separate.",
+        "technical": "Current CoreDoc, owning specifications and consumer guidance inspected internally. No financial operation, independent specialist sign-off or legal assessment.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "f8c616d1948fab2bf7aa82ae2aee9acd2712008720c84cd724b12074c61b1fac"
+        },
+        {
+          "path": "spec/money/arithmetic.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d7471d483d26490d5492060d69cb6936badeeed83dc9a0a4f51617e1f20759ee"
+        },
+        {
+          "path": "spec/money/rounding.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d7d0555bc5a209607d8bce570ac23066b1f0e5d34056376fb21add0d42658c33"
+        },
+        {
+          "path": "spec/workflow/transitions.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "7cad3e2e7ee11cac0045ff4aa88d93f005baa3c61feb00a3e8b0645d50736310"
+        },
+        {
+          "path": "spec/workflow/conflicts.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "c51c570e8da519d86a6a18ff8cedafe98fd374952921233ff921b61e221c3b30"
+        },
+        {
+          "path": "spec/entities/mutability.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d7e90e9820921ac7e4b2476738f8587c03ff2c6e883a84266fa04b818a9dc1e7"
+        },
+        {
+          "path": "spec/entities/identity.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "1fb153301ef45e3ee84ea307e798c964a2270dccbe285324afeb472461c4faf5"
+        },
+        {
+          "path": "spec/audit/events.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "442f2024c8b1d69e2044152cdc8342934a33f63d48aab9458a76808486367bd0"
+        },
+        {
+          "path": "spec/audit/actors.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "9c955c4db258853e116ab9375ab7b82654279478e2c1ced6935ed66868b6e0a1"
+        },
+        {
+          "path": "spec/audit/append-only.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "c903c580ed13487f214e25479924f2a75ba627116bafeb1eba823d8db9560887"
+        },
+        {
+          "path": "spec/audit/relationships.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "78ea66678639dfc26f0daeca9f2e3883103d9bc264a066d64f83cf1867a1b70e"
+        },
+        {
+          "path": "spec/audit/redaction.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "2b3a7b90e0bbb7fcc5349e9758f450947472f42e356b5aa2420a336c19cd12ea"
+        },
+        {
+          "path": "spec/approvals/decisions.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "38d7784ffcc4ad423774c5e8f26685cc1ad67e5c5ac99f2b0144540e6ef5f20b"
+        },
+        {
+          "path": "spec/approvals/validity.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "149454663b590a6440ae2b6f0dc77f819acf41669fdd04e7fd9da50f77883b07"
+        },
+        {
+          "path": "spec/approvals/conditions.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "9a2445dbb780147d125d486db5bd98f7a060bce681cc33ed2561a49f649ab9b8"
+        },
+        {
+          "path": "conformance/manifest.json",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "bbe35a5783274530f5e913c6a99d62343bfb75e70cb5d2e4acf623441792652f"
+        },
+        {
+          "path": "conformance/consumer-guide.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "d6a1beeeaa4277e1f2c9f3ae4d98ae63c0575048062800559fe8e35687750a0e"
+        },
+        {
+          "path": "docs/institutional/website/responsibilities.md",
+          "source_id": null,
+          "fragment": null,
+          "sha256": "55dcba7749cc91f93e2553034c5b97a1fba947d3308102856b573784f48eda49"
+        }
+      ],
+      "related": [
+        {
+          "id": "PUB-0017",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the checklist question; no independent validation or normative binding is inferred."
+        },
+        {
+          "id": "PUB-0019",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the checklist question; no independent validation or normative binding is inferred."
+        },
+        {
+          "id": "PUB-0020",
+          "type": "explains",
+          "basis": "editorial",
+          "reason": "Complementary approved reading for the checklist question; no independent validation or normative binding is inferred."
+        }
+      ],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Static sixteen-question resource drafted from current project sources; no financial runtime or score."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Internal item/source and consumer-boundary review; no independent validation."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-12-01",
+          "by": "Codex AI assistance",
+          "reason": "Exact checklist and HTML/Markdown design prepared for human approval; excluded from public build."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-12-01",
+          "by": "Founder / lead maintainer",
+          "reason": "Explicit current-conversation answer: Aprovar checklist, exportação e link. Accepts the exact sixteen-question resource, print/Markdown design without JSON and contextual guide link for local generation; not deployment or independent validation."
+        }
+      ],
+      "opportunities": [
+        "KI-EDIT-0009"
+      ],
+      "distribution": null,
+      "external_sources": []
     }
   ]
 }

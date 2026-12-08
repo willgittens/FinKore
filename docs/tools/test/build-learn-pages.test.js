@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 /** Tests generated documentation, link routing and drift detection without financial execution. */
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
@@ -18,6 +18,9 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-pages-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   for (const page of LEARN_PAGES) put(root, page.source, readFileSync(new URL(page.source, repository), 'utf8'))
+  // The registered prompt reader validates its complete approved financial-source set.
+  for (const path of ['docs/coreDoc', 'agentic']) cpSync(new URL(path, repository), join(root, path), { recursive: true })
+  put(root, 'docs/institutional/decision-log.md', readFileSync(new URL('docs/institutional/decision-log.md', repository), 'utf8'))
   put(root, 'learn/index.html', '<h1>Keep this content</h1><link rel="stylesheet" href="css/styles.css" /><nav aria-label="Primary navigation"><a href="#start">Start reading</a></nav><a href="../LICENSING.md">License</a><a href="../spec/README.md#status">Spec</a><a href="../conformance/README.md">Cases</a><a href="../LICENSE">Full license</a>')
   for (const page of LEARN_EDITORIAL_PAGES.filter(page => page !== 'learn/index.html')) put(root, page, readFileSync(new URL(page, repository), 'utf8'))
   refreshLearnAssetVersion(root)
@@ -282,7 +285,8 @@ test('generates registered canonical documents deterministically and checks drif
     assert.equal(readFileSync(join(root, page.output), 'utf8'), html)
     for (const [path, original, changed] of [[page.output, html, html + '\n'], [page.source, source, source + '\nAn editorial addition.\n']]) {
       writeFileSync(join(root, path), changed)
-      assert.throws(() => buildLearnPages(root, { check: true }), /out of date/)
+      // Approved prompt/source drift is rejected before output comparison.
+      assert.throws(() => buildLearnPages(root, { check: true }), /out of date|Prompt library: exact source\/version approval is stale/)
       assert.equal(readFileSync(join(root, path), 'utf8'), changed)
       writeFileSync(join(root, path), original)
     }
@@ -319,6 +323,9 @@ test('publication accepts synchronized release history but rejects changed histo
   assert.match(diagnostics(), /Learn pages are out of date/)
   assert.match(diagnostics(), /learn\/releases.html: stale or contradictory/)
   writeFileSync(join(root, page.output), html)
+  // About is now portal-owned; retain its actual output for external-link checks.
+  put(root, 'README.md', readFileSync(new URL('README.md', repository), 'utf8'))
+  put(root, 'learn/about.html', readFileSync(new URL('learn/about.html', repository), 'utf8'))
   const aboutPath = join(root, 'learn/about.html')
   const about = readFileSync(aboutPath, 'utf8')
   for (const changed of [about.replace('href="https://finkore.dev"', 'href="https://example.org"'), about.replace('target="_blank"', 'target="_self"')]) {
@@ -349,4 +356,16 @@ test('publication accepts synchronized release history but rejects changed histo
   }
   writeFileSync(researchPath, research + '<p>Version 0.1.0</p>')
   assert.match(diagnostics(), /learn\/research.html: unfinished or ambiguous HTML content/)
+})
+
+
+test('responsibility diagrams and the boundary table remain keyboard-scrollable with textual explanations',()=>{
+ const page=LEARN_PAGES.find(p=>p.output==='learn/responsibilities.html')
+ const markdown=readFileSync(new URL(page.source,repository),'utf8')
+ const html=renderLearnPage(page,markdown,'00000000-0000-4000-8000-000000000001')
+ assert.equal((html.match(/<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">/g)||[]).length,2)
+ assert.match(html,/<div class="core-table" tabindex="0" role="region" aria-label="Scrollable responsibility table">/)
+ assert.match(html,/The diagram separates published meaning/)
+ assert.match(html,/The diagram describes evaluation and evidence collection/)
+ assert.doesNotMatch(html,/IMAGE PLACEHOLDER|600 × 480 px/)
 })

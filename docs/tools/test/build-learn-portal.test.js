@@ -7,13 +7,13 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSy
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import vm from 'node:vm'
-import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION} from '../build-learn-portal.js'
+import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading} from '../build-learn-portal.js'
 import {PORTAL_PAGES} from '../learn-portal-pages.js'
 import {previewServer} from '../preview-learn.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
 const ROOT=resolve(import.meta.dirname,'../../..')
 const read=(root,path)=>readFileSync(join(root,path),'utf8'),json=(root,path)=>JSON.parse(read(root,path))
-function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-portal-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});return root}
+function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-portal-'));t.after(()=>rmSync(root,{recursive:true,force:true}));for(const path of ['README.md','docs','spec','conformance','agentic','learn'])cpSync(join(ROOT,path),join(root,path),{recursive:true});return root}
 function mutate(root,path,fn){const data=json(root,path);fn(data);writeFileSync(join(root,path),JSON.stringify(data))}
 test('complete public projection excludes review reuse and preserves selected historical code interpretation',()=>{
  const result=createPublicProjection(ROOT),source=result.sources.find(s=>s.id==='CE-FINDING-0001')
@@ -86,15 +86,28 @@ test('dangling file/directory symlinks and traversal cannot supply or receive po
  symlinkSync(join(outside,'absent'),join(root,'external'))
  assert.throws(()=>contained(root,'external/file.json',{missing:true}),/symlink/)
 })
-function browser(){
+function browser(query=''){
  class Element{constructor(tag='div'){this.tagName=tag;this.children=[];this.events={};this.value='';this.options=[];this.textContent=''}append(...children){this.children.push(...children)}replaceChildren(...children){this.children=children}addEventListener(event,fn){this.events[event]=fn}set innerHTML(_){throw new Error('Unsafe HTML assignment')}}
  const ids=Object.fromEntries(['search-form','search-query','search-collection','search-results','search-status'].map(id=>[id,new Element()]));ids['search-collection'].options=[{value:''},{value:'Core'}]
  let resolveFetch,rejectFetch;const promise=new Promise((resolve,reject)=>{resolveFetch=resolve;rejectFetch=reject})
- const context={URLSearchParams,location:{search:''},document:{getElementById:id=>ids[id],createElement:tag=>new Element(tag)},fetch:()=>promise}
+ const context={URLSearchParams,location:{search:query},document:{getElementById:id=>ids[id],createElement:tag=>new Element(tag)},fetch:()=>promise}
  vm.runInNewContext(read(ROOT,'learn/js/search.js'),context)
  return {ids,load:data=>resolveFetch({ok:true,json:async()=>data}),fail:()=>rejectFetch(new Error('Unavailable'))}
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve))
+test('search keeps browse links stable on arrival and honors URL and queued user requests',async()=>{
+ const index={schema_version:'1.0.0',entries:[{title:'Reference',excerpt:'Public reference',collection:'Core',keywords:'Money',href:'spec-money.html'}]}
+ const idle=browser();idle.load(index);await flush()
+ assert.equal(idle.ids['search-results'].children.length,0)
+ idle.ids['search-form'].events.submit({preventDefault(){}})
+ assert.equal(idle.ids['search-results'].children.length,1)
+ for(const query of ['?q=Money','?collection=Core']){
+  const linked=browser(query);linked.load(index);await flush()
+  assert.equal(linked.ids['search-status'].textContent,'1 matching result.')
+ }
+ const queued=browser();queued.ids['search-query'].value='Money';queued.ids['search-query'].events.input()
+ queued.load(index);await flush();assert.equal(queued.ids['search-results'].children.length,1)
+})
 test('search loading and failed fetch states cannot become a misleading zero-result count',async()=>{
  const b=browser();b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/loading/)
  b.fail();await flush();b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/unavailable/);assert.doesNotMatch(b.ids['search-status'].textContent,/0 matching/)
@@ -106,6 +119,37 @@ test('search renders text safely, supports identifiers/filtering/empty states an
  b.ids['search-query'].value='no-such-term';b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/0 matching/);assert.match(b.ids['search-results'].children[0].textContent,/No matching/)
  b.ids['search-query'].value='';b.ids['search-collection'].value='Core';b.ids['search-collection'].events.change();assert.match(b.ids['search-status'].textContent,/1 matching/)
  const unsafe=browser();unsafe.load({schema_version:'1.0.0',entries:[{title:'bad',excerpt:'bad',collection:'Core',keywords:'bad',href:'../private.html'}]});await flush();assert.match(unsafe.ids['search-status'].textContent,/unavailable/)
+})
+
+test('search counts records pointing to pages and fragments as results rather than distinct pages',async()=>{
+ const b=browser()
+ b.load({schema_version:'1.0.0',entries:[{title:'Reference',excerpt:'A public page',collection:'Core',keywords:'',href:'spec-money.html'},{title:'Reference section',excerpt:'A section of that page',collection:'Core',keywords:'',href:'spec-money.html#requirements'}]})
+ await flush()
+ b.ids['search-form'].events.submit({preventDefault(){}})
+ assert.equal(b.ids['search-status'].textContent,'2 matching results.')
+ assert.equal(b.ids['search-results'].children.length,2)
+ b.ids['search-query'].value='Reference section';b.ids['search-query'].events.input()
+ assert.equal(b.ids['search-status'].textContent,'1 matching result.')
+})
+
+test('Applied knowledge links only eligible existing readings and explicitly selected future guide routes',()=>{
+ const p={id:'FIXTURE-GUIDE',title:'Guide <example>',summary:'Interpretation & limits',href:'applied-auditability.html',format:'article',visibility:'public',status:'approved',permission:'cleared'}
+ const html=appliedReading([p])
+ assert.match(html,/href="applied-auditability.html"/)
+ assert.match(html,/Guide &lt;example&gt;/)
+ assert.doesNotMatch(html,/applied-monetary-integrity\.html/)
+ assert.equal(html.includes('href="knowledge.html"'),PORTAL_PAGES.some(p=>p.path==='learn/knowledge.html'))
+ for(const change of [{status:'draft'},{status:'withdrawn'},{status:'superseded'},{visibility:'review'},{permission:'restricted'},{href:'unselected-application.html'}])assert.doesNotMatch(appliedReading([{...p,...change}]),/href="(?:applied-auditability|applied-monetary-integrity|unselected-application)\.html"/)
+ // Human-source navigation must retain the original registry credit and eligibility.
+ const accounts=json(ROOT,'docs/institutional/editorial/publications.json').publications.filter(p=>['PUB-0005','PUB-0006','PUB-0007','PUB-0008'].includes(p.id))
+ const readings=appliedReading(accounts)
+ assert.match(readings,/id="professional-accounts"/)
+ for(const account of accounts){
+  assert.ok(readings.includes(`href="${account.href}"`))
+  for(const author of account.authors)assert.ok(readings.includes(author.name+' — '+author.role))
+  for(const change of [{status:'draft'},{status:'withdrawn'},{status:'superseded'},{visibility:'review'},{permission:'pending'},{permission:'restricted'},{href:'unselected-person.html'},{format:'article'}])assert.doesNotMatch(appliedReading([{...account,...change}]),/id="professional-accounts"/)
+ }
+ assert.doesNotMatch(appliedReading([{...accounts[0],id:'UNSELECTED'}]),/id="professional-accounts"/)
 })
 
 test('release interaction profile permits only the exact search page, script, targets and controls',()=>{
@@ -170,13 +214,13 @@ test('Network offers scoped review and separate reuse choices without publishing
 })
 
 // The Founder reader consumes only authorized profile sections and the approved career asset.
-test('Founder profile renders the approved career, professional focus and discoverable public text',t=>{
- const root=fixture(t),result=buildPortal(root),html=result.outputs.get('learn/founder.html')
+test('unified About renders the approved career, professional focus and discoverable public text',t=>{
+ const root=fixture(t),result=buildPortal(root),html=result.outputs.get('learn/about.html')
  for(const id of ['professional-journey','expertise','work','connect'])assert.match(html,new RegExp(`id="${id}"`))
  for(const phrase of ['In the early years','franchise-network operations','Since 2022','React, Vue and TypeScript','LLM-assisted requirements engineering','teams in the US and UK','film studios and global film','consumers own implementations'])assert.ok(html.includes(phrase),phrase)
  assert.match(html,/href="https:\/\/www.linkedin.com\/in\/will-gittens\/"/)
  assert.equal((html.match(/<h1\b/g)??[]).length,1)
- const entry=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries.find(e=>e.href==='founder.html')
+ const entry=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries.find(e=>e.href==='about.html#who')
  assert.match(entry.keywords,/TypeScript/);assert.match(entry.keywords,/LLM-assisted requirements/)
 })
 test('Founder profile cannot inherit authorization from M06 or expose unselected profile material',t=>{
@@ -188,4 +232,18 @@ test('Founder profile cannot inherit authorization from M06 or expose unselected
  writeFileSync(join(root,log),read(ROOT,log))
  writeFileSync(join(root,assets),read(ROOT,assets).replace('**Approval:** Accepted scope on 2026-11-26; English rendering of BIO-FINANCE-PT','**Approval:** Proposed scope; English rendering of BIO-FINANCE-PT'))
  assert.throws(()=>buildPortal(root),/asset approval is unavailable/)
+})
+
+test('About owns What/Who/How while Home ends with participation then the existing biography',t=>{
+ const root=fixture(t),out=buildPortal(root).outputs,about=out.get('learn/about.html'),home=out.get('learn/index.html')
+ for(const id of ['what','who','how'])assert.ok(about.includes('id="'+id+'"'))
+ for(const image of ['initiative.jpg','bio-will-gittens.jpg','governance.jpg'])assert.ok(about.includes('img/'+image))
+ assert.ok(about.includes('itemid="https://finkore.dev/#initiative"'));assert.ok(about.includes('itemid="https://finkore.dev/founder.html#person"'))
+ assert.doesNotMatch(about,/<script\b|<form\b|<input\b|<button\b/)
+ assert.ok(home.indexOf('participation split-panel')<home.indexOf('founder-summary'))
+ assert.doesNotMatch(home,/Visual identity acknowledgment|savoiabarker\.com/)
+ assert.ok(home.includes('id="partners"'));assert.ok(about.includes('savoiabarker.com'))
+ const entries=JSON.parse(out.get('learn/data/search-index.json')).entries
+ assert.ok(entries.some(e=>e.href==='about.html#who'&&e.collection==='Founder'))
+ assert.ok(entries.every(e=>!['founder.html','governance.html','initiative.html'].includes(e.href)))
 })

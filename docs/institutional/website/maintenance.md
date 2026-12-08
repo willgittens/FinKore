@@ -4,6 +4,61 @@ The site is generated from explicit canonical sources. Start with the
 [architecture and source mapping](README.md) and preserve the accepted
 institutional direction, source authorship and existing technical gates.
 
+## Knowledge Explorer selections
+
+The [model crosswalk](knowledge.md) and [selection](knowledge-selection.json)
+own the static Explorer's seven approved links. Edit selectors only after checking
+the owning directed record, source rights, exact clause/record receipts and the
+public projection. Do not copy current collection curation over a selected historical
+publication or add participant-derived links by discovery. For review, resolve the
+candidate with `readKnowledge(root, {review: true})` from `docs/tools/learn-knowledge.js`
+and render its body only into a temporary local tree outside `learn/`, with a draft
+label, no canonical URL and noindex/nofollow. This API grants no public eligibility.
+
+After exact human acceptance, record the selection fingerprint and scope in the
+existing decision log and update `approval` in the selection. The public builder
+requires that receipt; there is no public include-drafts switch. Run `website:build`,
+`website:content:check`, `editorial:check`, `npm run verify` and the separate
+`experts:check` / `learn:evidence:check` where source evidence is involved. The
+publication gate also checks exact approved Explorer content. Missing selected
+public records and stale targets stop generation; missing optional raw catalogs
+do not become a Core dependency. Source review dates and participant permissions
+are never refreshed by a build. Deployment remains separately authorized.
+
+## Browser regression method and reference budgets
+
+The accepted development baseline was sampled on 2026-12-01 with isolated Chrome
+146.0.7680.177, a 390 × 844 CSS-pixel viewport, device scale 1, desktop emulation,
+4× CPU slowdown, 150 ms network latency, 200000 bytes/s download and 93750 bytes/s
+upload. Each route had three cold-cache loopback runs without production compression;
+observation continued through load, font readiness and 1350 ms of stabilization.
+These are local laboratory observations, not mobile-device measurements or field CWV.
+
+| Reference route | Median LCP (ms) | Initial transfer (bytes) | CLS |
+| --- | ---: | ---: | ---: |
+| `index.html` | 1020 | 2092683 | 0.002997 |
+| `search.html` | 832 | 931721 | 0.012053 |
+| `article-rounding-boundaries.html` | 812 | 131170 | 0.003136 |
+| `spec-money-rounding.html` | 1752 | 299450 | 0.001122 |
+| `legacy.html` | 964 | 332948 | 0.026567 |
+| `coredoc.html` | 4588 | 882810 | 0.000742 |
+
+Repeat three comparable runs for each affected family. The reference acceptance
+limits are at most 10% growth in median LCP and initial transfer, at most 0.02
+additional CLS, and no new JavaScript for static readers. Investigate regressions;
+a material exception requires an explicit justified maintainer disposition.
+New families without a comparable baseline get reported observations, not an
+invented improvement. Keep raw samples and captures in the local review context,
+not the public reader tree; publication checks do not depend on these samples.
+
+Review layout at 320/390/768/1440 CSS pixels, text and source access with JavaScript
+disabled, native keyboard/skip/menu/focus behavior, search ready/unavailable states,
+clipboard denial and representative accessibility-tree/screen-reader paths. A
+720-pixel layout equivalent to a 1440-pixel desktop at 200% zoom must be identified
+as emulation unless browser-UI zoom was actually operated. Generated screen-reader
+utterances with speech/braille disabled do not establish audible/tactile delivery,
+real-user usability or formal accessibility conformance.
+
 ## Local build and review
 
 Use Node `>=24.11.0 <25` from the machine or repository-local `.tools`, as described
@@ -95,6 +150,45 @@ immediately after the Home opening, replacing the former investigation feature.
 The initial topic is FinKore core, with the prompt “How can I use FinKore in my
 project?”. The section uses no illustration.
 
+Home's content order is Hero → Prompt Library → Explore the CoreDoc → Four ways
+into the evidence → From the Legacy Archive → Find a way to contribute → Founder.
+The selected findings remain available through Research & Evidence; their former
+introduction is not a Home section. The Home visual-identity acknowledgment has been
+removed; source attribution remains in the repository introduction. Preserve original
+fragment compatibility when changing this sequence. The old rounding
+and foundation entry fragments now lead into the CoreDoc index. Edit the portal
+template and regenerate rather than hand-editing `learn/index.html`. Participation's
+extra outer spacing belongs above the banner (5rem desktop, 3rem mobile), with no
+extra bottom margin before Founder.
+
+About is a portal composition of approved sources, not another biography or
+governance authority. Edit its selected presentation in `build-learn-portal.js`;
+the accepted personal assets, contributor authority and source restrictions remain
+canonical. Use native details for deeper career/repository material and preserve
+What/Who/How and old source fragments. Internal navigation goes directly to About;
+the three exact legacy routes in `ABOUT_ALIASES` provide static refresh/fallback
+only and cannot authorize new redirect destinations or client scripts. Keep them
+out of search/sitemap while validating their callable targets. CSS changes require
+the complete `learn:build`, followed by deterministic checks and mobile/keyboard/no-JS
+review of both content and compatibility routes. Local generation is not deployment.
+
+The same canonical file owns all seven prompt identities, revisions, metadata and
+texts. The approved `engineering-prompts.html` reader adds three source-checking
+prompts for auditability, changed approval facts and financial AI boundaries.
+Visitors select those texts manually; metadata stays outside the selectable prompt
+blocks. The reader has no script, copy button or model connection. The separate
+Home link was removed at the maintainer's request on 2026-12-06. Search and
+contextual links from PUB-0017, PUB-0018 and PUB-0020 provide discovery
+without changing the original Home texts, script or eight-control profile.
+
+Follow [prompt maintenance](prompt-maintenance.md) for category dispositions,
+revision/source checks and the accepted static adversarial rubric. The generator
+checks the exact human receipt against the canonical source and ten referenced
+CoreDoc/specification/Agentic files; source changes require review before a public
+rebuild. No separate JSON prompt catalog is maintained. Static review and local
+browser checks do not establish model response quality or independent validation;
+optional provider trials remain separate from spontaneous M13 visibility measures.
+
 When canonical metadata or metrics change, regenerate M05 first, then readers:
 
 ```bash
@@ -120,6 +214,16 @@ Code interpretations through the existing `historical_publications` mechanism;
 it must not replace them with a newer explanation merely to pass a check.
 
 ## Content changes
+
+The Applied knowledge area's professional-account links select only existing
+reader records PUB-0005–PUB-0008 with matching registered routes, public visibility,
+active approved/published/corrected status and existing public-scope/cleared
+permission. Titles and author/role labels come from the publication registry;
+there is no separate biography or interview-summary source. Read the complete
+linked account for source attribution, AI assistance, consent and limitations.
+Keep the original reader/source unchanged when adjusting navigation. New excerpts,
+profiles, historical events or personal wording need their own applicable review
+and permission; an editorial link is not a new evidence binding or endorsement.
 
 | Change | Required path |
 | --- | --- |
@@ -197,3 +301,70 @@ neither a transactional release nor a deletion/migration mechanism. Confirm
 protocol, destination and credentials through existing controls at deployment,
 repeat the final-tree gates, and check the deployed site afterward. Do not treat
 local success as deployment evidence.
+
+## Technical discovery checks
+
+The [discovery contract](discovery.md) defines metadata, typed identity, crawler-purpose
+separation and the exact unchanged robots policy. `website:build` and `learn:check`
+validate the full registered candidate HTML tree before writes or successful checks,
+including sitemap parity, reachable internal routes/fragments and the supported
+microdata subset. Use `npm run verify` for the same offline regression gate in CI.
+Owner-verified Search Console/Bing setup remains a separate external operation; follow
+the checklist in that contract without committing credentials or inventing index data.
+
+## Internal layout and recommended reading
+
+Breadcrumbs were removed on 2026-12-06; do not generate a hidden BreadcrumbList.
+Keep native page indexes, return links and original anchors. Internal `section`
+elements have no top padding; the Home layout retains its own spacing.
+
+Use `renderRecommendedReading(groups)` from `learn-presentation.js` for every
+`.reading-note`. Supply plain-text titles, descriptions and original credit
+through its item fields; the renderer owns the shared HTML and safe destinations.
+Consolidate all groups into one block per page. Portal selections retain their
+explicit eligibility filters; article recommendations retain their registered
+relationship reasons/basis. Never treat a link selection as new evidence or source
+permission. Keep correction/supersession notices and other necessary explanation
+in the content, outside this recommendation class. Rebuild the full Learn tree
+for CSS changes and check desktop/mobile, keyboard, no-JS and publication states.
+
+Recommendation groups declare `layout` (`applied`, `accounts`, `context` or
+`related`) and retain their existing IDs. Multiple populated groups expose native
+category anchors; a single group omits this navigation. These are reading links,
+not JavaScript filters. The current category follows the target fragment.
+
+Applied knowledge explicitly features the two already selected application guides,
+identified by the existing guide-route selection. Article type and array position
+do not establish priority. Existing `transparency` and `specification` artwork is
+optional decoration, hidden from assistive technologies; omit `illustration` when
+it adds no value. Do not select or publish other evidence through image discovery.
+
+The shared template keeps source order. Two leading featured guides occupy tall
+columns beside the compact pair, followed by balanced supporting rows; one-guide
+and non-featured selections fall back without holes or invented priorities. The
+component uses its own available width: two columns from 38rem, three from the
+existing 1050px desktop threshold, and a single column below that reading width.
+Row spans apply only to the wide Applied layout. Accounts use two columns and
+supporting sources use compact navigation cards. Browser validation includes
+one/two/three/four/five/seven/nine/thirteen items, long copy, missing groups/art,
+all current routes, original link order, no-JS, keyboard, reduced motion and
+contrast. Keep screenshots outside the published tree.
+
+Context explanations use the shared `readingContext` template in
+`build-learn-portal.js`: `.reading-context.split-panel`, a `.feature-heading` and
+`.feature-summary`, reusing the Home participation panel's light/lavender split
+and mobile stacking. Keep the complete text, links, metadata and `scoped-review`
+anchor. These explanatory panels remain separate from the single recommended
+reading block. The Academic Research panel spans the content width below its
+introductory text and reading-extent key.
+
+Network uses the template's `plain` variant: a readable text column with the
+heading above its paragraphs, without split-panel surfaces or decorative division.
+Its complete guidance, original link and `scoped-review` anchor remain. Publications
+omits recommended reading; its complete publication index and topic navigation
+remain the discovery paths. Core and Research & Evidence retain Applied knowledge.
+
+Internal portal articles fill their assigned grid columns. Paragraphs, headings
+and nested prose use the article's available content width; padding retains the
+inner inset. Keep hero widths, Home composition, sidebar columns, local table
+scrolling and the separate Network guidance column independent of this rule.

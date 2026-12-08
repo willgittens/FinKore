@@ -49,6 +49,9 @@ const headingHighlights = {
   'Follow a reading path.': 'reading path',
   'The edition matters.': 'edition',
   'A finding can preserve a disagreement.': 'disagreement',
+  'Published cases are not passed tests.': 'passed tests.',
+  'Counts describe a bounded corpus.': 'bounded corpus.',
+  'Keep corrections possible.': 'corrections',
   'The method is visible in the work.': 'visible',
   'Inspect each definition.': 'definition',
   'Responsibilities, not departments.': 'Responsibilities',
@@ -102,4 +105,51 @@ export function renderLearnPlaceholder(shape = 'hero') {
   const slot = slots[shape]
   if (!slot) throw new Error('Unknown Learn image placeholder shape')
   return `<img class="image-placeholder image-placeholder-${shape}" src="img/placeholders/${slot.width}x${slot.height}.svg" width="${slot.width}" height="${slot.height}" alt="" aria-hidden="true" decoding="async"${shape === 'hero' ? '' : ' loading="lazy"'} />`
+}
+
+// Balance supporting rows without sorting or changing the source reading order.
+function readingSpans(count) {
+  const spans = []
+  while (count > 0) {
+    const columns = count === 4 ? 2 : Math.min(count, 3)
+    spans.push(...Array(columns).fill(6 / columns))
+    count -= columns
+  }
+  return spans
+}
+
+// Every recommendation block uses this template; callers own the approved selection.
+// Featured status is explicit presentation metadata, never inferred from array position.
+export function renderRecommendedReading(groups) {
+  const layouts = new Set(['applied', 'accounts', 'context', 'related'])
+  const selected = groups.filter(group => group.items.length).map((group, index) => {
+    const layout = group.layout ?? 'related', id = group.id ?? `reading-category-${index + 1}`
+    if (!layouts.has(layout) || !/^[a-z][a-z0-9-]*$/.test(id)) throw new Error('Unsupported reading group identifier or layout')
+    return { ...group, layout, id }
+  })
+  if (!selected.length) return ''
+  if (new Set(selected.map(group => group.id)).size !== selected.length) throw new Error('Duplicate reading group identifier')
+  const safeHref = href => {
+    if (/^[a-z0-9][a-z0-9-]*\.html(?:#[a-zA-Z0-9_.-]+)?$/.test(href) || href === 'data/metrics.json') return href
+    const url = new URL(href)
+    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Unsupported recommended reading destination')
+    return href
+  }
+  const navigation = selected.length > 1 ? `<nav class="reading-note-topics" aria-label="Recommended reading categories">${selected.map(group => `<a href="#${group.id}" data-reading-topic="${group.layout}">${escapeHeading(group.label)}</a>`).join('')}</nav>` : ''
+  const content = selected.map(group => {
+    // Leading guides can share two tall columns with a compact neighbouring pair.
+    // Other selections keep natural flow; no dense packing or visual reordering.
+    const leading = group.items.findIndex(item => item.featured !== true)
+    const bento = group.layout === 'applied' && group.items.length >= 4 && [1, 2].includes(leading) && group.items.slice(leading, 4).every(item => item.featured !== true) ? leading : 0
+    const mainCount = bento ? 4 : 0
+    const spans = readingSpans(group.items.length - mainCount)
+    return `<div class="reading-note-group" id="${group.id}" data-reading-layout="${group.layout}" tabindex="-1"><h3>${escapeHeading(group.label)}</h3><ul class="reading-note-grid"${bento ? ` data-reading-bento="${bento}"` : ''}>${group.items.map((item, index) => {
+      const featured = group.layout === 'applied' && item.featured === true
+      const span = index < mainCount ? bento === 1 && index === 3 ? 4 : 2 : spans[index - mainCount]
+      const tabletSpan = group.items.length % 2 && index === group.items.length - 1 ? 6 : 3
+      const artwork = featured && item.illustration ? `<span class="reading-note-art" aria-hidden="true">${renderLearnCollectionImage(item.illustration, { thumbnail: true })}</span>` : ''
+      return `<li class="reading-note-item${featured ? ' reading-note-featured' : ''}" data-reading-span="${span}" data-reading-tablet-span="${tabletSpan}"${index < mainCount ? ' data-reading-primary="true"' : ''}><a class="reading-note-card" href="${escapeHeading(safeHref(item.href))}"${item.href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="reading-note-title">${escapeHeading(item.title)}<span aria-hidden="true">↗</span></span>${item.description ? `<span class="reading-note-description">${escapeHeading(item.description)}</span>` : ''}${item.meta ? `<span class="reading-note-meta">${escapeHeading(item.meta)}</span>` : ''}${artwork}</a></li>`
+    }).join('')}</ul></div>`
+  }).join('')
+  return `<section class="reading-note" id="recommended-reading" aria-labelledby="recommended-reading-title"><div class="reading-note-heading"><p class="eyebrow">Keep exploring</p><h2 id="recommended-reading-title">Recommended reading</h2><p>Continue with the sources, context and related work.</p></div>${navigation}${content}<p class="reading-note-limits">These are reading paths. They do not establish an implementation, adoption or independent validation.</p></section>`
 }

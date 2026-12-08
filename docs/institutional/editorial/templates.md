@@ -12,7 +12,8 @@ value, source asset IDs and exact locators, actual evidence/readiness, limits an
 counterevidence, rights and required attribution. Identify the intended structure,
 background concepts, useful visuals, related reading and why a particular channel
 fits. State what the article cannot establish and what must happen before approval.
-The current [eight briefs](briefs.md) demonstrate the pattern with real sources.
+The [initial eight briefs and two current engineering briefs](briefs.md)
+demonstrate the pattern with real sources and distinct human review boundaries.
 
 ## Research finding
 

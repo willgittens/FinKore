@@ -1,5 +1,11 @@
 # Founder page content and maintenance
 
+**Current reader:** Since the maintainer's 2026-12-06 consolidation request,
+`about.html#who` presents the accepted short biography and optional professional
+background/work. The old `founder.html` URL forwards to that section. The historical
+M06/M07 specifications below still own their accepted assets and filtering limits;
+the presentation move adds no personal claim or independent validation.
+
 **Implementation-ready content specification accepted on 2026-11-25** under the
 [M06 approval](../decision-log.md#m06-acceptance). M07 implemented the static `founder.html` reader. The 2026-11-27
 [professional-profile integration](../decision-log.md#founder-professional-profile-integration)

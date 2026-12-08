@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "core_version": "2.1.0",
+  "selection": [
+    {
+      "family": "public_evidence",
+      "source": "MAP-0001",
+      "target": "CORE-001.2",
+      "record_sha256": "852e6e0a974c54c9880a45d9d1d59f40797a6a0c7467926f76bad037853ecf61"
+    },
+    {
+      "family": "public_evidence",
+      "source": "MAP-0001",
+      "target": "MONEY-ROUNDING-001",
+      "record_sha256": "baed4fe3954696e06a1e461cfe351161faf1e27b9b188880ad84f0e08dc3fcd3"
+    },
+    {
+      "family": "public_evidence",
+      "source": "CE-FINDING-0001",
+      "target": "CORE-001.4",
+      "record_sha256": "d6ba13b691ba5c8350df13efeafd8b94759d8430c85ead4946f8e48692de023e"
+    },
+    {
+      "family": "core_reference",
+      "source": "CORE-001.2",
+      "target": "MONEY-ROUNDING-001",
+      "record_sha256": "9b7b0c25c92f96d9b4152c9040a304aa38b19b67e26c7b9a6620cfd5da9ee09c"
+    },
+    {
+      "family": "vector_requirement",
+      "source": "money.divide.rounded-third-half-up-001",
+      "target": "MONEY-ROUNDING-001",
+      "record_sha256": "d2b217ee238e13f1d8ea6d6f4e7d4cf7efad7943eadaf4192aab3ae81fa493e4"
+    },
+    {
+      "family": "editorial",
+      "source": "PUB-0017",
+      "target": "PUB-0016",
+      "record_sha256": "6d26cb372ff720539f46bb6cf283bdd030fff91414a277c7b7115cc5504a5d0d"
+    },
+    {
+      "family": "editorial",
+      "source": "PUB-0018",
+      "target": "PUB-0012",
+      "record_sha256": "0ba2a59f13fb5dbb9e2e103117968adc29155eff8dc6e85da10671953475fc18"
+    }
+  ],
+  "approval": {
+    "state": "recorded",
+    "by": "Founder / lead maintainer",
+    "date": "2026-12-01",
+    "reference": "docs/institutional/decision-log.md#knowledge-explorer-selection-approval",
+    "fingerprint": "107e8bc708522e3d339e16545379f447d8ab5e06fbb65dec5e448ed9e2c3e487"
+  }
+}

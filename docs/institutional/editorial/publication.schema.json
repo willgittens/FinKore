@@ -132,8 +132,19 @@
             "type": "string",
             "enum": [
               "existing_reader",
-              "article"
+              "article",
+              "release"
             ]
+          },
+          "release": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tag": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+              "published_at": {"type": "string", "minLength": 1},
+              "reference": {"type": "string", "minLength": 1}
+            },
+            "required": ["tag", "published_at", "reference"]
           },
           "body": {
             "type": [
