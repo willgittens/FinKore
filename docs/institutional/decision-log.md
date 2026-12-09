@@ -1234,7 +1234,8 @@ This choice does not accept a later implementation, evaluation method or result.
 
 ### KIF-D02 — Source selection and evaluation design
 
-**Status:** Proposed for maintainer review; no design/method acceptance inferred.
+**Status:** Design and proposed local evaluation protocol accepted by the
+maintainer on 2026-12-09; see [the bounded acceptance](#kif-design-acceptance).
 
 - **Proposal:** Use the [Money rounding pilot design](knowledge-interface-pilot.md)
   for a documentation-reading interface that returns a scoped engineering review.
@@ -1251,9 +1252,10 @@ This choice does not accept a later implementation, evaluation method or result.
 - **Affected files:** `knowledge-interface-pilot.md`, the existing future-interface
   direction, institutional index and this log. Financial sources, public reader
   registration, original publication/source receipts and AI Visibility remain.
-- **Consequences:** One proposed source-selection boundary and inspectable output;
-  no second financial specification, copied knowledge corpus, transport/runner API,
-  consumer `SKILL.md`, new service or financial implementation. Review-case labels
+- **Design-stage consequences:** One source-selection boundary and inspectable
+  output. The design record itself introduced no second financial specification,
+  copied knowledge corpus, transport/runner API, consumer `SKILL.md`, new service
+  or financial implementation; subsequent local prototyping is authorized below. Review-case labels
   and judgments are not portable financial errors or conformance outcomes.
 - **Recommendation and next review:** Review the concrete task boundary, source
   selection, output and evaluation criteria before selecting an executable
@@ -1262,3 +1264,70 @@ This choice does not accept a later implementation, evaluation method or result.
 
 No new institutional identity, financial requirement, operation, permission,
 independent assessment or observed model result is accepted by these entries.
+
+<a id="kif-design-acceptance"></a>
+
+## Money rounding pilot design acceptance
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Approver:** Founder / lead maintainer, current task conversation.
+**Source:** The maintainer answered “OK, aprovado” after delivery of the concrete
+Money rounding pilot design and KIF-D01/KIF-D02 for review before a local prototype.
+**Reviewed design commit:** `4344746dc4c77627a2154bcb1c2dc94b1e0862de`.
+**Reviewed source:** `docs/institutional/knowledge-interface-pilot.md`.
+**Reviewed source SHA-256:** `6b97a6f927acb5084784bb8a9047d23a3e4d53594d8143b7498407a84ba5db6e`.
+
+Accepted scope is KIF-D02's task boundary, pinned source selection, proposed review
+output, eighteen evaluation scenarios, two concrete worked inputs/reference
+dispositions and qualitative local evaluation protocol. This authorizes bounded
+local prototype preparation. It does not accept a later candidate artifact or
+the sixteen not-yet-concrete case inputs, freeze a future evaluation run, supply
+independent financial validation, or authorize a provider experiment or distribution.
+
+The Skill's source-access implementation uses file reads/read-only Git inspection
+of declared sources. The earlier command restriction concerns consumer commands
+and financial execution; it does not prevent inspecting source/revision metadata.
+No consumer code, application command, financial operation or conformance case is
+executed by the review workflow. This implements the accepted source-versioning
+boundary without adding financial behavior or an execution interface.
+
+Subsequent implementation notes and case drafts remain development work. Formal
+candidate evaluation retains the prospective input/candidate/source freeze and
+attributable human review specified by the accepted design. Internal development
+smoke checks are disclosed separately and do not establish that evaluation's result.
+Existing institutional/model approvals, source dates, participant permissions,
+Core 2.1.0, conformance formats 0.1 and private tools 0.1.0 remain. No official
+Skill release, public reader, new project version or remote action is inferred.
+
+## KIF-D03 — Local prototype implementation
+
+**Date:** 2026-12-09. **Status:** Implemented locally within KIF-D02's accepted
+preparation scope; not new human acceptance of the candidate or case corpus.
+
+Use the repository's existing `.agents/skills` convention for the
+[Money review Skill](../../.agents/skills/finkore-money-rounding-review/SKILL.md),
+with a progressive [source map](../../.agents/skills/finkore-money-rounding-review/references/sources.md).
+The prototype has no scripts, provider descriptor, dependency, global installation,
+financial execution or copied normative rule corpus. Its source pin remains
+separate from its development revision. The [eighteen request drafts](knowledge-interface-pilot-cases.json)
+preserve the two reviewed inputs and label remaining inputs/setups for future
+prospective case/candidate review; they contain no formal evaluation scores.
+
+Following the skill-creator workflow, isolated AI-agent development checks used
+the two already reviewed inputs and a local source worktree at the pinned commit.
+Four development reviews (an initial pair and a recheck pair) distinguished the
+contradictory DOWN/FLOOR mapping from an apparently aligned description while
+leaving implementation conformance unassessed. Initial responses copied unnecessary
+vector amounts and used remote locators without verified availability; the Skill
+was narrowed to focused case references and local path/commit/ID citations. The
+rechecks kept monetary payloads at the source. A grouped citation in the positive
+control remained ambiguous; a source-locator follow-up reopened the owning files
+and corrected its attribution. Citation review remains necessary.
+
+These are internal development observations, not the prospectively frozen
+eighteen-case evaluation, independent financial validation, provider benchmarking
+or an AI Visibility cohort. The exact model build was not reliably available and
+is unrecorded; no substitute label or human specialist review is inferred. No
+financial operation, consumer command or conformance case was executed. Formal
+candidate/case acceptance, actual unavailable-source fixtures and public release
+remain separate from preparing this working local prototype.

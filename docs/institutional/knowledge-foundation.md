@@ -1,9 +1,10 @@
 # Financial domain knowledge: future consumer interfaces
 
 **Status:** Non-normative conceptual direction for future evaluation, prepared
-2026-12-09. No consumer-facing Skill, retrieval service, RAG pipeline, MCP server
-or implementation is delivered by this document. It proposes design considerations,
-not a committed delivery schedule or new financial requirements.
+2026-12-09. The [Money rounding design](knowledge-interface-pilot.md) now has
+maintainer acceptance and a repository-local, read-only Skill prototype. Broader
+official consumer interfaces remain future work; this direction supplies no
+retrieval service, RAG pipeline, MCP server or financial implementation.
 
 The accepted [architectural model](architectural-positioning.md) distinguishes
 the financial contract from the broader context used to examine it. A future
@@ -99,8 +100,9 @@ Skill design, not an implemented format or a new vendor-specific descriptor:
 
 Existing contributor skills for issue/research workflows are different artifacts.
 The Agentic Contract is operation documentation, not a ready consumer Skill.
-This delivery adds no `SKILL.md`, scripts, provider connection, retrieval index,
-service, financial runtime or agent framework.
+The subsequent [Money rounding prototype](../../.agents/skills/finkore-money-rounding-review/SKILL.md)
+is a bounded source-reading instruction set with a source map. It adds no scripts,
+provider connection, retrieval index, service, financial runtime or agent framework.
 
 ## Evaluation and visibility remain separate
 
@@ -135,8 +137,9 @@ Use the [architectural chapter](architectural-positioning.md),
 [prompt maintenance](website/prompt-maintenance.md) and
 [consumer evaluation guidance](../../conformance/consumer-guide.md).
 On 2026-12-09 the maintainer selected Money rounding review as the first bounded
-task. The [pilot design](knowledge-interface-pilot.md) proposes its source selection,
-version basis, review output and evaluation cases. The task choice is recorded;
-the detailed design and evaluation criteria remain proposals. No implementation,
-new investigation, official Skill release or external experiment is authorized
-merely by documenting that future direction.
+task and then accepted the [pilot design](knowledge-interface-pilot.md), including
+its source selection, version basis, review output and local evaluation protocol.
+The [acceptance receipt](decision-log.md#kif-design-acceptance) authorizes bounded
+local prototype preparation; later candidate/case acceptance, official release,
+source reuse and external experiments retain their own scope. The next evaluation
+decision concerns the exact candidate revision and concrete case inputs/setups.

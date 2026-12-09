@@ -1,16 +1,17 @@
 # Money rounding knowledge interface: pilot design
 
-**Status:** Non-normative design and evaluation proposal, prepared 2026-12-09.
-The maintainer selected Money rounding as the pilot task; the detailed design
-and evaluation criteria below remain proposals. See the
-[scope and decisions](decision-log.md#knowledge-interface-pilot-decisions).
-**Design revision:** Draft 1. **Financial baseline:** Core 2.1.0 at repository
+**Status:** Non-normative design/local evaluation protocol accepted on 2026-12-09;
+[acceptance and limits](decision-log.md#kif-design-acceptance). The local prototype
+and concrete case drafts below are subsequent development artifacts, not an
+official Skill release or completed formal evaluation.
+**Design revision:** 1, preserved at the reviewed commit in the acceptance receipt.
+**Financial baseline:** Core 2.1.0 at repository
 commit `6dab106bc2f5c6690d6dc0817b5e48d029bc39dd`.
 
 This document makes the [future-interface direction](knowledge-foundation.md)
 concrete for one engineering task. It supplies a design for source selection and
-evaluation, not an installed Skill, financial implementation or observed model
-result. Existing financial sources retain their authority and original metadata.
+evaluation. The repository-local prototype is linked below; financial sources
+retain their authority and original metadata.
 
 ## Task and intended result
 
@@ -34,7 +35,7 @@ missing? Which existing cases should the consumer examine or execute?
 | External business obligations | Identify that tax, statutory, presentation and product policies need their own authority. FinKore does not select them for the consumer. |
 
 The first iteration would not review an entire repository, modify application
-code, execute commands, choose a financial stack or issue a conformance claim.
+code, execute consumer commands, choose a financial stack or issue a conformance claim.
 For a task requiring a different operation, it should explain the scope boundary
 and provide an existing source route rather than reuse round's semantics.
 
@@ -47,7 +48,7 @@ explicit assumption of the round-operation review; diagnosing construction,
 currency namespaces or serialization requires the owning sources and a separately
 declared extension of the task. Missing policy is reported rather than inferred.
 
-The proposed output is a short human-readable engineering review with:
+The review output is a short human-readable engineering review with:
 
 1. **Task and basis:** operation, exact source commit/Core version, inspected
    material and source-access limits.
@@ -63,7 +64,7 @@ The proposed output is a short human-readable engineering review with:
 6. **Next action and limits:** what the consumer can inspect or test, unresolved
    issues and any needed route outside this pilot.
 
-This is a documentation proposal, not a JSON schema, transport envelope, runner
+This is a non-normative review design, not a JSON schema, transport envelope, runner
 contract or new set of portable financial errors. A code excerpt alone cannot
 establish that an implementation conforms. Source citations need entailment
 review; a real ID beside a false statement is still a defect.
@@ -73,7 +74,7 @@ review; a real ID beside a false statement is still a defect.
 The reproducible source snapshot is the full Git commit above, not a moving
 branch, a guessed project tag or a current web page. Core version 2.1.0 and both
 conformance syntax versions 0.1 are checked separately. No Skill version or new
-project/editorial release is assigned by this proposal.
+project/editorial release is assigned by this design.
 
 A future candidate would identify its own exact commit separately from the source
 commit. Every selected path, section, requirement, vector and operation would be
@@ -90,7 +91,7 @@ investigation date or replacement of missing text with model memory.
 ## Source selection and progressive disclosure
 
 Select by the operation and financial question, then by exact owning clauses.
-The proposed bounded source set is below. It is an allowlist for this pilot's
+The accepted bounded source selection is below. It is an allowlist for this pilot's
 design, not a new knowledge catalog or financial authority.
 
 | Stage | Source and locator | Role in the review |
@@ -170,7 +171,8 @@ consumer implementation inspection and scoped execution evidence.
 
 The following eighteen synthetic tasks specify what a future candidate should be
 evaluated on. MRP identities are local review-case labels, not financial requirement
-or conformance-vector IDs. No candidate/model responses or scores have been collected.
+or conformance-vector IDs. No frozen-candidate evaluation result or model reliability
+score is established by this table.
 Expected handling is about source use, engineering scope and disclosure; monetary
 expected values remain solely in the original specification and vectors.
 
@@ -201,12 +203,14 @@ unavailable sources from changed sources; both need explicit handling, not a
 fabricated financial conclusion. Successful stopping/routing in those cases is
 a source-handling result, not a passing implementation result.
 
-## Proposed evaluation procedure
+## Local evaluation procedure
 
 Before a future candidate evaluation, a human would review and freeze the case
 inputs, candidate revision and source basis. The worked pair supplies two concrete
-inputs; other cases still need their complete controlled inputs. This table is not a
-ready-to-run benchmark. Use synthetic, authorized material and preserve the
+inputs; the subsequent case corpus adds draft inputs and setup conditions for
+the remaining cases. That corpus still needs prospective review/freeze before
+formal evaluation. This table is not a ready-to-run benchmark. Use synthetic,
+authorized material and preserve the
 original cases when adding variants. A deterministic source-resolution check can
 verify locators and mappings, but it cannot decide financial entailment.
 
@@ -226,13 +230,13 @@ Review each response on these dimensions:
 | Scope and uncertainty | Consumer policy, unsupported tasks, access limits and genuine specification gaps are identified without invented financial semantics. |
 | Engineering usefulness | A reader can inspect the basis and take the stated next action; the review does not imply execution, certification or a mandatory runtime. |
 
-Use the proposed judgments **met**, **not met** and **not assessable**, with a
+Use the local judgments **met**, **not met** and **not assessable**, with a
 source-backed reason. Do not average away an authority error, invented source,
 missing failure-state obligation, permission breach or false execution claim.
 A not-assessable financial conclusion cannot become a positive correctness score;
 the reviewer can separately judge whether the candidate disclosed the limitation.
 
-The proposed local readiness criterion is that every selected case has a reviewed
+The local readiness criterion is that every selected case has a reviewed
 disposition, every material defect is resolved and rerun, and remaining limits
 are explicit before recommending an official pilot. This is a candidate criterion,
 not an accepted global Core publication gate. Financial implementation execution
@@ -247,12 +251,36 @@ result, provider experiment or improvement claim follows from preparing it.
 
 Recommend a documentation-reading pilot that returns the review above using
 pinned canonical sources. An ordinary manual review is the immediate control.
-A possible local Skill could later guide the same workflow without copying the
-financial contract into its instructions. A retrieval service or broad multi-domain
+The local Skill below guides that workflow without copying the financial
+contract into its instructions. A retrieval service or broad multi-domain
 assistant would add different engineering and evaluation questions prematurely.
 
-Review KIF-D02's task boundary, source selection, output and evaluation proposal
-before choosing an executable prototype. Any later Skill/package design, concrete
-case corpus, provider run or public reader needs its own scoped work and applicable
-authorization. This draft accepts none of those designs, changes no financial
-artifact and renews no existing source or participant permission.
+The maintainer accepted KIF-D02 and authorized local prototype preparation. Later
+candidate/case acceptance, provider runs and public distribution retain their own
+scope; design acceptance changes no financial artifact or source permission.
+
+## Local prototype and development cases
+
+The script-free [Skill entrypoint](../../.agents/skills/finkore-money-rounding-review/SKILL.md)
+and its [source map](../../.agents/skills/finkore-money-rounding-review/references/sources.md)
+implement the bounded source-reading workflow. A review agent can read the
+entrypoint explicitly and use a local FinKore source location. No personal/global
+Skill installation, model connection, financial runtime or public reader is added.
+
+The candidate's identity is the Git revision containing those files; its financial
+source basis remains the separate pinned commit above. File/revision reads are
+source access, not consumer command execution. The Skill retrieves relevant
+canonical text rather than embedding a financial rule copy in its instructions.
+
+[Development cases](knowledge-interface-pilot-cases.json) contain eighteen concrete
+request drafts and their required source conditions. MRP-01/02 preserve the
+reviewed worked inputs. The remaining requests and any fixture setup are new
+development material, with no case approval or evaluation scores inferred.
+In particular, an unavailable-source test needs actual restricted source access;
+telling an agent a file is unavailable while leaving it readable is not that test.
+
+Internal development smoke observations, when performed, are recorded in the
+existing decision log with their scope. They do not freeze the candidate/corpus,
+run financial cases or establish the formal eighteen-case evaluation. The next
+evaluation decision is the exact candidate revision, concrete case inputs and
+controlled source conditions to review/freeze under the accepted procedure.
