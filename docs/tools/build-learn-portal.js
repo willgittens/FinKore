@@ -12,7 +12,7 @@ import {resolve,relative,dirname,isAbsolute,basename} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderRecommendedReading} from './learn-presentation.js'
 import {PORTAL_PAGES,PORTAL_PATHS,PORTAL_DOCUMENTS,ABOUT_ALIASES,aboutHref} from './learn-portal-pages.js'
-import {renderLearnMarkdown,renderLearnNavigation,renderLearnOpenGraph,LEARN_PAGES,GITHUB_FILE_BASE_URL} from './build-learn-pages.js'
+import {renderLearnMarkdown,renderLearnNavigation,renderLearnOpenGraph,assertArchitectureAcceptance,LEARN_PAGES,GITHUB_FILE_BASE_URL} from './build-learn-pages.js'
 import {parseCoreDoc,renderHomeIndex} from './build-learn-coredoc.js'
 import {readLearnAssetVersion,versionLearnStylesheets} from './build-learn-assets.js'
 import {compactCodePublication,recordHash} from './code-evidence-publication.js'
@@ -281,7 +281,9 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
  const about=outputs.get('learn/about.html')
  const architecture=LEARN_PAGES.find(p=>p.presentation==='architecture')
  if(architecture){
-  const glossary=text(root,architecture.source).split(/^## Architectural glossary$/m)[1]?.split(/^## /m)[0]
+  const source=text(root,architecture.source)
+  assertArchitectureAcceptance(root,source)
+  const glossary=source.split(/^## Architectural glossary$/m)[1]?.split(/^## /m)[0]
   assert(glossary,'Architecture glossary is missing')
   const rendered=renderLearnMarkdown('# Architectural glossary\n\n'+glossary,architecture.source).html
   const clean=value=>value.replace(/<[^>]*>/g,' ').replace(/&[a-z0-9#]+;/gi,' ').replace(/\s+/g,' ').trim()

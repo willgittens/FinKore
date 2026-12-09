@@ -487,14 +487,19 @@ const DOCUMENT_IMAGES = {
   'learn/contributing.html': 'contributing'
 }
 
-// Select only existing public article metadata; full editorial source/permission
-// checks remain in the existing portal/editorial gates. A fingerprint detects
-// chapter drift but cannot authenticate human consent or accept new content.
-export function architectureReading(root, markdown) {
+// Reuse this check for reader and independent search-index generation. A
+// fingerprint detects drift; it cannot authenticate consent or accept content.
+export function assertArchitectureAcceptance(root, markdown) {
   const log = readFileSync(resolve(root, 'docs/institutional/decision-log.md'), 'utf8')
   const receipt = log.split(/^## Architectural chapter and reader acceptance$/m)[1]?.split(/^## /m)[0]
   const fingerprint = createHash('sha256').update(markdown).digest('hex')
   if (!receipt?.includes('Founder / lead maintainer') || !receipt.includes('learn/architecture.html') || !receipt.includes(`**Public source SHA-256:** \`${fingerprint}\``)) throw new Error('Architecture chapter lacks current exact human acceptance')
+}
+
+// Select existing public metadata; full source/permission checks retain their
+// independent lifecycle in the existing portal/editorial gates.
+export function architectureReading(root, markdown) {
+  assertArchitectureAcceptance(root, markdown)
   const registry = JSON.parse(readFileSync(resolve(root, 'docs/institutional/editorial/publications.json'), 'utf8'))
   const routes = new Map([['PUB-0017','applied-auditability.html'],['PUB-0018','applied-monetary-integrity.html'],['PUB-0015','article-contract-execution-boundary.html'],['PUB-0016','article-inspectable-conformance-claim.html']])
   const selected = [...routes].map(([id, href]) => {

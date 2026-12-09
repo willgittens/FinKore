@@ -64,6 +64,8 @@ real-user usability or formal accessibility conformance.
 The accepted architectural entry is `architecture.html`, generated from the single
 `docs/institutional/architectural-positioning.md` source. The existing decision log
 binds its public-source fingerprint; generation never accepts changed wording.
+Independent portal/search-index generation checks the same exact source receipt
+before it can write glossary results, even when the reader build is not invoked.
 The reader uses the existing implementation illustration, keyboard-scrollable
 tables/text diagrams and shared recommended reading for four explicitly selected
 public article records. Their source/permission checks retain their own lifecycle.
