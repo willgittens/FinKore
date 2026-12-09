@@ -2,11 +2,8 @@
 
 <a id="architectural-positioning"></a>
 
-**Status:** Non-normative architectural guidance. The M01 model and definitions
-received [founder acceptance](decision-log.md#fk221-m01-acceptance) on 2026-12-09
-(Europe/Berlin). The expanded adoption chapter is a local review draft under
-[FK221-D02](decision-log.md#fk221-d02); that later content is not included in the
-M01 receipt. This source is not registered as a public Learn reader.
+**Status:** Non-normative architectural guidance, accepted for local reader
+preparation on 2026-12-09; see [model and chapter acceptance](decision-log.md#fk221-d02-acceptance).
 **Contract baseline:** FinKore Core 2.1.0; this explanation changes no financial behavior.
 
 ## Executive summary

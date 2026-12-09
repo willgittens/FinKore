@@ -226,9 +226,11 @@ contract/consumer guidance, not new normative requirements, financial execution,
 compatibility findings, technology recommendations or records of actual adoption.
 The eight accepted M01 definition profiles are unchanged.
 
-The exact expanded chapter and technical-reader model await
-[FK221-D02](decision-log.md#fk221-d02). The isolated review copies only existing
-public Learn assets/readers, adds the draft chapter outside `learn/` and reuses
-approved reading titles/summaries for PUB-0017, PUB-0018, PUB-0015 and PUB-0016.
-It grants no public eligibility, publication date, participant reuse or remote
-authorization and changes no existing manuscript/source approval receipt.
+The exact expanded chapter and technical-reader model received
+[FK221-D02 acceptance](decision-log.md#fk221-d02-acceptance) on 2026-12-09.
+The registered `architecture.html` reader reuses existing public Learn assets
+and approved reading metadata for PUB-0017, PUB-0018, PUB-0015 and PUB-0016.
+Local public eligibility is authorized; no publication date, new participant reuse
+or remote authorization follows. Existing manuscripts and their original human
+approvals remain unchanged; release-source metadata maintenance is separately
+recorded in the decision log.

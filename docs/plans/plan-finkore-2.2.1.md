@@ -1,7 +1,7 @@
 # FinKore 2.2.1 — Architectural Positioning: active working plan
 
 **Prepared:** 2026-12-09 (Europe/Berlin).
-**Status:** Plan and M01 model approved; M02–M04 source and isolated M05 reader prepared for review on 2026-12-09.
+**Status:** M00–M11 and local M12 preparation complete on 2026-12-09; disposable publication gate passed. Preserve this history, remove the temporary plan, then repeat verification/publication checks on the actual final tree before the M13 response.
 **Scope:** Editorial and architectural explanation; no financial behavior change.
 **Authority:** The maintainer approved the M00 diagnosis and implementation plan
 with “OK Aprovado” on 2026-12-09. The existing institutional decision log records
@@ -366,78 +366,78 @@ milestone complete while its required decisions or checks remain open.
 
 - [x] FK221-05.1 Produce a temporary review reader outside `learn/` until exact
   positioning/content acceptance; explicit draft label, no canonical and noindex/nofollow.
-- [ ] FK221-05.2 Register only the accepted `architecture.html` source/reader in the
+- [x] FK221-05.2 Register only the accepted `architecture.html` source/reader in the
   existing declarations. Reuse shared navigation, reader layout and recommended reading.
-- [ ] FK221-05.3 Cover the requested ten sections: opening, position, two perspectives,
+- [x] FK221-05.3 Cover the requested ten sections: opening, position, two perspectives,
   five domains, consumer responsibilities, example stacks, agent-assisted work, start
   routes, FAQ and recommended reading. Use source sections rather than a second HTML body.
-- [ ] FK221-05.4 Link CoreDoc, specifications, implementation guide, consumer guide,
+- [x] FK221-05.4 Link CoreDoc, specifications, implementation guide, consumer guide,
   Agentic, Explorer, prompts and both approved applied guides. Keep exactly one shared
   recommended-reading block and no additional primary menu by default.
-- [ ] FK221-05.5 Generate unique title/description, canonical/social metadata, search
+- [x] FK221-05.5 Generate unique title/description, canonical/social metadata, search
   and sitemap entries; check headings, keyboard paths, contrast and mobile behavior.
 
 ### M06 — Home adoption route (depends on M05 accepted destination)
 
-- [ ] FK221-06.1 Review Hero, navigation, prompts, CoreDoc, evidence routes,
+- [x] FK221-06.1 Review Hero, navigation, prompts, CoreDoc, evidence routes,
   recommendations, footer and shared components against the current source order.
-- [ ] FK221-06.2 Prepare the minimal “Building financial software?” / “Explore the
+- [x] FK221-06.2 Prepare the minimal “Building financial software?” / “Explore the
   architecture” entry near the CoreDoc path. If placements have materially different
   viable visual outcomes, show local alternatives for maintainer selection before final design.
-- [ ] FK221-06.3 Update only the owning template and regenerate; retain mission,
+- [x] FK221-06.3 Update only the owning template and regenerate; retain mission,
   slogans, original fragments, four Home prompts/eight controls and page-specific scripts.
 
 ### M07 — README integration (depends on canonical architecture route)
 
-- [ ] FK221-07.1 Add “Where FinKore fits”: design-time reference, consumer implementation,
+- [x] FK221-07.1 Add “Where FinKore fits”: design-time reference, consumer implementation,
   reading without installation, illustrative stack coexistence, agents, Core limits and
   direct links to canonical chapter and website. Keep it short; a compact diagram only
   if it improves the existing README structure.
-- [ ] FK221-07.2 Preserve Experts/Core/Network, method, governance, licensing,
+- [x] FK221-07.2 Preserve Experts/Core/Network, method, governance, licensing,
   limitations and generated metric markers. Add concise starting/implementation links if needed.
-- [ ] FK221-07.3 Prepare repository-description/topic suggestions in the maintainer
+- [x] FK221-07.3 Prepare repository-description/topic suggestions in the maintainer
   response, grounded in observed scope; no remote GitHub metadata edits.
 
 ### M08 — Discoverability and consistency (depends on M05–M07)
 
-- [ ] FK221-08.1 Check Home, architecture, README, Core, implementation guide,
+- [x] FK221-08.1 Check Home, architecture, README, Core, implementation guide,
   responsibilities, Agentic, About, publications and metadata for consistent meanings;
   prefer links over editing already approved exact bodies.
-- [ ] FK221-08.2 Check the eight requested search intents against real sections:
+- [x] FK221-08.2 Check the eight requested search intents against real sections:
   stacks, SaaS architecture, domain contracts/rules, language independence, agent-assisted
   engineering, knowledge layers and auditability. Do not create duplicate keyword pages.
-- [ ] FK221-08.3 Reuse current discovery/index generation and supported microdata.
+- [x] FK221-08.3 Reuse current discovery/index generation and supported microdata.
   Assess WebPage/TechArticle suitability only against visible facts and existing author
   ownership; defer infrastructure expansion if unnecessary. No JSON-LD exception,
   BreadcrumbList, invented author/date, review score or SoftwareApplication identity.
-- [ ] FK221-08.4 Evaluate query coverage as described in M00. If needed, propose a
+- [x] FK221-08.4 Evaluate query coverage as described in M00. If needed, propose a
   new version/supplementary cohort with preserved prior set and comparability limits;
   do not mutate 1.0.0 or collect observations. Record unmeasured baseline and bounded waiver.
 
 ### M09 — Future knowledge foundation (depends on established M01/M08 boundaries)
 
-- [ ] FK221-09.1 Draft a non-normative enduring conceptual direction in the existing
+- [x] FK221-09.1 Draft a non-normative enduring conceptual direction in the existing
   institutional structure: artifact discovery, authority, selected evidence/limitations,
   Explorer contribution, progressive disclosure and possible future official Skills.
-- [ ] FK221-09.2 Specify future design considerations: pin Core release plus exact
+- [x] FK221-09.2 Specify future design considerations: pin Core release plus exact
   repository/manifest/source versions; start with task/domain, retrieve narrow canonical
   clauses, add acceptance cases and contextual evidence only as needed; retain source
   direction, validation state, currentness and permission. Fail explicitly on unavailable
   sources and avoid copying a second knowledge base or loading the whole corpus.
-- [ ] FK221-09.3 Distinguish currently available artifacts, consumer possibilities
+- [x] FK221-09.3 Distinguish currently available artifacts, consumer possibilities
   and future proposals. Document requirements to evaluate later; no SKILL.md, vendor
   descriptor, executable retrieval, RAG, MCP, service or benchmark implementation.
 
 ### M10 — Static editorial/adversarial review (depends on complete candidate)
 
-- [ ] FK221-10.1 Review as architect, financial engineer, domain specialist, coding
+- [x] FK221-10.1 Review as architect, financial engineer, domain specialist, coding
   agent, documentation reviewer, first visitor and maintainer. Label these internal
   perspectives; no simulated professional sign-off or actual model response claim.
-- [ ] FK221-10.2 Evaluate every requested quality item: comprehension, architectural
+- [x] FK221-10.2 Evaluate every requested quality item: comprehension, architectural
   fit, five-domain accuracy, ownership, citations, limitations, knowledge/obligation
   distinction, no invented capabilities/adoption, duplication, contract/governance/
   accepted-decision consistency, brand/mobile access and usefulness without AI.
-- [ ] FK221-10.3 Challenge all eight misreadings: banking engine, compliance guarantee,
+- [x] FK221-10.3 Challenge all eight misreadings: banking engine, compliance guarantee,
   prerequisite installation, database/ledger replacement, transaction implementation,
   universal system validation, universal truth from evidence and executable Super Skill.
   For each, locate possible trigger text/diagram, assess severity, correct and recheck.
@@ -445,43 +445,43 @@ milestone complete while its required decisions or checks remain open.
 
 ### M11 — Verification and regression (depends on reviewed candidate)
 
-- [ ] FK221-11.1 Add narrow publication-invariant tests in existing reader/portal/
+- [x] FK221-11.1 Add narrow publication-invariant tests in existing reader/portal/
   discovery/recommendation suites only for real generator/profile changes: source-reader
   synchronization, approved route eligibility, metadata/reachability, text alternatives,
   no new script/controls and reused reading block. Do not test prose by mirroring it.
-- [ ] FK221-11.2 Run locked installation and `npm run verify`; separately run
+- [x] FK221-11.2 Run locked installation and `npm run verify`; separately run
   `metrics:test`, `metrics:check`, `website:content:check`, `editorial:check`,
   `engagement:check`, the AI Visibility validator/tests and applicable evidence checks.
   Existing `tools:test` covers documentation, build, discovery, traceability and prompts.
-- [ ] FK221-11.3 Build with `website:build` and check generated synchronization. If
+- [x] FK221-11.3 Build with `website:build` and check generated synchronization. If
   CSS/assets changed, use `learn:build` and review the complete asset/output diff first.
-- [ ] FK221-11.4 Inspect new page, Home and affected readers at 320, 390, 768, 1280
+- [x] FK221-11.4 Inspect new page, Home and affected readers at 320, 390, 768, 1280
   and 1440 CSS pixels: no horizontal overflow, text/diagrams/tables, headings, focus,
   keyboard/skip/menu, source/fragment links, contrast and no-JavaScript content. Establish
   browser control; disclose unavailable checks instead of claiming visual coverage.
-- [ ] FK221-11.5 Follow existing three-run laboratory performance budgets for affected
+- [x] FK221-11.5 Follow existing three-run laboratory performance budgets for affected
   page families; new families get observations without invented improvements. Retain
   temporary samples privately; distinguish emulation from devices or actual browser zoom.
-- [ ] FK221-11.6 Compare final diff against the initial commit for CoreDoc/spec/
+- [x] FK221-11.6 Compare final diff against the initial commit for CoreDoc/spec/
   conformance/Agentic. Require unchanged obligations, requirement/vector IDs, portable
   errors, operation descriptors, formats, expected results and CoreDoc evolution fields.
   Classify any strictly referential change explicitly; no financial execution inference.
-- [ ] FK221-11.7 Record executed/passed/failed/unexecuted commands and environment
+- [x] FK221-11.7 Record executed/passed/failed/unexecuted commands and environment
   limitations separately; resolve failures or identify their concrete remaining impact.
 
 ### M12 — Versioning, release notes and governance (depends on M10/M11)
 
-- [ ] FK221-12.1 Obtain disposition of FK221-D05 and document the separate editorial
+- [x] FK221-12.1 Obtain disposition of FK221-D05 and document the separate editorial
   delivery policy in existing guidance. Preserve Core 2.1.0, formats 0.1, tools 0.1.0
   and publication checker's fixed Core target; no indiscriminate version replacements.
-- [ ] FK221-12.2 Prepare the Unreleased entry “FinKore 2.2.1 — Architectural
+- [x] FK221-12.2 Prepare the Unreleased entry “FinKore 2.2.1 — Architectural
   Positioning”: motivation, two perspectives, chapter/reader/README/discovery/future
   direction, limits, compatibility and actual verification. Explicitly unchanged
   financial behavior; no completed-release status or invented publication date.
-- [ ] FK221-12.3 Record substantive conceptual/content acceptance only from actual
+- [x] FK221-12.3 Record substantive conceptual/content acceptance only from actual
   attributable maintainer statements in the existing log. Preserve prior approvals,
   participant/source permissions, held drafts and independent-validation limitations.
-- [ ] FK221-12.4 Run a fresh `npm run dependencies:audit` at release preparation,
+- [x] FK221-12.4 Run a fresh `npm run dependencies:audit` at release preparation,
   recording actual advisory-query date/scope/result separately from local verification.
 - [ ] FK221-12.5 Exercise `release:check` on a disposable proposed-release tree with
   the active plan removed; never weaken the gate or promote contract semantics to pass it.
@@ -559,7 +559,7 @@ M01 verification so far:
   paths have no diff against the initial commit. No external experiment, financial
   execution, fresh dependency audit or remote publication was performed.
 
-## Current handoff and completion boundary
+## Historical handoff before expanded-chapter acceptance
 
 M00 delivered the diagnosis and task list, and the maintainer approved the plan
 on 2026-12-09. M01 now supplies the proposed conceptual model, eight glossary
@@ -667,3 +667,193 @@ after recording these outcomes. No network-backed dependency audit, remote actio
 was performed. Stable publication remains blocked by the active plan as intended;
 M05 public registration, new-route metadata/index integration, Home/README and the
 remaining milestones are pending FK221-D02 acceptance and subsequent local checks.
+
+
+## Accepted chapter and integrated candidate — 2026-12-09
+
+The maintainer answered “aprovado” to FK221-D02's concrete expanded chapter and
+technical reader. Its separate receipt records the reviewed source and the
+status-only public-source update. M01 definitions remain byte-for-byte unchanged.
+M05 registers one source-derived route, exact-source acceptance checking, the
+existing recommended-reading selection, accessible tables/diagrams and WebPage
+microdata without a new publication date/author. Home's existing CoreDoc introduction,
+Core, Research & Evidence, README and About's embedded README supply discovery.
+Primary navigation and the accepted identity/assets remain unchanged.
+
+Search includes the page and eight source-derived glossary destinations. The
+first integrated discovery test exposed the missing section results; the existing
+index generator was extended, rather than weakening the assertion. Search/sitemap
+registration adds no article, feed event or duplicated page. A parser H1 prerequisite
+was corrected in the temporary glossary projection. The full suite then exposed two
+fixture gaps: the deliberately pre-article editorial fixture retained an inapplicable
+current reader, and the isolated deployment fixture lacked its newly linked public
+article/topic destinations and AGENTS source. The former now declares a synthetic
+static pre-article route; the latter retains the complete registered public link
+subgraph and source. No production validation, permission assertion or tested
+rejection was relaxed. Focused portal tests passed 23/23, editorial/asset tests
+passed 36/37 before the final link-graph fixture correction; the corrected deployment
+case passed separately. Final full-suite verification remains required below.
+
+M09 provides an enduring non-normative conceptual future-interface direction,
+covering source authority, progressive disclosure, task selection, pinning,
+currentness, permission, context size, duplication and possible Skill evaluation.
+It is not a consumer implementation or committed schedule. AI Visibility 1.0.0
+is unchanged; its validator and ten tests passed, with no collection, provider
+call, accepted quantitative baseline or inferred improvement. FK221-D04–D06
+record implementation/version dispositions within the authorized scope, not
+invented human approvals.
+
+### Final static review perspectives
+
+These are internal review modes, not independent specialist validation or actual
+model responses. The complete candidate was checked against all requested M10
+quality items and all eight adversarial readings in the earlier table. Those
+misreadings are high-impact authority/execution risks; the accepted opening,
+diagram legends, scope, consumer duties and FAQ continue to address each trigger
+in the registered reader. Recheck found no remaining claim that FinKore supplies
+an engine, ledger, mandatory runtime, universal truth, certification or executable Skill.
+
+| Perspective | Candidate assessment and bounded outcome |
+| --- | --- |
+| Software architect | The opening and side-reference diagrams distinguish technology selection from financial semantics. Illustrative stack profiles preserve application/infrastructure choices and existing responsibility ownership. |
+| Financial engineer | Five-domain source links, exactness/failure-atomicity pointers and evaluation limits lead to owning clauses/cases; no calculated outcome, vector or financial API is introduced. |
+| Domain specialist | Accounting, regulatory interpretation, independent audit, tax/FX/settlement and distributed behavior remain consumer/deferred responsibilities. Evidence is not silently promoted to obligations. |
+| Coding agent | Static canonical artifacts, narrow glossary locators, source order and unavailable-Skill wording are extractable without hidden instructions or a vendor integration. Actual agent behavior was not evaluated. |
+| Documentation reviewer | One canonical chapter owns eight profiles; related guides/publications are linked rather than rewritten. Metadata, RSS and source receipts preserve identity and actual-event boundaries. |
+| First-time visitor | Home and README explain the route in familiar terms; the architecture opening provides practical use before the formal glossary. FAQ, native contents and adjacent diagram descriptions support staged reading. This is not a user study. |
+| Maintainer | Existing generators, registry, exact-source receipt and finite link profile govern the route. No new dependency, service, workflow authority or normative verification dependency is introduced. |
+
+### Search-intent assessment
+
+Stack selection and financial SaaS architecture map to the missing-semantics
+explanation and illustrative stacks, without prescribing a universal stack.
+Domain-contract and knowledge-layer questions map to their definitions and source
+map. Required financial rules and language independence map to the five domains,
+source authority and consumer-owned implementation. Agent engineering maps to
+its illustrative adoption flow, existing prompts and unavailable future interfaces.
+Auditability maps to consumer responsibilities and approved applied reading.
+The implementation guide, responsibilities, Agentic, original manuscripts and
+About were reviewed for consistency; no normative or manuscript rewrite was needed.
+
+### Local browser review
+
+Chrome 146.0.7680.177 passed the generated architecture reader at 320, 390, 720,
+768, 1280 and 1440 CSS pixels, device scale 1, desktop emulation. The 720-pixel
+layout is a zoom approximation, not an actual browser-UI zoom test. It exposed
+one H1, fourteen FAQ headings, four focusable diagrams, one reading block, one
+canonical URL and no page-wide horizontal overflow. All main text remained with
+page scripts disabled. Tab reached Skip to content, ArrowRight scrolled a focused
+diagram by 40 px, and the native mobile contents opened via keyboard. Actual
+script-enabled search found the Contract Layer definition fragment. Home/Core/
+Evidence/About/Contributing/Releases passed another thirty route/viewport layout
+checks (320/390/768/1280/1440). Desktop/mobile opening, Home CTA, Core reading
+component and mobile diagram captures were visually inspected.
+
+The temporary inspection helper required corrected selector quoting and a complete
+Enter keypress event; these were inspection-helper defects, not public-page fixes.
+Captures and observations stay under /tmp/finkore-221-final-captures and
+/tmp/finkore-221-final-browser-observations.json. No real-device, audible screen-reader,
+formal accessibility-conformance or field-performance result is claimed.
+
+### Remote metadata suggestions
+
+Reused the existing bounded metadata manifest. Its accepted 110-character
+institutional description and twelve topics already include software-architecture,
+specifications, domain-modeling and agentic-engineering; retain them as the first
+recommendation rather than replace them with a technical-only description.
+If a future review needs one more relevant topic, consider
+specification-driven-development; do not add Skill/RAG/MCP/runtime/certification
+labels for unavailable capabilities. A read-only public API request was unavailable
+through the web tool, so no current Settings export or applied metadata is claimed.
+The existing homepage remains the official destination. No remote edit was made;
+the current request explicitly reserves remote changes for specific authorization.
+
+
+## Integrated verification and publication preparation — 2026-12-09
+
+The supported machine Node v24.15.0 was checked. Locked `npm ci --no-audit`
+completed against the existing five-package lock graph. Final integrated
+`npm run verify` passed all 235 tool tests, none skipped, plus architecture,
+schemas/vectors, Agentic, documentation, traceability, reader synchronization,
+licenses and whitespace. The five added tests cover exact chapter acceptance,
+restricted reading selection, accessible/static reader identity, glossary discovery
+and the finite page-specific external-reference boundary. Existing rejection tests
+remain in force. Earlier temporary helper/parser and fixture failures were fixed
+as documented; none remains in the integrated run.
+
+Separate `metrics:test` passed 24 tests; `metrics:check` passed 64 indicators;
+`website:content:check`, `editorial:check`, `engagement:check`, `experts:check`,
+`learn:evidence:check` and `code-evidence:check` passed. AI Visibility method/query/
+schema checks and all ten tests passed without a collection or provider call.
+A fresh `npm run dependencies:audit` on 2026-12-09 returned zero vulnerabilities
+for the five locked maintenance dependencies. Logs are temporary local artifacts,
+not publication inputs or new evidence-collection records.
+
+`website:build` regenerated the current asset version without CSS/asset changes.
+The final inventory is 107 HTML files, including three existing compatibility
+aliases: one CoreDoc reader, 64 document readers and 42 portal outputs are build
+categories rather than indexable-page counts. The new route has one canonical URL,
+WebPage identity and eight glossary search destinations. All 64 metric objects are
+identical to the initial tree; only their derived provenance changed. Feed,
+publication manifest, query/method/schema 1.0.0, original manuscripts, assets,
+JavaScript, workflows, package/lock versions and normative directories are unchanged.
+
+The complete editorial registry comparison found changes only to PUB-0004 and
+PUB-0021 whole-file release-source hashes and PUB-0021's derived fingerprint.
+Every byte of the previously published release sections is unchanged; original
+human approval dates, original recorded receipts, publication instants and rights
+remain. The dated mechanical maintenance explanation is in the decision log.
+The accepted chapter body also remains identical to the reviewed local commit;
+only its opening status changed under the explicit receipt.
+
+### Three-run laboratory comparison
+
+Used Chrome 146.0.7680.177, 390×844, device scale 1, desktop emulation, CPU 4×,
+150 ms latency, 200000 bytes/s down and 93750 up, cold cache, no production
+compression, through load/fonts plus 1350 ms. Baseline HTML/index comes from
+`e194cdd` (unchanged from this delivery's initial Learn tree); current assets are
+identical to that baseline. Alternated baseline/current order across three runs
+for each affected family, plus three observations for the new route. This is a
+matched local comparison, not a reconstruction of an AI Visibility baseline,
+real-device result, field CWV or financial correctness measurement.
+
+| Route / representative family | Baseline median LCP ms | Current median LCP ms | Baseline bytes | Current bytes | CLS change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `index.html` | 1060 | 1080 | 2093867 | 2094191 | 0 |
+| `about.html` | 1856 | 1864 | 331136 | 332529 | 0 |
+| `core.html` | 3704 | 3712 | 685295 | 685737 | 0 |
+| `contributing.html` | 2336 | 2340 | 425370 | 426676 | 0 |
+| `search.html` | 876 | 876 | 959962 | 978757 | 0 |
+| `architecture.html` | No prior route | 2456 | Not applicable | 452217 | Observed 0.001597 |
+
+All five comparable families stayed inside the existing +10% LCP/transfer and
++0.02 CLS budgets. Static pages gained no JavaScript. New Architecture has zero
+scripts; no before/after improvement is claimed for a previously absent route.
+The initial temporary sampler mistakenly treated unrequested lazy images as broken;
+that discarded attempt produced no accepted sample. The final sampler distinguishes
+actual completed image failures from deferred loading. Raw final samples and summary
+remain under /tmp/finkore-221-performance-raw.json and -summary.json. Native mobile
+menu keyboard toggle/link focus also passed in the supplemental browser check.
+
+### Significant-change assessment and final gate boundary
+
+CoreDoc, all normative clauses/IDs, portable errors, conformance schemas/vectors/
+traceability and Agentic descriptors are byte-for-byte unchanged from the initial
+commit. No new conformance case, error, operation, safety metadata or consumer
+migration is required. Repository generator/publication invariants did require the
+narrow tool/test updates described above. README, institutional and maintenance
+sources and generated current-facing readers now agree. No financial operation,
+new source investigation, independent review, participant permission or adoption
+was manufactured by these checks.
+
+`npm run release:check` passed on /tmp/finkore-221-proposed-tree, an explicit
+650-file disposable selection excluding this active plan and local state: 574 text
+files and 7530 HTML links validated against unchanged Core target 2.1.0. Preserve
+this reviewed plan in a coherent local commit, remove it and its empty directory,
+then run locked install, ordinary verification and the stable-publication gate on
+the actual final tree. Until that succeeds, M12.5's actual-tree portion and the
+M13 final response remain open. No tag, release, merge, push or deployment is
+performed or authorized by this local gate. The release-note entry stays Unreleased.
+The ten-part M13 assessment belongs in the maintainer response, not a permanent
+closure report. The future-interface direction is the next-decision input, not a
+copied execution plan.

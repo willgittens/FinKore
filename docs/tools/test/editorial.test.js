@@ -24,6 +24,12 @@ function fixture(t){const root=mkdtempSync(join(tmpdir(),'finkore-editorial-test
   rmSync(join(root,'learn',p.href),{force:true})
  }
  writeFileSync(join(root,REGISTRY),JSON.stringify(pending))
+ // This historical pre-article fixture predates the accepted architecture reader,
+ // whose real body deliberately requires four approved article destinations.
+ // Retain a clearly synthetic static route for portal graph tests; reader source
+ // acceptance and restricted recommendations have separate generator tests.
+ const architecture=join(root,'learn/architecture.html')
+ writeFileSync(architecture,readFileSync(architecture,'utf8').replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main id="main"><h1 itemprop="name">Architecture fixture</h1><p>Controlled pre-article portal fixture.</p></main>'))
  // With the contextual guide articles intentionally hidden, keep the static
  // prompt reader reachable through this fixture's repository introduction.
  writeFileSync(join(root,'README.md'),read(root,'README.md')+'\n[Engineering prompts fixture](docs/institutional/website/prompt-library.md)\n')

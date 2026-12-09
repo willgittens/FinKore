@@ -61,6 +61,20 @@ test('allows Network discussion links only on that page with safe new-tab attrib
   assert.match(run(root).error, /learn\/other.html: HTML link must name a local destination/)
 })
 
+test('architectural terminology references remain exact, page-scoped and safe new-tab links', t => {
+  const root = fixture(t), href = 'https://www.w3.org/TR/rdf11-concepts/'
+  const page = `<h1>Architecture</h1><a href="${href}" target="_blank" rel="noopener noreferrer">RDF concepts</a>`
+  put(root, 'learn/architecture.html', page)
+  assert.doesNotMatch(run(root).error, /HTML link must name a local destination/)
+  for (const changed of [page.replace(href, href+'other'), page.replace('target="_blank"','target="_self"'), page.replace('noopener noreferrer','noopener')]) {
+    put(root, 'learn/architecture.html', changed)
+    assert.match(run(root).error, /learn\/architecture.html: HTML link must name a local destination/)
+  }
+  put(root, 'learn/architecture.html', page)
+  put(root, 'learn/other.html', page)
+  assert.match(run(root).error, /learn\/other.html: HTML link must name a local destination/)
+})
+
 test('upstream code links require a current registered source, the CoreDoc page and safe attributes', t => {
   const root = fixture(t)
   const data = JSON.parse(readFileSync(new URL('../../../learn/related-evidence.json', import.meta.url), 'utf8'))

@@ -92,6 +92,28 @@ test is not a claim that those future journeys already exist.
 
 ## Date, author and typed-identity architecture
 
+The approved `architecture.html` documentation reader uses the existing microdata
+mechanism with [WebPage](https://schema.org/WebPage), page name and canonical URL.
+It is a reference chapter, not a financial SoftwareApplication or a new editorial
+publication. No article author, publication date, review credential, JSON-LD script
+or BreadcrumbList is invented. The bounded discovery validator now also checks
+WebPage name/URL presence; this is not full Schema.org validation or proof of indexing.
+
+The route enters search and sitemap through explicit document registration;
+its eight glossary entries also have source-derived section results. Home,
+Core, Research & Evidence and the README supply contextual discovery. Chapter
+headings naturally cover architecture, domain obligations, language independence,
+knowledge dependencies, AI-assisted engineering and auditability; no hidden model
+instructions or duplicated keyword pages are emitted. RSS and the public publication
+manifest change only for actual eligible publication records, not this new chapter.
+
+The [future-interface direction](../knowledge-foundation.md#evaluation-and-visibility-remain-separate)
+assesses the existing AI Visibility question coverage. Protocol/query/schema 1.0.0
+and all prior denominators remain unchanged; no new query set, observation, accepted
+quantitative baseline or performance/visibility improvement is claimed. The earlier
+bounded waiver is preserved with its original scope. Later studies retain their
+own prospective conditions and authorization.
+
 Publication and revision dates come only from canonical registry events. Approval,
 source reading, review, Git commit, server modification and build dates cannot fill an
 unknown publication date. Do not refresh source receipts or independent-validation

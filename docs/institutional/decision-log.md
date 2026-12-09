@@ -817,6 +817,12 @@ This receipt binds the catalog metadata, recorded event and canonical release
 section. It grants no article or participant reuse permission, source-review
 renewal, independent financial validation, new tag or deployment authorization.
 
+Metadata-only source synchronization on 2026-12-09: current fingerprint
+`c323c0d44d536b6461e9179ca5de3b48dbc4a5733c5508e4c634825b02f869be`. The Unreleased 2.2.1 entry changed the complete
+release-notes file hash; all published release text is byte-for-byte unchanged.
+The original approval, event, date, scope and author attribution above remain;
+this records technical source currentness, not renewed human or financial review.
+
 ## Knowledge Explorer selection approval
 
 **Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
@@ -1104,8 +1110,9 @@ separate. Prior institutional and plan approvals retain their original scope.
 ## FK221-D02
 
 - **Date:** 2026-12-09.
-- **Status:** Expanded chapter and reader prepared for maintainer review; public
-  reader eligibility is pending. The M01 model acceptance remains effective.
+- **Status:** Accepted by the maintainer on 2026-12-09; local reader eligibility
+  is authorized under the [chapter acceptance](#fk221-d02-acceptance). The M01
+  model acceptance remains effective.
 - **Context:** The accepted conceptual model needs a practical architectural entry
   for people choosing financial semantics in new or existing applications.
 - **Proposal:** Use `docs/institutional/architectural-positioning.md` as the single
@@ -1142,3 +1149,64 @@ separate. Prior institutional and plan approvals retain their original scope.
   concrete local review, then perform the authorized public-eligible local generation
   and remaining discovery/integration checks. Preserve the accepted institutional
   identity, primary navigation, assets and separate remote-publication authorization.
+
+
+<a id="fk221-d02-acceptance"></a>
+
+## Architectural chapter and reader acceptance
+
+**Date:** 2026-12-09 (Europe/Berlin). **Approver:** Founder / lead maintainer.
+**Source:** The maintainer answered “aprovado” to the full expanded chapter and
+reader preview, explicitly asked for registration in `learn/` and subsequent
+local integrations. This is separate from the earlier M01 and plan approvals.
+
+**Canonical source:** `docs/institutional/architectural-positioning.md`.
+**Reviewed source SHA-256:** `1b2ba2ae6c3eda26be3fb1c113ae56781d49d4cc8845fa153d313905944d19d5`.
+**Public source SHA-256:** `f1a88e50fd330e2fb7038618d57f0362efbf365fb6049b92417ce5cfb532f5c0`.
+**Authorized reader:** `learn/architecture.html`.
+
+Accepted scope is FK221-D02's full M02–M04 chapter, unchanged M01 definitions,
+four explanatory diagrams, four illustrative stack examples, fourteen FAQ answers
+and the reviewed technical-reader presentation, existing illustration and
+recommended-reading selection PUB-0017/PUB-0018/PUB-0015/PUB-0016. The public source
+diff changes only the opening status from review draft to accepted non-normative
+guidance; no definition, explanation, example, expectation or participant material
+changes. The public fingerprint binds that status-aligned source for generation.
+
+This authorizes local public-eligible generation and the planned contextual
+Home/README/discovery integration. It supplies no actual publication date, new
+PUB identity, source-reading renewal, financial execution, independent validation
+or source/participant permission beyond existing approved material. Core 2.1.0,
+conformance formats 0.1 and private tools 0.1.0 remain. Remote publication, merge,
+push, tagging, release and deployment retain their separate authorization.
+
+
+## Editorial release-source maintenance — 2.2.1
+
+**Date:** 2026-12-09. Internal metadata impact review for the requested Unreleased
+entry; not a new human approval, source assessment or publication event.
+The source diff against local commit `e194cdd` is confined to Unreleased; every
+byte from the published Core 2.1.0 heading through all older history is unchanged.
+
+PUB-0004 and PUB-0021 reference the complete release-notes file. Their whole-file
+source receipt changes from `b477247f9d03e3a0c4770f2e7aad20679ea61bf3234103e4534fdc56b53cd949` to
+`51277c1849ac7e4dc365c38907529331b7e320c785a2cadb8efe12b37e8d2a5a`. PUB-0021's derived metadata fingerprint changes
+from `297d9a613e47f45f8002d0f81558b768be8e5d0fbd911cd2b0b248fe68cf24b4` to
+`c323c0d44d536b6461e9179ca5de3b48dbc4a5733c5508e4c634825b02f869be`; the original dated approval section
+retains both its original receipt and this explicit maintenance explanation.
+No manuscript, published release section, original approval date, publication
+instant, participant permission or independent-validation state was changed.
+No new release/PUB identity, financial execution, financial validation or remote
+action is inferred. This mechanical synchronization does not accept future content.
+
+## Architectural integration dispositions — 2026-12-09
+
+These are local implementation choices within the approved preparation scope,
+not additional simulated human approvals. The chapter/model receipts above
+remain the actual content acceptances; remote actions remain separate.
+
+| Decision | Proposal, motivation and alternatives | Impact, consequence and recommendation |
+| --- | --- | --- |
+| FK221-D04 — Home entry | Use the existing CoreDoc introduction for the short “Building financial software?” entry and “Explore the architecture” link. A new split-panel or primary-menu item would create another visual area for the same destination; inspection found no need for a materially different layout. | `build-learn-coredoc.js` owns the small addition; the portal regenerates Home. Preserve hero, mission, prompt controls, component styles and primary navigation. Recommend this minimal contextual placement, with responsive/keyboard review under the existing method. |
+| FK221-D05 — Version identity | Document project/editorial delivery 2.2.1 separately from normative Core 2.1.0, conformance formats 0.1 and private tools 0.1.0, as explicitly requested and covered by the approved preparation scope. Keeping informal labels alone leaves ambiguity; coupling editorial work to a new Core number misstates behavior. | Existing CONTRIBUTING release guidance and Unreleased release notes own this clarification. No Core bump, invented 2.2 release date, new compatibility rule for financial behavior or automatic tag/release follows. Recommend keeping the fixed Core publication target and applying its existing gates to the final tree. |
+| FK221-D06 — Future knowledge interface | Keep the current AI Visibility 1.0.0 protocol/cohort intact and record source-selection, authority, progressive disclosure and pinning considerations in `knowledge-foundation.md`. Deferring the interface entirely would lose useful constraints; implementing a Skill or new query cohort now exceeds this delivery. | The document is a non-normative future direction, not an accepted implementation design, public reader or executable integration. Recommend a separately scoped next decision about tasks, selection and evaluation. No provider trial, retrospective baseline, source reapproval or permission expansion follows. |
