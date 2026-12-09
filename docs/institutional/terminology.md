@@ -45,6 +45,25 @@ claim and decision IDs identify communication records, not Core requirements.
 | FinKore Contests | An initiative in preparation for possible engineering challenges. | An open contest, promised prize or available recognition scheme. | Requires separate published rules, dates and terms before opening. |
 | FinKore Angel | A proposed selective grant initiative under development. | An investment fund, funding application, commitment or operational grant program. | No funding or applications are currently available; prospective support must not purchase favorable conclusions. |
 
+## Architectural vocabulary
+
+**Status:** Accepted by the founder on 2026-12-09 under
+[FK221-D01](decision-log.md#fk221-m01-acceptance), as non-normative architectural
+vocabulary. The accepted glossary above is unchanged. This adds no financial
+requirement. The [architectural source](architectural-positioning.md) owns each
+full definition, purpose, responsibility, example, limit and relationship.
+
+| Term | Owning entry |
+| --- | --- |
+| Financial Domain Contract Layer | [Contract perspective](architectural-positioning.md#financial-domain-contract-layer). |
+| Financial Domain Knowledge Layer | [Knowledge perspective](architectural-positioning.md#financial-domain-knowledge-layer). |
+| Design-time dependency | [Engineering use of a reference](architectural-positioning.md#design-time-dependency). |
+| Knowledge dependency | [Information informing a decision](architectural-positioning.md#knowledge-dependency). |
+| Runtime dependency | [Software used during application operation](architectural-positioning.md#runtime-dependency). |
+| Consumer-owned implementation | [Consumer implementation and integration responsibility](architectural-positioning.md#consumer-owned-implementation). |
+| Financial domain obligations | [Obligations under the owning normative language](architectural-positioning.md#financial-domain-obligations). |
+| Financial behavior verification | [Evaluation of actual implementation observations](architectural-positioning.md#financial-behavior-verification). |
+
 ## Writing conventions
 
 Use **FinKore**, **FinKore Core**, **FinKore Experts** and **FinKore Network**

@@ -977,3 +977,126 @@ financial/source/privacy/security gates, final-tree verification, exact delivery
 commit/action/destination authorization and verified live T0 remain separate. This
 waiver grants no upload, release, merge, external posting, account, provider call,
 new spending or participant/source reuse permission.
+
+<a id="finkore-221-plan-approval"></a>
+
+## Architectural positioning preparation approval — 2.2.1
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Authority:** Founder / lead maintainer, current task conversation.
+**Source:** The maintainer answered “OK Aprovado” to the presented M00 diagnosis,
+63-task implementation plan and question asking to advance to M01.
+
+**Accepted scope:** The diagnosed local baseline and proposed implementation
+sequence for Architectural Positioning: prepare two complementary conceptual
+perspectives; preserve the accepted institutional identity and five-domain Core;
+prepare one canonical architectural source and a generated reader through the
+existing website pipeline; reuse responsibility guidance, approved publications,
+prompts and components; distinguish editorial delivery from Core versions; and
+prepare future knowledge/Skill considerations without implementing them.
+
+This authorizes local implementation and concrete review preparation, beginning
+with M01. It is not approval of definitions or manuscripts that did not exist
+when the plan was reviewed. Subsequent exact-content decisions retain their
+applicable scope. Core 2.1.0, conformance formats 0.1 and private tools 0.1.0 remain
+unchanged. No release, tag, remote publication, merge, push, deployment, provider
+experiment, new participant reuse or financial execution is authorized by this
+plan acceptance. Existing recorded approvals and the bounded prior AI-baseline
+waiver remain unchanged.
+
+## FK221-D01
+
+- **Date:** 2026-12-09.
+- **Status:** Accepted by the founder on 2026-12-09; see the
+  [M01 acceptance](#fk221-m01-acceptance).
+- **Context:** The approved plan calls for a precise architectural entry that
+  complements the accepted institutional identity and consumer-owned execution.
+- **Proposal:** Adopt the [conceptual model](architectural-positioning.md#the-conceptual-model)
+  and [eight architectural definitions](architectural-positioning.md#architectural-glossary)
+  as non-normative explanatory vocabulary. Financial Domain Contract Layer
+  describes the formalized contract as a design-time reference. Financial Domain
+  Knowledge Layer includes that contract and contextual sources, alternatives
+  and limitations, preserving different authority. They are two perspectives on
+  the same body of work, not separate products or new institutional areas.
+- **Motivation:** Explain how domain obligations inform requirements, design,
+  implementation, code review, testing and agent context without implying a
+  financial implementation, middleware or runtime dependency.
+- **Evidence:** Existing CoreDoc/Specification/Conformance/Agentic ownership,
+  implementation and consumer guidance, the accepted responsibility chapter and
+  institutional knowledge lifecycle. [INST-C034–INST-C038](evidence-register.md#architectural-positioning-proposal)
+  record bounded support and limits. External chapter references disambiguate
+  adjacent concepts; they do not recognize these category names as standards.
+- **Alternatives:** Retain only the unnamed responsibility view; select only
+  the contract perspective; use a broad knowledge-base label without naming
+  the contract's different authority. The latter risks flattening evidence and
+  normative behavior; separate product/runtime categories would misstate scope.
+- **Affected files:** `docs/institutional/architectural-positioning.md`,
+  `terminology.md`, `README.md`, `evidence-register.md` and this decision log.
+  Website/README integration follows later reviewed work; no Learn route is
+  registered by M01.
+- **Consequences:** One owning definition per concept; pointers in the glossary;
+  explicit overlap of design-time and knowledge dependencies; distinct runtime
+  and consumer verification responsibilities. No normative behavior, portable
+  identifier, conformance format, source permission or accepted identity changes.
+- **Recommendation:** Accept the bounded model and definitions as the basis
+  for M02. Preserve explicit current/future capability and authority distinctions.
+- **Approval:** Fulfilled by the subsequent explicit M01 acceptance. It accepts
+  the conceptual model and definitions, without changing financial semantics or
+  granting approval to later chapter additions or remote publication.
+
+## FK221-D03
+
+- **Date:** 2026-12-09.
+- **Status:** Recommendation accepted within the M01 model on 2026-12-09;
+  the candidate technical phrase remains unadopted.
+- **Context:** The request suggests “The knowledge layer behind reliable
+  financial software.” while the accepted institutional tagline remains
+  “Understanding financial software. Building better foundations.” under INST-D003.
+- **Proposal:** Use the [chapter's direct explanation](architectural-positioning.md)
+  to introduce the technical perspective. Preserve INST-D003, contextual “open
+  to investigation” website wording and the existing brand slogan. Keep the
+  proposed new phrase as an optional candidate rather than an adopted slogan.
+- **Motivation:** A bounded explanation identifies actual responsibilities;
+  “reliable” in isolation can suggest a measured or guaranteed outcome.
+- **Alternatives:** Adopt the proposed phrase as contextual supporting copy with
+  immediate qualification; replace the primary tagline. Replacing it would be
+  a separate identity change beyond the approved plan's preservation direction.
+- **Evidence:** Existing [messaging](messaging.md#tagline-evaluation),
+  [claim safeguards](communication-governance.md#claims-policy) and
+  [INST-C039](evidence-register.md#architectural-positioning-proposal).
+- **Affected files:** The architectural chapter's messaging assessment, claim
+  register and this log. Existing public hero, README tagline and brand assets
+  remain unchanged.
+- **Consequences and recommendation:** Retain accepted identity and prefer direct
+  technical prose; no reliability, adoption or model-recommendation claim follows.
+  Existing accepted copy needs no repeat approval. Review only the new explanatory
+  wording and candidate disposition with the concrete M01 model.
+
+
+<a id="fk221-m01-acceptance"></a>
+
+## Architectural model acceptance — M01
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Authority:** Founder / lead maintainer, current task conversation.
+**Source:** The maintainer answered “OK Aprovado” to the concrete M01 source and
+question asking to approve its model and definitions as the basis for M02.
+
+**Reviewed source:** `docs/institutional/architectural-positioning.md`.
+**Reviewed source SHA-256 at acceptance:**
+`6e75c4119973a15846f38bcbf006ea2516a2b88f9cd8d00b212bee6bcfd3d40c`.
+
+**Accepted scope:** FK221-D01's two complementary perspectives, eight architectural
+definitions, authority/boundary matrix and eleven scoped comparisons; the static
+review limitations; and FK221-D03's recommendation to retain the accepted identity
+and prefer direct technical explanation, keeping the proposed “reliable financial
+software” phrase unadopted. This accepts FinKore's conceptual vocabulary, without
+claiming industry-standard recognition or independent validation.
+
+The model may now guide the full M02 chapter and subsequent authorized local
+preparation. Later chapter additions, diagrams, stack examples and the new reader
+retain their own review scope; they were not present in the accepted M01 source.
+No financial requirement, portable identifier, Core/format/tool version, existing
+publication/source receipt or participant permission changes. Public reader
+eligibility and remote publication, merge, push, tag, release and deployment remain
+separate. Prior institutional and plan approvals retain their original scope.
