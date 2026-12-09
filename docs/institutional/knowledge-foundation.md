@@ -134,7 +134,9 @@ Use the [architectural chapter](architectural-positioning.md),
 [Explorer selection model](website/knowledge.md),
 [prompt maintenance](website/prompt-maintenance.md) and
 [consumer evaluation guidance](../../conformance/consumer-guide.md).
-The next strategic decision is the narrow task, selection and versioning model
-for a possible consumer interface, followed by its own evaluation design.
-No implementation, new investigation, official Skill release or external experiment
-is authorized merely by documenting that future direction.
+On 2026-12-09 the maintainer selected Money rounding review as the first bounded
+task. The [pilot design](knowledge-interface-pilot.md) proposes its source selection,
+version basis, review output and evaluation cases. The task choice is recorded;
+the detailed design and evaluation criteria remain proposals. No implementation,
+new investigation, official Skill release or external experiment is authorized
+merely by documenting that future direction.

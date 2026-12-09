@@ -1210,3 +1210,55 @@ remain the actual content acceptances; remote actions remain separate.
 | FK221-D04 — Home entry | Use the existing CoreDoc introduction for the short “Building financial software?” entry and “Explore the architecture” link. A new split-panel or primary-menu item would create another visual area for the same destination; inspection found no need for a materially different layout. | `build-learn-coredoc.js` owns the small addition; the portal regenerates Home. Preserve hero, mission, prompt controls, component styles and primary navigation. Recommend this minimal contextual placement, with responsive/keyboard review under the existing method. |
 | FK221-D05 — Version identity | Document project/editorial delivery 2.2.1 separately from normative Core 2.1.0, conformance formats 0.1 and private tools 0.1.0, as explicitly requested and covered by the approved preparation scope. Keeping informal labels alone leaves ambiguity; coupling editorial work to a new Core number misstates behavior. | Existing CONTRIBUTING release guidance and Unreleased release notes own this clarification. No Core bump, invented 2.2 release date, new compatibility rule for financial behavior or automatic tag/release follows. Recommend keeping the fixed Core publication target and applying its existing gates to the final tree. |
 | FK221-D06 — Future knowledge interface | Keep the current AI Visibility 1.0.0 protocol/cohort intact and record source-selection, authority, progressive disclosure and pinning considerations in `knowledge-foundation.md`. Deferring the interface entirely would lose useful constraints; implementing a Skill or new query cohort now exceeds this delivery. | The document is a non-normative future direction, not an accepted implementation design, public reader or executable integration. Recommend a separately scoped next decision about tasks, selection and evaluation. No provider trial, retrospective baseline, source reapproval or permission expansion follows. |
+
+## Knowledge interface pilot decisions
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Source baseline:** `6dab106bc2f5c6690d6dc0817b5e48d029bc39dd`, clean working
+tree on `feature/finkore-2.2.1`; Core 2.1.0, conformance formats 0.1 and private
+maintenance tools 0.1.0. This starts a subsequent design milestone, not an
+extension of the accepted architectural chapter or a newly numbered release.
+
+### KIF-D01 — First task
+
+**Status:** Task selected by the maintainer; local design preparation authorized.
+The maintainer requested “Continuar para o proximo milestone” after the 2.2.1
+delivery. Asked which task should guide the first interface's design and evaluation
+protocol, they selected “Revisão de arredondamento Money (recomendado)”.
+
+The alternatives were reviewing changed approval facts or broad architectural
+orientation across the five domains. The selected task has a bounded operation,
+existing precise clauses, manifest-listed cases and an inspectable consumer
+boundary. Its purpose is an engineering review, not financial execution.
+This choice does not accept a later implementation, evaluation method or result.
+
+### KIF-D02 — Source selection and evaluation design
+
+**Status:** Proposed for maintainer review; no design/method acceptance inferred.
+
+- **Proposal:** Use the [Money rounding pilot design](knowledge-interface-pilot.md)
+  for a documentation-reading interface that returns a scoped engineering review.
+  Pin source commit and Core/format versions separately; select clauses before
+  vectors/Agentic metadata; preserve missing context, source access and execution
+  limits. Use eighteen proposed synthetic cases and a qualitative review rubric.
+- **Motivation:** Test a concrete knowledge-dependency use case before choosing
+  an official Skill format or retrieval infrastructure. Existing discovery and
+  consumer guidance already supply the relevant source ownership.
+- **Alternatives:** Continue only manual documentation review; prototype a local
+  source-reading Skill after design review; begin with general retrieval or a
+  multi-domain agent. Keep manual review as a control; defer the broader options
+  until the narrower task has actual evidence and a separately scoped design.
+- **Affected files:** `knowledge-interface-pilot.md`, the existing future-interface
+  direction, institutional index and this log. Financial sources, public reader
+  registration, original publication/source receipts and AI Visibility remain.
+- **Consequences:** One proposed source-selection boundary and inspectable output;
+  no second financial specification, copied knowledge corpus, transport/runner API,
+  consumer `SKILL.md`, new service or financial implementation. Review-case labels
+  and judgments are not portable financial errors or conformance outcomes.
+- **Recommendation and next review:** Review the concrete task boundary, source
+  selection, output and evaluation criteria before selecting an executable
+  prototype. Approving the task alone does not approve the detailed design,
+  concrete case corpus, provider run, publication or participant reuse.
+
+No new institutional identity, financial requirement, operation, permission,
+independent assessment or observed model result is accepted by these entries.
