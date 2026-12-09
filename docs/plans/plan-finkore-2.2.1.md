@@ -1,7 +1,7 @@
 # FinKore 2.2.1 — Architectural Positioning: active working plan
 
 **Prepared:** 2026-12-09 (Europe/Berlin).
-**Status:** Implementation plan and concrete M01 model approved on 2026-12-09; M02 in progress.
+**Status:** Plan and M01 model approved; M02–M04 source and isolated M05 reader prepared for review on 2026-12-09.
 **Scope:** Editorial and architectural explanation; no financial behavior change.
 **Authority:** The maintainer approved the M00 diagnosis and implementation plan
 with “OK Aprovado” on 2026-12-09. The existing institutional decision log records
@@ -311,60 +311,60 @@ milestone complete while its required decisions or checks remain open.
 
 ### M02 — Canonical positioning chapter (depends on M01 model disposition)
 
-- [ ] FK221-02.1 Create the single proposed chapter with executive summary and the
+- [x] FK221-02.1 Create the single proposed chapter with executive summary and the
   difference between choosing a technology stack and specifying financial behavior.
-- [ ] FK221-02.2 Map CoreDoc/Spec/Conformance/Agentic authority and all contextual
+- [x] FK221-02.2 Map CoreDoc/Spec/Conformance/Agentic authority and all contextual
   collections, methodology, Explorer, publications and governance; never draw automatic
   evidence-to-requirement acceptance.
-- [ ] FK221-02.3 Define architecture reference/domain contract/application/infrastructure/
+- [x] FK221-02.3 Define architecture reference/domain contract/application/infrastructure/
   executable/knowledge boundaries; link to the existing consumer responsibility matrix.
-- [ ] FK221-02.4 Cover all requested consumer duties: application architecture/language/
+- [x] FK221-02.4 Cover all requested consumer duties: application architecture/language/
   frameworks, implementation, persistence, authentication, authorization, integrations,
   business policy, operational security, acceptance execution, regulatory interpretation,
   independent audit and accounting outside Core.
-- [ ] FK221-02.5 Describe five modes (knowledge reference; requirements/architecture;
+- [x] FK221-02.5 Describe five modes (knowledge reference; requirements/architecture;
   specification-driven development; technical review/conformance evaluation; AI-assisted
   engineering), each with trigger, artifacts, expected output and unsupported conclusion.
-- [ ] FK221-02.6 Add current scope/deferred topics and all fourteen requested FAQ answers:
+- [x] FK221-02.6 Add current scope/deferred topics and all fourteen requested FAQ answers:
   identity, architectural fit, middleware, framework, financial library, installation,
   languages, existing libraries, existing applications, coding agents, implementations,
   regulatory compliance, evaluation and outside-scope behavior. Cite owning sources.
-- [ ] FK221-02.7 Review exact chapter and route choice FK221-D02 without duplicating
+- [x] FK221-02.7 Review exact chapter and route choice FK221-D02 without duplicating
   requirements, technical workflows, approved articles or the responsibility matrix.
 
 ### M03 — Responsibility diagrams (depends on M02 meaning)
 
-- [ ] FK221-03.1 Prepare four information-bearing diagrams: illustrative traditional
+- [x] FK221-03.1 Prepare four information-bearing diagrams: illustrative traditional
   runtime architecture; knowledge-to-contract-to-consumer engineering; illustrative
   AI-assisted engineering; and applications with coexisting runtime/knowledge dependencies.
-- [ ] FK221-03.2 Place the contract beside execution components. Label knowledge,
+- [x] FK221-03.2 Place the contract beside execution components. Label knowledge,
   normative refinement, acceptance expectations and execution distinctly. Show reviewed
   normative acceptance between source investigation and CoreDoc; Conformance supplies
   expectations and Agentic projects operation semantics rather than executing them.
-- [ ] FK221-03.3 Apply the FinKore webdesigner skill for visual implementation, read its
+- [x] FK221-03.3 Apply the FinKore webdesigner skill for visual implementation, read its
   instructions, reuse brand/shared styles and select an existing-generation-compatible
   static representation. Provide adjacent readable text and accessible names/descriptions.
-- [ ] FK221-03.4 Check mobile reading order/overflow and no-JavaScript meaning. No
+- [x] FK221-03.4 Check mobile reading order/overflow and no-JavaScript meaning. No
   logo change, diagram runtime/library, decoration-only image or mandatory architecture.
 
 ### M04 — Four illustrative stack examples (depends on M03 responsibility model)
 
-- [ ] FK221-04.1 Draft TypeScript SaaS: Vue or React, TypeScript, Node.js, PostgreSQL,
+- [x] FK221-04.1 Draft TypeScript SaaS: Vue or React, TypeScript, Node.js, PostgreSQL,
   a consumer-selected decimal library and FinKore as a domain-contract reference.
-- [ ] FK221-04.2 Draft enterprise example: Java, Spring Boot, PostgreSQL, BigDecimal
+- [x] FK221-04.2 Draft enterprise example: Java, Spring Boot, PostgreSQL, BigDecimal
   or a consumer-selected library and the same conceptual reference.
-- [ ] FK221-04.3 Draft dedicated-ledger platform: application/domain implementation,
+- [x] FK221-04.3 Draft dedicated-ledger platform: application/domain implementation,
   ledger and event/integration infrastructure; ledger postings/accounting remain external.
-- [ ] FK221-04.4 Draft agent-assisted workflow: requirements, coding agent, current
+- [x] FK221-04.4 Draft agent-assisted workflow: requirements, coding agent, current
   FinKore sources, consumer repository/native tests and manifest-selected vectors.
-- [ ] FK221-04.5 For each record context, problem, component roles, FinKore use,
+- [x] FK221-04.5 For each record context, problem, component roles, FinKore use,
   relevant domains/artifacts, consumer decisions and unsupported guarantees. Label all
   four illustrative, with no certification, compatibility test, real adoption or universal
   stack recommendation. Do not implement systems or pick financial packages as advice.
 
 ### M05 — Generated architectural entry (depends on M02–M04 source review)
 
-- [ ] FK221-05.1 Produce a temporary review reader outside `learn/` until exact
+- [x] FK221-05.1 Produce a temporary review reader outside `learn/` until exact
   positioning/content acceptance; explicit draft label, no canonical and noindex/nofollow.
 - [ ] FK221-05.2 Register only the accepted `architecture.html` source/reader in the
   existing declarations. Reuse shared navigation, reader layout and recommended reading.
@@ -566,11 +566,13 @@ on 2026-12-09. M01 now supplies the proposed conceptual model, eight glossary
 profiles, authority matrix, eleven adjacent-concept comparisons and static terminology
 review. The maintainer subsequently accepted the concrete M01 model with “OK Aprovado”
 on 2026-12-09; the existing decision log records the exact source receipt and scope.
-M02 is in progress; later milestones remain unimplemented. No repeated approval of
-the model, plan or existing institutional identity is needed. The full 2.2.1 delivery
+M02–M04 source preparation and M05.1 isolated reader review are delivered. The
+expanded chapter and reader proposal now await the distinct FK221-D02 content/
+presentation acceptance before public registration; M05.2 onward remain pending.
+No repeated approval of the model, plan or existing institutional identity is needed. The full 2.2.1 delivery
 is **not ready for release** at this stage.
 
-The significant-change evaluation through M01 is: no CoreDoc/normative,
+The significant-change evaluation through the current local review is: no CoreDoc/normative,
 conformance/traceability, portable-error or Agentic change; new institutional claim
 and decision IDs only, with existing identifiers preserved; no tool/test change
 required. Proposed institutional sources and their discovery pointers agree; no
@@ -579,3 +581,89 @@ the documented heading correction. The active plan deliberately prevents stable
 publication until removed. Fresh dependency review and downstream delivery checks
 remain future work. Actual plan and M01 model approvals are recorded separately;
 acceptance of later additions, external validation and remote authorization are not inferred.
+
+## M02–M04 and isolated M05 review — 2026-12-09
+
+The single canonical chapter now supplies the full M02 structure: executive
+summary, technology-versus-financial-semantics problem, both accepted perspectives,
+twelve-source ownership map, consumer duties and conceptual boundaries, five
+adoption modes with all four requested fields, current scope and fourteen source-
+linked FAQ answers. The existing detailed responsibility matrix and guides remain
+canonical; no financial requirement text or expected outcome was duplicated.
+
+M03 adds four labeled text diagrams using the existing technical reader's native
+code-block treatment, keyboard scrolling and adjacent prose alternatives. They
+separate consumer runtime interaction, knowledge/reference relationships, reviewed
+normative acceptance and illustrative agent task progression. FinKore is lateral to
+consumer runtime responsibilities. M04 adds four illustrative stack examples, each
+with context/problem, component responsibilities, FinKore use, domain scope,
+canonical sources, consumer decisions and explicit unsupported guarantees.
+No stack was implemented, compatibility-tested, certified or claimed as adoption.
+
+Applied the FinKore webdesigner skill and inspected its technical-reader reference.
+The preview reuses the repository's reader, existing implementation-guide artwork,
+local Aspekta/CSS, native contents navigation and the one existing recommended-
+reading component. No new CSS, asset, script, dependency, illustration, publication
+registry, consumer Skill or financial implementation was introduced.
+
+The review tree is `/tmp/finkore-221-architecture-review/`; the source is copied
+there as `architecture.source.md` only for review. The new reader is marked draft,
+noindex/nofollow and has no canonical URL. It has zero scripts and exactly one
+recommended-reading block, reusing current public registry titles/summaries and
+attribution for PUB-0017/PUB-0018/PUB-0015/PUB-0016. No record/body/receipt was changed.
+The existing preview server was also exercised against this temporary tree on
+loopback port 8767. That tool session subsequently terminated (exit 143); the
+standalone HTML/assets remain available for review. The temporary server helper
+can be rerun locally if an HTTP preview is needed.
+Review files and captures are not released artifacts or verification dependencies.
+
+Static adversarial review of this candidate (internal, not observed LLM responses):
+
+| Possible misreading | Trigger assessed and correction / current disposition |
+| --- | --- |
+| Banking engine | An architecture title and runtime drawing could imply an executable product. Opening, glossary, component roles and implementation FAQ explicitly place execution with consumers. |
+| Compliance guarantee | “Verification” and a financial contract could suggest assurance. Consumer duties, scope and the direct regulatory FAQ preserve professional/regulatory assessment and explicitly deny guarantees. |
+| Prerequisite installation | Named layers or tool setup could suggest a required financial package. Dependency sections and installation FAQ distinguish reading from maintenance setup and consumer execution tooling. |
+| Database or ledger replacement | Stack examples could assign persistence/posting to FinKore. Source map and Example C leave both with their respective consumer components; concrete accounting remains outside Core. |
+| Transaction implementation | Workflow arrows could be mistaken for an execution protocol. Diagram legends, textual alternatives and consumer boundaries state illustrative relationships and deny provided implementation/transaction guarantees. |
+| Validation of all systems | Generalized testing language could suggest complete conformance. Adoption/evaluation FAQ and scope require selected applicability, actual observations and limits, preserving finite coverage and native evidence. |
+| Universal truth from evidence | A broad Knowledge Layer could flatten authority. Accepted definitions, source map and review/acceptance gate retain evidence, interpretation, obligations, expectations and independent validation separately. |
+| Executable Super Skill | Agent flow and Agentic labels could imply an installed agent system. Diagram 3, Example D and current/possible/future states explicitly preserve consumer integration and unavailable future Skill/RAG/MCP capability. |
+
+Browser inspection used Chrome 146.0.7680.177 headless on loopback, desktop emulation,
+device scale 1, with page JavaScript disabled. At 320/390/768/1280/1440 CSS pixels,
+DOM checks observed one H1, all fourteen FAQ headings, four focusable diagram
+regions, one recommendation block, no missing rendered images, no canonical URL
+and no page-wide horizontal overflow. Wide tables/diagrams deliberately scroll
+within their regions, with adjacent text descriptions. At 320 px, Tab reached
+“Skip to content” and ArrowRight scrolled the focused first diagram by 40 px.
+Accessibility-tree inspection exposed headings; this is not screen-reader delivery,
+real-device testing, a formal accessibility audit or a reliability measurement.
+
+Visually inspected desktop/mobile opening and diagram captures, the desktop
+recommended-reading component and the mobile FAQ. Sources and selected artwork
+retain the existing reader identity. The first diagram's reference arrows were
+clarified after that review; the final browser recheck passed again at all five
+widths, and the final desktop diagram and mobile stack-table captures were inspected. Captures and raw
+observations remain under `/tmp/finkore-221-architecture-captures/` and
+`/tmp/finkore-221-browser-observations.json`. No field-performance result, matched
+baseline improvement or three-run M11 performance acceptance is claimed here.
+
+The eight accepted M01 definition profiles were compared with local commit
+`31e8baf` and are byte-for-byte unchanged. Their approval is preserved in the
+existing decision log; the current draft's new content and reader are the distinct
+FK221-D02 review packet. This is not a request to reapprove the accepted model,
+existing identity, source permission or earlier publication receipts.
+
+Local checks completed before the final presentation-only diagram clarification:
+locked offline install, `npm run verify` (230 tests, all passed), `metrics:check`,
+`website:content:check`, `editorial:check`, `engagement:check`, `website:build` and
+`git diff --exit-code -- learn/` all passed. Generation reported zero changed
+outputs. The final `npm run verify` repeated successfully after all chapter
+changes: 230 tests passed, none skipped, and all subsequent documentation,
+traceability, reader synchronization and license checks passed (exit 0). The final
+browser recheck also passed. Direct Markdown-link and whitespace checks passed
+after recording these outcomes. No network-backed dependency audit, remote action or financial execution
+was performed. Stable publication remains blocked by the active plan as intended;
+M05 public registration, new-route metadata/index integration, Home/README and the
+remaining milestones are pending FK221-D02 acceptance and subsequent local checks.

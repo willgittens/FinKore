@@ -214,3 +214,21 @@ technical concepts. They do not establish FinKore's category names, endorse the
 project or supply financial validation. The two paper references were consulted
 at abstract/metadata level; no research collection, source assessment, participant
 permission or public selection was changed.
+
+
+### Expanded architectural guidance — M02–M04
+
+Prepared on 2026-12-09 after M01 acceptance. The expanded chapter adds source
+ownership, current five-domain scope, consumer responsibilities, five adoption
+modes, fourteen FAQ answers, four explanatory text diagrams and four illustrative
+stack arrangements. These are engineering explanations derived from existing
+contract/consumer guidance, not new normative requirements, financial execution,
+compatibility findings, technology recommendations or records of actual adoption.
+The eight accepted M01 definition profiles are unchanged.
+
+The exact expanded chapter and technical-reader model await
+[FK221-D02](decision-log.md#fk221-d02). The isolated review copies only existing
+public Learn assets/readers, adds the draft chapter outside `learn/` and reuses
+approved reading titles/summaries for PUB-0017, PUB-0018, PUB-0015 and PUB-0016.
+It grants no public eligibility, publication date, participant reuse or remote
+authorization and changes no existing manuscript/source approval receipt.

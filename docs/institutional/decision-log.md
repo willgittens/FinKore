@@ -1100,3 +1100,45 @@ No financial requirement, portable identifier, Core/format/tool version, existin
 publication/source receipt or participant permission changes. Public reader
 eligibility and remote publication, merge, push, tag, release and deployment remain
 separate. Prior institutional and plan approvals retain their original scope.
+
+## FK221-D02
+
+- **Date:** 2026-12-09.
+- **Status:** Expanded chapter and reader prepared for maintainer review; public
+  reader eligibility is pending. The M01 model acceptance remains effective.
+- **Context:** The accepted conceptual model needs a practical architectural entry
+  for people choosing financial semantics in new or existing applications.
+- **Proposal:** Use `docs/institutional/architectural-positioning.md` as the single
+  canonical chapter and register one future `learn/architecture.html` reader,
+  titled “Building financial software with FinKore”. The current review covers
+  the expanded executive/problem explanation, canonical source map, five adoption
+  modes, consumer responsibilities, boundaries, current scope, fourteen FAQ answers,
+  four explanatory diagrams, four illustrative stack examples and source links.
+  Existing M01 definitions remain unchanged; their new accepted status is explicit.
+- **Motivation:** Provide one source-citable engineering route without duplicating
+  the implementation guide, financial requirements, approved publications or detailed
+  responsibility matrix. Plain-language explanations precede the glossary.
+- **Reader proposal:** Reuse the technical document reader, existing implementation
+  illustration, shared typography, native table/diagram scrolling and contents
+  navigation. Reuse the existing recommended-reading component with the approved
+  auditability/monetary-integrity guides and contract/execution/conformance-claim
+  articles. Text diagrams and adjacent explanations remain available without scripts.
+  Review stays in an isolated temporary tree, labeled as draft with noindex/nofollow
+  and no canonical URL. It adds no deployable route or index entry until accepted.
+- **Alternatives:** Expand the exact-approved responsibility chapter; maintain
+  separate architecture variants or a second glossary; create another publication
+  lifecycle; introduce a diagram runtime or new visual library. Those alternatives
+  increase duplication, source-receipt impact or implementation scope unnecessarily.
+- **Affected sources:** The architectural chapter, institutional index/claim register,
+  this decision log and the active working plan. Subsequent public eligibility would
+  require explicit existing-route registration, generated reader/search/sitemap
+  integration, contextual discovery and their artifact checks. No PUB identity,
+  publication date or RSS event is inferred from documentation approval.
+- **Consequences:** One conceptual source and one proposed public URL, consumer-owned
+  implementation/verification, explicit current versus possible/future use, no new
+  financial behavior or industry-standard/certification claim. Technology examples
+  are illustrative, unexecuted and not compatibility-tested or universal stack advice.
+- **Recommendation:** Accept the bounded expanded chapter and reader model after
+  concrete local review, then perform the authorized public-eligible local generation
+  and remaining discovery/integration checks. Preserve the accepted institutional
+  identity, primary navigation, assets and separate remote-publication authorization.
