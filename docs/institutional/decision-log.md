@@ -1405,3 +1405,25 @@ It does not prove general model reliability, implementation conformance or a
 completed human/specialist review. Keep official distribution, domain expansion
 and future studies separately scoped; the maintained financial contract and its
 publication authority are unchanged.
+
+## KIF-D06 — Local-use preparation
+
+**Date:** 2026-12-10. **Authority and scope:** The maintainer's “OK, próximo
+milestone” continues the local pilot after KIF-D05. The next delivered step is
+operational preparation for bounded local use. A subsequent clarification did
+not identify a real consumer repository, code excerpt or proposal; none is
+invented or recorded as adoption.
+
+The existing [pilot document](knowledge-interface-pilot.md#use-the-local-pilot)
+now provides an explicit file-reading invocation, a ready synthetic rehearsal
+reusing approved MRP-01, input guidance and a short answer-review checklist.
+It explains source-access limits, missing consumer policy, unassessed execution
+and routing to other owning sources. The institutional index and knowledge
+foundation point to that practical entry.
+
+The evaluated Skill, source pin, eighteen-case corpus and frozen observations
+remain unchanged. This documentation delivery records no new agent response,
+consumer execution, external participant, independent validation or human
+acceptance of unseen results. A real controlled review awaits a supplied case.
+Global installation, official distribution, public deployment and broader domain
+work retain their separate scope.

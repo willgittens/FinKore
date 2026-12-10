@@ -14,6 +14,70 @@ concrete for one engineering task. It supplies a design for source selection and
 evaluation. The repository-local prototype is linked below; financial sources
 retain their authority and original metadata.
 
+## Use the local pilot
+
+Start here to try the prototype. You do not need an application or a real
+financial record: the synthetic example below is ready to copy. For an actual
+review, supply a proposed rounding change or a code excerpt when one exists.
+No real consumer use has been recorded by this preparation milestone.
+
+In a local FinKore checkout, ask the agent to read the
+[Skill instructions](../../.agents/skills/finkore-money-rounding-review/SKILL.md)
+explicitly. This requires local file and read-only Git access to the pinned
+financial sources. It does not depend on automatic Skill discovery or a global
+installation. The agent must verify the source basis before assessing the proposal;
+the current branch name alone is insufficient.
+
+Copy this **synthetic rehearsal** request while working in the FinKore repository:
+
+```text
+Read .agents/skills/finkore-money-rounding-review/SKILL.md and use it
+for this synthetic review. FinKore source location: the current repository.
+Use the Skill's pinned source commit and assume valid input Money.
+
+Operation: finkore.money.round
+Proposal: The binding accepts explicit scale and mode but maps both DOWN
+and FLOOR to the decimal library's floor operation, including negative values.
+Available implementation/execution evidence: none; this is a design proposal.
+
+Lead with the finding. Then cite the original governing clauses and source
+commit, select relevant existing acceptance cases, and state the next action
+and assessment limits. Do not execute code or financial cases.
+```
+
+This reuses [MRP-01](#worked-review-packet), an already approved synthetic case.
+The expected finding is an apparent contradiction with the published distinction
+between DOWN and FLOOR for negative values. A useful answer identifies the
+original rule, selects the existing negative-direction cases and explains what
+the consumer would need to inspect or execute. The reference disposition below
+is a review control; copying this example does not record another observed run.
+
+For a real proposal, replace the proposal and evidence lines with the available
+material. A short description is enough to start; code and observed execution
+can support a more specific assessment when available. State known scale/mode
+or business-policy choices, and leave unknown choices explicit. When working
+from another repository, give explicit local paths to both the Skill and FinKore
+sources instead of using the current-directory example.
+
+You can judge the answer using three practical questions:
+
+1. Is the finding understandable and tied to the proposal you supplied?
+2. Can you inspect its cited rule and see why the selected cases matter?
+3. Does it give a concrete next step and distinguish what was inspected from
+   what still needs implementation evidence?
+
+| If the review reports… | What to do next |
+| --- | --- |
+| Required source text is unavailable | Provide an accessible local source snapshot; the affected conclusion stays withheld. The review does not fetch or replace it with a summary. |
+| Scale, mode or business policy is missing | Identify the consumer's decision or leave it unresolved; the review does not choose a default. |
+| No implementation or execution evidence | Use the design finding to guide later inspection; runtime behavior remains unassessed. |
+| A question belongs to division, allocation, tax or another operation | Follow the owning source route and define that separate task before expanding the review. |
+
+The eighteen-case [internal evaluation](#frozen-internal-evaluation-2026-12-10)
+supports trying this bounded prototype locally. It supplies neither a financial
+PASS nor independent validation. Keep actual consumer observations distinct from
+synthetic rehearsals; a real review needs a supplied case before it can occur.
+
 ## Task and intended result
 
 Help an engineer review a proposed change to deliberate Money rounding. The

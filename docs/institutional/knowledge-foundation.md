@@ -147,3 +147,8 @@ evaluation of eighteen responses. Its coordinating-AI assessments support bounde
 local use with explicit limits; they supply no independent validation or general
 model-reliability claim. Later evaluations still need their own exact candidate,
 inputs and source conditions.
+
+The next local milestone supplies [practical use instructions and a ready
+synthetic example](knowledge-interface-pilot.md#use-the-local-pilot). A real
+consumer case has not yet been identified; operational preparation does not
+establish adoption or another evaluation result.
