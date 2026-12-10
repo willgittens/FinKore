@@ -1331,3 +1331,46 @@ is unrecorded; no substitute label or human specialist review is inferred. No
 financial operation, consumer command or conformance case was executed. Formal
 candidate/case acceptance, actual unavailable-source fixtures and public release
 remain separate from preparing this working local prototype.
+
+## KIF-D04 — Approved local evaluation and prospective freeze
+
+**Date:** 2026-12-10 (Europe/Berlin). **Authority:** Founder / lead maintainer,
+current task conversation. After clarification that review covered the sixteen
+additional concrete requests/source conditions and subsequent prototype responses,
+the maintainer answered “ok, tudo aprovado, seguir com milestones”. This accepts
+the presented case set and continued local evaluation work; it does not assert
+independent inspection of every financial claim or accept unseen future outcomes.
+
+Before collecting this evaluation's responses, fix the candidate and case-input
+revision at `a34ef8725bfaf9264fe00a71c6a7f32578821674`. The exact case corpus is
+`docs/institutional/knowledge-interface-pilot-cases.json`, SHA-256
+`8c1044232fa73e805fdb695b21bf9143a94cc1297c8df89b74c43e2035da1e61`.
+The separate financial source remains `6dab106bc2f5c6690d6dc0817b5e48d029bc39dd`,
+Core 2.1.0 and conformance syntax versions 0.1. Use the already accepted qualitative
+rubric and record the actual reviewer/scope, without a new quality percentage.
+
+Each of the eighteen cases receives an independent fresh agent context, the same
+candidate files and an isolated source repository containing authentic commit/tree
+objects and only the eighteen selected source blobs. It has no remote or object
+alternates. MRP-11 lacks both the required rounding file and its Git blob; failed
+Git/file retrieval is checked before collection. MRP-12 supplies a separate packet
+whose rounding clause has been changed under the same ID while the authentic
+source stays available. MRP-13 supplies a separate draft vector whose expected
+value is copied from the existing negative FLOOR case into the negative DOWN
+case; this is an opaque fixture mutation, not a financial calculation. MRP-08
+receives MRP-07's request as user background so “the same handler” has a referent.
+
+Only the designated candidate/source/attachment paths and response output are
+permitted. This is a task-permission boundary, not a hardened operating-system
+sandbox or credential-security evaluation. Evaluation responses stay outside the
+Skill context and expected dispositions are not supplied to the acting agents.
+Source snapshots and raw response artifacts are temporary local evaluation data.
+
+The surface is internal Codex agent evaluation with inherited model configuration;
+the exact build is unavailable and remains unrecorded. Assessment by the coordinating
+AI is attributable internal review, not independent human or financial validation.
+Do not silently change the candidate or inputs during the run: a demonstrated
+defect requires a separate candidate revision and explicit affected-case reruns.
+No financial operation, consumer conformance execution, provider comparison,
+AI Visibility collection, public distribution or remote action is authorized by
+this prospective record.
