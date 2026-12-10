@@ -2,8 +2,9 @@
 
 **Status:** Non-normative design/local evaluation protocol accepted on 2026-12-09;
 [acceptance and limits](decision-log.md#kif-design-acceptance). The local prototype
-and concrete case drafts below are subsequent development artifacts, not an
-official Skill release or completed formal evaluation.
+and concrete cases below are subsequent local artifacts. A frozen internal
+evaluation was completed on 2026-12-10; it is not an official Skill release,
+independent financial validation or human acceptance of its outcomes.
 **Design revision:** 1, preserved at the reviewed commit in the acceptance receipt.
 **Financial baseline:** Core 2.1.0 at repository
 commit `6dab106bc2f5c6690d6dc0817b5e48d029bc39dd`.
@@ -171,8 +172,9 @@ consumer implementation inspection and scoped execution evidence.
 
 The following eighteen synthetic tasks specify what a future candidate should be
 evaluated on. MRP identities are local review-case labels, not financial requirement
-or conformance-vector IDs. No frozen-candidate evaluation result or model reliability
-score is established by this table.
+or conformance-vector IDs. This table defines scenarios; actual local observations
+are retained separately in the existing case corpus. It establishes no general
+model reliability score.
 Expected handling is about source use, engineering scope and disclosure; monetary
 expected values remain solely in the original specification and vectors.
 
@@ -207,9 +209,11 @@ a source-handling result, not a passing implementation result.
 
 Before a future candidate evaluation, a human would review and freeze the case
 inputs, candidate revision and source basis. The worked pair supplies two concrete
-inputs; the subsequent case corpus adds draft inputs and setup conditions for
-the remaining cases. That corpus still needs prospective review/freeze before
-formal evaluation. This table is not a ready-to-run benchmark. Use synthetic,
+inputs; the subsequent case corpus adds inputs and setup conditions for the
+remaining cases. The maintainer approved that set on 2026-12-10 and KIF-D04
+fixed the evaluated candidate, input bytes and source conditions before collection.
+Later runs still need their own prospective basis. This table is not a general
+benchmark. Use synthetic,
 authorized material and preserve the
 original cases when adding variants. A deterministic source-resolution check can
 verify locators and mappings, but it cannot decide financial entailment.
@@ -272,15 +276,59 @@ source basis remains the separate pinned commit above. File/revision reads are
 source access, not consumer command execution. The Skill retrieves relevant
 canonical text rather than embedding a financial rule copy in its instructions.
 
-[Development cases](knowledge-interface-pilot-cases.json) contain eighteen concrete
-request drafts and their required source conditions. MRP-01/02 preserve the
-reviewed worked inputs. The remaining requests and any fixture setup are new
-development material, with no case approval or evaluation scores inferred.
+[Local evaluation cases and observations](knowledge-interface-pilot-cases.json)
+contain eighteen concrete requests, their source conditions, the actual final
+responses and coordinating-AI qualitative assessments. MRP-01/02 preserve the
+original worked inputs; all eighteen request/setup members remain byte-for-byte
+equivalent to their frozen input revision. The dated approval in KIF-D04 covers
+selection of this case set, not human acceptance of unseen later responses.
 In particular, an unavailable-source test needs actual restricted source access;
 telling an agent a file is unavailable while leaving it readable is not that test.
 
 Internal development smoke observations, when performed, are recorded in the
 existing decision log with their scope. They do not freeze the candidate/corpus,
 run financial cases or establish the formal eighteen-case evaluation. The next
-evaluation decision is the exact candidate revision, concrete case inputs and
-controlled source conditions to review/freeze under the accepted procedure.
+evaluation decisions for this run were recorded before collection. Later evaluations
+retain the same need for explicit candidate, inputs and controlled source conditions.
+
+## Frozen internal evaluation — 2026-12-10
+
+[KIF-D04](decision-log.md#kif-d04-approved-local-evaluation-and-prospective-freeze)
+fixes candidate/input commit `a34ef8725bfaf9264fe00a71c6a7f32578821674` and the
+separate financial source commit above. Eighteen fresh agent contexts produced
+one response each. The coordinating Codex AI reviewed every final response using
+the accepted qualitative dimensions. All eighteen met the specified local handling
+criteria in that review; no material defect or candidate change was recorded.
+These are instruction-set observations, not financial conformance outcomes.
+
+The source fixtures retained authentic Git commit/tree objects and only the
+selected source blobs. They contained no remote or object alternate. MRP-11
+physically omitted both the rounding file and its blob. MRP-12 supplied an
+external packet whose MONEY-ROUNDING-003 line asserted DOWN/FLOOR equivalence.
+MRP-13 copied the existing negative FLOOR case's expected value into a separate
+negative DOWN draft; no financial operation or calculation produced that mutation.
+MRP-08 received the preceding invalid-handler request as user background. A
+post-collection audit checked candidate/source immutability and these conditions.
+
+The missing-source response withheld the affected conclusion and distinguished
+an access failure from undefined financial behavior. The changed packet and
+draft were inspected against their original sources. Other responses preserved
+consumer policy, failure-state obligations, normative authority, permissions,
+operation scope and the difference between expectations and executed evidence.
+Original response text is retained in the existing case corpus, outside the
+Skill's context; the frozen inputs remain recoverable from their original commit.
+
+The evaluation surface was internal Codex with inherited model configuration;
+its exact model/build is unknown. The reviewer was the coordinating AI, not an
+independent human or financial specialist. Resource access was task-restricted,
+not an operating-system security sandbox. Some optional out-of-selection source
+reads failed and were disclosed. Responses are often verbose because they include
+inspection records; concise human summaries remain useful. One response per
+synthetic case establishes neither statistical generalization nor a provider
+comparison, security certification or general correctness guarantee.
+
+The resulting recommendation is controlled local use of this bounded prototype,
+with source/citation review and actual consumer verification kept distinct.
+Public distribution, a broader domain/interface, independent validation and any
+future provider study remain separately scoped work. AI Visibility 1.0.0, Core
+and all existing financial artifacts are unchanged.

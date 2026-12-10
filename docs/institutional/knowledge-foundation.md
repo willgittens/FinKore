@@ -141,5 +141,9 @@ task and then accepted the [pilot design](knowledge-interface-pilot.md), includi
 its source selection, version basis, review output and local evaluation protocol.
 The [acceptance receipt](decision-log.md#kif-design-acceptance) authorizes bounded
 local prototype preparation; later candidate/case acceptance, official release,
-source reuse and external experiments retain their own scope. The next evaluation
-decision concerns the exact candidate revision and concrete case inputs/setups.
+source reuse and external experiments retain their own scope. On 2026-12-10 the
+maintainer approved the case set, followed by a prospectively frozen internal
+evaluation of eighteen responses. Its coordinating-AI assessments support bounded
+local use with explicit limits; they supply no independent validation or general
+model-reliability claim. Later evaluations still need their own exact candidate,
+inputs and source conditions.
