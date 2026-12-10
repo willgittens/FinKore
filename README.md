@@ -67,7 +67,7 @@ bounded specialist accounts. Vandeir Silva's banking-operations report connects
 reconciliation and accounting adjustments to identity, approval and preserved evidence.
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `cf78d4e4e940` (content fingerprint; no financial execution).
+Source snapshot `2cba1c72180d` (content fingerprint; no financial execution).
 
 **38 / 115 (33.04%)** [completed scoped readings among registered editions](docs/institutional/metrics/metric-definitions.md#code-scoped-reading-ratio) · **403** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **38** [current critical research considerations](docs/institutional/metrics/metric-definitions.md#research-current-considerations) · **2** [approved public interviews](docs/institutional/metrics/metric-definitions.md#legacy-interviews) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
 
@@ -175,6 +175,26 @@ preserves that distinction.
 
 <a id="your-product-may-be-unique-your-financial-rules-dont-have-to-be"></a>
 
+## Where FinKore fits
+
+Use FinKore as a **Financial Domain Contract Layer** when defining the observable
+financial behavior your application needs to preserve. Its **Financial Domain
+Knowledge Layer** also connects that contract with contextual evidence, alternatives
+and limitations. These are two conceptual perspectives on the same work.
+
+No installation is needed to consult the sources, and no FinKore runtime component
+is required. Your team chooses its language, frameworks, financial libraries and
+architecture, implements the selected behavior, and supplies verification evidence.
+The reference can guide a new or existing application, alongside its own database,
+services or ledger; ledger posting and other deferred behavior remain outside Core.
+Coding agents can consult the same authoritative sources before proposing code,
+with consumer-owned review, authorization and verification.
+
+Read the [architectural guide](./docs/institutional/architectural-positioning.md)
+for adoption modes, responsibility diagrams, illustrative stacks and scope limits,
+or [explore the architecture on the website](https://finkore.dev/architecture.html).
+The examples are illustrative, without compatibility, certification or adoption claims.
+
 ## Start reading or building
 
 | Your interest | A useful route |
@@ -183,7 +203,7 @@ preserves that distinction.
 | Research and source criticism | [Academic Research](./experts/research/README.md) and [methodology](./docs/institutional/research-methodology/README.md). |
 | Legacy and mainframe experience | [Approved interviews](./experts/legacy/README.md#interviews). |
 | Financial architecture, accounting or audit | [CoreDoc](./docs/coreDoc/core-doc.md) and [specialist perspectives](./experts/reviews/README.md). |
-| Engineering adoption | [Technical getting started](./docs/where-to-start.md), then the [implementation guide](./docs/implementation-guide.md). |
+| Engineering adoption | [Architectural fit](./docs/institutional/architectural-positioning.md), [technical getting started](./docs/where-to-start.md), then the [implementation guide](./docs/implementation-guide.md). |
 | Conformance evaluation | [Consumer guide](./conformance/consumer-guide.md); execution belongs in your environment. |
 | AI-assisted engineering | [Agentic Contract](./agentic/README.md) and [AI research limits](./docs/institutional/research-methodology/ai-and-ethics.md). |
 

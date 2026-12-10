@@ -9,7 +9,7 @@ const fail = message => { throw new Error(`Learn discovery: ${message}`) }
 const requireValue = (ok, message) => { if (!ok) fail(message) }
 const decode = value => String(value).replace(/&#(x[0-9a-f]+|[0-9]+);|&(amp|quot|apos|lt|gt);/gi, (_, number, named) => number ? String.fromCodePoint(Number.parseInt(number.replace(/^x/i, ''), /^x/i.test(number) ? 16 : 10)) : ({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'}[named.toLowerCase()]))
 const VOID = new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'])
-const TYPES = new Set(['WebSite','Organization','Person','Article','TechArticle'])
+const TYPES = new Set(['WebPage','WebSite','Organization','Person','Article','TechArticle'])
 function attributes(source) {
   const result = {}, pattern = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g
   let match
@@ -58,8 +58,8 @@ function validateMicrodata(doc,path) {
     requireValue(scope.attrs.itemtype===`https://schema.org/${type}`&&TYPES.has(type),`${path}: unsupported or invalid microdata type`)
     const props=properties(scope),value=n=>n.attrs.content??n.attrs.datetime??n.attrs.href??doc.text(n).trim()
     const present=name=>props.has(name)&&props.get(name).some(n=>value(n).trim())
-    if(['WebSite','Organization','Person'].includes(type))requireValue(present('name'),`${path}: ${type} lacks name`)
-    if(type==='WebSite')requireValue(present('url'),`${path}: WebSite lacks URL`)
+    if(['WebPage','WebSite','Organization','Person'].includes(type))requireValue(present('name'),`${path}: ${type} lacks name`)
+    if(['WebPage','WebSite'].includes(type))requireValue(present('url'),`${path}: ${type} lacks URL`)
     if(scope.attrs.itemid)requireValue(/^https:\/\/finkore\.dev\/(?:[a-z0-9-]+\.html)?(?:#[a-z0-9-]+)?$/.test(scope.attrs.itemid),`${path}: invalid entity identity`)
     if(['Article','TechArticle'].includes(type))requireValue(present('headline')&&present('description')&&present('author'),`${path}: article lacks headline, description or author`)
     for(const name of ['datePublished','dateModified'])for(const n of props.get(name)??[]) {

@@ -151,7 +151,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   const root = fixture(t)
   // Exercise the actual publication checks with published sources and their
   // destinations, keeping optional catalogs out of normative verification.
-  for (const path of ['LICENSE', 'SECURITY.md', 'TRADEMARKS.md', 'THIRD_PARTY_LICENSES.md',
+  for (const path of ['AGENTS.md', 'LICENSE', 'SECURITY.md', 'TRADEMARKS.md', 'THIRD_PARTY_LICENSES.md',
     'docs', 'spec', 'conformance', 'agentic', '.github', '.agents', 'experts',
     'learn/css', 'learn/fonts', 'learn/img', 'learn/js', 'learn/data']) {
     cpSync(new URL(path, repository), join(root, path), { recursive: true,
@@ -203,6 +203,14 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   fixtureMetadata.scripts['learn:check']=fixtureMetadata.scripts['learn:check'].replace(' && node docs/tools/build-learn-portal.js --check','')
   writeFileSync(fixturePackage,JSON.stringify(fixtureMetadata))
   run(root, 'learn:build')
+  // The architectural reader's four public articles link further public articles
+  // and topics. Retain the registered public subgraph, excluding held drafts.
+  const editorial=JSON.parse(readFileSync(join(root,'docs/institutional/editorial/publications.json'),'utf8'))
+  const publicArticles=editorial.publications.filter(p=>p.format==='article'&&p.visibility==='public')
+  const articleDestinations=[...publicArticles.map(p=>p.href),...new Set(editorial.publications.filter(p=>p.visibility==='public').flatMap(p=>p.topics).map(id=>'topic-'+id+'.html'))]
+  for (const path of articleDestinations) {
+    writeFileSync(join(root,'learn',path),versionLearnStylesheets(readFileSync(new URL('learn/'+path,repository),'utf8'),readLearnAssetVersion(root)))
+  }
   // Public readers now link explicit canonical JSON artifacts. Copy real link
   // targets without loading their optional catalog pipelines into this check.
   const referenced=new Set()

@@ -14,16 +14,28 @@ function put(root, path, content) {
   mkdirSync(dirname(join(root, path)), { recursive: true })
   writeFileSync(join(root, path), content)
 }
-function fixture(t) {
+function fixture(t, { publication = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-pages-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   for (const page of LEARN_PAGES) put(root, page.source, readFileSync(new URL(page.source, repository), 'utf8'))
   // The registered prompt reader validates its complete approved financial-source set.
   for (const path of ['docs/coreDoc', 'agentic']) cpSync(new URL(path, repository), join(root, path), { recursive: true })
   put(root, 'docs/institutional/decision-log.md', readFileSync(new URL('docs/institutional/decision-log.md', repository), 'utf8'))
+  put(root, 'docs/institutional/editorial/publications.json', readFileSync(new URL('docs/institutional/editorial/publications.json', repository), 'utf8'))
   put(root, 'learn/index.html', '<h1>Keep this content</h1><link rel="stylesheet" href="css/styles.css" /><nav aria-label="Primary navigation"><a href="#start">Start reading</a></nav><a href="../LICENSING.md">License</a><a href="../spec/README.md#status">Spec</a><a href="../conformance/README.md">Cases</a><a href="../LICENSE">Full license</a>')
   for (const page of LEARN_EDITORIAL_PAGES.filter(page => page !== 'learn/index.html')) put(root, page, readFileSync(new URL(page, repository), 'utf8'))
   refreshLearnAssetVersion(root)
+  if (publication) {
+    // The architectural reader selects canonical publication metadata. A release
+    // fixture containing that registry must retain its real source/permission
+    // inputs too; missing schemas must not mask the release diagnostics tested.
+    for (const path of ['docs','spec','conformance','agentic']) cpSync(new URL(path, repository), join(root,path), {recursive:true})
+    const registry=JSON.parse(readFileSync(new URL('docs/institutional/editorial/publications.json',repository),'utf8'))
+    for (const path of new Set(registry.publications.flatMap(p=>p.sources.map(s=>s.path)))) {
+      mkdirSync(dirname(join(root,path)),{recursive:true});cpSync(new URL(path,repository),join(root,path))
+    }
+    for (const path of ['AGENTS.md','BRANDING.md','CONTRIBUTING.md','FOR_DESIGNERS.md','LICENSE','LICENSING.md','NOTICE.md','README.md','SECURITY.md','THIRD_PARTY_LICENSES.md','TRADEMARKS.md','package.json']) put(root,path,readFileSync(new URL(path,repository),'utf8'))
+  }
   return root
 }
 
@@ -285,8 +297,9 @@ test('generates registered canonical documents deterministically and checks drif
     assert.equal(readFileSync(join(root, page.output), 'utf8'), html)
     for (const [path, original, changed] of [[page.output, html, html + '\n'], [page.source, source, source + '\nAn editorial addition.\n']]) {
       writeFileSync(join(root, path), changed)
-      // Approved prompt/source drift is rejected before output comparison.
-      assert.throws(() => buildLearnPages(root, { check: true }), /out of date|Prompt library: exact source\/version approval is stale/)
+      // Receipt-bound chapter drift is rejected before output comparison.
+      const diagnostic = page.presentation === 'architecture' && path === page.source ? /Architecture chapter lacks current exact human acceptance/ : /out of date|Prompt library: exact source\/version approval is stale/
+      assert.throws(() => buildLearnPages(root, { check: true }), diagnostic)
       assert.equal(readFileSync(join(root, path), 'utf8'), changed)
       writeFileSync(join(root, path), original)
     }
@@ -309,7 +322,7 @@ test('generates registered canonical documents deterministically and checks drif
 })
 
 test('publication accepts synchronized release history but rejects changed history or unsafe external links', t => {
-  const root = fixture(t)
+  const root = fixture(t, { publication: true })
   buildLearnPages(root)
   const diagnostics = () => {
     try { validateReleaseContent(root); return '' } catch (error) { return error.message }
@@ -368,4 +381,41 @@ test('responsibility diagrams and the boundary table remain keyboard-scrollable 
  assert.match(html,/The diagram separates published meaning/)
  assert.match(html,/The diagram describes evaluation and evidence collection/)
  assert.doesNotMatch(html,/IMAGE PLACEHOLDER|600 × 480 px/)
+})
+
+test('accepted architectural reader preserves accessible diagrams, one reading block and ordinary page identity',()=>{
+ const page=LEARN_PAGES.find(p=>p.output==='learn/architecture.html')
+ const markdown=readFileSync(new URL(page.source,repository),'utf8')
+ const html=renderLearnPage(page,markdown,'00000000-0000-4000-8000-000000000001')
+ assert.match(html,/itemtype="https:\/\/schema.org\/WebPage"/)
+ assert.match(html,/itemprop="name"/)
+ assert.match(html,/rel="canonical" href="https:\/\/finkore.dev\/architecture.html"/)
+ assert.equal((html.match(/<pre tabindex="0" role="region"/g)||[]).length,4)
+ assert.equal((html.match(/class="reading-note"/g)||[]).length,1)
+ for(const href of ['applied-auditability.html','applied-monetary-integrity.html','article-contract-execution-boundary.html','article-inspectable-conformance-claim.html'])assert.ok(html.includes('href="'+href+'"'))
+ assert.doesNotMatch(html,/<script\b|SoftwareApplication|datePublished|noindex|Review draft/)
+})
+
+test('changed or unaccepted architectural content stops reader generation before writes',t=>{
+ const root=fixture(t),source='docs/institutional/architectural-positioning.md'
+ buildLearnPages(root)
+ const before=readFileSync(join(root,'learn/architecture.html'),'utf8'),original=readFileSync(join(root,source),'utf8')
+ put(root,source,original+'\nUnreviewed architectural claim.\n')
+ assert.throws(()=>buildLearnPages(root),/Architecture chapter lacks current exact human acceptance/)
+ assert.equal(readFileSync(join(root,'learn/architecture.html'),'utf8'),before)
+ put(root,source,original)
+ const log='docs/institutional/decision-log.md'
+ put(root,log,readFileSync(join(root,log),'utf8').replace('## Architectural chapter and reader acceptance','## Removed receipt control'))
+ assert.throws(()=>buildLearnPages(root),/Architecture chapter lacks current exact human acceptance/)
+ assert.equal(readFileSync(join(root,'learn/architecture.html'),'utf8'),before)
+})
+
+test('architectural recommendations cannot expose restricted, duplicate or swapped publication identities',t=>{
+ const root=fixture(t),path='docs/institutional/editorial/publications.json',original=readFileSync(join(root,path),'utf8')
+ for(const change of [p=>{p.permission='restricted'},p=>{p.status='draft'},p=>{p.href='another-article.html'},p=>{p.approval.state='pending'}]){
+  const registry=JSON.parse(original);change(registry.publications.find(p=>p.id==='PUB-0017'));put(root,path,JSON.stringify(registry))
+  assert.throws(()=>buildLearnPages(root),/Ineligible architectural reading: PUB-0017/)
+ }
+ const registry=JSON.parse(original);registry.publications.push(registry.publications.find(p=>p.id==='PUB-0017'));put(root,path,JSON.stringify(registry))
+ assert.throws(()=>buildLearnPages(root),/Ineligible architectural reading: PUB-0017/)
 })

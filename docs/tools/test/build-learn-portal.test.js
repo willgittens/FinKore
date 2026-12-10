@@ -37,6 +37,14 @@ test('changed mandatory publication input fails before writes and stale outputs 
  writeFileSync(join(root,'learn/research.md'),read(ROOT,'learn/research.md'))
  writeFileSync(join(root,path),before+'tampered');assert.throws(()=>buildPortal(root,{check:true}),/outputs are stale/);assert.equal(read(root,path),before+'tampered')
 })
+test('independent portal builds reject unaccepted architectural glossary changes before writes',t=>{
+ const root=fixture(t),path='docs/institutional/architectural-positioning.md'
+ const beforeIndex=read(root,'learn/data/search-index.json'),beforeHome=read(root,'learn/index.html')
+ writeFileSync(join(root,path),read(root,path).replace('### Financial Domain Contract Layer','### UNREVIEWED_GLOSSARY_ENTRY'))
+ assert.throws(()=>buildPortal(root),/Architecture chapter lacks current exact human acceptance/)
+ assert.equal(read(root,'learn/data/search-index.json'),beforeIndex)
+ assert.equal(read(root,'learn/index.html'),beforeHome)
+})
 test('unselected private founder drafts never enter public HTML or search and unaccepted selected biography fails',t=>{
  const root=fixture(t),path='docs/institutional/founder/communication-assets.md'
  writeFileSync(join(root,path),read(root,path)+'\n## BIO-PRIVATE — Not selected\n\nPRIVATE_UNAPPROVED_VALUE\n')

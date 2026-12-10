@@ -12,7 +12,7 @@ import {resolve,relative,dirname,isAbsolute,basename} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderRecommendedReading} from './learn-presentation.js'
 import {PORTAL_PAGES,PORTAL_PATHS,PORTAL_DOCUMENTS,ABOUT_ALIASES,aboutHref} from './learn-portal-pages.js'
-import {renderLearnMarkdown,renderLearnNavigation,renderLearnOpenGraph,LEARN_PAGES,GITHUB_FILE_BASE_URL} from './build-learn-pages.js'
+import {renderLearnMarkdown,renderLearnNavigation,renderLearnOpenGraph,assertArchitectureAcceptance,LEARN_PAGES,GITHUB_FILE_BASE_URL} from './build-learn-pages.js'
 import {parseCoreDoc,renderHomeIndex} from './build-learn-coredoc.js'
 import {readLearnAssetVersion,versionLearnStylesheets} from './build-learn-assets.js'
 import {compactCodePublication,recordHash} from './code-evidence-publication.js'
@@ -148,6 +148,7 @@ export function appliedReading(publications,contextualReadings=[]){
  const rows=[...applications,...ids.map(id=>eligible.find(p=>p.id===id)).filter(Boolean)]
  const explorer=PORTAL_PAGES.find(p=>p.path==='learn/knowledge.html')
  const responsibilities=PORTAL_DOCUMENTS.find(p=>p.output==='learn/responsibilities.html')
+ const architecture=PORTAL_DOCUMENTS.find(p=>p.output==='learn/architecture.html')
  // Link the complete, already approved accounts; no quotation or new evidence binding.
  const humanRoutes=new Map([
   ['PUB-0005','legacy-001-elaine-richardson.html'],
@@ -159,6 +160,7 @@ export function appliedReading(publications,contextualReadings=[]){
  const groups=[{id:'applied-knowledge',layout:'applied',label:'Applied knowledge',items:rows.map(p=>({href:p.href,title:p.title,description:p.summary,featured:applications.includes(p),illustration:applications.includes(p)?({'applied-auditability.html':'transparency','applied-monetary-integrity.html':'specification'}[p.href]):undefined}))}]
  if(responsibilities)groups[0].items.push({href:'responsibilities.html',title:responsibilities.title,description:responsibilities.description})
  if(explorer)groups[0].items.push({href:'knowledge.html',title:explorer.title,description:explorer.description})
+ if(architecture)groups[0].items.push({href:'architecture.html',title:architecture.title,description:architecture.description})
  if(humanReadings.length)groups.push({id:'professional-accounts',layout:'accounts',label:'Professional accounts and inspectable work',items:humanReadings.map(p=>({href:aboutHref(p.href),title:p.title,description:p.authors.map(a=>a.name+' — '+a.role).join('; ')}))})
  return renderRecommendedReading([...groups,...contextualReadings])
 }
@@ -277,6 +279,19 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
   entries.push({title:p.title,excerpt:p.description,collection:p.kind,href:basename(path),keywords:path==='learn/releases.html'?'Core release history and migration':(path==='learn/about.html'?clean:clean.slice(0,2200))+' '+ids.join(' ')})
  }
  const about=outputs.get('learn/about.html')
+ const architecture=LEARN_PAGES.find(p=>p.presentation==='architecture')
+ if(architecture){
+  const source=text(root,architecture.source)
+  assertArchitectureAcceptance(root,source)
+  const glossary=source.split(/^## Architectural glossary$/m)[1]?.split(/^## /m)[0]
+  assert(glossary,'Architecture glossary is missing')
+  const rendered=renderLearnMarkdown('# Architectural glossary\n\n'+glossary,architecture.source).html
+  const clean=value=>value.replace(/<[^>]*>/g,' ').replace(/&[a-z0-9#]+;/gi,' ').replace(/\s+/g,' ').trim()
+  for(const match of rendered.matchAll(/<h3 id="([^"]+)">([\s\S]*?)<\/h3>\s*([\s\S]*?)(?=<h[23]\b|$)/g)){
+   const definition=match[3].match(/<p>([\s\S]*?)<\/p>/)?.[1]??''
+   entries.push({title:clean(match[2]),excerpt:clean(definition),collection:'Institutional',href:basename(architecture.output)+'#'+match[1],keywords:clean(match[3])})
+  }
+ }
  if(about)for(const [id,title,collection]of [['what','What FinKore does','Institutional'],['who','Will Gittens and the people behind FinKore','Founder'],['how','How FinKore makes and reviews decisions','Institutional']]){
   const body=about.match(new RegExp('<section[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/section>'))?.[1]??''
   entries.push({title,excerpt:'About FinKore: the initiative, its people and how the work is conducted.',collection,href:'about.html#'+id,keywords:body.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()})

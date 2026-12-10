@@ -186,3 +186,51 @@ wording that no longer describes the local site. The original dated reports,
 source permission holds and method adoption scope remain intact. Public relaunch
 copy links substantive work and identifies its evidence limits. No unsupported
 high-risk assurance or adoption statement was promoted to fill a launch narrative.
+
+<a id="architectural-positioning-proposal"></a>
+
+## Architectural positioning proposal — 2026-12-09
+
+This bounded addendum examines the
+[architectural model](architectural-positioning.md). It does not renew the
+original assessment or any financial source review. The
+[implementation-plan approval](decision-log.md#finkore-221-plan-approval)
+authorizes preparation; the concrete M01 model subsequently received
+[founder acceptance](decision-log.md#fk221-m01-acceptance). Later chapter additions
+remain separately reviewed. These are communication claim IDs,
+not financial requirements or new evidence-collection records.
+
+| Claim ID | Proposed claim / inspected basis | Assessment and limitation | Approval state |
+| --- | --- | --- | --- |
+| INST-C034 | The Financial Domain Contract Layer describes the existing technology-independent financial contract as an engineering reference. Basis: [CoreDoc](../coreDoc/core-doc.md), [implementation authority](../implementation-guide.md#authority-and-boundaries) and [consumer guide](../../conformance/consumer-guide.md). | Proposed explanatory category grounded in current artifact ownership. No runtime, mandatory architecture or industry-standard recognition follows. | M01 definition accepted on 2026-12-09; no new financial behavior. |
+| INST-C035 | The Financial Domain Knowledge Layer includes contract artifacts and contextual evidence, alternatives, method and limitations. Basis: [institutional lifecycle](institutional-architecture.md#knowledge-lifecycle), [Experts](../../experts/README.md) and [methodology](research-methodology/README.md). | Proposed perspective on available material, not proof of a complete evidence chain, universal financial truth, retrieval system or independently validated corpus. | M01 definition accepted on 2026-12-09. |
+| INST-C036 | A team can consult FinKore without installing a financial package or adding a required FinKore runtime. Basis: [starting guide](../where-to-start.md), [responsibilities](website/responsibilities.md) and [Agentic architecture](../../agentic/README.md#architectural-position). | Supported scope statement. A consumer's optional document retrieval, execution tooling and runtime dependencies remain its own choices. No adoption or integration observation is claimed. | Existing scope retained; M01 explanation accepted on 2026-12-09. |
+| INST-C037 | Financial behavior verification requires scoped implementation observations and comparison, distinct from artifact checks. Basis: [consumer claims](../../conformance/consumer-guide.md#making-a-conformance-claim), [traceability](../../conformance/traceability.md) and [tool guidance](../tools/README.md). | Supported distinction. Published expectations, repository checks and selected-case matches do not establish exhaustive conformance, certification, regulatory compliance or independent validation. No financial operation was executed for M01. | Existing obligations retained; M01 definition accepted on 2026-12-09. |
+| INST-C038 | Existing static sources can inform human and agent engineering; a future official consumer Skill is a separate proposal. Basis: [Agentic readiness](../../agentic/README.md#agentic-readiness), [prompt maintenance](website/prompt-maintenance.md), [Explorer ownership](website/knowledge.md) and inspected contributor skills. | Available documents and static discovery are distinct from an executable Skill, RAG, MCP or observed model reliability. No consumer-facing Skill was created or announced as available. | M01 model accepted on 2026-12-09; future implementation remains outside 2.2.1. |
+| INST-C039 | “The knowledge layer behind reliable financial software.” could serve as supporting technical communication. Basis: [messaging evaluation](architectural-positioning.md#relationship-to-institutional-messaging). | Proposed copy with an assurance risk; no measured reliability improvement or source-backed outcome is established. Recommend direct explanatory prose and retain accepted INST-D003. | FK221-D03 recommendation accepted within M01; phrase remains unadopted. |
+
+External references in the chapter support only comparisons with adjacent
+technical concepts. They do not establish FinKore's category names, endorse the
+project or supply financial validation. The two paper references were consulted
+at abstract/metadata level; no research collection, source assessment, participant
+permission or public selection was changed.
+
+
+### Expanded architectural guidance — M02–M04
+
+Prepared on 2026-12-09 after M01 acceptance. The expanded chapter adds source
+ownership, current five-domain scope, consumer responsibilities, five adoption
+modes, fourteen FAQ answers, four explanatory text diagrams and four illustrative
+stack arrangements. These are engineering explanations derived from existing
+contract/consumer guidance, not new normative requirements, financial execution,
+compatibility findings, technology recommendations or records of actual adoption.
+The eight accepted M01 definition profiles are unchanged.
+
+The exact expanded chapter and technical-reader model received
+[FK221-D02 acceptance](decision-log.md#fk221-d02-acceptance) on 2026-12-09.
+The registered `architecture.html` reader reuses existing public Learn assets
+and approved reading metadata for PUB-0017, PUB-0018, PUB-0015 and PUB-0016.
+Local public eligibility is authorized; no publication date, new participant reuse
+or remote authorization follows. Existing manuscripts and their original human
+approvals remain unchanged; release-source metadata maintenance is separately
+recorded in the decision log.

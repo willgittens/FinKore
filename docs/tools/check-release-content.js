@@ -206,13 +206,28 @@ const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 
 function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks) {
   const destinations = {
     'learn/index.html': ['https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
-    'learn/about.html': ['https://finkore.dev', 'https://savoiabarker.com/', 'https://www.linkedin.com/in/will-gittens/'],
+    'learn/about.html': ['https://finkore.dev', 'https://finkore.dev/architecture.html', 'https://savoiabarker.com/', 'https://www.linkedin.com/in/will-gittens/'],
     'learn/founder.html': ['https://www.linkedin.com/in/will-gittens/'],
     'learn/finding-precision.html': ['https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf'],
     'learn/finding-freshness.html': ['https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf'],
     'learn/licensing.html': ['https://www.mozilla.org/en-US/MPL/2.0/FAQ/'],
     'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
+    // Exact terminology references in the accepted architecture chapter only.
+    'learn/architecture.html': [
+      'https://agentskills.io/home',
+      'https://arxiv.org/abs/2003.02320v6',
+      'https://arxiv.org/abs/2005.11401v4',
+      'https://aws.amazon.com/what-is/sdk/',
+      'https://docs.drools.org/8.31.0.Final/drools-docs/docs-website/drools/rule-engine/index.html',
+      'https://github.github.com/spec-kit/',
+      'https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis',
+      'https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/ddd-oriented-microservice',
+      'https://martinfowler.com/bliki/InversionOfControl.html',
+      'https://www.ibm.com/think/topics/knowledge-management',
+      'https://www.redhat.com/en/topics/middleware/what-is-middleware',
+      'https://www.w3.org/TR/rdf11-concepts/',
+    ],
     // Exact study destinations from the curated Research collection. New sources
     // require an editorial review here; this is not an arbitrary external-link rule.
     'learn/research.html': [
@@ -448,7 +463,7 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
     catch (error) { errors.push('learn: ' + error.message) }
     for (const page of LEARN_PAGES.filter(page => files.has(page.output))) {
       try {
-        if (files.get(page.output) === renderLearnPage(page, files.get(page.source) ?? '', readLearnAssetVersion(root), { evidence })) synchronizedPages.set(page.output, page.source)
+        if (files.get(page.output) === renderLearnPage(page, files.get(page.source) ?? '', readLearnAssetVersion(root), { evidence, root })) synchronizedPages.set(page.output, page.source)
       } catch (error) { errors.push(`${page.output}: ${error.message}`) }
     }
   }

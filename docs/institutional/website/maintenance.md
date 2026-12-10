@@ -61,6 +61,19 @@ real-user usability or formal accessibility conformance.
 
 ## Local build and review
 
+The accepted architectural entry is `architecture.html`, generated from the single
+`docs/institutional/architectural-positioning.md` source. The existing decision log
+binds its public-source fingerprint; generation never accepts changed wording.
+Independent portal/search-index generation checks the same exact source receipt
+before it can write glossary results, even when the reader build is not invoked.
+The reader uses the existing implementation illustration, keyboard-scrollable
+tables/text diagrams and shared recommended reading for four explicitly selected
+public article records. Their source/permission checks retain their own lifecycle.
+Core and Research & Evidence link contextually to the reader; Home adds one short
+adoption path inside the existing CoreDoc introduction. No primary menu, script,
+stylesheet or asset is added. Rebuild through the existing pipeline and preserve
+the asset UUID for content-only changes. See [tool maintenance](../../tools/README.md#architectural-reader-maintenance).
+
 Use Node `>=24.11.0 <25` from the machine or repository-local `.tools`, as described
 in [tool setup](../../tools/README.md#supported-node-setup). From the repository root:
 

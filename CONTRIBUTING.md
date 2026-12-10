@@ -301,6 +301,24 @@ The publication checker has one explicitly selected Core target version;
 review and update that target with its tests for each release rather than
 accepting whichever version strings happen to agree across a tree.
 
+### Project/editorial delivery and Core versions
+
+A project/editorial delivery can change explanatory documentation, website readers
+and maintenance behavior without changing financial semantics. Its identity is
+separate from the normative Core release. For example, **FinKore 2.2.1 — Architectural
+Positioning** identifies the editorial delivery while Core remains **2.1.0**,
+conformance formats remain **0.1**, and the private maintenance package remains
+**0.1.0**. Do not copy an editorial version into those independent declarations.
+
+Use the existing release notes for the delivery summary, under Unreleased until
+an actual publication event is authorized and recorded. Existing Git tags retain
+their names and targets; this distinction creates no new tag automatically. A
+separately authorized editorial tag or release must be described as such and must
+not imply a new Core version. The stable-publication checker retains its explicit
+Core target and ordinary source/permission/content gates for editorial deliveries.
+The procedure below describes Core publication; artifact verification, dependency
+review and final-tree hygiene also apply when preparing an editorial delivery.
+
 ### Stable release procedure
 
 Obtain maintainer acceptance of the release scope and review its normative,

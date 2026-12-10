@@ -5,7 +5,8 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior.
  */
-import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading} from './learn-presentation.js'
+import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderRecommendedReading} from './learn-presentation.js'
+import {createHash} from 'node:crypto'
 import {readPromptLibrary} from './learn-prompts.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
@@ -472,6 +473,7 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
 }
 
 const DOCUMENT_IMAGES = {
+  'learn/architecture.html': 'implementation-guide',
   'learn/engineering-prompts.html': 'implementation-guide',
   'learn/responsibilities.html': 'implementation-guide',
   'learn/founder-cases.html': 'founder-cases',
@@ -485,9 +487,39 @@ const DOCUMENT_IMAGES = {
   'learn/contributing.html': 'contributing'
 }
 
-export function renderLearnPage(page, markdown, assetVersion, { evidence } = {}) {
+// Reuse this check for reader and independent search-index generation. A
+// fingerprint detects drift; it cannot authenticate consent or accept content.
+export function assertArchitectureAcceptance(root, markdown) {
+  const log = readFileSync(resolve(root, 'docs/institutional/decision-log.md'), 'utf8')
+  const receipt = log.split(/^## Architectural chapter and reader acceptance$/m)[1]?.split(/^## /m)[0]
+  const fingerprint = createHash('sha256').update(markdown).digest('hex')
+  if (!receipt?.includes('Founder / lead maintainer') || !receipt.includes('learn/architecture.html') || !receipt.includes(`**Public source SHA-256:** \`${fingerprint}\``)) throw new Error('Architecture chapter lacks current exact human acceptance')
+}
+
+// Select existing public metadata; full source/permission checks retain their
+// independent lifecycle in the existing portal/editorial gates.
+export function architectureReading(root, markdown) {
+  assertArchitectureAcceptance(root, markdown)
+  const registry = JSON.parse(readFileSync(resolve(root, 'docs/institutional/editorial/publications.json'), 'utf8'))
+  const routes = new Map([['PUB-0017','applied-auditability.html'],['PUB-0018','applied-monetary-integrity.html'],['PUB-0015','article-contract-execution-boundary.html'],['PUB-0016','article-inspectable-conformance-claim.html']])
+  const selected = [...routes].map(([id, href]) => {
+    const records = registry.publications.filter(p => p.id === id)
+    const p = records[0]
+    if (records.length !== 1 || p.href !== href || p.format !== 'article' || p.visibility !== 'public' || p.permission !== 'cleared' || !['approved','published','corrected'].includes(p.status) || p.approval?.state !== 'recorded') throw new Error(`Ineligible architectural reading: ${id}`)
+    return {href,title:p.title,description:p.summary,meta:p.authors.map(a=>a.name+' — '+a.role).join('; ')}
+  })
+  return renderRecommendedReading([
+    {id:'architecture-applied-reading',label:'Applied knowledge',layout:'applied',items:selected.slice(0,2).map(p=>({...p,featured:true}))},
+    {id:'architecture-context-reading',label:'Contract and evaluation context',layout:'context',items:selected.slice(2)}
+  ])
+}
+
+export function renderLearnPage(page, markdown, assetVersion, { evidence, root = process.cwd() } = {}) {
   const doc = renderLearnMarkdown(markdown, page.source)
+  const architecture = page.presentation === 'architecture'
+  const reading = architecture ? architectureReading(root, markdown) : ''
   if (page.presentation === 'responsibility-view') doc.html = doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable responsibility table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
+  if (architecture) doc.html = doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable architectural reference table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
   if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') return renderLegacyPage(page, markdown, doc, assetVersion)
   const imageKind = page.presentation === 'specification' ? 'specification' : DOCUMENT_IMAGES[page.output]
   const navigation = doc.headings.filter(h => h.level >= 2 && h.level <= (page.tocDepth ?? 2)).map(h => `<a class="core-nav-intro${h.level === 3 ? ' learn-nav-question' : ''}" href="#${escapeHtml(h.id)}">${escapeHtml(h.title)}</a>`).join('\n')
@@ -508,7 +540,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence } = {})
   <link rel="stylesheet" href="css/documents.css" />
   <link rel="stylesheet" href="css/design.css" />
 </head>
-<body id="top" class="core-reader learn-document">
+<body id="top" class="core-reader learn-document"${architecture ? ' itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html"' : ''}>${architecture ? '\n  <meta itemprop="url" content="https://finkore.dev/architecture.html" />' : ''}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-layout">
@@ -520,7 +552,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence } = {})
     <header class="container core-reader-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">${escapeHtml(page.label)}</p>
-      <h1 id="${escapeHtml(doc.titleId)}">${renderLearnHeading(doc.title)}</h1>
+      <h1 id="${escapeHtml(doc.titleId)}"${architecture ? ' itemprop="name"' : ''}>${renderLearnHeading(doc.title)}</h1>
       <p class="core-reader-lead">${escapeHtml(page.description)}</p>
       <div class="actions"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>${page.parent ? `\n      <p class="learn-parent"><a class="text-link" href="${escapeHtml(page.parent.href)}">← ${escapeHtml(page.parent.label)}</a></p>` : ''}
       </div>${imageKind ? renderLearnCollectionImage(imageKind) : renderLearnPlaceholder()}</div>
@@ -532,7 +564,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence } = {})
         <details class="learn-document-index"><summary>On this page</summary><nav aria-label="Mobile table of contents">${navigation}</nav></details>
         <article class="core-prose learn-document-prose" aria-label="${escapeHtml(doc.title)}">
 ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markdown, page.source, evidence) : doc.html).replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/, '')}
-        </article>
+        </article>${reading}
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>
     </div>
@@ -550,7 +582,7 @@ export function buildLearnPages(root = process.cwd(), { check = false } = {}) {
   if(LEARN_PAGES.some(p=>p.output==='learn/engineering-prompts.html'))readPromptLibrary(root)
   const assetVersion = readLearnAssetVersion(root)
   const evidence = loadLearnEvidence(root)
-  const outputs = LEARN_PAGES.map(page => [page.output, renderLearnPage(page, readFileSync(resolve(root, page.source), 'utf8'), assetVersion, { evidence })])
+  const outputs = LEARN_PAGES.map(page => [page.output, renderLearnPage(page, readFileSync(resolve(root, page.source), 'utf8'), assetVersion, { evidence, root })])
   for (const path of LEARN_EDITORIAL_PAGES) {
     const html = readFileSync(resolve(root, path), 'utf8')
     const next = html.replace(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/, renderLearnNavigation({ home: path === 'learn/index.html', current: path === 'learn/network.html' ? 'network' : undefined })).replace(/<nav class="experts-navigation" aria-label="Experts navigation">[\s\S]*?<\/nav>/, renderExpertsNavigation(path === 'learn/reviews.html' ? 'reviews' : undefined)).replace(/href="([^"]+)"/g, (match, href) => {

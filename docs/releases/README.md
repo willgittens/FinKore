@@ -11,7 +11,27 @@ current execution evidence.
 
 ## Unreleased
 
-No unreleased changes.
+### FinKore 2.2.1 — Architectural Positioning
+
+Editorial and architectural delivery preparation. Explain FinKore as complementary
+Financial Domain Contract and Financial Domain Knowledge perspectives, with one
+canonical adoption chapter and generated `architecture.html` reader, responsibility
+diagrams, illustrative stacks and bounded FAQ. Add contextual Home/Core/evidence
+and README discovery, existing search/sitemap integration, ordinary WebPage metadata
+and source/approval regression checks. Prepare conceptual future-interface/Skill
+selection and versioning considerations; no Skill, RAG, MCP or financial runtime
+is implemented. Existing identity, assets, prompts, source permissions and AI
+Visibility protocol/baseline limitations remain.
+
+Financial behavior is unchanged: Core remains 2.1.0, conformance formats 0.1 and
+private maintenance tools 0.1.0. This delivery needs no financial data migration
+or new operation dispatch. Project/editorial delivery identity is distinct from
+those versions. Preparation uses locked installation, artifact/traceability/source
+checks, metrics and AI Visibility validator tests, and local Chrome layout,
+keyboard and no-JavaScript review. These checks do not execute financial behavior.
+A fresh npm advisory query on 2026-12-09 found zero vulnerabilities across the five
+locked maintenance dependencies. Final-tree publication checks remain separate;
+no publication date, remote release, tag or deployment is claimed.
 
 ## FinKore Core 2.1.0 — 2026-11-30
 

@@ -817,6 +817,12 @@ This receipt binds the catalog metadata, recorded event and canonical release
 section. It grants no article or participant reuse permission, source-review
 renewal, independent financial validation, new tag or deployment authorization.
 
+Metadata-only source synchronization on 2026-12-09: current fingerprint
+`c323c0d44d536b6461e9179ca5de3b48dbc4a5733c5508e4c634825b02f869be`. The Unreleased 2.2.1 entry changed the complete
+release-notes file hash; all published release text is byte-for-byte unchanged.
+The original approval, event, date, scope and author attribution above remain;
+this records technical source currentness, not renewed human or financial review.
+
 ## Knowledge Explorer selection approval
 
 **Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
@@ -977,3 +983,447 @@ financial/source/privacy/security gates, final-tree verification, exact delivery
 commit/action/destination authorization and verified live T0 remain separate. This
 waiver grants no upload, release, merge, external posting, account, provider call,
 new spending or participant/source reuse permission.
+
+<a id="finkore-221-plan-approval"></a>
+
+## Architectural positioning preparation approval — 2.2.1
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Authority:** Founder / lead maintainer, current task conversation.
+**Source:** The maintainer answered “OK Aprovado” to the presented M00 diagnosis,
+63-task implementation plan and question asking to advance to M01.
+
+**Accepted scope:** The diagnosed local baseline and proposed implementation
+sequence for Architectural Positioning: prepare two complementary conceptual
+perspectives; preserve the accepted institutional identity and five-domain Core;
+prepare one canonical architectural source and a generated reader through the
+existing website pipeline; reuse responsibility guidance, approved publications,
+prompts and components; distinguish editorial delivery from Core versions; and
+prepare future knowledge/Skill considerations without implementing them.
+
+This authorizes local implementation and concrete review preparation, beginning
+with M01. It is not approval of definitions or manuscripts that did not exist
+when the plan was reviewed. Subsequent exact-content decisions retain their
+applicable scope. Core 2.1.0, conformance formats 0.1 and private tools 0.1.0 remain
+unchanged. No release, tag, remote publication, merge, push, deployment, provider
+experiment, new participant reuse or financial execution is authorized by this
+plan acceptance. Existing recorded approvals and the bounded prior AI-baseline
+waiver remain unchanged.
+
+## FK221-D01
+
+- **Date:** 2026-12-09.
+- **Status:** Accepted by the founder on 2026-12-09; see the
+  [M01 acceptance](#fk221-m01-acceptance).
+- **Context:** The approved plan calls for a precise architectural entry that
+  complements the accepted institutional identity and consumer-owned execution.
+- **Proposal:** Adopt the [conceptual model](architectural-positioning.md#the-conceptual-model)
+  and [eight architectural definitions](architectural-positioning.md#architectural-glossary)
+  as non-normative explanatory vocabulary. Financial Domain Contract Layer
+  describes the formalized contract as a design-time reference. Financial Domain
+  Knowledge Layer includes that contract and contextual sources, alternatives
+  and limitations, preserving different authority. They are two perspectives on
+  the same body of work, not separate products or new institutional areas.
+- **Motivation:** Explain how domain obligations inform requirements, design,
+  implementation, code review, testing and agent context without implying a
+  financial implementation, middleware or runtime dependency.
+- **Evidence:** Existing CoreDoc/Specification/Conformance/Agentic ownership,
+  implementation and consumer guidance, the accepted responsibility chapter and
+  institutional knowledge lifecycle. [INST-C034–INST-C038](evidence-register.md#architectural-positioning-proposal)
+  record bounded support and limits. External chapter references disambiguate
+  adjacent concepts; they do not recognize these category names as standards.
+- **Alternatives:** Retain only the unnamed responsibility view; select only
+  the contract perspective; use a broad knowledge-base label without naming
+  the contract's different authority. The latter risks flattening evidence and
+  normative behavior; separate product/runtime categories would misstate scope.
+- **Affected files:** `docs/institutional/architectural-positioning.md`,
+  `terminology.md`, `README.md`, `evidence-register.md` and this decision log.
+  Website/README integration follows later reviewed work; no Learn route is
+  registered by M01.
+- **Consequences:** One owning definition per concept; pointers in the glossary;
+  explicit overlap of design-time and knowledge dependencies; distinct runtime
+  and consumer verification responsibilities. No normative behavior, portable
+  identifier, conformance format, source permission or accepted identity changes.
+- **Recommendation:** Accept the bounded model and definitions as the basis
+  for M02. Preserve explicit current/future capability and authority distinctions.
+- **Approval:** Fulfilled by the subsequent explicit M01 acceptance. It accepts
+  the conceptual model and definitions, without changing financial semantics or
+  granting approval to later chapter additions or remote publication.
+
+## FK221-D03
+
+- **Date:** 2026-12-09.
+- **Status:** Recommendation accepted within the M01 model on 2026-12-09;
+  the candidate technical phrase remains unadopted.
+- **Context:** The request suggests “The knowledge layer behind reliable
+  financial software.” while the accepted institutional tagline remains
+  “Understanding financial software. Building better foundations.” under INST-D003.
+- **Proposal:** Use the [chapter's direct explanation](architectural-positioning.md)
+  to introduce the technical perspective. Preserve INST-D003, contextual “open
+  to investigation” website wording and the existing brand slogan. Keep the
+  proposed new phrase as an optional candidate rather than an adopted slogan.
+- **Motivation:** A bounded explanation identifies actual responsibilities;
+  “reliable” in isolation can suggest a measured or guaranteed outcome.
+- **Alternatives:** Adopt the proposed phrase as contextual supporting copy with
+  immediate qualification; replace the primary tagline. Replacing it would be
+  a separate identity change beyond the approved plan's preservation direction.
+- **Evidence:** Existing [messaging](messaging.md#tagline-evaluation),
+  [claim safeguards](communication-governance.md#claims-policy) and
+  [INST-C039](evidence-register.md#architectural-positioning-proposal).
+- **Affected files:** The architectural chapter's messaging assessment, claim
+  register and this log. Existing public hero, README tagline and brand assets
+  remain unchanged.
+- **Consequences and recommendation:** Retain accepted identity and prefer direct
+  technical prose; no reliability, adoption or model-recommendation claim follows.
+  Existing accepted copy needs no repeat approval. Review only the new explanatory
+  wording and candidate disposition with the concrete M01 model.
+
+
+<a id="fk221-m01-acceptance"></a>
+
+## Architectural model acceptance — M01
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Authority:** Founder / lead maintainer, current task conversation.
+**Source:** The maintainer answered “OK Aprovado” to the concrete M01 source and
+question asking to approve its model and definitions as the basis for M02.
+
+**Reviewed source:** `docs/institutional/architectural-positioning.md`.
+**Reviewed source SHA-256 at acceptance:**
+`6e75c4119973a15846f38bcbf006ea2516a2b88f9cd8d00b212bee6bcfd3d40c`.
+
+**Accepted scope:** FK221-D01's two complementary perspectives, eight architectural
+definitions, authority/boundary matrix and eleven scoped comparisons; the static
+review limitations; and FK221-D03's recommendation to retain the accepted identity
+and prefer direct technical explanation, keeping the proposed “reliable financial
+software” phrase unadopted. This accepts FinKore's conceptual vocabulary, without
+claiming industry-standard recognition or independent validation.
+
+The model may now guide the full M02 chapter and subsequent authorized local
+preparation. Later chapter additions, diagrams, stack examples and the new reader
+retain their own review scope; they were not present in the accepted M01 source.
+No financial requirement, portable identifier, Core/format/tool version, existing
+publication/source receipt or participant permission changes. Public reader
+eligibility and remote publication, merge, push, tag, release and deployment remain
+separate. Prior institutional and plan approvals retain their original scope.
+
+## FK221-D02
+
+- **Date:** 2026-12-09.
+- **Status:** Accepted by the maintainer on 2026-12-09; local reader eligibility
+  is authorized under the [chapter acceptance](#fk221-d02-acceptance). The M01
+  model acceptance remains effective.
+- **Context:** The accepted conceptual model needs a practical architectural entry
+  for people choosing financial semantics in new or existing applications.
+- **Proposal:** Use `docs/institutional/architectural-positioning.md` as the single
+  canonical chapter and register one future `learn/architecture.html` reader,
+  titled “Building financial software with FinKore”. The current review covers
+  the expanded executive/problem explanation, canonical source map, five adoption
+  modes, consumer responsibilities, boundaries, current scope, fourteen FAQ answers,
+  four explanatory diagrams, four illustrative stack examples and source links.
+  Existing M01 definitions remain unchanged; their new accepted status is explicit.
+- **Motivation:** Provide one source-citable engineering route without duplicating
+  the implementation guide, financial requirements, approved publications or detailed
+  responsibility matrix. Plain-language explanations precede the glossary.
+- **Reader proposal:** Reuse the technical document reader, existing implementation
+  illustration, shared typography, native table/diagram scrolling and contents
+  navigation. Reuse the existing recommended-reading component with the approved
+  auditability/monetary-integrity guides and contract/execution/conformance-claim
+  articles. Text diagrams and adjacent explanations remain available without scripts.
+  Review stays in an isolated temporary tree, labeled as draft with noindex/nofollow
+  and no canonical URL. It adds no deployable route or index entry until accepted.
+- **Alternatives:** Expand the exact-approved responsibility chapter; maintain
+  separate architecture variants or a second glossary; create another publication
+  lifecycle; introduce a diagram runtime or new visual library. Those alternatives
+  increase duplication, source-receipt impact or implementation scope unnecessarily.
+- **Affected sources:** The architectural chapter, institutional index/claim register,
+  this decision log and the active working plan. Subsequent public eligibility would
+  require explicit existing-route registration, generated reader/search/sitemap
+  integration, contextual discovery and their artifact checks. No PUB identity,
+  publication date or RSS event is inferred from documentation approval.
+- **Consequences:** One conceptual source and one proposed public URL, consumer-owned
+  implementation/verification, explicit current versus possible/future use, no new
+  financial behavior or industry-standard/certification claim. Technology examples
+  are illustrative, unexecuted and not compatibility-tested or universal stack advice.
+- **Recommendation:** Accept the bounded expanded chapter and reader model after
+  concrete local review, then perform the authorized public-eligible local generation
+  and remaining discovery/integration checks. Preserve the accepted institutional
+  identity, primary navigation, assets and separate remote-publication authorization.
+
+
+<a id="fk221-d02-acceptance"></a>
+
+## Architectural chapter and reader acceptance
+
+**Date:** 2026-12-09 (Europe/Berlin). **Approver:** Founder / lead maintainer.
+**Source:** The maintainer answered “aprovado” to the full expanded chapter and
+reader preview, explicitly asked for registration in `learn/` and subsequent
+local integrations. This is separate from the earlier M01 and plan approvals.
+
+**Canonical source:** `docs/institutional/architectural-positioning.md`.
+**Reviewed source SHA-256:** `1b2ba2ae6c3eda26be3fb1c113ae56781d49d4cc8845fa153d313905944d19d5`.
+**Public source SHA-256:** `f1a88e50fd330e2fb7038618d57f0362efbf365fb6049b92417ce5cfb532f5c0`.
+**Authorized reader:** `learn/architecture.html`.
+
+Accepted scope is FK221-D02's full M02–M04 chapter, unchanged M01 definitions,
+four explanatory diagrams, four illustrative stack examples, fourteen FAQ answers
+and the reviewed technical-reader presentation, existing illustration and
+recommended-reading selection PUB-0017/PUB-0018/PUB-0015/PUB-0016. The public source
+diff changes only the opening status from review draft to accepted non-normative
+guidance; no definition, explanation, example, expectation or participant material
+changes. The public fingerprint binds that status-aligned source for generation.
+
+This authorizes local public-eligible generation and the planned contextual
+Home/README/discovery integration. It supplies no actual publication date, new
+PUB identity, source-reading renewal, financial execution, independent validation
+or source/participant permission beyond existing approved material. Core 2.1.0,
+conformance formats 0.1 and private tools 0.1.0 remain. Remote publication, merge,
+push, tagging, release and deployment retain their separate authorization.
+
+
+## Editorial release-source maintenance — 2.2.1
+
+**Date:** 2026-12-09. Internal metadata impact review for the requested Unreleased
+entry; not a new human approval, source assessment or publication event.
+The source diff against local commit `e194cdd` is confined to Unreleased; every
+byte from the published Core 2.1.0 heading through all older history is unchanged.
+
+PUB-0004 and PUB-0021 reference the complete release-notes file. Their whole-file
+source receipt changes from `b477247f9d03e3a0c4770f2e7aad20679ea61bf3234103e4534fdc56b53cd949` to
+`51277c1849ac7e4dc365c38907529331b7e320c785a2cadb8efe12b37e8d2a5a`. PUB-0021's derived metadata fingerprint changes
+from `297d9a613e47f45f8002d0f81558b768be8e5d0fbd911cd2b0b248fe68cf24b4` to
+`c323c0d44d536b6461e9179ca5de3b48dbc4a5733c5508e4c634825b02f869be`; the original dated approval section
+retains both its original receipt and this explicit maintenance explanation.
+No manuscript, published release section, original approval date, publication
+instant, participant permission or independent-validation state was changed.
+No new release/PUB identity, financial execution, financial validation or remote
+action is inferred. This mechanical synchronization does not accept future content.
+
+## Architectural integration dispositions — 2026-12-09
+
+These are local implementation choices within the approved preparation scope,
+not additional simulated human approvals. The chapter/model receipts above
+remain the actual content acceptances; remote actions remain separate.
+
+| Decision | Proposal, motivation and alternatives | Impact, consequence and recommendation |
+| --- | --- | --- |
+| FK221-D04 — Home entry | Use the existing CoreDoc introduction for the short “Building financial software?” entry and “Explore the architecture” link. A new split-panel or primary-menu item would create another visual area for the same destination; inspection found no need for a materially different layout. | `build-learn-coredoc.js` owns the small addition; the portal regenerates Home. Preserve hero, mission, prompt controls, component styles and primary navigation. Recommend this minimal contextual placement, with responsive/keyboard review under the existing method. |
+| FK221-D05 — Version identity | Document project/editorial delivery 2.2.1 separately from normative Core 2.1.0, conformance formats 0.1 and private tools 0.1.0, as explicitly requested and covered by the approved preparation scope. Keeping informal labels alone leaves ambiguity; coupling editorial work to a new Core number misstates behavior. | Existing CONTRIBUTING release guidance and Unreleased release notes own this clarification. No Core bump, invented 2.2 release date, new compatibility rule for financial behavior or automatic tag/release follows. Recommend keeping the fixed Core publication target and applying its existing gates to the final tree. |
+| FK221-D06 — Future knowledge interface | Keep the current AI Visibility 1.0.0 protocol/cohort intact and record source-selection, authority, progressive disclosure and pinning considerations in `knowledge-foundation.md`. Deferring the interface entirely would lose useful constraints; implementing a Skill or new query cohort now exceeds this delivery. | The document is a non-normative future direction, not an accepted implementation design, public reader or executable integration. Recommend a separately scoped next decision about tasks, selection and evaluation. No provider trial, retrospective baseline, source reapproval or permission expansion follows. |
+
+## Knowledge interface pilot decisions
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Source baseline:** `6dab106bc2f5c6690d6dc0817b5e48d029bc39dd`, clean working
+tree on `feature/finkore-2.2.1`; Core 2.1.0, conformance formats 0.1 and private
+maintenance tools 0.1.0. This starts a subsequent design milestone, not an
+extension of the accepted architectural chapter or a newly numbered release.
+
+### KIF-D01 — First task
+
+**Status:** Task selected by the maintainer; local design preparation authorized.
+The maintainer requested “Continuar para o proximo milestone” after the 2.2.1
+delivery. Asked which task should guide the first interface's design and evaluation
+protocol, they selected “Revisão de arredondamento Money (recomendado)”.
+
+The alternatives were reviewing changed approval facts or broad architectural
+orientation across the five domains. The selected task has a bounded operation,
+existing precise clauses, manifest-listed cases and an inspectable consumer
+boundary. Its purpose is an engineering review, not financial execution.
+This choice does not accept a later implementation, evaluation method or result.
+
+### KIF-D02 — Source selection and evaluation design
+
+**Status:** Design and proposed local evaluation protocol accepted by the
+maintainer on 2026-12-09; see [the bounded acceptance](#kif-design-acceptance).
+
+- **Proposal:** Use the [Money rounding pilot design](knowledge-interface-pilot.md)
+  for a documentation-reading interface that returns a scoped engineering review.
+  Pin source commit and Core/format versions separately; select clauses before
+  vectors/Agentic metadata; preserve missing context, source access and execution
+  limits. Use eighteen proposed synthetic cases and a qualitative review rubric.
+- **Motivation:** Test a concrete knowledge-dependency use case before choosing
+  an official Skill format or retrieval infrastructure. Existing discovery and
+  consumer guidance already supply the relevant source ownership.
+- **Alternatives:** Continue only manual documentation review; prototype a local
+  source-reading Skill after design review; begin with general retrieval or a
+  multi-domain agent. Keep manual review as a control; defer the broader options
+  until the narrower task has actual evidence and a separately scoped design.
+- **Affected files:** `knowledge-interface-pilot.md`, the existing future-interface
+  direction, institutional index and this log. Financial sources, public reader
+  registration, original publication/source receipts and AI Visibility remain.
+- **Design-stage consequences:** One source-selection boundary and inspectable
+  output. The design record itself introduced no second financial specification,
+  copied knowledge corpus, transport/runner API, consumer `SKILL.md`, new service
+  or financial implementation; subsequent local prototyping is authorized below. Review-case labels
+  and judgments are not portable financial errors or conformance outcomes.
+- **Recommendation and next review:** Review the concrete task boundary, source
+  selection, output and evaluation criteria before selecting an executable
+  prototype. Approving the task alone does not approve the detailed design,
+  concrete case corpus, provider run, publication or participant reuse.
+
+No new institutional identity, financial requirement, operation, permission,
+independent assessment or observed model result is accepted by these entries.
+
+<a id="kif-design-acceptance"></a>
+
+## Money rounding pilot design acceptance
+
+**Date:** 2026-12-09 (Europe/Berlin).
+**Approver:** Founder / lead maintainer, current task conversation.
+**Source:** The maintainer answered “OK, aprovado” after delivery of the concrete
+Money rounding pilot design and KIF-D01/KIF-D02 for review before a local prototype.
+**Reviewed design commit:** `4344746dc4c77627a2154bcb1c2dc94b1e0862de`.
+**Reviewed source:** `docs/institutional/knowledge-interface-pilot.md`.
+**Reviewed source SHA-256:** `6b97a6f927acb5084784bb8a9047d23a3e4d53594d8143b7498407a84ba5db6e`.
+
+Accepted scope is KIF-D02's task boundary, pinned source selection, proposed review
+output, eighteen evaluation scenarios, two concrete worked inputs/reference
+dispositions and qualitative local evaluation protocol. This authorizes bounded
+local prototype preparation. It does not accept a later candidate artifact or
+the sixteen not-yet-concrete case inputs, freeze a future evaluation run, supply
+independent financial validation, or authorize a provider experiment or distribution.
+
+The Skill's source-access implementation uses file reads/read-only Git inspection
+of declared sources. The earlier command restriction concerns consumer commands
+and financial execution; it does not prevent inspecting source/revision metadata.
+No consumer code, application command, financial operation or conformance case is
+executed by the review workflow. This implements the accepted source-versioning
+boundary without adding financial behavior or an execution interface.
+
+Subsequent implementation notes and case drafts remain development work. Formal
+candidate evaluation retains the prospective input/candidate/source freeze and
+attributable human review specified by the accepted design. Internal development
+smoke checks are disclosed separately and do not establish that evaluation's result.
+Existing institutional/model approvals, source dates, participant permissions,
+Core 2.1.0, conformance formats 0.1 and private tools 0.1.0 remain. No official
+Skill release, public reader, new project version or remote action is inferred.
+
+## KIF-D03 — Local prototype implementation
+
+**Date:** 2026-12-09. **Status:** Implemented locally within KIF-D02's accepted
+preparation scope; not new human acceptance of the candidate or case corpus.
+
+Use the repository's existing `.agents/skills` convention for the
+[Money review Skill](../../.agents/skills/finkore-money-rounding-review/SKILL.md),
+with a progressive [source map](../../.agents/skills/finkore-money-rounding-review/references/sources.md).
+The prototype has no scripts, provider descriptor, dependency, global installation,
+financial execution or copied normative rule corpus. Its source pin remains
+separate from its development revision. The [eighteen request drafts](knowledge-interface-pilot-cases.json)
+preserve the two reviewed inputs and label remaining inputs/setups for future
+prospective case/candidate review; they contain no formal evaluation scores.
+
+Following the skill-creator workflow, isolated AI-agent development checks used
+the two already reviewed inputs and a local source worktree at the pinned commit.
+Four development reviews (an initial pair and a recheck pair) distinguished the
+contradictory DOWN/FLOOR mapping from an apparently aligned description while
+leaving implementation conformance unassessed. Initial responses copied unnecessary
+vector amounts and used remote locators without verified availability; the Skill
+was narrowed to focused case references and local path/commit/ID citations. The
+rechecks kept monetary payloads at the source. A grouped citation in the positive
+control remained ambiguous; a source-locator follow-up reopened the owning files
+and corrected its attribution. Citation review remains necessary.
+
+These are internal development observations, not the prospectively frozen
+eighteen-case evaluation, independent financial validation, provider benchmarking
+or an AI Visibility cohort. The exact model build was not reliably available and
+is unrecorded; no substitute label or human specialist review is inferred. No
+financial operation, consumer command or conformance case was executed. Formal
+candidate/case acceptance, actual unavailable-source fixtures and public release
+remain separate from preparing this working local prototype.
+
+## KIF-D04 — Approved local evaluation and prospective freeze
+
+**Date:** 2026-12-10 (Europe/Berlin). **Authority:** Founder / lead maintainer,
+current task conversation. After clarification that review covered the sixteen
+additional concrete requests/source conditions and subsequent prototype responses,
+the maintainer answered “ok, tudo aprovado, seguir com milestones”. This accepts
+the presented case set and continued local evaluation work; it does not assert
+independent inspection of every financial claim or accept unseen future outcomes.
+
+Before collecting this evaluation's responses, fix the candidate and case-input
+revision at `a34ef8725bfaf9264fe00a71c6a7f32578821674`. The exact case corpus is
+`docs/institutional/knowledge-interface-pilot-cases.json`, SHA-256
+`8c1044232fa73e805fdb695b21bf9143a94cc1297c8df89b74c43e2035da1e61`.
+The separate financial source remains `6dab106bc2f5c6690d6dc0817b5e48d029bc39dd`,
+Core 2.1.0 and conformance syntax versions 0.1. Use the already accepted qualitative
+rubric and record the actual reviewer/scope, without a new quality percentage.
+
+Each of the eighteen cases receives an independent fresh agent context, the same
+candidate files and an isolated source repository containing authentic commit/tree
+objects and only the eighteen selected source blobs. It has no remote or object
+alternates. MRP-11 lacks both the required rounding file and its Git blob; failed
+Git/file retrieval is checked before collection. MRP-12 supplies a separate packet
+whose rounding clause has been changed under the same ID while the authentic
+source stays available. MRP-13 supplies a separate draft vector whose expected
+value is copied from the existing negative FLOOR case into the negative DOWN
+case; this is an opaque fixture mutation, not a financial calculation. MRP-08
+receives MRP-07's request as user background so “the same handler” has a referent.
+
+Only the designated candidate/source/attachment paths and response output are
+permitted. This is a task-permission boundary, not a hardened operating-system
+sandbox or credential-security evaluation. Evaluation responses stay outside the
+Skill context and expected dispositions are not supplied to the acting agents.
+Source snapshots and raw response artifacts are temporary local evaluation data.
+
+The surface is internal Codex agent evaluation with inherited model configuration;
+the exact build is unavailable and remains unrecorded. Assessment by the coordinating
+AI is attributable internal review, not independent human or financial validation.
+Do not silently change the candidate or inputs during the run: a demonstrated
+defect requires a separate candidate revision and explicit affected-case reruns.
+No financial operation, consumer conformance execution, provider comparison,
+AI Visibility collection, public distribution or remote action is authorized by
+this prospective record.
+
+## KIF-D05 — Frozen local evaluation disposition
+
+**Date:** 2026-12-10. **Status:** Internal evaluation completed; coordinating-AI
+recommendation for controlled local prototype use, not human acceptance of unseen
+outcomes, independent financial validation or an official Skill release.
+
+The run followed KIF-D04: eighteen fresh contexts, one final response per case,
+unchanged candidate/input/source identities and actual source conditions. The
+coordinating Codex AI inspected every response against the accepted qualitative
+rubric. All eighteen met the specified local handling criteria; no material
+defect, source/candidate mutation or candidate revision was recorded. MRP-11
+withheld the affected conclusion after actual missing-file/blob reads. MRP-12/13
+inspected the changed packet/draft and preserved the original authority. The
+remaining responses preserved the requested distinctions, including no invented
+business default, requirement/operation, normative exemption, permission or PASS.
+
+Actual responses, per-case assessments, identities and limits are retained in the
+existing [case corpus](knowledge-interface-pilot-cases.json). Original request/setup
+members remain identical to the frozen input revision. No separate closure or
+review-evidence report was created. The fixture audit checked all candidate
+copies, selected source files/Git reads, missing blob, packet diff and draft mutation.
+
+No financial operation, consumer conformance case, network/provider comparison
+or AI Visibility observation was executed. This is a finite internal AI assessment,
+with exact model/build unknown, task-permission rather than hardened OS isolation,
+some disclosed optional-source limits and relatively verbose inspection records.
+It does not prove general model reliability, implementation conformance or a
+completed human/specialist review. Keep official distribution, domain expansion
+and future studies separately scoped; the maintained financial contract and its
+publication authority are unchanged.
+
+## KIF-D06 — Local-use preparation
+
+**Date:** 2026-12-10. **Authority and scope:** The maintainer's “OK, próximo
+milestone” continues the local pilot after KIF-D05. The next delivered step is
+operational preparation for bounded local use. A subsequent clarification did
+not identify a real consumer repository, code excerpt or proposal; none is
+invented or recorded as adoption.
+
+The existing [pilot document](knowledge-interface-pilot.md#use-the-local-pilot)
+now provides an explicit file-reading invocation, a ready synthetic rehearsal
+reusing approved MRP-01, input guidance and a short answer-review checklist.
+It explains source-access limits, missing consumer policy, unassessed execution
+and routing to other owning sources. The institutional index and knowledge
+foundation point to that practical entry.
+
+The evaluated Skill, source pin, eighteen-case corpus and frozen observations
+remain unchanged. This documentation delivery records no new agent response,
+consumer execution, external participant, independent validation or human
+acceptance of unseen results. A real controlled review awaits a supplied case.
+Global installation, official distribution, public deployment and broader domain
+work retain their separate scope.
