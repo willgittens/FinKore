@@ -211,6 +211,8 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/finding-precision.html': ['https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf'],
     'learn/finding-freshness.html': ['https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf'],
     'learn/licensing.html': ['https://www.mozilla.org/en-US/MPL/2.0/FAQ/'],
+    // Verified historical project release; this exact destination grants no publication authority.
+    'learn/releases.html': [`${GITHUB_PROJECT_URL}/releases/tag/2.2`],
     'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
     // Exact terminology references in the accepted architecture chapter only.

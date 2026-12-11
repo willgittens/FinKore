@@ -77,15 +77,23 @@ export function validateLearnDiscovery(pages,{routes,sitemap,robots}) {
   for(const [path,html] of pages) {
     const doc=document(html),{nodes,text}=doc;docs.set(path,doc)
     const once=(list,label)=>{requireValue(list.length===1,`${path}: expected one ${label}`);return list[0]}
-    const title=text(once(nodes.filter(n=>n.tag==='title'),'title')).trim()
-    const meta=name=>nodes.filter(n=>n.tag==='meta'&&(n.attrs.name??n.attrs.property)===name)
+    const htmlRoot=once(nodes.filter(n=>n.tag==='html'),'HTML root')
+    const head=once(nodes.filter(n=>n.tag==='head'),'document head')
+    requireValue(htmlRoot.children.includes(head),`${path}: document head must belong to the HTML root`)
+    // Document discovery metadata belongs to the head. SVG titles in the body
+    // name accessible diagrams and must not count as extra document titles.
+    const headNodes=[]
+    const collect=node=>{headNodes.push(node);node.children.forEach(collect)}
+    head.children.forEach(collect)
+    const title=text(once(headNodes.filter(n=>n.tag==='title'),'title')).trim()
+    const meta=name=>headNodes.filter(n=>n.tag==='meta'&&(n.attrs.name??n.attrs.property)===name)
     const description=once(meta('description'),'description').attrs.content?.trim()
     requireValue(title&&!titles.has(title),`${path}: missing or duplicate title`);titles.add(title)
     requireValue(description&&!descriptions.has(description),`${path}: missing or duplicate description`);descriptions.add(description)
-    requireValue(once(nodes.filter(n=>n.tag==='html'),'HTML root').attrs.lang==='en',`${path}: missing or incorrect language`)
+    requireValue(htmlRoot.attrs.lang==='en',`${path}: missing or incorrect language`)
     const alias=ABOUT_ALIASES[path]
     const canonical='https://finkore.dev/'+(alias?'about.html':path==='learn/index.html'?'':path.slice('learn/'.length))
-    requireValue(once(nodes.filter(n=>n.tag==='link'&&n.attrs.rel==='canonical'),'canonical').attrs.href===canonical,`${path}: incorrect canonical`)
+    requireValue(once(headNodes.filter(n=>n.tag==='link'&&n.attrs.rel==='canonical'),'canonical').attrs.href===canonical,`${path}: incorrect canonical`)
     for(const name of ['og:title','og:description','og:image','og:image:alt','og:url','twitter:card','twitter:title','twitter:description'])requireValue(once(meta(name),name).attrs.content?.trim(),`${path}: empty ${name}`)
     requireValue(meta('og:url')[0].attrs.content===canonical,`${path}: Open Graph URL differs from canonical`)
     requireValue(meta('og:title')[0].attrs.content===title&&meta('og:description')[0].attrs.content===description,`${path}: inconsistent social metadata`)

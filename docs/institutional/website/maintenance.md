@@ -67,10 +67,10 @@ binds its public-source fingerprint; generation never accepts changed wording.
 Independent portal/search-index generation checks the same exact source receipt
 before it can write glossary results, even when the reader build is not invoked.
 The reader uses the existing implementation illustration, keyboard-scrollable
-tables/text diagrams and shared recommended reading for four explicitly selected
+tables and static graphical diagrams with original text alternatives and shared recommended reading for four explicitly selected
 public article records. Their source/permission checks retain their own lifecycle.
 Core and Research & Evidence link contextually to the reader; Home adds one short
-adoption path inside the existing CoreDoc introduction. No primary menu, script,
+adoption path in its hero, after the research/Core actions. No primary menu, script,
 stylesheet or asset is added. Rebuild through the existing pipeline and preserve
 the asset UUID for content-only changes. See [tool maintenance](../../tools/README.md#architectural-reader-maintenance).
 
@@ -162,6 +162,10 @@ Home interaction profile; Search's profile remains separate. The library appears
 immediately after the Home opening, replacing the former investigation feature.
 The initial topic is FinKore core, with the prompt “How can I use FinKore in my
 project?”. The section uses no illustration.
+
+Home's hero includes the single `architecture-entry` after the research/Core
+links and before the Core status. Its restrained “Explore the architecture” link
+retains the original fragment; the later CoreDoc block no longer duplicates it.
 
 Home's content order is Hero → Prompt Library → Explore the CoreDoc → Four ways
 into the evidence → From the Legacy Archive → Find a way to contribute → Founder.
@@ -381,3 +385,25 @@ Internal portal articles fill their assigned grid columns. Paragraphs, headings
 and nested prose use the article's available content width; padding retains the
 inner inset. Keep hero widths, Home composition, sidebar columns, local table
 scrolling and the separate Network guidance column independent of this rule.
+
+## Architecture presentation
+
+`learn-architecture.js` presents the accepted architectural chapter through a
+compact, static “Where FinKore fits” overview before the full reference reader.
+Its two groups separate consumer runtime from engineering references; dotted
+relationships describe design and review. The canonical chapter and its exact
+approval receipt remain authoritative. Maintain the summary alongside its source
+mapping and preserve the complete chapter, original anchors and text alternatives.
+
+The same helper draws the four original responsibility diagrams as static SVG,
+with labelled solid/dotted relationships and conceptual captions. Each drawing
+has a named, keyboard-scrollable viewport and keeps its complete original text
+in a native disclosure. Narrow screens pan the drawing locally; do not shrink
+labels or replace these alternatives with script-only rendering.
+
+A plain contextual navigation block after the AI-assisted engineering explanation
+links the existing repository-local Money rounding pilot and frozen evaluation
+corpus on GitHub. It is generated separately from the accepted chapter text and
+retains local/read-only scope and pending human outcome review. Maintain these
+links as discovery of existing documentation, without presenting an official
+consumer Skill release or replacing the evaluated candidate.

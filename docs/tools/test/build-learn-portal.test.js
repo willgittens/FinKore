@@ -30,6 +30,22 @@ test('normal rendering is deterministic and works without optional research/code
  assert.equal(a.outputs.get('learn/founder.html').includes('Selected content'),false)
  for(const page of PORTAL_PAGES){const html=a.outputs.get(page.path);assert.equal((html.match(/<h1\b/g)??[]).length,1,page.path);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,page.path)}
 })
+test('Home offers the architectural journey in its hero while preserving research, Core and prompt controls',t=>{
+ const root=fixture(t),html=buildPortal(root).outputs.get('learn/index.html')
+ const hero=html.slice(html.indexOf('<div class="container home-opening">'),html.indexOf('<section class="container prompt-library"'))
+ assert.equal((html.match(/id="architecture-entry"/g)||[]).length,1)
+ assert.equal((html.match(/href="architecture.html"/g)||[]).length,1)
+ assert.match(hero,/<h1 id="hero-title">Financial software\.<br \/><em>Open to investigation\.<\/em><\/h1>/)
+ assert.match(hero,/<p class="opening-links"><a href="evidence.html">Explore the research<\/a><a href="core.html">Find the technical foundation<\/a><\/p><p class="home-architecture-entry" id="architecture-entry"><strong>Building financial software\?<\/strong> <a class="text-link" href="architecture.html">Explore the architecture/)
+ assert.ok(hero.indexOf('id="architecture-entry"')<hero.indexOf('<p class="meta">'))
+ assert.match(hero,/src="img\/IndexFinKore.png"/)
+ assert.match(hero,/FinKore Core 2\.1\.0 stable/)
+ assert.equal((html.match(/class="prompt-category"/g)||[]).length,4)
+ assert.equal((html.match(/class="prompt-copy"/g)||[]).length,4)
+ for(const id of ['prompt-library','core-explorer','founder'])assert.ok(html.includes('id="'+id+'"'))
+ const core=html.slice(html.indexOf('id="core-explorer"'),html.indexOf('<!-- END GENERATED COREDOC INDEX -->'))
+ assert.doesNotMatch(core,/architecture-entry|href="architecture.html"/)
+})
 test('changed mandatory publication input fails before writes and stale outputs remain unchanged in check mode',t=>{
  const root=fixture(t),path='learn/founder.html',before=read(root,path)
  writeFileSync(join(root,'learn/research.md'),read(root,'learn/research.md')+'\nChanged source.\n')
@@ -86,6 +102,26 @@ test('search covers later catalog records and academic findings with their actua
  assert.equal(index.find(e=>e.href==='finding-precision.html').collection,'Academic Research')
  for(const path of ['agentic.html','conformance.html'])assert.equal(index.find(e=>e.href===path).collection,'Core')
 })
+test('search metadata separates defining identifiers, declared metadata and public body content',t=>{
+ const root=fixture(t),result=buildPortal(root),index=JSON.parse(result.outputs.get('learn/data/search-index.json'))
+ assert.equal(index.schema_version,'1.1.0')
+ const negative=json(root,'docs/tools/test/fixtures/release-content-negative.json')
+ const retiredIds=negative.retirement.match(/[A-Z]+-[A-Z]+-\d{3}/g)??[]
+ assert.ok(retiredIds.length,'Retirement fixture must exercise historical identifiers')
+ for(const id of retiredIds){assert.ok(read(root,'docs/releases/README.md').includes(id));assert.ok(!JSON.stringify(index).includes(id),'Retired historical identities must not enter current search metadata')}
+ for(const entry of index.entries){
+  assert.equal(typeof entry.content,'string')
+  for(const field of ['headings','identifiers'])assert.ok(Array.isArray(entry[field])&&entry[field].every(value=>typeof value==='string'))
+ }
+ for(const [id,href] of [['CORE-001.2','coredoc.html#core-001-2'],['MONEY-ROUNDING-003','spec-money-rounding.html#money-rounding-003']]){
+  const definitions=index.entries.filter(entry=>entry.identifiers.includes(id))
+  assert.equal(definitions.length,1);assert.equal(definitions[0].href,href)
+  assert.equal(definitions[0].collection,'Core');assert.match(definitions[0].excerpt,/SHALL|MUST/)
+ }
+ assert.deepEqual(index.entries.find(entry=>entry.href==='spec-money-rounding.html').identifiers,[])
+ const glossary=index.entries.find(entry=>entry.href==='architecture.html#financial-domain-contract-layer')
+ assert.equal(glossary.keywords,'');assert.ok(glossary.content.length>glossary.excerpt.length)
+})
 test('dangling file/directory symlinks and traversal cannot supply or receive portal content',t=>{
  const root=fixture(t),outside=mkdtempSync(join(tmpdir(),'finkore-portal-outside-'));t.after(()=>rmSync(outside,{recursive:true,force:true}))
  assert.throws(()=>contained(root,'../outside'),/Invalid/)
@@ -129,6 +165,14 @@ test('search renders text safely, supports identifiers/filtering/empty states an
  const unsafe=browser();unsafe.load({schema_version:'1.0.0',entries:[{title:'bad',excerpt:'bad',collection:'Core',keywords:'bad',href:'../private.html'}]});await flush();assert.match(unsafe.ids['search-status'].textContent,/unavailable/)
 })
 
+test('search rejects malformed extended field types and unsupported schema versions',async()=>{
+ const entry={title:'Reference',excerpt:'Public reference',collection:'Core',keywords:'',href:'spec-money.html',headings:[],identifiers:[],content:''}
+ for(const change of [value=>{value.entries[0].identifiers='MONEY-ROUNDING-003'},value=>{value.entries[0].headings=[1]},value=>{delete value.entries[0].content},value=>{value.schema_version='9.0.0'}]){
+  const value={schema_version:'1.1.0',entries:[{...entry}]};change(value)
+  const visitor=browser();visitor.load(value);await flush()
+  assert.match(visitor.ids['search-status'].textContent,/unavailable/)
+ }
+})
 test('search counts records pointing to pages and fragments as results rather than distinct pages',async()=>{
  const b=browser()
  b.load({schema_version:'1.0.0',entries:[{title:'Reference',excerpt:'A public page',collection:'Core',keywords:'',href:'spec-money.html'},{title:'Reference section',excerpt:'A section of that page',collection:'Core',keywords:'',href:'spec-money.html#requirements'}]})
@@ -229,7 +273,7 @@ test('unified About renders the approved career, professional focus and discover
  assert.match(html,/href="https:\/\/www.linkedin.com\/in\/will-gittens\/"/)
  assert.equal((html.match(/<h1\b/g)??[]).length,1)
  const entry=JSON.parse(result.outputs.get('learn/data/search-index.json')).entries.find(e=>e.href==='about.html#who')
- assert.match(entry.keywords,/TypeScript/);assert.match(entry.keywords,/LLM-assisted requirements/)
+ assert.match(entry.content,/TypeScript/);assert.match(entry.content,/LLM-assisted requirements/);assert.equal(entry.keywords,'')
 })
 test('Founder profile cannot inherit authorization from M06 or expose unselected profile material',t=>{
  const root=fixture(t),assets='docs/institutional/founder/communication-assets.md',log='docs/institutional/decision-log.md'

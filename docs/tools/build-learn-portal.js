@@ -16,7 +16,7 @@ import {renderLearnMarkdown,renderLearnNavigation,renderLearnOpenGraph,assertArc
 import {parseCoreDoc,renderHomeIndex} from './build-learn-coredoc.js'
 import {readLearnAssetVersion,versionLearnStylesheets} from './build-learn-assets.js'
 import {compactCodePublication,recordHash} from './code-evidence-publication.js'
-import {loadLearnEvidence} from './learn-evidence.js'
+import {loadLearnEvidence,requirementClauses} from './learn-evidence.js'
 import {publicEditorial,publicPublication,publicationFeed,rejectStaleEditorialOutputs,canonicalRelease} from './editorial-publications.js'
 import {renderArticle,renderTopic,publicationRows} from './render-editorial.js'
 import {validateLearnDiscovery} from './learn-discovery.js'
@@ -237,7 +237,7 @@ function pageContent(root,page,selected,content,editorial){
  if(page.kind==='knowledge')return readKnowledge(root).body
  const open=opening(page.kind==='home'?'Independent research & engineering':page.kind==='about'?'About FinKore':page.kind==='academic'?'Academic Research':page.kind==='code'?'Code Evidence':page.kind==='founder'?'Founder & Lead Maintainer':page.kind, page.title,page.description,{visual:page.kind!=='search',image:['core','code','academic','evidence','publications','about','network','governance','methodology','transparency'].includes(page.kind)?renderLearnCollectionImage(page.kind):undefined})
  if(page.kind==='home'){
-  return `<div class="container home-opening"><div>${eyebrow('Independent research & engineering')}<h1 id="hero-title">Financial software.<br /><em>Open to investigation.</em></h1><p class="portal-lead">FinKore investigates and preserves financial software knowledge, and develops explicit, verifiable foundations.</p><p>For people who want to understand the decisions behind an amount, an approval or a financial history.</p><p class="opening-links">${link('evidence.html','Explore the research')}${link('core.html','Find the technical foundation')}</p><p class="meta">${escape(parseCoreDoc(text(root,'docs/coreDoc/core-doc.md')).status)}</p></div><img class="image-placeholder image-placeholder-hero" src="img/IndexFinKore.png" width="1402" height="1122" alt="Illustration of financial software research with an open book, magnifying glass, laptop, archived records and people exchanging knowledge." decoding="async" /></div>${promptLibrary(root)}
+  return `<div class="container home-opening"><div>${eyebrow('Independent research & engineering')}<h1 id="hero-title">Financial software.<br /><em>Open to investigation.</em></h1><p class="portal-lead">FinKore investigates and preserves financial software knowledge, and develops explicit, verifiable foundations.</p><p>For people who want to understand the decisions behind an amount, an approval or a financial history.</p><p class="opening-links">${link('evidence.html','Explore the research')}${link('core.html','Find the technical foundation')}</p><p class="home-architecture-entry" id="architecture-entry"><strong>Building financial software?</strong> <a class="text-link" href="architecture.html">Explore the architecture <span aria-hidden="true">↗</span></a></p><p class="meta">${escape(parseCoreDoc(text(root,'docs/coreDoc/core-doc.md')).status)}</p></div><img class="image-placeholder image-placeholder-hero" src="img/IndexFinKore.png" width="1402" height="1122" alt="Illustration of financial software research with an open book, magnifying glass, laptop, archived records and people exchanging knowledge." decoding="async" /></div>${promptLibrary(root)}
   ${renderHomeIndex(parseCoreDoc(text(root,'docs/coreDoc/core-doc.md')))}
   <section class="section container"><div class="section-intro">${eyebrow('Four ways into the evidence')}<h2>Different sources.<br />Different kinds of <span class="heading-accent">knowledge</span>.</h2></div>${collections()}</section>
   <section class="legacy-feature"><div class="container legacy-feature-layout"><div>${eyebrow('From the Legacy Archive')}<h2>What the code<br />cannot <span class="heading-accent">remember</span>.</h2><p>Experienced engineers carry the context behind a system’s decisions. Their approved accounts have value beyond any requirement they might inform.</p><p>${link('legacy.html','Read the archive')}</p></div><figure><img src="img/bio-Elaine-Richardson.jpg" alt="Elaine Richardson" width="600" height="600" loading="lazy" decoding="async" /><figcaption>${link('legacy-001-elaine-richardson.html','Elaine Richardson’s complete interview')}<br />Professional recollection, preserved with its speaker and limitations.</figcaption></figure></div></section>
@@ -272,11 +272,35 @@ function validateMetrics(doc){
 }
 export function searchEntries(outputs,root,editorial={publications:[],topics:[]}){
  const selected=selection(root),content=json(root,PROJECTION)
- const entries=[];const all=new Map(LEARN_PAGES.map(p=>[p.output,{title:p.title??p.label,description:p.description,kind:p.presentation==='specification'||['learn/conformance.html','learn/agentic.html'].includes(p.output)?'Core':p.presentation?.startsWith('legacy')?'Legacy Archive':p.presentation==='research-archive'?'Academic Research':p.output.includes('founder')?'Founder':'Institutional'}]))
+ const entries=[];const all=new Map(LEARN_PAGES.map(p=>[p.output,{source:p.source,label:p.label,presentation:p.presentation,title:p.title??p.label,description:p.description,kind:p.presentation==='specification'||['learn/conformance.html','learn/agentic.html'].includes(p.output)?'Core':p.presentation?.startsWith('legacy')?'Legacy Archive':p.presentation==='research-archive'?'Academic Research':p.output.includes('founder')?'Founder':'Institutional'}]))
  for(const p of PORTAL_PAGES)all.set(p.path,{...p,kind:p.kind==='code'?'Code Evidence':p.kind==='finding'?(content.sources.find(s=>s.id===selected.findings.find(f=>'learn/'+f.path===p.path)?.id)?.kind==='research'?'Academic Research':'Code Evidence'):p.kind==='academic'?'Academic Research':p.kind==='core'?'Core':p.kind==='founder'?'Founder':'Institutional'})
  all.set('learn/coredoc.html',{title:'FinKore CoreDoc',description:'Financial principles, rules, rationale and evidence context.',kind:'Core'})
- for(const [path,p] of all){if(path==='learn/search.html'||ABOUT_ALIASES[path])continue;const html=outputs.get(path)??text(root,path),main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??'';const clean=main.replace(/<[^>]*>/g,' ').replace(/&[a-z0-9#]+;/gi,' ').replace(/\s+/g,' ').trim();const ids=[...new Set(main.match(/\b(?:CORE-\d{3}(?:\.\d+)?|[A-Z]+-[A-Z-]+-\d{3})\b/g)??[])]
-  entries.push({title:p.title,excerpt:p.description,collection:p.kind,href:basename(path),keywords:path==='learn/releases.html'?'Core release history and migration':(path==='learn/about.html'?clean:clean.slice(0,2200))+' '+ids.join(' ')})
+ const plain=value=>value.replace(/<[^>]*>/g,' ').replace(/&#(x[0-9a-f]+|[0-9]+);|&(amp|quot|apos|lt|gt);/gi,(_,number,named)=>number?String.fromCodePoint(Number.parseInt(number.replace(/^x/i,''),/^x/i.test(number)?16:10)):({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'}[named.toLowerCase()])).replace(/\s+/g,' ').trim()
+ const excerpt=(markdown,source)=>plain(renderLearnMarkdown('# Search excerpt\n\n'+markdown,source).html.replace(/^<h1\b[^>]*>[\s\S]*?<\/h1>/,''))
+ for(const [path,p] of all){
+  if(path==='learn/search.html'||ABOUT_ALIASES[path])continue
+  const html=outputs.get(path)??text(root,path),main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??''
+  const clean=plain(main),ids=[...new Set(main.match(/\b(?:CORE-\d{3}(?:\.\d+)?|[A-Z]+-[A-Z-]+-\d{3})\b/g)??[])]
+  const source=p.presentation==='specification'?text(root,p.source):null
+  const headings=[...new Set([...(p.label?[p.label]:[]),...[...main.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/g)].map(m=>plain(m[1]))])]
+  // Historical release bodies retain retired IDs; current discovery exposes bounded history metadata.
+  entries.push({title:p.title,excerpt:p.description,collection:p.kind,href:basename(path),keywords:path==='learn/releases.html'?'Core release history and migration':ids.join(' '),headings,identifiers:[],content:path==='learn/releases.html'?'Core release history and migration':path==='learn/about.html'?clean:clean.slice(0,2200)})
+  // Only an owning canonical clause can define an identifier. Incidental source
+  // mentions remain ordinary keywords on the page record, never identifier hits.
+  if(p.presentation==='specification')for(const [id,clause] of requirementClauses(source,p.source)){
+   const fragment=id.toLowerCase()
+   assert(main.includes(`class="spec-requirement" id="${fragment}"`),`Missing defining search fragment: ${path}#${fragment}`)
+   const statement=excerpt(clause.statement,p.source)
+   entries.push({title:id+' — '+p.label,excerpt:statement,collection:'Core',href:basename(path)+'#'+fragment,keywords:'',headings:[p.label],identifiers:[id],content:statement})
+  }
+  if(path==='learn/coredoc.html'){
+   const doc=parseCoreDoc(text(root,'docs/coreDoc/core-doc.md'))
+   for(const rule of doc.rules){
+    const fragment=rule.id.toLowerCase().replaceAll('.','-')
+    assert(main.includes(`id="${fragment}"`),`Missing defining search fragment: ${path}#${fragment}`)
+    entries.push({title:rule.id+' — '+rule.title,excerpt:excerpt(rule.sections[0].body,'docs/coreDoc/core-doc.md'),collection:'Core',href:basename(path)+'#'+fragment,keywords:'',headings:[rule.title],identifiers:[rule.id],content:excerpt(rule.content,'docs/coreDoc/core-doc.md')})
+   }
+  }
  }
  const about=outputs.get('learn/about.html')
  const architecture=LEARN_PAGES.find(p=>p.presentation==='architecture')
@@ -289,12 +313,12 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
   const clean=value=>value.replace(/<[^>]*>/g,' ').replace(/&[a-z0-9#]+;/gi,' ').replace(/\s+/g,' ').trim()
   for(const match of rendered.matchAll(/<h3 id="([^"]+)">([\s\S]*?)<\/h3>\s*([\s\S]*?)(?=<h[23]\b|$)/g)){
    const definition=match[3].match(/<p>([\s\S]*?)<\/p>/)?.[1]??''
-   entries.push({title:clean(match[2]),excerpt:clean(definition),collection:'Institutional',href:basename(architecture.output)+'#'+match[1],keywords:clean(match[3])})
+   entries.push({title:clean(match[2]),excerpt:clean(definition),collection:'Institutional',href:basename(architecture.output)+'#'+match[1],keywords:'',content:clean(match[3])})
   }
  }
  if(about)for(const [id,title,collection]of [['what','What FinKore does','Institutional'],['who','Will Gittens and the people behind FinKore','Founder'],['how','How FinKore makes and reviews decisions','Institutional']]){
   const body=about.match(new RegExp('<section[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/section>'))?.[1]??''
-  entries.push({title,excerpt:'About FinKore: the initiative, its people and how the work is conducted.',collection,href:'about.html#'+id,keywords:body.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()})
+  entries.push({title,excerpt:'About FinKore: the initiative, its people and how the work is conducted.',collection,href:'about.html#'+id,keywords:'',content:plain(body)})
  }
  for(const p of content.projects)for(const e of p.editions)entries.push({title:p.name+' '+e.version,excerpt:'Registered pinned edition; reading status: '+e.reading_status.replaceAll('_',' '),collection:'Code Evidence',href:'code-evidence.html#'+e.id.toLowerCase(),keywords:[p.id,e.id,p.repository,e.commit_sha].join(' ')})
  for(const s of content.sources.filter(s=>s.kind==='research'))entries.push({title:s.title,excerpt:s.study+' — '+s.reading_extent,collection:'Academic Research',href:s.href,keywords:[s.record_id,s.topic,s.version,...s.authors,s.limits].join(' ')})
@@ -302,7 +326,7 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
  for(const topic of editorial.topics.filter(t=>editorial.publications.some(p=>p.topics.includes(t.id))))entries.push({title:topic.label,excerpt:'Public reading by subject, with source and review boundaries.',collection:'Institutional',href:'topic-'+topic.id+'.html',keywords:topic.id+' '+topic.label})
  if(PORTAL_PAGES.some(p=>p.kind==='knowledge'))for(const e of readKnowledge(root).edges)entries.push({title:e.source.id+' → '+e.target.id,excerpt:e.reason,collection:'Institutional',href:'knowledge.html#'+e.id,keywords:[e.source.title,e.target.title,e.type,e.basis,e.limits].join(' ')})
  if(LEARN_PAGES.some(p=>p.output==='learn/engineering-prompts.html'))for(const p of readPromptLibrary(root).applied)entries.push({title:p.heading,excerpt:p.metadata.Objective,collection:'Core',href:'engineering-prompts.html#'+({'PROMPT-AUDITABILITY':'prompt-auditability','PROMPT-APPROVAL-CHANGES':'prompt-approval-changes','PROMPT-AI-BOUNDARIES':'prompt-ai-boundaries'}[p.id]),keywords:[p.id,p.version,'revision '+p.revision,p.metadata['Audience/context'],p.metadata['Limits/privacy']].join(' ')})
- return entries.sort((a,b)=>a.href.localeCompare(b.href,'en'))
+ return entries.map(entry=>({headings:[],identifiers:[],content:'',...entry})).sort((a,b)=>a.href.localeCompare(b.href,'en'))
 }
 function writeOutputs(root,outputs,{check=false}={}){const stale=[];for(const [path,value] of outputs){const dest=contained(root,path,{missing:true});if(!existsSync(dest)||readFileSync(dest,'utf8')!==value)stale.push(path)}if(check){assert(!stale.length,`Portal outputs are stale: ${stale.join(', ')}. Run npm run website:build and review the diff.`);return []}for(const path of stale){const dest=contained(root,path,{missing:true});mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,outputs.get(path))}return stale}
 export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
@@ -317,7 +341,7 @@ export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
  for(const p of editorial.publications.filter(p=>p.format==='article')){const article=renderArticle(root,p,editorial.publications);const path='learn/'+p.href;outputs.set(path,shell({path,title:p.title,description:p.summary,kind:'article'},article.body,version));extraRoutes.push(path)}
  for(const topic of editorial.topics.filter(t=>editorial.publications.some(p=>p.topics.includes(t.id)))){const path='learn/topic-'+topic.id+'.html';outputs.set(path,shell({path,title:topic.label+' — publications',description:'Public reading paths for '+topic.label+', with sources and limitations.',kind:'topic'},renderTopic(topic,editorial.publications.filter(p=>p.topics.includes(topic.id))),version));extraRoutes.push(path)}
  rejectStaleEditorialOutputs(root,extraRoutes)
- const entries=searchEntries(outputs,root,editorial);outputs.set('learn/data/search-index.json',serialize({schema_version:'1.0.0',entries}))
+ const entries=searchEntries(outputs,root,editorial);outputs.set('learn/data/search-index.json',serialize({schema_version:'1.1.0',entries}))
  const routes=[...new Set([...PORTAL_PATHS,...LEARN_PAGES.map(p=>p.output),'learn/coredoc.html',privacy.path,...extraRoutes])].sort()
  outputs.set('learn/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.filter(p=>!ABOUT_ALIASES[p]).map(p=>`<url><loc>https://finkore.dev/${p==='learn/index.html'?'':basename(p)}</loc></url>`).join('')}</urlset>\n`)
  outputs.set('learn/robots.txt','User-agent: *\nAllow: /\nSitemap: https://finkore.dev/sitemap.xml\n')

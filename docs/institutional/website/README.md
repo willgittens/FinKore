@@ -68,7 +68,7 @@ The accepted [architectural chapter](../architectural-positioning.md) owns the
 single `architecture.html` technical reader. Its exact source acceptance and
 four existing recommended-reading identities are checked before generation;
 the editorial gates retain their independent source/permission checks. Home's
-CoreDoc introduction, Core, Research & Evidence and the repository introduction
+hero entry, Core, Research & Evidence and the repository introduction
 link this route without expanding primary navigation. Search includes the page
 and its eight glossary definitions; sitemap includes only the page URL.
 WebPage microdata describes a reference chapter, with no invented author,

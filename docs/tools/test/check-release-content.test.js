@@ -75,6 +75,41 @@ test('architectural terminology references remain exact, page-scoped and safe ne
   assert.match(run(root).error, /learn\/other.html: HTML link must name a local destination/)
 })
 
+test('verified project release link is exact, releases-only and requires safe attributes', t => {
+  const root = fixture(t), href = 'https://github.com/willgittens/FinKore/releases/tag/2.2'
+  const page = `<h1>FinKore release notes</h1><a href="${href}" target="_blank" rel="noopener noreferrer">Published FinKore 2.2.0</a>`
+  put(root, 'learn/releases.html', page)
+  // This focused link fixture omits the complete generated reader and registry;
+  // their synchronization diagnostics must not mask the external-link policy.
+  assert.doesNotMatch(run(root).error, /HTML link must name a local destination/)
+  for (const changed of [
+    ...['2.2.0', '2.2.1', '2.2/', '2.2?redirect=other', '2.2#other'].map(tag => page.replace(href, href.replace(/2\.2$/, tag))),
+    page.replace('/willgittens/', '/another-owner/'),
+    page.replace('/releases/tag/', '/tree/'),
+    page.replace('target="_blank"', 'target="_self"'),
+    page.replace(' target="_blank"', ''),
+    page.replace('target="_blank"', 'target="_blank" target="_self"'),
+    page.replace(' rel="noopener noreferrer"', ''),
+    page.replace('noopener noreferrer', 'noopener'),
+    page.replace('noopener noreferrer', 'noreferrer'),
+    page.replace('rel="noopener noreferrer"', 'rel="noopener noreferrer" rel="opener"'),
+    page.replace(`href="${href}"`, `href="${href}" href="${href}"`),
+    page.replace('<a href=', '<img src='),
+    page.replace('target="_blank"', `target="_blank" src="${href}"`),
+  ]) {
+    put(root, 'learn/releases.html', changed)
+    assert.match(run(root).error, /learn\/releases.html: HTML link must name a local destination/)
+  }
+  put(root, 'learn/releases.html', page)
+  for (const path of ['learn/index.html', 'learn/architecture.html', 'learn/other.html']) {
+    const original = path === 'learn/index.html' ? readFileSync(join(root, path), 'utf8') : null
+    put(root, path, page)
+    assert.ok(run(root).error.includes(`${path}: HTML link must name a local destination`))
+    if (original === null) rmSync(join(root, path))
+    else put(root, path, original)
+  }
+})
+
 test('upstream code links require a current registered source, the CoreDoc page and safe attributes', t => {
   const root = fixture(t)
   const data = JSON.parse(readFileSync(new URL('../../../learn/related-evidence.json', import.meta.url), 'utf8'))
