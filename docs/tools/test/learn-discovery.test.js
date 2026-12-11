@@ -73,6 +73,30 @@ test('missing metadata in every current generator family is rejected',()=>{
   const f=fixture();mutate(f,path,s=>s.replace(/<link rel="canonical"[^>]+>/,''));assert.throws(()=>validate(f),/expected one canonical/,path)
  }
 })
+test('accessible SVG titles do not replace or duplicate document head metadata',()=>{
+ const diagram='<svg role="img" aria-labelledby="discovery-diagram-title"><title id="discovery-diagram-title">Consumer responsibility diagram</title><desc>Guidance beside the runtime.</desc></svg>'
+ const accessible=fixture();mutate(accessible,'learn/architecture.html',s=>s.replace('</main>',diagram+'</main>'))
+ assert.doesNotThrow(()=>validate(accessible))
+ for(const change of [
+  s=>s.replace('</head>','<title>Another document title</title></head>'),
+  s=>s.replace(/<title>[^<]+<\/title>/,'').replace('</main>',diagram+'</main>'),
+  s=>s.replace('</head>','</head><head><title>Another head</title></head>'),
+ ]){
+  const f=fixture();mutate(f,'learn/architecture.html',change);assert.throws(()=>validate(f),/expected one (?:title|document head)/)
+ }
+ for(const [pattern,label] of [
+  [/<meta name="description"[^>]+>/,'description'],
+  [/<link rel="canonical"[^>]+>/,'canonical'],
+  [/<meta property="og:title"[^>]+>/,'og:title'],
+ ]){
+  const f=fixture();mutate(f,'learn/architecture.html',s=>{const metadata=s.match(pattern)[0];return s.replace(metadata,'').replace('</main>',metadata+'</main>')})
+  assert.throws(()=>validate(f),new RegExp('expected one '+label))
+ }
+ const bodyRedirect=fixture();mutate(bodyRedirect,'learn/architecture.html',s=>s.replace('</main>','<meta http-equiv="refresh" content="0; url=about.html" /></main>'))
+ assert.throws(()=>validate(bodyRedirect),/unapproved redirect/)
+ const bodyNoindex=fixture();mutate(bodyNoindex,'learn/architecture.html',s=>s.replace('</main>','<meta name="robots" content="noindex" /></main>'))
+ assert.throws(()=>validate(bodyNoindex),/unexpected indexing directive/)
+})
 test('duplicate metadata, wrong origin/language and inconsistent social descriptions fail',()=>{
  for(const change of [s=>s.replace('<title>','<meta name="description" content="duplicate" /><title>'),s=>s.replace('https://finkore.dev/"','https://www.finkore.dev/"'),s=>s.replace('lang="en"','lang="pt"'),s=>s.replace(/(<meta property="og:description" content=")[^"]+/, '$1Incorrect')]){
   const f=fixture();mutate(f,'learn/index.html',change);assert.throws(()=>validate(f),/description|canonical|language|social/)

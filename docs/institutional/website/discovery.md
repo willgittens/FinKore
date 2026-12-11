@@ -78,6 +78,36 @@ change or submit; a request made during loading is honored when the index is rea
 An explicit empty submit can browse the first 40 records without making the initial
 page insert them automatically.
 
+The generated local search index uses schema `1.1.0`, separately from project,
+Core and conformance versions. Each record retains `title`, `excerpt`, `collection`,
+`href` and declared `keywords`, and adds `headings` and `identifiers` string arrays
+plus a `content` string. Headings include registered reader labels and rendered
+headings. Body paragraphs belong to `content`; glossary and About subsection bodies
+are not declared keywords. Page content retains the existing bounded excerpt (and
+the complete About text); specific requirement/rule records carry their canonical
+clauses. The client also reads the earlier `1.0.0` shape during a static update;
+missing extended fields then have empty defaults. Malformed fields or unsupported
+versions yield the existing unavailable state.
+
+Search normalizes case, diacritics and whitespace once when loading records,
+preserves technical punctuation, and matches all query terms across indexed fields.
+Partial terms remain supported. Results rank by exact defining identifier, exact
+title, complete title phrase, exact heading and heading phrase, title-token coverage and specificity,
+then excerpt/declared-keyword relevance and general body relevance. A long body or
+repeated terms cannot outweigh a higher-priority field. Equal relevance sorts by
+normalized title, then href, with no route, collection or person-specific boosts.
+Explicit empty queries use that deterministic title/href order.
+
+Only source-derived definitions receive `identifiers`: specification clauses link
+to their existing requirement fragments, and CoreDoc rules link to their native
+rule fragments. Incidental identifiers in page text remain ordinary keywords.
+The eight architectural glossary entries retain their exact canonical headings
+and existing deep links. These records aid discovery; they neither change source
+authority nor become new financial requirements. Ranking is internal navigation,
+not an observation of external search or AI visibility. The existing single
+search script, safe text rendering, collection filter and forty-result display
+limit remain in place.
+
 Search counts matching index records as **results**, including page and section
 destinations. It does not label the record count as distinct public pages. Its static
 collection links remain the no-JavaScript fallback; missing data is still an unavailable

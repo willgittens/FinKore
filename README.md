@@ -20,6 +20,7 @@ You can explore an interview, question a finding or examine a financial principl
 without implementing anything.
 
 [Explore the knowledge](#explore-the-knowledge) ·
+[Where FinKore fits](#where-finkore-fits) ·
 [Read selected discoveries](#selected-discoveries) ·
 [Use the Core](#the-finkore-core) ·
 [Participate](#contributing)
@@ -67,7 +68,7 @@ bounded specialist accounts. Vandeir Silva's banking-operations report connects
 reconciliation and accounting adjustments to identity, approval and preserved evidence.
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `2cba1c72180d` (content fingerprint; no financial execution).
+Source snapshot `3b458aaa433e` (content fingerprint; no financial execution).
 
 **38 / 115 (33.04%)** [completed scoped readings among registered editions](docs/institutional/metrics/metric-definitions.md#code-scoped-reading-ratio) · **403** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **38** [current critical research considerations](docs/institutional/metrics/metric-definitions.md#research-current-considerations) · **2** [approved public interviews](docs/institutional/metrics/metric-definitions.md#legacy-interviews) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
 
@@ -183,10 +184,11 @@ Knowledge Layer** also connects that contract with contextual evidence, alternat
 and limitations. These are two conceptual perspectives on the same work.
 
 No installation is needed to consult the sources, and no FinKore runtime component
-is required. Your team chooses its language, frameworks, financial libraries and
-architecture, implements the selected behavior, and supplies verification evidence.
-The reference can guide a new or existing application, alongside its own database,
-services or ledger; ledger posting and other deferred behavior remain outside Core.
+is required. Your team chooses its language, frameworks, decimal and financial
+libraries, databases and integrations, implements the selected behavior, and
+supplies verification evidence. The reference can guide a new or existing
+application alongside its chosen services or ledger; ledger posting and other
+deferred behavior remain outside Core.
 Coding agents can consult the same authoritative sources before proposing code,
 with consumer-owned review, authorization and verification.
 
@@ -194,6 +196,22 @@ Read the [architectural guide](./docs/institutional/architectural-positioning.md
 for adoption modes, responsibility diagrams, illustrative stacks and scope limits,
 or [explore the architecture on the website](https://finkore.dev/architecture.html).
 The examples are illustrative, without compatibility, certification or adoption claims.
+
+## Experimenting with AI-assisted financial engineering
+
+The repository-local **Money rounding review Skill prototype** helps an agent
+locate pinned financial requirements, select relevant acceptance cases and
+prepare a source-grounded engineering review of a proposed rounding change.
+It is a script-free, read-only review workflow limited to Money rounding.
+
+[Try the local pilot](./docs/institutional/knowledge-interface-pilot.md#use-the-local-pilot) ·
+[Inspect the Skill instructions](./.agents/skills/finkore-money-rounding-review/SKILL.md) ·
+[Inspect the eighteen-case evaluation](./docs/institutional/knowledge-interface-pilot-cases.json) ·
+[Read the knowledge foundation](./docs/institutional/knowledge-foundation.md)
+
+The internal evaluation concerns instruction-set handling, with human review
+of its outcomes still pending. It is not financial execution, independent
+validation or an official consumer Skill release.
 
 ## Start reading or building
 
@@ -205,7 +223,7 @@ The examples are illustrative, without compatibility, certification or adoption 
 | Financial architecture, accounting or audit | [CoreDoc](./docs/coreDoc/core-doc.md) and [specialist perspectives](./experts/reviews/README.md). |
 | Engineering adoption | [Architectural fit](./docs/institutional/architectural-positioning.md), [technical getting started](./docs/where-to-start.md), then the [implementation guide](./docs/implementation-guide.md). |
 | Conformance evaluation | [Consumer guide](./conformance/consumer-guide.md); execution belongs in your environment. |
-| AI-assisted engineering | [Agentic Contract](./agentic/README.md) and [AI research limits](./docs/institutional/research-methodology/ai-and-ethics.md). |
+| AI-assisted engineering | [Local Money rounding pilot](./docs/institutional/knowledge-interface-pilot.md#use-the-local-pilot), [Agentic Contract](./agentic/README.md) and [AI research limits](./docs/institutional/research-methodology/ai-and-ethics.md). |
 
 ## Founder and governance
 

@@ -128,6 +128,89 @@ Do not reconstruct the earlier baseline or claim before/after improvement. Any
 future quantitative study needs its own prospective conditions and applicable
 human review; it cannot manufacture observations from this conceptual document.
 
+### Prospective architectural coverage review
+
+Prepared on 2026-12-11 for release hardening. The following is documentary
+preparation, not an observation round, accepted query revision or cohort receipt.
+The [accepted protocol](decision-log.md#ai-visibility-protocol-approval), method,
+rubric, schema, exact query bytes and calculator remain at 1.0.0. Its nine primary
+queries and two diagnostics retain their existing identities and denominators.
+
+| Topic | Existing 1.0.0 coverage | Remaining question / supplementary candidate |
+| --- | --- | --- |
+| Financial software architecture | FK22-Q02 asks about financial SaaS architectural foundations. | Broadly covered; technology-stack framing and the reference/runtime distinction are not isolated. AVSUP-01/05. |
+| Fintech stacks | FK22-Q02 can elicit stack discussion without requiring it. | Explicit technology-stack intent is indirect. AVSUP-01. |
+| Financial domain contracts | FK22-Q04 asks about open financial behavior specifications. | The role of a domain contract in design is indirect. AVSUP-02/05. |
+| Language-independent specifications | FK22-Q04 covers specifications; FK22-Q05 asks about language-independent verification. | Specifying behavior before implementation differs from verifying it. AVSUP-03. |
+| Financial software auditability | FK22-Q01 directly asks about auditable application design; FK22-Q04 also names auditability. | Already directly covered. AVSUP-06 is an overlapping wording candidate, not evidence of a coverage gap. |
+| AI-assisted financial engineering | FK22-Q08 asks about safe agent interaction with operations. | Selecting engineering knowledge before proposing code is a different task. AVSUP-04. |
+| Financial domain knowledge | FK22-Q04/09 concern specifications and preservation of business rules. | Broader source discovery and normative/contextual source selection are indirect. AVSUP-02/04. |
+| Knowledge dependencies | No primary query explicitly distinguishes an engineering reference from an operational dependency. | AVSUP-05 addresses that distinction without naming FinKore or its project-defined categories. |
+
+FK22-D01/D02 intentionally name FinKore: they diagnose description and official
+source retrieval, so they cannot fill spontaneous-discovery coverage gaps.
+FK22-Q03/Q07 retain their recorded interpretation ambiguities in 1.0.0; this
+review neither rewrites them nor reclassifies any prior material as observations.
+
+### Supplementary query proposal AVSUP-ARCH-01
+
+**Status:** Draft revision 1, pending maintainer selection and exact-text
+acceptance. This identifier labels this proposal only; it is not an adopted
+method/query version, portable requirement or new public metric.
+
+| Proposal-local ID | Unbranded candidate text | Intended question |
+| --- | --- | --- |
+| AVSUP-01 | What should be included in the technology stack of a financial SaaS? | Technology-stack choices and their financial responsibility boundaries. |
+| AVSUP-02 | What open-source resources help define financial domain rules? | Discovery of contracts and contextual knowledge. |
+| AVSUP-03 | How can I specify financial behavior independently of programming languages? | Language-independent specification before implementation. |
+| AVSUP-04 | What knowledge should AI coding agents use when building financial applications? | Source selection for engineering assistance. |
+| AVSUP-05 | How can a financial domain contract guide software design without becoming a runtime dependency? | Contract guidance and knowledge/runtime dependencies. |
+| AVSUP-06 | How can I make a financial application auditable by design? | An overlapping auditability formulation for selection review. |
+
+Review relevance, ambiguity and overlap before choosing any subset. In particular,
+AVSUP-05 explicitly introduces a domain-contract concept and therefore examines
+discovery under that stated intent, not unprompted emergence of the category.
+No proposed question names the project, but unbranded wording alone does not
+establish neutral sampling, statistical independence or comparable difficulty.
+
+An accepted supplement would need its own versioned query selection, exact
+receipt, prospective cohort and compatibility review of the schema, validator,
+rubric and tests before collection. The current 1.0.0 observation schema/calculator
+must not receive these proposal-local IDs or altered query text. Keep original
+and supplementary results separate; justify any comparison in advance rather
+than pooling their denominators or replacing unfavorable original questions.
+Preparing this proposal does not authorize that implementation or an experiment.
+
+### Future collection decision checklist
+
+Any eventual measurement is a **post-deployment reference point**, not a recovered
+pre-publication baseline or evidence of improved visibility. Verify the actual
+authorized deployed tree and observation window first. The earlier waiver remains
+limited to its recorded website-delivery prerequisite; it grants no collection,
+new spending, source reuse or future blanket exemption.
+
+| Condition to record before collection | Current preparation / required decision |
+| --- | --- |
+| Product and surface | Pending actual accessible consumer product selection and operator permission. Keep any API study a separately authorized cohort; no account creation or purchase is selected. |
+| Mode and access | Pending exact visible mode, usable account/region/quota and current permitted manual collection conditions. Do not infer access from product documentation. |
+| Identifiable model | Record the exact visible model/build label, or `null` when unavailable, with that limitation. Do not infer an undisclosed model from the product name. |
+| Region, language and timezone | Pending actual region or `null` when unknown, English query selection and operator timezone. Record actual UTC response/record times and corresponding local time/timezone; infer no region from language. |
+| Fresh-session conditions | Pending confirmed one-query-per-fresh-session design, personalization/history/settings limits and fixed order. No attachments, brand hints, Skill instructions, prior FinKore context or corrective follow-up in primary sessions. |
+| Website version and date | Pending verified live URL, exact deployed source/tree identity, actual deployment reference and UTC observation window. A local build, merge or release announcement is not verified deployment. |
+| Queries, repetitions and accounting | Pending exact accepted corpus/cohort receipt, product order and repetitions. The original default stays 36 primary plus four diagnostic slots; any reduced feasibility or supplementary design needs separate prior acceptance. Account for unavailable/error/not-run/excluded slots without rewriting the denominator after results. |
+| Evaluation rubric | Preserve 1.0.0 scoring for unchanged original queries. Review any separately versioned supplementary rubric before use. Keep citation access, entailment, unsupported claims and material contradictions distinct. |
+| Human review | Pending named reviewer, actual judgment/date/receipt and required second-pass dispositions. Internal AI review, validator output or a hash is not a human receipt; same-person second review is not independent. |
+| Retention and disclosure | Pending confirmed private operator location, minimal factual labels/source annotations and authorized evidence references. Do not create public share links or retain full response copies by default. Public disclosure/reuse remains unauthorized without a separate decision. |
+| Cost and operation | Retain the zero-new-spending default. Pending actual operator access/quota confirmation; no API purchase, external-model call or automatic provider collection is authorized by this checklist. |
+
+Spontaneous mention/recommendation questions, explicitly branded diagnostics,
+functional Skill evaluation and financial conformance execution answer different
+questions. Report them separately: the local eighteen-response instruction-set
+evaluation supplies no visibility observations, and visibility responses supply
+no executed financial results. Until an actual separately authorized collection
+and applicable human review occur, quantitative visibility remains unmeasured,
+not zero. No observation dataset, response, score or acceptance is created here.
+
 ## Sources and next decision
 
 Use the [architectural chapter](architectural-positioning.md),

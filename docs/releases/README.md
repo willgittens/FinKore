@@ -11,27 +11,72 @@ current execution evidence.
 
 ## Unreleased
 
-### FinKore 2.2.1 — Architectural Positioning
+### FinKore 2.2.1 — Architectural Positioning & Knowledge Interface Pilot
 
-Editorial and architectural delivery preparation. Explain FinKore as complementary
-Financial Domain Contract and Financial Domain Knowledge perspectives, with one
-canonical adoption chapter and generated `architecture.html` reader, responsibility
-diagrams, illustrative stacks and bounded FAQ. Add contextual Home/Core/evidence
-and README discovery, existing search/sitemap integration, ordinary WebPage metadata
-and source/approval regression checks. Prepare conceptual future-interface/Skill
-selection and versioning considerations; no Skill, RAG, MCP or financial runtime
-is implemented. Existing identity, assets, prompts, source permissions and AI
-Visibility protocol/baseline limitations remain.
+Editorial and architectural release preparation for FinKore's independent research
+and engineering mission. Present the **Financial Domain Contract Layer** and
+**Financial Domain Knowledge Layer** as complementary perspectives that guide
+financial software alongside consumer-chosen technology, without a mandatory
+FinKore runtime.
 
-Financial behavior is unchanged: Core remains 2.1.0, conformance formats 0.1 and
-private maintenance tools 0.1.0. This delivery needs no financial data migration
-or new operation dispatch. Project/editorial delivery identity is distinct from
-those versions. Preparation uses locked installation, artifact/traceability/source
-checks, metrics and AI Visibility validator tests, and local Chrome layout,
-keyboard and no-JavaScript review. These checks do not execute financial behavior.
-A fresh npm advisory query on 2026-12-09 found zero vulnerabilities across the five
-locked maintenance dependencies. Final-tree publication checks remain separate;
-no publication date, remote release, tag or deployment is claimed.
+- Add a compact “Where FinKore fits” overview and four accessible graphical
+  responsibility diagrams. Preserve the accepted chapter, original text alternatives,
+  glossary, FAQ, matrices, illustrative stacks and recommended reading.
+- Bring the single architectural entry into Home's hero and add early README
+  discovery, practical adoption links and a bounded AI-assisted engineering path.
+- Rank local search generically by defining identifiers, titles, headings and
+  content. Link exact requirements and CoreDoc rules to their owning fragments;
+  retain eight architectural glossary entries. Search index schema 1.1.0 adds
+  structured relevance fields; the client also reads 1.0.0. Historical retired
+  identifiers remain in release history and outside current discovery metadata.
+- Clarify reading hierarchy and synchronize WebPage/social descriptions while
+  retaining claim-specific qualifications, source approvals and institutional identity.
+- Expose the repository-local [Money rounding review Skill prototype](../institutional/knowledge-interface-pilot.md#use-the-local-pilot)
+  through contextual links and onboarding. Preserve its evaluated instructions,
+  pinned sources and [eighteen original instruction-set observations](../institutional/knowledge-interface-pilot-cases.json).
+  Prepare a case-by-case human review and future comparison recommendations.
+- Prepare a separately identified [prospective visibility query proposal](../institutional/knowledge-foundation.md#supplementary-query-proposal-avsup-arch-01)
+  and collection checklist. Protocol 1.0.0 remains unchanged and unmeasured; no
+  pre-publication baseline is reconstructed or visibility improvement claimed.
+
+**Compatibility:** No financial normative behavior changed. Core remains 2.1.0,
+conformance manifest/vector formats each remain 0.1, and private maintenance tools
+remain 0.1.0. Financial consumers need no data migration or new operation dispatch.
+The Skill candidate/input revision `a34ef8725bfaf9264fe00a71c6a7f32578821674`,
+its financial source revision and AI Visibility protocol retain separate identities.
+Search metadata consumers should account for its independently versioned 1.1.0 fields.
+
+**Verification:** Locked installation and local artifact verification passed on
+Node 24.15.0, including 250 maintenance tests, 24 metrics tests, ten AI Visibility
+tests, source/editorial/permission checks and a complete proposed-release publication
+rehearsal. Chrome review covered the five reference widths, keyboard/no-JavaScript
+reading, diagrams, search and internal accessibility checks. A fresh npm advisory
+query on 2026-12-11 reported zero vulnerabilities across the five locked maintenance
+dependencies. These checks do not execute financial behavior or establish external
+implementation conformance.
+
+**Limitations:** The local, script-free, read-only prototype covers Money rounding;
+it is not an official consumer or multidomain Skill release. Original evaluation
+model/build is unknown, observations are finite and human outcome review remains
+pending. No comparative provider benchmark, independent financial validation,
+production certification, RAG, MCP server or financial runtime is supplied.
+Future visibility collection and query adoption need separate authorization.
+This entry remains **Unreleased**; no 2.2.1 publication date, tag, remote release
+or deployment is claimed.
+
+## FinKore 2.2.0 — 2026-12-08
+
+Project/editorial release published on GitHub as **Finkore 2.2.0**, using tag
+[`2.2`](https://github.com/willgittens/FinKore/releases/tag/2.2), at
+`2026-12-08T20:21:30Z` (21:21:30 Europe/Berlin). The tag resolves to commit
+`15c73825a0eb5eb4973a5b8a4165cbe9bee655f7`. The official release has no body or
+attached assets; its repository tree/history records the institutional website,
+technical discovery and editorial improvements since 2.1.0.
+
+CoreDoc, specification, conformance and Agentic trees are unchanged between tags
+`2.1.0` and `2.2`: normative Core remains 2.1.0. The project release number does
+not change financial behavior or independently versioned formats and tooling.
+This publication event is distinct from approval, merge and website deployment.
 
 ## FinKore Core 2.1.0 — 2026-11-30
 

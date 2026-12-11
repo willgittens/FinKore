@@ -8,6 +8,7 @@ import test from 'node:test'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, GITHUB_FILE_BASE_URL, buildLearnPages, learnLink, renderLearnMarkdown, renderLearnPage } from '../build-learn-pages.js'
 import { validateReleaseContent } from '../check-release-content.js'
 import { readLearnAssetVersion, refreshLearnAssetVersion } from '../build-learn-assets.js'
+import { decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from '../learn-architecture.js'
 
 const repository = new URL('../../../', import.meta.url)
 function put(root, path, content) {
@@ -394,6 +395,65 @@ test('accepted architectural reader preserves accessible diagrams, one reading b
  assert.equal((html.match(/class="reading-note"/g)||[]).length,1)
  for(const href of ['applied-auditability.html','applied-monetary-integrity.html','article-contract-execution-boundary.html','article-inspectable-conformance-claim.html'])assert.ok(html.includes('href="'+href+'"'))
  assert.doesNotMatch(html,/<script\b|SoftwareApplication|datePublished|noindex|Review draft/)
+})
+
+test('architecture overview separates runtime from engineering guidance and preserves the complete accepted chapter',()=>{
+ const page=LEARN_PAGES.find(p=>p.output==='learn/architecture.html')
+ const markdown=readFileSync(new URL(page.source,repository),'utf8')
+ const html=renderLearnPage(page,markdown,'00000000-0000-4000-8000-000000000001')
+ const overview=html.match(/<section class="container architecture-overview"[\s\S]*?<\/section>/)[0]
+ assert.ok(html.indexOf(overview)>html.indexOf('class="reader-opening"'))
+ assert.ok(html.indexOf(overview)<html.indexOf('class="container core-reader-layout"'))
+ const runtime=overview.match(/<ol class="architecture-runtime-path"[\s\S]*?<\/ol>/)[0]
+ for(const name of ['Presentation','Application orchestration','Financial domain implementation','Infrastructure','Persistence and integrations'])assert.ok(runtime.includes(name))
+ assert.doesNotMatch(runtime,/CoreDoc|Conformance|FinKore|Agentic/)
+ for(const label of ['FinKore engineering reference','Foundation obligations','Precise financial behavior','Acceptance expectations','Canonical operation semantics','Evidence and alternatives','Dotted: engineering guidance','outside the operational request path','Contextual evidence does not override specifications'])assert.ok(overview.includes(label))
+ for(const href of ['core.html','where-to-start.html','implementation-guide.html','#adoption-modes','#responsibility-diagrams'])assert.ok(overview.includes('href="'+href+'"'))
+ assert.doesNotMatch(overview,/<script\b|onclick=|role="img"/)
+ const body=renderLearnMarkdown(markdown,page.source).html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/,'').replaceAll('<div class="core-table">','<div class="core-table" tabindex="0" role="region" aria-label="Scrollable architectural reference table">').replaceAll('<pre>','<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
+ const article=html.match(/<article class="core-prose learn-document-prose"[^>]*>\n([\s\S]*?)\n        <\/article>/)[1].replace(/<figure class="architecture-diagram"[\s\S]*?<\/figure><details class="architecture-diagram-original"><summary>Original text diagram<\/summary>(<pre\b[\s\S]*?<\/pre>)<\/details>/g,'$1').replace(/<nav class="architecture-pilot-navigation"[\s\S]*?<\/nav>/,'')
+ assert.equal(article,body)
+ const other=LEARN_PAGES.find(p=>p.output==='learn/implementation-guide.html')
+ assert.doesNotMatch(renderLearnPage(other,readFileSync(new URL(other.source,repository),'utf8'),'00000000-0000-4000-8000-000000000001'),/architecture-overview|where-finkore-fits/)
+})
+
+test('four architectural figures preserve the accepted relationship directions and textual alternatives',()=>{
+ const page=LEARN_PAGES.find(p=>p.output==='learn/architecture.html')
+ const markdown=readFileSync(new URL(page.source,repository),'utf8')
+ const html=renderLearnPage(page,markdown,'00000000-0000-4000-8000-000000000001')
+ const figures=[...html.matchAll(/<figure class="architecture-diagram" data-diagram="([^"]+)"[\s\S]*?<\/figure>/g)]
+ assert.deepEqual(figures.map(match=>match[1]),['traditional','engineering','ai-engineering','dependencies'])
+ const expected=[
+  ['presentation>application:solid','application>domain:solid','domain>infrastructure:solid','infrastructure>persistence:solid','infrastructure>integrations:solid','reference>application:dotted','reference>domain:dotted'],
+  ['sources>proposal:dotted','proposal>governance:solid','governance>coredoc:solid','coredoc>specifications:solid','specifications>conformance:solid','specifications>implementation:solid','specifications>agentic:solid','implementation>verification:solid','conformance>verification:dotted','agentic>verification:dotted'],
+  ['requirements>task:solid','task>knowledge:solid','knowledge>canonical:solid','canonical>proposal:solid','proposal>review:solid','review>observations:solid','observations>report:solid'],
+  ['a-implementation>a-libraries:solid','a-libraries>a-behavior:solid','b-implementation>b-libraries:solid','b-libraries>b-behavior:solid','reference>decisions:dotted'],
+ ]
+ for(const [index,figure] of figures.entries()){
+  const markup=figure[0]
+  assert.deepEqual([...markup.matchAll(/class="architecture-diagram-edge (solid|dotted)" data-from="([^"]+)" data-to="([^"]+)"/g)].map(edge=>edge[2]+'>'+edge[3]+':'+edge[1]),expected[index])
+  assert.match(markup,/tabindex="0" role="region"/)
+  const identifiers=markup.match(/role="img" aria-labelledby="([^"]+)"/)[1].split(' ')
+  assert.equal(identifiers.length,2)
+  for(const id of identifiers)assert.ok(markup.includes('id="'+id+'"'))
+  assert.match(markup,/<figcaption>[^<]+<\/figcaption>/)
+ }
+ assert.equal((html.match(/<details class="architecture-diagram-original"><summary>Original text diagram<\/summary><pre tabindex="0" role="region"/g)||[]).length,4)
+ assert.throws(()=>decorateArchitectureDiagrams('<pre>Missing three diagrams</pre>'),/Expected four/)
+ assert.throws(()=>decorateArchitectureDiagrams('<pre>extra</pre>'.repeat(5)),/additional architectural/)
+})
+
+test('AI-assisted engineering adds only bounded navigation to existing local pilot sources',()=>{
+ const page=LEARN_PAGES.find(p=>p.output==='learn/architecture.html')
+ const html=renderLearnPage(page,readFileSync(new URL(page.source,repository),'utf8'),'00000000-0000-4000-8000-000000000001')
+ const navigation=html.match(/<nav class="architecture-pilot-navigation"[\s\S]*?<\/nav>/g)
+ assert.equal(navigation.length,1)
+ assert.ok(html.indexOf(navigation[0])>html.indexOf('id="ai-assisted-financial-engineering"'))
+ assert.ok(html.indexOf(navigation[0])<html.indexOf('<h3 id="knowledge-dependency-versus-runtime-dependency">'))
+ for(const path of ['docs/institutional/knowledge-interface-pilot.md#use-the-local-pilot','docs/institutional/knowledge-interface-pilot-cases.json'])assert.ok(navigation[0].includes('href="'+GITHUB_FILE_BASE_URL+path+'" target="_blank" rel="noopener noreferrer"'))
+ for(const boundary of ['repository-local, read-only','covers Money rounding','internal instruction-set handling','human outcome review remains pending'])assert.ok(navigation[0].includes(boundary))
+ assert.doesNotMatch(navigation[0],/<h[1-6]\b|<script\b|<button\b|<form\b/)
+ assert.throws(()=>decorateArchitecturePilotNavigation('<h3>Unrecognized source</h3>',GITHUB_FILE_BASE_URL),/accepted AI-assisted engineering section boundary/)
 })
 
 test('changed or unaccepted architectural content stops reader generation before writes',t=>{

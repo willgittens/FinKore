@@ -309,6 +309,9 @@ separate from the normative Core release. For example, **FinKore 2.2.1 — Archi
 Positioning** identifies the editorial delivery while Core remains **2.1.0**,
 conformance formats remain **0.1**, and the private maintenance package remains
 **0.1.0**. Do not copy an editorial version into those independent declarations.
+The Money rounding review pilot identifies its evaluated candidate by Git commit,
+not by an invented Skill package version. AI Visibility protocol 1.0.0 and any
+future accepted query cohort retain separate identities.
 
 Use the existing release notes for the delivery summary, under Unreleased until
 an actual publication event is authorized and recorded. Existing Git tags retain

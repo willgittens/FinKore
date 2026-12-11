@@ -823,6 +823,13 @@ release-notes file hash; all published release text is byte-for-byte unchanged.
 The original approval, event, date, scope and author attribution above remain;
 this records technical source currentness, not renewed human or financial review.
 
+
+Metadata-only release-source maintenance on 2026-12-11: current derived fingerprint
+`e4f4cf9f65f8c647216d91e7bbceb71d7638720cee9d5a32e66987d54ed51f03`. Only Unreleased 2.2.1 and the verified project/editorial
+2.2.0 historical entry changed; the Core 2.1.0 and older sections, publication
+event, original receipt, attribution and permissions remain byte-identical.
+This source synchronization is not new human acceptance or source review.
+
 ## Knowledge Explorer selection approval
 
 **Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
