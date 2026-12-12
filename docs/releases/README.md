@@ -11,85 +11,37 @@ current execution evidence.
 
 ## Unreleased
 
-### FinKore 2.2.2 — Complexity Reduction
+<a id="finkore-222-complexity-reduction"></a>
+<a id="finkore-221-architectural-positioning-knowledge-interface-pilot"></a>
 
-This project release candidate makes financial knowledge and the contract easier
-to find, use and maintain. Core remains **FinKore Core 2.1.0 stable**.
+### FinKore 2.2.3 — Simpler readers and maintenance
 
-- Open the [README](../../README.md) for a worked rounding example and direct
-  routes into evidence, the contract, implementation guidance and the local AI pilot.
-- Start from the financial contract or evidence on Home. The architecture reader
-  offers a shorter overview with the complete approved chapter and deep links.
-  Home also leads directly to the existing engineering case studies.
-- Follow a four-step contribution guide and one governance table organized by
-  consequence. Completed execution records are available in Git history, and the
-  editorial backlog has one canonical source.
-- Use the deterministic `npm run website:build` for routine reader edits. The full Learn
-  build reuses it after refreshing evidence and the asset version.
+This candidate brings together the unreleased 2.2.1 and 2.2.2 work.
+FinKore 2.2.0, published under tag `2.2`, remains the latest published project
+release.
 
-The specification, portable acceptance vectors, Agentic semantics, evidence
-sources and frozen eighteen-case Money pilot are preserved. Published routes,
-existing fragments, search destinations and feeds retain their identities. The
-manifest and vector formats remain 0.1, and private maintenance tooling remains
+- Start with the [illustrated architecture reader](../../learn/architecture.html).
+  Follow a Money rounding example from rule to acceptance cases, then open the
+  full technical reference for the two architectural perspectives, responsibility
+  diagrams, stack examples and glossary.
+- Explore [Will Gittens’s engineering portfolio](../../learn/founder-cases.html).
+  Six short cases connect engineering decisions to inspectable work and credit
+  the people and sources behind it.
+- Find rules, evidence and contribution paths in plainer language. Search leads
+  directly to defining requirement fragments and architectural glossary entries.
+- Use one [website maintenance workflow](../institutional/website/maintenance.md)
+  for reader edits, source updates and asset builds. Completed execution records
+  remain in Git history.
+
+The [local Money rounding review pilot](../institutional/knowledge-interface-pilot.md#use-the-local-pilot)
+retains its pinned sources and [18 frozen observations](../institutional/knowledge-interface-pilot-cases.json).
+Human outcome review remains pending.
+
+The financial baseline remains **FinKore Core 2.1.0 stable**, with the same
+specifications, portable errors, acceptance cases and Agentic operation semantics.
+Conformance manifest and vector formats remain 0.1, the search index remains
+1.1.0, research methodology remains 0.1.0 and private maintenance tooling remains
 0.1.0.
-
-Release verification passed on Node 24.15.0, including 250 maintenance tests
-and the stable publication gate. A network-backed npm audit on 2026-12-12
-reported zero known vulnerabilities across the five locked maintenance
-dependencies. These checks cover repository artifacts and tooling.
-
-### FinKore 2.2.1 — Architectural Positioning & Knowledge Interface Pilot
-
-Editorial and architectural release preparation for FinKore's independent research
-and engineering mission. Present the **Financial Domain Contract Layer** and
-**Financial Domain Knowledge Layer** as complementary perspectives that guide
-financial software alongside consumer-chosen technology, without a mandatory
-FinKore runtime.
-
-- Add a compact “Where FinKore fits” overview and four accessible graphical
-  responsibility diagrams. Preserve the accepted chapter, original text alternatives,
-  glossary, FAQ, matrices, illustrative stacks and recommended reading.
-- Bring the single architectural entry into Home's hero and add early README
-  discovery, practical adoption links and a bounded AI-assisted engineering path.
-- Rank local search generically by defining identifiers, titles, headings and
-  content. Link exact requirements and CoreDoc rules to their owning fragments;
-  retain eight architectural glossary entries. Search index schema 1.1.0 adds
-  structured relevance fields; the client also reads 1.0.0. Historical retired
-  identifiers remain in release history and outside current discovery metadata.
-- Clarify reading hierarchy and synchronize WebPage/social descriptions while
-  retaining claim-specific qualifications, source approvals and institutional identity.
-- Expose the repository-local [Money rounding review Skill prototype](../institutional/knowledge-interface-pilot.md#use-the-local-pilot)
-  through contextual links and onboarding. Preserve its evaluated instructions,
-  pinned sources and [eighteen original instruction-set observations](../institutional/knowledge-interface-pilot-cases.json).
-  Prepare a case-by-case human review and future comparison recommendations.
-- Prepare a separately identified [prospective visibility query proposal](../institutional/knowledge-foundation.md#supplementary-query-proposal-avsup-arch-01)
-  and collection checklist. Protocol 1.0.0 remains unchanged and unmeasured; no
-  pre-publication baseline is reconstructed or visibility improvement claimed.
-
-**Compatibility:** No financial normative behavior changed. Core remains 2.1.0,
-conformance manifest/vector formats each remain 0.1, and private maintenance tools
-remain 0.1.0. Financial consumers need no data migration or new operation dispatch.
-The Skill candidate/input revision `a34ef8725bfaf9264fe00a71c6a7f32578821674`,
-its financial source revision and AI Visibility protocol retain separate identities.
-Search metadata consumers should account for its independently versioned 1.1.0 fields.
-
-**Verification:** Locked installation and local artifact verification passed on
-Node 24.15.0, including 250 maintenance tests, 24 metrics tests, ten AI Visibility
-tests, source/editorial/permission checks and a complete proposed-release publication
-rehearsal. Chrome review covered the five reference widths, keyboard/no-JavaScript
-reading, diagrams, search and internal accessibility checks. A fresh npm advisory
-query on 2026-12-11 reported zero vulnerabilities across the five locked maintenance
-dependencies. These checks do not execute financial behavior or establish external
-implementation conformance.
-
-**Limitations:** The local, script-free, read-only prototype covers Money rounding;
-it is not an official consumer or multidomain Skill release. Original evaluation
-model/build is unknown, observations are finite and human outcome review remains
-pending. No comparative provider benchmark, independent financial validation,
-production certification, RAG, MCP server or financial runtime is supplied.
-Future visibility collection and query adoption need separate authorization.
-This entry remains **Unreleased**; no 2.2.1 publication date, tag, remote release
-or deployment is claimed.
 
 ## FinKore 2.2.0 — 2026-12-08
 

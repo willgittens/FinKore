@@ -1,11 +1,8 @@
 # Contributing to FinKore
 
-You can help investigate financial software knowledge, preserve professional
-experience or improve the technical foundation. Contributions are welcome from
-engineers, researchers, financial professionals and people with historical or
-operational knowledge. You do not need to write code to participate.
-
-Useful technical contributions include:
+You can help investigate financial software, preserve professional experience
+or improve the contract. Engineers, researchers, financial professionals and
+people with historical or operational knowledge can contribute.
 
 - Clarifying documentation, fixing a link, or improving a reading path.
 - Reviewing a requirement for ambiguity or inconsistency with CoreDoc.
@@ -19,9 +16,9 @@ tools belong in consumer repositories.
 
 ## Contribute knowledge
 
-On the [GitHub project](https://github.com/willgittens/FinKore), choose Discussions
-for a research question, professional perspective or early idea, and Issues for
-an ordinary defect, evidence correction or bounded proposal. Existing routes support:
+On the [GitHub project](https://github.com/willgittens/FinKore), use Discussions
+for a research question, professional perspective or early idea. Use Issues
+for a defect, evidence correction or focused proposal.
 
 | Contribution | A useful starting point / what to include |
 | --- | --- |
@@ -33,25 +30,18 @@ an ordinary defect, evidence correction or bounded proposal. Existing routes sup
 | Methodological criticism | Refer to [current practices and accepted methodology](docs/institutional/research-methodology/README.md); distinguish a demonstrated problem from a suggested new process. |
 | Documentation or financial contract work | Follow the technical workflow below; behavior proposals need existing specification-first review. |
 
-Distinguish original statements, direct observations and your interpretation.
-Record source identity, version, actual access/reading extent and uncertainty.
-For code, tests read statically are not tests executed; for literature, a catalog
-entry is not a paper read. Existing collection formats and instructions remain
-canonical. No new finding or proposed methodology becomes accepted merely because
-it appears in a Discussion, Issue, generated index or contribution.
+Distinguish what the source says, what you observed and how you interpret it.
+Identify the source, version and uncertainty. State which parts you read and
+which tests you ran. Follow the owning collection's instructions.
 
-Use material you are authorized to share, preserve attribution and identify
-translation, editing, relevant interests and permission uncertainty. Public
-availability does not automatically authorize republishing a paper, interview or
-private exchange. Maintainer review, source/participant approval and editorial
-selection remain separate. No response time, specialist availability or new
-community program is promised. For exploitable findings, use
-[the Security Policy](SECURITY.md), rather than a public template.
+Use material you have permission to share. Credit source authors and identify
+translation, editing, relevant interests and any uncertainty about permission.
+Check reuse rights before republishing a paper, interview or private exchange.
+Report exploitable findings privately through the [Security Policy](SECURITY.md).
 
-The [accepted common correction protocol](docs/institutional/research-methodology/governance-and-review.md#criticism-and-correction)
-explains how objections and dependent claims can be tracked while preserving
-history; methodology 0.1.0 is accepted for prospective adoption. Existing collection review
-and maintainer authority continue to apply.
+The [research correction procedure](docs/institutional/research-methodology/governance-and-review.md#criticism-and-correction)
+explains how to track objections and dependent claims while preserving history.
+Use it alongside the relevant collection's review process.
 
 For a bounded external evaluation, choose one of the
 [scoped review packages](docs/institutional/relaunch/review-packages.md).
@@ -127,14 +117,11 @@ Anyone may fork FinKore, open Issues, participate in Discussions, propose
 modifications, review and challenge specifications, and submit Pull Requests.
 Lead maintainer `@willgittens` retains final integration authority.
 
-The [governance overview](docs/governance/README.md) consolidates current decision
-responsibilities, review limits and correction routes; this contributor policy
-and the owning financial/research documents remain authoritative. M06 refinements
-and founder communication assets have [explicit founder acceptance](docs/institutional/decision-log.md#m06-acceptance);
-source/participant permissions and external actions remain separate.
-Contributor preparation, specialist advice, participant permission and maintainer
-acceptance are distinct. Preserve source, translation, editorial and documented
-AI attribution rather than assigning all integrated work to one person.
+The [governance overview](docs/governance/README.md) explains who makes decisions
+and how to challenge them. The contributor policy and owning financial or
+research documents govern changes. Obtain applicable source and participant
+permissions before reuse, and preserve credit for source, translation,
+editorial and documented AI contributions.
 
 [CODEOWNERS](.github/CODEOWNERS) assigns repository-wide review ownership to
 `@willgittens`. It documents responsibility and requests reviews; it does not

@@ -6,7 +6,7 @@
  * financial behavior.
  */
 import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderRecommendedReading} from './learn-presentation.js'
-import { renderArchitectureOverview, decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from './learn-architecture.js'
+import { renderArchitectureIllustration, renderArchitectureOverview, decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from './learn-architecture.js'
 import {createHash} from 'node:crypto'
 import {readPromptLibrary} from './learn-prompts.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -474,7 +474,6 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
 }
 
 const DOCUMENT_IMAGES = {
-  'learn/architecture.html': 'implementation-guide',
   'learn/engineering-prompts.html': 'implementation-guide',
   'learn/responsibilities.html': 'implementation-guide',
   'learn/founder-cases.html': 'founder-cases',
@@ -517,6 +516,7 @@ export function architectureReading(root, markdown) {
 
 export function renderLearnPage(page, markdown, assetVersion, { evidence, root = process.cwd() } = {}) {
   const doc = renderLearnMarkdown(markdown, page.source)
+  const readerTitle = `${page.readerTitle ?? page.title ?? page.label} — FinKore`
   const architecture = page.presentation === 'architecture'
   const reading = architecture ? architectureReading(root, markdown) : ''
   if (page.presentation === 'responsibility-view') doc.html = doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable responsibility table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
@@ -533,9 +533,9 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
-  <title>${escapeHtml(page.title ?? page.label)} — FinKore</title>
+  <title>${escapeHtml(readerTitle)}</title>
   <meta name="description" content="${escapeHtml(page.description)}" />
-  ${renderLearnOpenGraph({ title: `${page.title ?? page.label} — FinKore`, description: page.description, path: posix.basename(page.output) })}
+  ${renderLearnOpenGraph({ title: readerTitle, description: page.description, path: posix.basename(page.output) })}
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/coredoc.css" />
@@ -551,16 +551,19 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
     </div>
   </header>
   <main id="main">
-    <header class="container core-reader-heading">
+    <header class="container core-reader-heading${architecture ? ' architecture-heading' : ''}">
       <div class="reader-opening"><div>
       <p class="eyebrow">${escapeHtml(page.label)}</p>
-      <h1 id="${escapeHtml(doc.titleId)}"${architecture ? ' itemprop="name"' : ''}>${renderLearnHeading(doc.title)}</h1>
+      <h1 id="${escapeHtml(doc.titleId)}"${architecture ? ' itemprop="name"' : ''}>${architecture ? 'Build financial software on <span class="heading-accent">shared knowledge</span>' : renderLearnHeading(doc.title)}</h1>
       <p class="core-reader-lead">${escapeHtml(page.description)}</p>
-      <div class="actions"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>${page.parent ? `\n      <p class="learn-parent"><a class="text-link" href="${escapeHtml(page.parent.href)}">← ${escapeHtml(page.parent.label)}</a></p>` : ''}
-      </div>${imageKind ? renderLearnCollectionImage(imageKind) : renderLearnPlaceholder()}</div>
-      <nav class="learn-document-links" aria-label="Learn documents">${LEARN_PAGES.filter(p => p.documentNavigation !== false).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}<a href="coredoc.html">CoreDoc</a></nav>${page.presentation === 'specification' ? `\n      <nav class="learn-document-links spec-domain-links" aria-label="Specification domains">${SPECIFICATION_PAGES.filter(p => /\/README\.md$/.test(p.source)).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}</nav>` : ''}
-    </header>${architecture ? '\n' + renderArchitectureOverview() : ''}
-    <div class="container core-reader-layout">
+      ${architecture ? '<div class="actions opening-links"><a href="#rounding-example">See the rounding example</a><a href="#executive-summary">Open the technical reference</a></div>' : `<div class="actions"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>`}${page.parent ? `\n      <p class="learn-parent"><a class="text-link" href="${escapeHtml(page.parent.href)}">← ${escapeHtml(page.parent.label)}</a></p>` : ''}
+      </div>${architecture ? renderArchitectureIllustration() : imageKind ? renderLearnCollectionImage(imageKind) : renderLearnPlaceholder()}</div>${architecture ? '' : `\n      <nav class="learn-document-links" aria-label="Learn documents">${LEARN_PAGES.filter(p => p.documentNavigation !== false).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}<a href="coredoc.html">CoreDoc</a></nav>`}${page.presentation === 'specification' ? `\n      <nav class="learn-document-links spec-domain-links" aria-label="Specification domains">${SPECIFICATION_PAGES.filter(p => /\/README\.md$/.test(p.source)).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}</nav>` : ''}
+    </header>${architecture ? `
+${renderArchitectureOverview(GITHUB_FILE_BASE_URL)}
+    <details class="container architecture-reference">
+      <summary>Read the full technical reference</summary>
+      <p class="architecture-markdown"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></p>` : ''}
+    <div class="${architecture ? '' : 'container '}core-reader-layout">
       <aside class="core-sidebar"><nav aria-label="Table of contents"><p class="eyebrow">On this page</p>${navigation}</nav></aside>
       <div class="core-reader-content">
         <details class="learn-document-index"><summary>On this page</summary><nav aria-label="Mobile table of contents">${navigation}</nav></details>
@@ -569,7 +572,7 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
         </article>${reading}
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>
-    </div>
+    </div>${architecture ? '\n    </details>' : ''}
   </main>
   <footer class="site-footer"><div class="container footer-layout">
     <a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p>

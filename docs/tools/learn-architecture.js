@@ -5,54 +5,47 @@
  * returns static HTML and does not define financial behavior.
  */
 
-// Source: architectural-positioning.md, Executive summary, Canonical source map,
-// Consumer-owned responsibilities, Traditional architecture and Adoption modes.
-// This overview is presentation of that accepted meaning, not a second contract.
-export function renderArchitectureOverview() {
-  return `<section class="container architecture-overview" aria-labelledby="where-finkore-fits">
-  <div class="architecture-overview-heading">
+// Reader introduction based on the chapter's source map, responsibility model
+// and adoption guidance. The example links to the existing Money rounding cases.
+export function renderArchitectureIllustration() {
+  return `<figure class="architecture-illustration">
+    <img src="img/architecture-reference.jpg" width="1536" height="1024" alt="An engineer consults an open specification beside research papers, books and a magnifying glass." decoding="async" />
+    <figcaption id="architecture-fit-caption">Research, software evidence, professional experience and specialist perspectives inform FinKore. Engineers and AI agents consult its financial principles, specifications, acceptance cases and operation semantics as they design and verify software in their own stack.</figcaption>
+  </figure>`
+}
+
+export function renderArchitectureOverview(githubFileBaseUrl) {
+  return `<div class="container architecture-overview">
+  <section class="architecture-overview-prose" aria-labelledby="where-finkore-fits">
     <h2 id="where-finkore-fits">Where FinKore <span class="heading-accent">fits</span></h2>
-    <p>Use financial rules and evidence to guide decisions in your own stack.</p>
-  </div>
-  <figure class="architecture-fit" aria-labelledby="architecture-fit-caption">
-    <div class="architecture-fit-groups">
-      <div class="architecture-fit-runtime">
-        <h3>Consumer runtime</h3>
-        <p>Your team implements and evaluates the behavior.</p>
-        <ol class="architecture-runtime-path" aria-label="Illustrative consumer interactions">
-          <li>Presentation</li>
-          <li>Application orchestration</li>
-          <li>Financial domain implementation</li>
-          <li>Infrastructure</li>
-          <li>Persistence and integrations</li>
-        </ol>
-      </div>
-      <div class="architecture-fit-guidance"><span aria-hidden="true">←</span><p>Informs design<br />and review</p></div>
-      <div class="architecture-fit-reference">
-        <h3>FinKore engineering reference</h3>
-        <dl>
-          <div><dt>CoreDoc</dt><dd>Foundation obligations</dd></div>
-          <div><dt>Specifications</dt><dd>Precise financial behavior</dd></div>
-          <div><dt>Conformance</dt><dd>Acceptance expectations</dd></div>
-          <div><dt>Agentic</dt><dd>Canonical operation semantics</dd></div>
-          <div><dt>Contextual knowledge</dt><dd>Evidence and alternatives</dd></div>
-        </dl>
-      </div>
+    <p>Financial software has to preserve meaning across application layers and changes in technology. A team needs to decide how monetary amounts retain precision, when a workflow can change state, what makes an approval effective and which events belong in the audit history. FinKore gives teams shared language for these decisions and artifacts they can use to check the consequences.</p>
+    <p>The <a href="#financial-domain-contract-layer">Financial Domain Contract Layer</a> is the formal part of that knowledge. <a href="coredoc.html">CoreDoc</a> states the financial obligations. <a href="specification.html">Specifications</a> define observable behavior and errors. <a href="conformance.html">Portable acceptance cases</a> pair inputs with expected observations, and the <a href="agentic.html">Agentic Contract</a> describes operation semantics for machine clients.</p>
+    <p>The <a href="#financial-domain-knowledge-layer">Financial Domain Knowledge Layer</a> includes that contract and the <a href="evidence.html">research and evidence</a> that help explain the problem and compare alternatives. A recorded software choice or specialist perspective can inform a design or a proposal. Use the owning specification when you need the exact financial rule.</p>
+    <p>Use these sources during requirements, design, implementation and review. Your team chooses the language, libraries, application boundaries and storage. It owns the product's code, integrations, authorization and operation. Transactions run in that consumer-owned software.</p>
+  </section>
+  <section class="architecture-example" aria-labelledby="rounding-example">
+    <div>
+      <h2 id="rounding-example">One amount, <span class="heading-accent">two rounding modes</span></h2>
+      <p>At scale 2, <strong>10.005 EUR</strong> is a tie between 10.00 EUR and 10.01 EUR. The mode determines which value to return. Your team chooses the applicable business policy and implementation technology. The specification defines what each selected mode means, so the expected result stays the same across implementations.</p>
+      <p class="architecture-source-links"><a href="spec-money-rounding.html#money-rounding-003">Read the rounding requirement</a><a href="${githubFileBaseUrl}conformance/money/rounding.json" target="_blank" rel="noopener noreferrer">Inspect the rounding acceptance cases <span aria-hidden="true">↗</span></a></p>
     </div>
-    <figcaption id="architecture-fit-caption">
-      <span class="architecture-fit-legend"><span><i class="architecture-runtime-key" aria-hidden="true"></i>Solid: illustrative consumer interactions</span><span><i class="architecture-reference-key" aria-hidden="true"></i>Dotted: engineering guidance</span></span>
-      FinKore guides engineering decisions outside the operational request path. Specifications govern financial behavior.
-    </figcaption>
-  </figure>
-  <ul class="architecture-adoption-notes" aria-label="Adoption characteristics">
-    <li>Read the sources directly</li>
-    <li>Adopt one domain at a time</li>
-    <li>Use the same sources with an AI agent</li>
-  </ul>
-  <nav class="architecture-overview-links" aria-label="Start using FinKore">
-    <a href="where-to-start.html">Follow a worked case</a><a href="#adoption-modes">Choose an adoption mode</a><a href="#responsibility-diagrams">Explore the responsibility diagrams</a>
-  </nav>
-</section>`
+    <dl aria-label="Expected results at scale 2">
+      <dt><code>HALF_UP</code></dt><dd>10.01 EUR</dd>
+      <dt><code>HALF_EVEN</code></dt><dd>10.00 EUR</dd>
+    </dl>
+  </section>
+  <section class="architecture-overview-prose" aria-labelledby="start-with-one-rule">
+    <h2 id="start-with-one-rule">Start with <span class="heading-accent">one rule</span></h2>
+    <p>Start where the financial risk already appears in your product. If an approval can become invalid after a change, examine the facts your application evaluates and the evidence it keeps. If amounts diverge across services, trace where each calculation selects its scale and mode. Either investigation can start with a single requirement.</p>
+    <ol>
+      <li><strong>Choose a decision.</strong> Identify one financial behavior your product needs to preserve, and follow the <a href="where-to-start.html">technical starting guide</a> to its obligation and requirement.</li>
+      <li><strong>Compare evidence.</strong> Read the applicable acceptance cases and any related research or implementation observations. Note where the policy belongs to your product and where the contract fixes the expected result.</li>
+      <li><strong>Verify in your stack.</strong> Use the <a href="implementation-guide.html">implementation guide</a> to connect the requirement and cases to your tests. Keep track of which cases you ran and what your application actually produced.</li>
+    </ol>
+    <p>AI agents can inspect the same sources and cite the relevant requirements and cases when proposing changes. Engineers review those proposals and verify expected outcomes against their own implementation.</p>
+    <p>Go deeper in the <a href="#responsibility-diagrams">responsibility diagrams</a>, <a href="#adoption-modes">adoption modes</a> or <a href="#illustrative-stack-examples">illustrative stack examples</a>.</p>
+  </section>
+</div>`
 }
 
 // Node labels and edges transcribe the four accepted text diagrams. Coordinates

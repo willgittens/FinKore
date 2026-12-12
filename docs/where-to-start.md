@@ -1,33 +1,19 @@
 # Where to start
 
-This is the technical adoption route for **FinKore Core**. For research, interviews
-and specialist perspectives, start with [FinKore Experts](../experts/README.md).
-For the broader initiative, use the [project introduction](../README.md).
-
-FinKore Core makes recurring financial behavior explicit so you can understand a rule,
-implement it in your own stack, and evaluate the result against a shared
-contract. Start with the financial question your product needs to answer.
-
-You can begin with one domain. You do not need to adopt every part of FinKore at
-once.
+Start with one financial question your product needs to answer. Use
+**FinKore Core** to find the rule, implement it in your own stack and compare
+your result with published acceptance cases. For research, interviews and
+specialist perspectives, explore [FinKore Experts](../experts/README.md).
 
 ## Understand what you are adopting
 
-FinKore publishes a specification, portable acceptance cases, and an Agentic
-Contract for machine clients. Your team owns the implementation and its
-integration into your product.
-
-The repository provides the contract and tools that validate its published
-artifacts. Financial implementations and execution of acceptance cases belong
-to consumers. There is no financial package to install or hosted service to
-connect to here.
-
-For more context, read [About the project](../README.md).
-
-Maintenance contributors can jump directly to
-[repository verification](#verify-repository-changes). Evaluating a financial
-implementation follows the [consumer guide](../conformance/consumer-guide.md),
-using consumer-owned execution tooling.
+FinKore provides specifications, portable acceptance cases and operation
+semantics for machine clients. Your team supplies the financial implementation,
+product integration and tools for running the cases. The
+[consumer guide](../conformance/consumer-guide.md) explains how to evaluate
+and report results. For an overview, see the [project introduction](../README.md).
+For changes to FinKore's repository, see
+[repository verification](#verify-repository-changes).
 
 ## Choose your starting point
 
@@ -50,9 +36,8 @@ requirements, invariants, and portable errors. They are authoritative for
 financial behavior.
 
 The [conformance artifacts](../conformance/README.md) connect requirements to
-portable inputs and expected observations. They help you evaluate your own
-implementation; publishing a case does not mean it has been executed or prove
-that an implementation conforms.
+portable inputs and expected observations. Use them to evaluate the behavior
+your own implementation produces.
 
 The [Agentic Contract](../agentic/README.md) describes canonical operation
 semantics for machine clients. Your integration provides execution and
@@ -209,7 +194,7 @@ Your product decides its language, API, storage, and business policies.
 6. Add tests for your integration and plausible defects. Document your supported
    scope and evidence before expanding to another slice.
 
-A useful first milestone is a small, documented scope with traceable
+A useful first result is a small, documented scope with traceable
 requirements, reproducible observations, and coverage of success and failure
 cases. Acceptance cases provide bounded evidence; add your own checks for the
 product boundaries you introduce.

@@ -14,7 +14,7 @@ portable acceptance cases to design, implement and review software that handles
 money, approvals, state changes and financial history.
 
 [Explore evidence](#explore-the-knowledge) · [Read the contract](#the-finkore-core) ·
-[Build with FinKore](#start-reading-or-building) · [Work with AI](#experimenting-with-ai-assisted-financial-engineering) ·
+[Start building](#start-reading-or-building) · [Work with AI](#experimenting-with-ai-assisted-financial-engineering) ·
 [Contribute](#contributing)
 
 ## Why FinKore exists
@@ -40,7 +40,7 @@ FinKore helps engineers understand those decisions and preserve their meaning.
   perspectives on financial controls.
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `a866040434b3` (content fingerprint; no financial execution).
+Source snapshot `6f174d523934` (content fingerprint; no financial execution).
 
 **403** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
 
@@ -62,13 +62,11 @@ independence, financial correctness, completed audits or implementation conforma
 
 ## How FinKore investigates
 
-The [research methodology](./docs/institutional/research-methodology/README.md)
+Read the [research method](./docs/institutional/research-methodology/README.md)
 and [worked investigations](./docs/institutional/research-methodology/cases.md)
-show how observations, uncertainty, contrary evidence and attribution stay
-with the original sources. The
-[knowledge inventory](./docs/institutional/knowledge-inventory/README.md) connects
-selected records. Findings can inform Core proposals. Their review status and
-publication permissions follow the owning collection.
+to see how FinKore records what was examined, who contributed and where the
+evidence is incomplete. Follow links between selected sources in the
+[knowledge inventory](./docs/institutional/knowledge-inventory/README.md).
 
 <a id="what-do-you-actually-get"></a>
 <a id="what-the-core-covers"></a>
@@ -106,12 +104,11 @@ its observations with the published expectations.
 
 ## Where FinKore fits
 
-Read the [architecture chapter](./docs/institutional/architectural-positioning.md)
-or its [website reader](https://finkore.dev/architecture.html) to see how the
-reference fits into design, implementation and review. Your team chooses the
-language, libraries, integration and business policies. It owns financial
-execution and verification. The repository supplies documents, data and tools
-for artifact checks.
+See where financial rules and evidence fit in design, implementation and review
+in the [architecture reader](https://finkore.dev/architecture.html) and its
+[technical chapter](./docs/institutional/architectural-positioning.md).
+Your team chooses its technology and business policies, implements the rules
+and verifies the results.
 
 ## Experimenting with AI-assisted financial engineering
 
@@ -137,7 +134,7 @@ reporting results from your implementation.
 ## Founder and governance
 
 [Will Gittens](./docs/institutional/founder-positioning.md) is Founder and Lead
-Maintainer. His [engineering portfolio](./docs/institutional/founder/README.md)
+Maintainer. His [engineering portfolio](./docs/institutional/founder/engineering-portfolio.md)
 links to inspectable cases and attributes contributor and AI-assisted work.
 The [governance overview](./docs/governance/README.md) describes decision authority.
 
@@ -178,4 +175,4 @@ FinKore acknowledges Savoia Barker for support during the project's development.
   </a>
 </p>
 
-[Official website](https://finkore.dev) · [Institutional documentation](./docs/institutional/README.md)
+[Official website](https://finkore.dev) · [Project documentation](./docs/institutional/README.md)

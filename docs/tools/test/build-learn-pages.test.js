@@ -397,20 +397,22 @@ test('accepted architectural reader preserves accessible diagrams, one reading b
  assert.doesNotMatch(html,/<script\b|SoftwareApplication|datePublished|noindex|Review draft/)
 })
 
-test('architecture overview separates runtime from engineering guidance and preserves the complete accepted chapter',()=>{
+test('architecture introduction links existing financial sources and preserves the complete accepted chapter',()=>{
  const page=LEARN_PAGES.find(p=>p.output==='learn/architecture.html')
  const markdown=readFileSync(new URL(page.source,repository),'utf8')
  const html=renderLearnPage(page,markdown,'00000000-0000-4000-8000-000000000001')
- const overview=html.match(/<section class="container architecture-overview"[\s\S]*?<\/section>/)[0]
- assert.ok(html.indexOf(overview)>html.indexOf('class="reader-opening"'))
- assert.ok(html.indexOf(overview)<html.indexOf('class="container core-reader-layout"'))
- const runtime=overview.match(/<ol class="architecture-runtime-path"[\s\S]*?<\/ol>/)[0]
- for(const name of ['Presentation','Application orchestration','Financial domain implementation','Infrastructure','Persistence and integrations'])assert.ok(runtime.includes(name))
- assert.doesNotMatch(runtime,/CoreDoc|Conformance|FinKore|Agentic/)
- for(const label of ['FinKore engineering reference','Foundation obligations','Precise financial behavior','Acceptance expectations','Canonical operation semantics','Evidence and alternatives','Dotted: engineering guidance','outside the operational request path','Specifications govern financial behavior'])assert.ok(overview.includes(label))
- for(const href of ['where-to-start.html','#adoption-modes','#responsibility-diagrams'])assert.ok(overview.includes('href="'+href+'"'))
- for(const href of ['core.html','implementation-guide.html'])assert.ok(html.includes('href="'+href+'"'))
- assert.doesNotMatch(overview,/<script\b|onclick=|role="img"/)
+ const overview=html.slice(html.indexOf('class="container architecture-overview"'),html.indexOf('<details class="container architecture-reference">'))
+ assert.match(html,/<figure class="architecture-illustration">\s*<img src="img\/architecture-reference\.jpg"[^>]+alt="[^"]+"[^>]*>\s*<figcaption id="architecture-fit-caption">[^<]+<\/figcaption>/)
+ assert.match(html,/<details class="container architecture-reference">\s*<summary>Read the full technical reference<\/summary>/)
+ for(const label of ['Financial Domain Contract Layer','Financial Domain Knowledge Layer','CoreDoc','Specifications','Portable acceptance cases','Agentic Contract','Transactions run in that consumer-owned software.'])assert.ok(overview.includes(label))
+ for(const href of ['where-to-start.html','implementation-guide.html','#adoption-modes','#responsibility-diagrams','spec-money-rounding.html#money-rounding-003',GITHUB_FILE_BASE_URL+'conformance/money/rounding.json'])assert.ok(overview.includes('href="'+href+'"'))
+ const cases=JSON.parse(readFileSync(new URL('conformance/money/rounding.json',repository),'utf8')).vectors
+ const example=overview.match(/<section class="architecture-example"[\s\S]*?<\/section>/)[0]
+ for(const mode of ['HALF_UP','HALF_EVEN']){
+  const rounding=cases.find(({input})=>input.value.amount==='10.005'&&input.value.currency==='EUR'&&input.scale===2&&input.mode===mode)
+  assert.ok(example.includes(`<dt><code>${mode}</code></dt><dd>${rounding.expected.value.amount} EUR</dd>`))
+ }
+ assert.doesNotMatch(overview,/<table\b|<script\b|onclick=/)
  const body=renderLearnMarkdown(markdown,page.source).html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/,'').replaceAll('<div class="core-table">','<div class="core-table" tabindex="0" role="region" aria-label="Scrollable architectural reference table">').replaceAll('<pre>','<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
  const article=html.match(/<article class="core-prose learn-document-prose"[^>]*>\n([\s\S]*?)\n        <\/article>/)[1].replace(/<figure class="architecture-diagram"[\s\S]*?<\/figure><details class="architecture-diagram-original"><summary>Original text diagram<\/summary>(<pre\b[\s\S]*?<\/pre>)<\/details>/g,'$1').replace(/<nav class="architecture-pilot-navigation"[\s\S]*?<\/nav>/,'')
  assert.equal(article,body)

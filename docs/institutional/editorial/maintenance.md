@@ -174,23 +174,10 @@ Source receipts currently bind complete referenced files, so unrelated source
 edits can require a conservative impact review. A changed source stops publication validation; review its impact before renewing
 approval. Draft source checks do not add raw research catalogs to Core verification.
 
-After source/package/AGENTS changes that affect M05 fingerprints, run:
-
-```bash
-npm run metrics:build
-npm run website:build
-npm run editorial:check
-npm run metrics:check
-npm run website:content:check
-npm run verify
-npm run learn:evidence:check
-npm run release:check
-```
-
-Use `learn:build` after CSS/asset changes to rotate the existing shared cache UUID,
-then keep that UUID for deterministic `website:build` comparisons. No LLM call is
-required for any ordinary build. Existing financial sources, conformance outcomes
-and operation contracts remain unchanged by editorial maintenance.
+Use the [website build workflow](../website/maintenance.md#local-build-and-review)
+to choose the applicable generation commands, then run the
+[local verification checks](../website/maintenance.md#validation-and-deployment-preparation)
+for the changed public sources.
 
 ## Feed and citation behavior
 

@@ -16,7 +16,8 @@ This entry point adds no employment credential, funding claim or consulting offe
 ## Inspect the work
 
 A practical way to evaluate Will's work is to inspect the decisions for which he
-holds maintainer responsibility. The [existing evidence portfolio](../knowledge-inventory/founder-contributions.md)
+holds maintainer responsibility. Start with the [engineering portfolio](engineering-portfolio.md).
+The [existing evidence portfolio](../knowledge-inventory/founder-contributions.md)
 records contribution IDs, history, artifacts and attribution boundaries.
 
 | Question | Selected work | What a reader can assess |
@@ -76,9 +77,10 @@ copied or independently verified for M06, and the link is not an availability of
 | [Founder positioning](../founder-positioning.md) | Accepted principles, current role and accepted professional positioning; do not maintain another title policy here. |
 | [Information and evidence register](evidence-register.md) | Claim provenance, professional-background limits, origin chronology and communication assessment. |
 | [Contribution portfolio](../knowledge-inventory/founder-contributions.md) | Stable KI-FOUNDER IDs, detailed selected contributions and competency mapping; extended from M02. |
-| [Case studies](case-studies.md) | Six narrative demonstrations referencing the portfolio and original artifacts. |
+| [Engineering portfolio](engineering-portfolio.md) | Short reading path for the six engineering cases, with direct links to the original case records and artifacts. |
+| [Case studies](case-studies.md) | Original case records with specific responsibility, attribution and publication scope. |
 | [Communication assets](communication-assets.md) | One-line, short/medium/long/institutional biographies, first-person draft, audience introductions and headline options with approval states. |
-| [Website content](website-content.md) | Canonical M06 sections, evidence selection, approval filtering and maintenance; M07 implemented the [founder reader](../../../learn/founder.html) and [case studies](../../../learn/founder-cases.html). |
+| [Website content](website-content.md) | Accepted profile and evidence selection for [About](../../../learn/about.html#who) and the [engineering portfolio reader](../../../learn/founder-cases.html). |
 | [Professional relevance](professional-opportunities.md) | Capability/problem map and public-safe editorial guidance; not commercial website copy or a service offer. |
 | [Governance](../../governance/README.md) | Public explanation and responsibility matrix, with existing contributor/financial policies retaining authority. |
 

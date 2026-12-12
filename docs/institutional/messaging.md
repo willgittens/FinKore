@@ -15,7 +15,7 @@ FinKore investigates and preserves financial software knowledge and develops exp
 Use as the accepted baseline for future repository metadata, profile summaries
 and short references. The line is below the 160-character limit; it does not describe the
 Core alone or promise execution services. Word and character checks are recorded
-in the [report](milestone-01-report.md#validation-results).
+in the [report](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/milestone-01-report.md#validation-results).
 
 ## Short description
 

@@ -124,8 +124,9 @@ test is not a claim that those future journeys already exist.
 
 The approved `architecture.html` documentation reader uses the existing microdata
 mechanism with [WebPage](https://schema.org/WebPage), page name and canonical URL.
-It is a reference chapter, not a financial SoftwareApplication or a new editorial
-publication. No article author, publication date, review credential, JSON-LD script
+The page opens with an illustrated architecture introduction and keeps the complete
+reference in a native disclosure. Direct fragment links reach the reference and
+glossary without a page script. No article author, publication date, review credential, JSON-LD script
 or BreadcrumbList is invented. The bounded discovery validator now also checks
 WebPage name/URL presence; this is not full Schema.org validation or proof of indexing.
 

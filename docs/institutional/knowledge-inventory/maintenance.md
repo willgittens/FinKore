@@ -84,12 +84,6 @@ are versioned, inspect that inventory version together with its pinned source
 commit; source checks intentionally fail on unreviewed source changes. The
 branch name is context, not a prerequisite for using a disposable checkout.
 
-No copied upstream code, source quotation archive, extra fingerprint/provenance
-report or authoritative global-index edit is created. The requested milestone
-report/checklist is retained only under this task's explicit instruction,
-following the same bounded exception as Milestone 01. It creates no new release
-procedure or verification dependency on planning material.
-
 ## Use after later accepted milestones
 
 The M09 reassessment on 2026-11-26 retained this dated baseline. Current canonical
@@ -98,4 +92,4 @@ reference validation and the eight inventory tests passed; the full frozen-sourc
 it a current snapshot pass or silently rebase it. Use the checked M05 metrics and
 M08 publication selections for current public counts/permissions. A future bounded
 inventory refresh must review the changed annotations and source relationships
-under the procedure above. See the [actual M09 result](../relaunch/milestone-09-report.md#executed-validation).
+under the procedure above. See the [actual M09 result](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/relaunch/milestone-09-report.md#executed-validation).

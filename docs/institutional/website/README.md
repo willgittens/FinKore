@@ -10,31 +10,6 @@ The founder [accepted M07](../decision-log.md#m07-acceptance) on 2026-11-25
 (Europe/Berlin). The M01–M06 acceptances remain in force. Public deployment has
 its own authorization.
 
-## Baseline and audit
-
-The November 2026 M07
-[milestone report](milestone-07-report.md) records scope, checks, limitations and
-seven internal audience simulations. The historical
-[execution checklist](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/website/execution-checklist.md)
-retains all 170 requested tasks.
-
-The M07 source baseline was branch `feature/finkore-reposition`, commit
-`12d63278be8ada9f5a03d20caa083de471ae8763`, plus the accepted, uncommitted M06
-work present at the start. There were 62 HTML routes. The prior site already had
-valuable static readers, exact source synchronization, approved interviews,
-local brand assets, native mobile disclosures, stable fragments and guarded
-Learn deployment. Those mechanisms were retained.
-
-The opening and navigation emphasized implementation before inquiry. Code
-Evidence had no equivalent discovery experience. Institutional positioning,
-method, metrics, governance and accepted founder work were mostly repository
-material. Strong shadows, repeated panels and competing section treatments
-reduced editorial hierarchy. Knowledge discovery depended on knowing a collection
-or technical identifier. These are local-source assessments, not user-study
-results. A browser request to the public domain was unavailable during the audit;
-no claim is made that the deployed version matched the checkout. Baseline local
-captures and final comparisons are linked from the report.
-
 ## Runtime and build architecture
 
 The runtime remains static HTML, CSS, local images and fonts. Only CoreDoc's
@@ -64,15 +39,15 @@ search/SEO assets. `selection.json` chooses three finding presentations, headlin
 metric IDs and six founder contribution IDs. `url-migration.json` inventories all
 original routes and fragments. Source discovery does not automatically publish.
 
-The accepted [architectural chapter](../architectural-positioning.md) owns the
-single `architecture.html` technical reader. Its exact source acceptance and
-four existing recommended-reading identities are checked before generation;
-the editorial gates retain their independent source/permission checks. Home's
-hero entry, Core, Research & Evidence and the repository introduction
-link this route without expanding primary navigation. Search includes the page
-and its eight glossary definitions; sitemap includes only the page URL.
-WebPage microdata describes a reference chapter, with no invented author,
-publication event or RSS entry. See [discovery maintenance](discovery.md).
+The `architecture.html` reader opens with an illustrated introduction,
+a rounding example and a short adoption path. The full technical reference
+renders the [accepted architectural chapter](../architectural-positioning.md)
+in a native disclosure and retains all chapter and glossary fragments.
+Generation checks the exact chapter receipt and four existing recommended-reading
+identities. The editorial gates still check their source and permission records.
+Home, Core, Research & Evidence and the repository introduction link the page.
+Search includes the reader and eight glossary definitions. The sitemap and
+WebPage metadata identify the existing route. See [discovery maintenance](discovery.md).
 
 M07 delivered 17 portal pages and 80 total HTML routes, preserving all 62 earlier
 paths. M08 adds content-driven publication metadata and 12 populated topic routes
@@ -189,7 +164,7 @@ implementation guidance remains available.
 | Publications | M08 [editorial registry](../editorial/publications.json), strict public filtering and approved source-reader metadata; draft manuscripts render only in isolated review. |
 | Evidence | Existing `learn/related-evidence.json`, `learn/research.md` and explicitly selected historical Code publications. A narrow saved public projection supplies discovery. |
 | Metrics | M05 `learn/data/metrics.json` and explicit history index, without recalculation from raw sources. All 64 metric definitions remain inspectable. |
-| Founder | M06 accepted `BIO-SHORT` and `BIO-FIRST`, selected `KI-FOUNDER` contributions and canonical case studies. Professional-opportunity drafts and unrelated personal material are excluded. |
+| Founder | About uses the accepted biographies and selected contribution IDs. The [engineering portfolio source](../founder/engineering-portfolio.md) supplies the six public case headings and concise narratives. It links the [original case records](../founder/case-studies.md) for attribution and scope. Professional-opportunity drafts and unrelated personal material are excluded. |
 | Governance | Accepted `docs/governance/README.md` sections; detailed policies remain linked. Roles do not imply staffed departments or independent assurance. |
 | Interviews and reviews | Existing explicitly registered canonical Markdown and original approval controls. No new specialist profile, quotation extraction or participant reuse. |
 

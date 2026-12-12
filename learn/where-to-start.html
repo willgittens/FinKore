@@ -23,10 +23,10 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="FinKore — Financial software. Open to investigation." />
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
-  <link rel="stylesheet" href="css/coredoc.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
-  <link rel="stylesheet" href="css/documents.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
-  <link rel="stylesheet" href="css/design.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
+  <link rel="stylesheet" href="css/styles.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
+  <link rel="stylesheet" href="css/coredoc.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
+  <link rel="stylesheet" href="css/documents.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
+  <link rel="stylesheet" href="css/design.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
 </head>
 <body id="top" class="core-reader learn-document">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,20 +67,15 @@
 <a class="core-nav-intro" href="#continue-reading">Continue reading</a>
 <a class="core-nav-intro" href="#verify-repository-changes">Verify repository changes</a></nav></details>
         <article class="core-prose learn-document-prose" aria-label="Where to start">
-<p>This is the technical adoption route for <strong>FinKore Core</strong>. For research, interviews and specialist perspectives, start with <a href="https://github.com/willgittens/FinKore/blob/main/experts/README.md" target="_blank" rel="noopener noreferrer">FinKore Experts</a>. For the broader initiative, use the <a href="about.html">project introduction</a>.</p>
-<p>FinKore Core makes recurring financial behavior explicit so you can understand a rule, implement it in your own stack, and evaluate the result against a shared contract. Start with the financial question your product needs to answer.</p>
-<p>You can begin with one domain. You do not need to adopt every part of FinKore at once.</p>
+<p>Start with one financial question your product needs to answer. Use <strong>FinKore Core</strong> to find the rule, implement it in your own stack and compare your result with published acceptance cases. For research, interviews and specialist perspectives, explore <a href="https://github.com/willgittens/FinKore/blob/main/experts/README.md" target="_blank" rel="noopener noreferrer">FinKore Experts</a>.</p>
 <h2 id="understand-what-you-are-adopting">Understand what you are adopting</h2>
-<p>FinKore publishes a specification, portable acceptance cases, and an Agentic Contract for machine clients. Your team owns the implementation and its integration into your product.</p>
-<p>The repository provides the contract and tools that validate its published artifacts. Financial implementations and execution of acceptance cases belong to consumers. There is no financial package to install or hosted service to connect to here.</p>
-<p>For more context, read <a href="about.html">About the project</a>.</p>
-<p>Maintenance contributors can jump directly to <a href="#verify-repository-changes">repository verification</a>. Evaluating a financial implementation follows the <a href="https://github.com/willgittens/FinKore/blob/main/conformance/consumer-guide.md" target="_blank" rel="noopener noreferrer">consumer guide</a>, using consumer-owned execution tooling.</p>
+<p>FinKore provides specifications, portable acceptance cases and operation semantics for machine clients. Your team supplies the financial implementation, product integration and tools for running the cases. The <a href="https://github.com/willgittens/FinKore/blob/main/conformance/consumer-guide.md" target="_blank" rel="noopener noreferrer">consumer guide</a> explains how to evaluate and report results. For an overview, see the <a href="about.html">project introduction</a>. For changes to FinKore&#39;s repository, see <a href="#verify-repository-changes">repository verification</a>.</p>
 <h2 id="choose-your-starting-point">Choose your starting point</h2>
 <div class="core-table"><table><thead><tr><th scope="col">Your goal</th><th scope="col">Start here</th></tr></thead><tbody><tr><td>Understand the reasons behind the financial rules</td><td><a href="coredoc.html">CoreDoc</a></td></tr><tr><td>Build a FinKore implementation in your own codebase</td><td><a href="implementation-guide.html">Implementation guide</a></td></tr><tr><td>Integrate an agent or another machine client</td><td><a href="agentic.html">Agentic Contract</a></td></tr><tr><td>Propose a correction or contribute to the project</td><td><a href="contributing.html">Contributing</a></td></tr><tr><td>Understand the terms for adopting repository materials</td><td><a href="licensing.html">Licensing</a></td></tr></tbody></table></div>
 <h2 id="follow-the-contract-from-principle-to-evidence">Follow the contract from principle to evidence</h2>
 <p>Read the <a href="coredoc.html">CoreDoc</a> first. Its principles explain why monetary integrity, controlled state, preserved history, approvals, and identity need explicit obligations.</p>
 <p>The <a href="specification.html">domain specifications</a> turn those obligations into precise requirements, invariants, and portable errors. They are authoritative for financial behavior.</p>
-<p>The <a href="conformance.html">conformance artifacts</a> connect requirements to portable inputs and expected observations. They help you evaluate your own implementation; publishing a case does not mean it has been executed or prove that an implementation conforms.</p>
+<p>The <a href="conformance.html">conformance artifacts</a> connect requirements to portable inputs and expected observations. Use them to evaluate the behavior your own implementation produces.</p>
 <p>The <a href="agentic.html">Agentic Contract</a> describes canonical operation semantics for machine clients. Your integration provides execution and authorization infrastructure while preserving the specification&#39;s behavior.</p>
 <h2 id="walk-through-one-rounding-case">Walk through one rounding case</h2>
 <p>The <a href="about.html#concrete-example-rounding-a-monetary-amount">README example</a> starts with <code>10.005 EUR</code> rounded to scale 2. Follow that same amount from its financial obligation to a published expected observation. This walkthrough illustrates the existing contract; it adds no rounding policy to your product.</p>
@@ -135,7 +130,7 @@
 <p>Use the <a href="specification.html">specification index</a> to find the selected domain. For example, if you need monetary values, begin with Money&#39;s representation and arithmetic requirements before adding rounding or allocation to your scope. Your product decides its language, API, storage, and business policies.</p>
 <h2 id="build-your-first-slice">Build your first slice</h2>
 <ol><li>Read the selected domain&#39;s requirements alongside CoreDoc. Use the <a href="spec-conventions.html">conventions</a> and <a href="spec-glossary.html">glossary</a> to understand normative language and terminology.</li><li>Identify the requirements, portable errors, and observable results you will support. Keep that scope explicit.</li><li>Find related acceptance cases through the <a href="https://github.com/willgittens/FinKore/blob/main/conformance/manifest.json" target="_blank" rel="noopener noreferrer">conformance manifest</a> and <a href="https://github.com/willgittens/FinKore/blob/main/conformance/traceability.md" target="_blank" rel="noopener noreferrer">requirement traceability</a>.</li><li>Implement the behavior in your own codebase. Follow the <a href="implementation-guide.html">implementation guide</a> for exact values, deterministic context, and preservation of state when an operation fails.</li><li>Use your own tooling to invoke the implementation, observe the result, and compare it with the expected observations. The <a href="https://github.com/willgittens/FinKore/blob/main/conformance/consumer-guide.md" target="_blank" rel="noopener noreferrer">consumer guide</a> explains the responsibilities and limits of that evaluation.</li><li>Add tests for your integration and plausible defects. Document your supported scope and evidence before expanding to another slice.</li></ol>
-<p>A useful first milestone is a small, documented scope with traceable requirements, reproducible observations, and coverage of success and failure cases. Acceptance cases provide bounded evidence; add your own checks for the product boundaries you introduce.</p>
+<p>A useful first result is a small, documented scope with traceable requirements, reproducible observations, and coverage of success and failure cases. Acceptance cases provide bounded evidence; add your own checks for the product boundaries you introduce.</p>
 <h2 id="when-a-rule-is-unclear">When a rule is unclear</h2>
 <p>Do not infer financial behavior from a fixture, a language default, or a past implementation. Describe the observable result that is undefined, the artifacts you reviewed, plausible interpretations, and their financial or control impact. Follow <a href="contributing.html">Contributing</a> to raise the gap for specification-first review.</p>
 <h2 id="continue-reading">Continue reading</h2>

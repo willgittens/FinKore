@@ -77,7 +77,7 @@ interview, consultation or external contact was performed.
 | Proposed / Pending decision | Common question/claim worksheets, risk-proportionate review, correction and method version protocol. | Useful common layer, subject to METH-D001–003; no catalog migration or automated enforcement in this milestone. |
 
 The inherited optional shared Experts check is stale for Research/Legacy generated
-contract-revision metadata; [M02 validation](../knowledge-inventory/milestone-02-report.md)
+contract-revision metadata; [M02 validation](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/knowledge-inventory/milestone-02-report.md)
 records the narrow diagnosis. Stored revision `55dd866ff52bae25f126fd08ad83e197803e6fe0`
 differs from computed `b36794da5893e4170186adc416003e104f684170` in
 `resolved.contract.repository_revision`. This is not evidence that the financial
