@@ -34,7 +34,7 @@ approved but awaits authenticated GitHub access.
 
 ## Investigation and before/after assessment
 
-The [assessment and navigation register](assessment-and-navigation.md) records
+The [assessment and navigation register](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/github-restructuring/assessment-and-navigation.md) records
 the baseline, twelve editorial issues, first-screen/300-word/five-minute simulations,
 twelve visitor perspectives, navigation design and technical content preservation.
 Inputs include M01 identity/mission/vision/values, architecture, audiences, claims,
@@ -92,7 +92,7 @@ Current rationale support is distinguished from missing historical causal proven
 No financial semantics, source finding, interview or specialist statement changed.
 
 Old technical sections were shortened or linked to existing canonical guidance;
-the [migration register](assessment-and-navigation.md#root-readme-content-migration-register)
+the [migration register](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/github-restructuring/assessment-and-navigation.md#root-readme-content-migration-register)
 covers every old heading plus logo/release placement. All prior heading anchors
 remain available as headings or aliases. Root npm instructions now live in the
 existing technical getting-started guide; CONTRIBUTING already retains the full
@@ -201,7 +201,7 @@ Modified public entry/guidance files:
 
 Created the [Issue template](../../../.github/ISSUE_TEMPLATE/evidence_or_correction.md),
 [PR template](../../../.github/PULL_REQUEST_TEMPLATE.md),
-[assessment/navigation/migration register](assessment-and-navigation.md),
+[assessment/navigation/migration register](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/github-restructuring/assessment-and-navigation.md),
 [metadata manifest](github-metadata.md) and this requested report/checklist.
 No source catalog, normative document, tool/test, workflow, license, dependency
 manifest or website asset was changed. No physical relocation occurred.
@@ -211,7 +211,7 @@ repository guidance against closure reports/completed plans. This is a bounded
 exception, not a release summary, extra audit record or new publication gate.
 No other closure/provenance report or public metrics infrastructure was added.
 Maintainer ownership and prospective documentation responsibilities are in the
-[assessment](assessment-and-navigation.md#editorial-choices-and-maintenance).
+[assessment](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/github-restructuring/assessment-and-navigation.md#editorial-choices-and-maintenance).
 
 ## Validation results
 

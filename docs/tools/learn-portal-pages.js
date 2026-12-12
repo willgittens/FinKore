@@ -13,14 +13,14 @@ export const ABOUT_ALIASES=Object.freeze({
 export const aboutHref=href=>{const [path,fragment]=href.split('#');const target=ABOUT_ALIASES['learn/'+path];return target?(fragment&&path==='founder.html'?'about.html#'+fragment:target):href}
 export const KNOWLEDGE_PAGE=Object.freeze({path:'learn/knowledge.html',title:'Knowledge Explorer',description:'Follow selected relationships between public evidence, financial obligations, acceptance cases and related reading.',kind:'knowledge'})
 export const PORTAL_PAGES = [
-  ['index.html','Financial software, open to investigation','An independent research and engineering initiative investigating financial software knowledge and developing explicit, verifiable foundations.','home'],
-  ['evidence.html','Research & Evidence','Explore implementation observations, academic findings and professional accounts, with their context and limitations.','evidence'],
+  ['index.html','Financial software, open to investigation','Open financial domain knowledge, explicit rules and portable acceptance cases for software engineers and AI agents.','home'],
+  ['evidence.html','Research & Evidence','Explore financial engineering choices through code observations, academic readings and professional accounts.','evidence'],
   ['code-evidence.html','What real implementations choose','Explore pinned software editions, scoped readings and selected comparisons of financial behavior.','code'],
   ['academic.html','Read the argument. Keep the context.','Explore selected academic considerations, source authors and actual reading extent without confusing discovery with validation.','academic'],
   ['finding-allocation.html','Who receives the remaining cent?','A pinned implementation comparison separates conserving an amount from choosing the recipient of its remainder.','finding'],
   ['finding-precision.html','Calculation scale is a policy, not a display setting','An attributed research consideration distinguishes exact monetary meaning from a universal currency-wide calculation scale.','finding'],
   ['finding-freshness.html','A coherent snapshot can still be old','An attributed research consideration separates a consistent view of facts from their freshness.','finding'],
-  ['core.html','The financial contract','Explore financial principles, precise specifications, portable acceptance cases and machine-client operation semantics.','core'],
+  ['core.html','The financial contract','Find the financial rules, acceptance cases and operation semantics that guide your implementation.','core'],
   ['methodology.html','How a question becomes inspectable work','Follow FinKore’s accepted research method, including contrary evidence, non-normative outcomes and correction.','methodology'],
   ['transparency.html','What the numbers can tell you','Inspect canonical project metrics, counting units, availability, source baselines and historical measurement limits.','transparency'],
   ['founder.html','Will Gittens — professional profile','Explore front-end engineering, financial workflows, career progression and technical leadership alongside FinKore’s founder contributions.','founder'],

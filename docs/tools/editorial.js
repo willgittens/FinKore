@@ -2,8 +2,8 @@
 /**
  * Maintains a deterministic editorial inbox and isolated local manuscript previews.
  * This developer tool reads sources without changing them. Scan mode writes only
- * the derived inbox and backlog views; review mode writes a new temporary tree, optionally serving
- * it on loopback. Check mode writes nothing. It does not define or execute
+ * the derived inbox. Review mode writes a new temporary tree and can serve it
+ * on loopback. Check mode writes nothing. It does not define or execute
  * financial behavior, approve content, contact anyone or publish externally.
  */
 import {realpathSync,readFileSync,writeFileSync,mkdirSync,mkdtempSync,readdirSync,copyFileSync,lstatSync,existsSync} from 'node:fs'
@@ -25,17 +25,12 @@ export function editorialInbox(root=ROOT){
  const candidates=[...briefs,...sources].sort((a,b)=>a.id.localeCompare(b.id,'en'));assert(new Set(candidates.map(c=>c.id)).size===candidates.length,'Duplicate editorial candidate')
  return {schema_version:'1.0.0',description:'Derived attention queue. A new or changed fingerprint is a request for editorial triage, never approval or an automatically written article.',candidates}
 }
-export function backlogView(root=ROOT){
- const b=JSON.parse(readFileSync(editorialPath(root,EDITORIAL+'/backlog.json'),'utf8'))
- return '# Editorial backlog\n\nGenerated from `backlog.json`; edit that canonical planning file. Public builds do not read either planning view.\n\n'+b.basis+'\n\n'+b.cadence+'\n\n| Opportunity | Publication drafts | Relative window / hold | Evidence readiness | Next dependency |\n| --- | --- | --- | --- | --- |\n'+b.entries.map(e=>`| ${e.opportunity_id} — ${e.title} | ${e.publication_ids.join(', ')||'No article yet'} | ${e.window} | ${e.evidence_readiness} | ${e.dependencies} |`).join('\n')+'\n'
-}
 export function syncInbox(root=ROOT,{check=false}={}){
- const outputs=new Map([[INBOX,serialize(editorialInbox(root))],[EDITORIAL+'/backlog.md',backlogView(root)]])
- const rows=[...outputs].map(([path,value])=>{const file=editorialPath(root,path,{missing:true});return {path,file,value,old:existsSync(file)?readFileSync(file,'utf8'):null}})
- let changed=false
- if(check){for(const row of rows)assert(row.value===row.old,'Editorial inbox/backlog is stale; inspect source changes, then run npm run editorial:scan')}
- else for(const row of rows)if(row.value!==row.old){writeFileSync(row.file,row.value);changed=true}
-
+ const file=editorialPath(root,INBOX,{missing:true})
+ const value=serialize(editorialInbox(root))
+ const changed=!existsSync(file)||readFileSync(file,'utf8')!==value
+ if(check)assert(!changed,'Editorial inbox is stale. Inspect source changes, then run npm run editorial:scan.')
+ else if(changed)writeFileSync(file,value)
  return {changed}
 }
 function copyPublic(root,dest){

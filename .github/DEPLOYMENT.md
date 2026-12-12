@@ -29,11 +29,11 @@ This job has no production secrets.
 The deployment does not wait for the separate Verify workflow: it enforces the
 same authoritative verification command itself.
 
-Run `npm run learn:build` before committing changes to Learn sources, CSS, or
-renderers. Each build deliberately creates a fresh CSS cache version and changes
-the generated HTML, even when the source content is unchanged. Deployment
-validates and uploads that committed version; it does not run a fresh build and
-then require the output to match the previous build byte for byte.
+Run `npm run website:build` for text or reader-template changes. Use
+`npm run learn:build` when assets or the selected evidence export change.
+The full build refreshes the CSS cache identifier across the generated HTML.
+Commit the generated files with their sources so deployment can validate and
+upload the same version.
 
 Only after validation succeeds does the deployment job enter the `production`
 Environment. Both checkouts use the same event commit SHA, never an unmerged

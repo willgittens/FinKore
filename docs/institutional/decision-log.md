@@ -830,6 +830,14 @@ Metadata-only release-source maintenance on 2026-12-11: current derived fingerpr
 event, original receipt, attribution and permissions remain byte-identical.
 This source synchronization is not new human acceptance or source review.
 
+Metadata-only release-source maintenance on 2026-12-12 aligned PUB-0004 and
+PUB-0021 with the Unreleased 2.2.2 entry. The source hash changed from
+`e82a8ccdff230d48c554b99f07f1b7863de8408067489482cbb4c6abaa1f77b6` to `4982cfc358ff430f20fa6c8e6f7b9489e4c400ed95d1e7fefeff25eefc49e977`.
+The current derived PUB-0021 fingerprint is
+`c4da001744dccbe6a4baa12f70e8fba9363ea0770c9cd58405dee2cc88411910`. The published release text, original
+approval and publication event, attribution and permissions were preserved.
+This records source synchronization for the original selection.
+
 ## Knowledge Explorer selection approval
 
 **Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit

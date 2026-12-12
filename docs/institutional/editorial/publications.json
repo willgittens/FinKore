@@ -323,7 +323,7 @@
           "path": "docs/releases/README.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "e82a8ccdff230d48c554b99f07f1b7863de8408067489482cbb4c6abaa1f77b6"
+          "sha256": "4982cfc358ff430f20fa6c8e6f7b9489e4c400ed95d1e7fefeff25eefc49e977"
         }
       ],
       "related": [],
@@ -2245,7 +2245,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-12-01",
         "reference": "docs/institutional/decision-log.md#pub-0021-release-discovery-selection",
-        "fingerprint": "e4f4cf9f65f8c647216d91e7bbceb71d7638720cee9d5a32e66987d54ed51f03"
+        "fingerprint": "c4da001744dccbe6a4baa12f70e8fba9363ea0770c9cd58405dee2cc88411910"
       },
       "publication_date": "2026-11-30",
       "revision_date": null,
@@ -2261,7 +2261,7 @@
           "path": "docs/releases/README.md",
           "source_id": null,
           "fragment": "finkore-core-210-2026-11-30",
-          "sha256": "e82a8ccdff230d48c554b99f07f1b7863de8408067489482cbb4c6abaa1f77b6"
+          "sha256": "4982cfc358ff430f20fa6c8e6f7b9489e4c400ed95d1e7fefeff25eefc49e977"
         }
       ],
       "related": [],

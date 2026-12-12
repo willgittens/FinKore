@@ -7,7 +7,7 @@ import {cpSync,mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync,existsSyn
 import {tmpdir} from 'node:os'
 import {join,dirname,resolve} from 'node:path'
 import {readEditorial,publicEditorial,REGISTRY,approvalFingerprint,verifySource,validateTransition,editorialPath,publicationFeed,sha256,validatePublicEditorialSources} from '../editorial-publications.js'
-import {editorialInbox,syncInbox,reviewTree} from '../editorial.js'
+import {editorialInbox,INBOX,syncInbox,reviewTree} from '../editorial.js'
 import {buildPortal} from '../build-learn-portal.js'
 import {validateReleaseContent} from '../check-release-content.js'
 import {readKnowledge,KNOWLEDGE_SELECTION} from '../learn-knowledge.js'
@@ -112,7 +112,15 @@ test('approved engineering articles retain undated metadata and reach every publ
  for(const p of held)for(const value of result.outputs.values())assert.ok(!value.includes(p.href),'Held route leaked: '+p.href)
 })
 test('existing readers cannot silently change identity or use article-only withdrawal handling',t=>{const root=fixture(t),original=read(root,REGISTRY);for(const change of [p=>{p.authors[0].name='Unapproved person'},p=>{p.href='article-secret.html'},p=>{p.status='withdrawn';p.corrections=[{date:'2026-11-25',kind:'withdrawal',summary:'Notice'}]}]){writeFileSync(join(root,REGISTRY),original);mutate(root,r=>change(r.publications[4]));assert.throws(()=>readEditorial(root),/existing reader|Existing reader/)}})
-test('scanner rejects dangling output symlinks before any outside file can be created',t=>{const root=fixture(t),outside=mkdtempSync(join(tmpdir(),'finkore-inbox-outside-'));t.after(()=>rmSync(outside,{recursive:true,force:true}));for(const path of ['inbox.json','backlog.md']){const file=join(root,'docs/institutional/editorial',path),target=join(outside,path);rmSync(file);symlinkSync(target,file);assert.throws(()=>syncInbox(root),/symlink/);assert.equal(existsSync(target),false);rmSync(file);cpSync(join(ROOT,'docs/institutional/editorial',path),file)}})
+test('scanner rejects a dangling inbox symlink before any outside file can be created',t=>{
+ const root=fixture(t),outside=mkdtempSync(join(tmpdir(),'finkore-inbox-outside-'))
+ t.after(()=>rmSync(outside,{recursive:true,force:true}))
+ const file=join(root,INBOX),target=join(outside,'inbox.json')
+ rmSync(file);symlinkSync(target,file)
+ assert.throws(()=>syncInbox(root),/symlink/)
+ assert.throws(()=>syncInbox(root,{check:true}),/symlink/)
+ assert.equal(existsSync(target),false)
+})
 test('review destination rejects a symlink ancestor pointing back into the public tree',t=>{const root=fixture(t),outside=mkdtempSync(join(tmpdir(),'finkore-review-link-'));t.after(()=>rmSync(outside,{recursive:true,force:true}));symlinkSync(join(root,'learn'),join(outside,'alias'));assert.throws(()=>reviewTree(root,{directory:join(outside,'alias','unapproved-review')}),/symlink/);assert.equal(existsSync(join(root,'learn/unapproved-review')),false)})
 test('stale restricted HTML is refused before a review tree copies any public content',t=>{const root=fixture(t);mutate(root,r=>{r.publications[8].visibility='restricted';r.publications[8].permission='restricted'});writeFileSync(join(root,'learn/article-last-cent-policy.html'),'RESTRICTED_STALE_HTML');assert.throws(()=>reviewTree(root),/Unregistered editorial output/)})
 test('publication gate checks current public article sources without making ordinary rendering require optional catalogs',t=>{const root=fixture(t);approve(root);const path='docs/institutional/research-methodology/cases.md';writeFileSync(join(root,path),read(root,path)+'\nChanged source scope.\n');assert.doesNotThrow(()=>buildPortal(root));assert.throws(()=>validatePublicEditorialSources(root),/Editorial source changed/);assert.throws(()=>validateReleaseContent(root),/Editorial source changed/)})

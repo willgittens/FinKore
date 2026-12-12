@@ -1,24 +1,24 @@
 # Website architecture and redesign
 
-**M07 status:** Accepted by the founder on 2026-11-25 (Europe/Berlin).
-See the [acceptance record](../decision-log.md#m07-acceptance).
-M01–M06 acceptance remains in force. Public deployment has not been authorized or performed.
+The static Learn site publishes selected financial contract readers, research and
+evidence from canonical documents. Use the
+[source map](#canonical-source-mapping-and-publication-boundary) to locate
+content, [maintenance and publication](maintenance.md) to build and check readers,
+and [design direction](design-direction.md) for visual changes.
 
-The implemented site presents FinKore as an independent research and engineering
-initiative. Evidence, preserved professional knowledge and useful questions have
-value before a visitor considers implementing the Core. The Core remains a
-bounded, language-independent financial contract. No new financial behavior is
-introduced by this redesign.
-
-Start with the [design direction](design-direction.md), then
-[maintenance and publication](maintenance.md). The
-[requested milestone report](milestone-07-report.md) records scope, checks,
-limitations and seven internal audience simulations. The
-[execution checklist](execution-checklist.md) retains all 170 requested tasks.
+The founder [accepted M07](../decision-log.md#m07-acceptance) on 2026-11-25
+(Europe/Berlin). The M01–M06 acceptances remain in force. Public deployment has
+its own authorization.
 
 ## Baseline and audit
 
-The source baseline is branch `feature/finkore-reposition`, commit
+The November 2026 M07
+[milestone report](milestone-07-report.md) records scope, checks, limitations and
+seven internal audience simulations. The historical
+[execution checklist](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/website/execution-checklist.md)
+retains all 170 requested tasks.
+
+The M07 source baseline was branch `feature/finkore-reposition`, commit
 `12d63278be8ada9f5a03d20caa083de471ae8763`, plus the accepted, uncommitted M06
 work present at the start. There were 62 HTML routes. The prior site already had
 valuable static readers, exact source synchronization, approved interviews,
@@ -163,7 +163,7 @@ governance, transparency, contribution, licensing and privacy.
 
 | Page type | Available routes and responsibility |
 | --- | --- |
-| Institutional opening | `index.html`, in order: Hero, Prompt Library (including its native engineering-prompt link), Explore the CoreDoc, Four ways into the evidence, From the Legacy Archive, Find a way to contribute, and Founder. The visual identity acknowledgment section is removed from Home; canonical source attribution remains in the repository introduction. |
+| Institutional opening | `index.html`, in order: Hero, Explore the CoreDoc, Four ways into the evidence, Prompt Library, From the Legacy Archive, Find a way to contribute, and Founder. Source attribution remains in the repository introduction. |
 | Engineering prompts | `engineering-prompts.html`: four retained texts and three approved source-checking prompts from the single [canonical library](prompt-library.md), with identity/revision/Core-version metadata. New prompts use manual selection without scripts or new controls; see [static review and maintenance](prompt-maintenance.md). Contextual links from PUB-0017, PUB-0018 and PUB-0020 preserve their approved bodies. |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
