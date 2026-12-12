@@ -3530,7 +3530,7 @@
   "schema_version": "0.1.0",
   "source_baseline": {
     "algorithm": "sha256",
-    "digest": "a866040434b3185370fdca0e694a5964eac1e7a1b560dc1f27a083483ca4be77",
+    "digest": "6f174d523934fec3ef586d44808c53d1274004c2719b8d8dd21aaecddcbec74c",
     "inputs": [
       {
         "path": "AGENTS.md",
@@ -3810,7 +3810,7 @@
       },
       {
         "path": "docs/institutional/research-methodology/README.md",
-        "sha256": "464e1b2eec9d2f8d01a512e27d45d1de2f9dc8d1189363b15b1f4516f7e48675"
+        "sha256": "881182446e82f199cfc7d2e06156d5b1992f6d7544fe6e6faa23ec35f8955198"
       },
       {
         "path": "docs/tools/build-learn-assets.js",
@@ -3822,7 +3822,7 @@
       },
       {
         "path": "docs/tools/build-learn-pages.js",
-        "sha256": "b7e0133305d798ef6edb2aaea41b78b992fbaef0fa020d68a48c69be36a117f7"
+        "sha256": "c0ac2299690a9c0ca835119d09b5fa52de280c7736417dc66550b3b7a123e0e0"
       },
       {
         "path": "docs/tools/check-agentic.js",
@@ -3846,11 +3846,11 @@
       },
       {
         "path": "docs/tools/learn-portal-pages.js",
-        "sha256": "8910e768235f058209f55ff69316548569ab0feca4104e6c46621631c09ab770"
+        "sha256": "570e77e313f8148a5173cdb260c897a4694b46b760d2067eb98190c2c7992f30"
       },
       {
         "path": "docs/tools/learn-specifications.js",
-        "sha256": "41fdf135691a6006d05d268eddce587287d05c3f1be549ae13f2af9f2e5b01b6"
+        "sha256": "de39ae0e84c759811065ff627ed9a4d43c599f3564e513bf5bb64be893fe9225"
       },
       {
         "path": "docs/tools/metrics.js",

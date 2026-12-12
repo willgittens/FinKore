@@ -17,10 +17,9 @@ assumption or trade-off.
   [backlog](backlog.json), and [distribution drafts](distribution/packages.md).
   The [inbox](inbox.json) is a derived planning aid.
 
-## Baseline and publication ecosystem
+## Publication approvals
 
-The [M08 report](milestone-08-report.md) records the dated baseline, validation,
-and handoff. The [maintainer acceptance](../decision-log.md#m08-acceptance)
+The [maintainer acceptance](../decision-log.md#m08-acceptance)
 covers the delivered process and [six original manuscript approvals](../decision-log.md#m08-manuscript-approvals).
 PUB-0011 and PUB-0013 remain held for derivative permission.
 

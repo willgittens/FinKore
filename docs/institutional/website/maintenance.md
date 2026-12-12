@@ -61,39 +61,40 @@ real-user usability or formal accessibility conformance.
 
 ## Local build and review
 
-The accepted architectural entry is `architecture.html`, generated from the single
-`docs/institutional/architectural-positioning.md` source. The existing decision log
-binds its public-source fingerprint; generation never accepts changed wording.
-Independent portal/search-index generation checks the same exact source receipt
-before it can write glossary results, even when the reader build is not invoked.
-The reader uses the existing implementation illustration, keyboard-scrollable
-tables and static graphical diagrams with original text alternatives and shared recommended reading for four explicitly selected
-public article records. Their source/permission checks retain their own lifecycle.
-Core and Research & Evidence link contextually to the reader; Home adds one short
-adoption path in its hero, after the research/Core actions. No primary menu, script,
-stylesheet or asset is added. Rebuild through the existing pipeline and preserve
-the asset UUID for content-only changes. See [tool maintenance](../../tools/README.md#architectural-reader-maintenance).
+The [architecture reader](../../../learn/architecture.html) opens with an
+illustrated explanation and a worked Money example. Its native technical
+reference renders the complete accepted [architectural chapter](../architectural-positioning.md)
+with the existing glossary, tables, diagrams and recommended reading. The
+decision log binds the chapter's exact source fingerprint, including when
+search alone regenerates the glossary entries. The introduction links to the
+chapter's original fragments and to the existing rounding rule and cases.
+Core, Research & Evidence and Home provide contextual entry points. See
+[tool maintenance](../../tools/README.md#architectural-reader-maintenance).
 
-Use Node `>=24.11.0 <25` from the machine or repository-local `.tools`, as described
-in [tool setup](../../tools/README.md#supported-node-setup). From the repository root:
+Use the [supported Node setup](../../tools/README.md#supported-node-setup) and
+run `npm ci --no-audit` from the repository root. Edit the
+[canonical source or owning renderer](README.md#canonical-source-mapping-and-publication-boundary)
+and include the regenerated outputs in the same change.
 
-```bash
-node --version
-npm ci --no-audit
-npm run website:build
-npm run website:preview
-```
+| Change | Command before preview and verification |
+| --- | --- |
+| Reader text, templates or navigation | `npm run website:build` regenerates CoreDoc, all registered readers and the portal from saved inputs. |
+| Public metric inputs | Run `npm run metrics:build` before rebuilding the readers. The [metrics layer](../metrics/README.md) defines the inputs and availability states. |
+| Selected public Code, Research or Legacy content | Complete source curation and check permissions, then run `npm run website:content:build` to refresh the explicit public projection before rebuilding the readers. |
+| CSS, assets or the selected comparison export | Run `npm run learn:build` to refresh the saved comparison export, rotate the shared cache identifier and rebuild the readers. Refresh an affected public projection first using the preceding row. |
 
-Open `http://127.0.0.1:8765/`. Stop the server with Ctrl-C. An optional
-`FINKORE_PREVIEW_PORT` selects another loopback port. The preview serves only
-existing files under `learn/`; it performs no build or remote publication.
+`website:build` is deterministic for fixed sources, saved selections and the
+committed cache identifier. The home page's `css/styles.css?v=<identifier>`
+supplies that identifier to all generated stylesheet URLs. `learn:build`
+chooses a new UUID on each run. Include the generated HTML and CSS together,
+and use `website:build` for repeat builds with the same identifier. If
+synchronization detects missing or mixed asset versions, run `learn:build`
+after reviewing any stale public inputs. Check commands read the saved version
+without changing it.
 
-`website:build` preserves the current CSS version and deterministically renders
-CoreDoc, all registered readers and the portal. Use the complete `learn:build`
-after CSS/asset changes to rotate the existing shared UUID and refresh the
-existing saved evidence export. All generated HTML/CSS must travel together.
-`learn:build` intentionally chooses a new cache UUID each time; deterministic
-content comparisons use the same saved UUID with `website:build`.
+Run `npm run website:preview` and open `http://127.0.0.1:8765/` to review the
+output. `FINKORE_PREVIEW_PORT` selects another loopback port. Stop the server
+with Ctrl-C. It serves the existing `learn/` files.
 
 The shared visual layer is `learn/css/design.css`, loaded after each page's
 specialized styles. Edit this layer and the owning templates rather than
@@ -103,9 +104,7 @@ asset dimensions (600 × 480, 480 × 360 and 640 × 360 pixels). They scale with
 layout, so these labels are asset sizes rather than fixed viewport measurements.
 To replace a slot, add the final image locally, update its template reference and
 dimensions, and supply an appropriate alt description when the image conveys
-information. Preserve original portraits, brand assets and content. Rebuild with
-`npm run learn:build` after an asset or stylesheet change, then review the output
-and run the applicable non-writing checks below.
+information. Preserve original portraits, brand assets and content.
 
 The Code Evidence, Academic Research, Legacy Archive and Expert Reviews
 illustrations use `code-evidence.jpg`, `academic-research.jpg`,
@@ -206,30 +205,6 @@ rebuild. No separate JSON prompt catalog is maintained. Static review and local
 browser checks do not establish model response quality or independent validation;
 optional provider trials remain separate from spontaneous M13 visibility measures.
 
-When canonical metadata or metrics change, regenerate M05 first, then readers:
-
-```bash
-npm run metrics:build
-npm run website:build
-```
-
-When a selected evidence source changes, use its existing collection curation
-and publication workflow first. Rebuild the existing evidence export if needed,
-then refresh only the explicit public projection:
-
-```bash
-npm run learn:build
-npm run website:content:build
-npm run website:build
-npm run website:content:check
-```
-
-If the first build rejects a changed public-source hash, that is a safe stop,
-not permission to replace the historical text. Review the selected publication,
-then execute the content refresh and regenerate. Refresh can retain historical
-Code interpretations through the existing `historical_publications` mechanism;
-it must not replace them with a newer explanation merely to pass a check.
-
 ## Content changes
 
 The Applied knowledge area's professional-account links select only existing
@@ -256,12 +231,15 @@ and permission; an editorial link is not a new evidence binding or endorsement.
 | Correction | Correct the canonical source, preserve IDs and attribution, review compatibility/authorization where applicable, refresh the saved public projection and readers, and explain consequential changes through existing policy. |
 | Metadata or URL | Update the owning registry and exact external-link profile if necessary. Preserve existing paths and original anchors; update sitemap/search through generation. Never claim an unsupported HTTP redirect. |
 
-The public projection is a strict allowlist: registered public Code, Research and
-Legacy metadata only. Its refresh rejects unknown fields/kinds and unexpected
-status changes. Normal checks compare selected public source fingerprints and
-historical publication content, while the separate source freshness command
-checks optional raw catalogs. Do not make normative verification require the
-optional global Experts index. No tool can grant publication authorization.
+The public projection allowlists registered public Code, Research and Legacy
+metadata. Refresh rejects unknown fields, kinds and unexpected status changes.
+If a selected source hash changed, review the owning publication and source
+permissions before rebuilding. Preserve the approved interpretation of a
+historical Code comparison through the existing `historical_publications`
+mechanism. The regular site build verifies saved source hashes and historical
+content. `npm run website:content:check` checks freshness against the selected
+source catalogs. Core verification remains independent of the global Experts
+index. Publication approval comes from the owning records.
 
 <a id="publication-foundation-for-m08"></a>
 
@@ -281,17 +259,18 @@ Core release GUID. Draft and restricted records stay out of all public surfaces.
 
 ## Validation and deployment preparation
 
-Run applicable source checks before the full local artifact gate:
+Run `npm run verify` for reader and template changes. It includes a non-writing
+comparison of the generated readers. Apply additional checks to the inputs they
+protect:
 
-```bash
-npm run website:content:check
-npm run editorial:check
-npm run metrics:test
-npm run metrics:check
-npm run verify
-npm run learn:evidence:check
-npm run release:check
-```
+| Input or release scope | Check |
+| --- | --- |
+| Selected public projection | `npm run website:content:check` |
+| Editorial registry, manuscripts or source receipts | `npm run editorial:check` |
+| Public metric sources or output | `npm run metrics:check` |
+| Metric definitions or tooling | `npm run metrics:test` and `npm run metrics:check` |
+| Saved comparison export or its selection | `npm run learn:evidence:check` |
+| Proposed and final publication trees | [Stable publication gate](../../tools/README.md#stable-publication-gate), including `npm run release:check` |
 
 Check the complete proposed tree, including intended untracked files. Rebuild
 then run non-writing checks; review source/output diff, original route/fragment
@@ -388,12 +367,12 @@ scrolling and the separate Network guidance column independent of this rule.
 
 ## Architecture presentation
 
-`learn-architecture.js` presents the accepted architectural chapter through a
-compact, static “Where FinKore fits” overview before the full reference reader.
-Its two groups separate consumer runtime from engineering references; dotted
-relationships describe design and review. The canonical chapter and its exact
-approval receipt remain authoritative. Maintain the summary alongside its source
-mapping and preserve the complete chapter, original anchors and text alternatives.
+`learn-architecture.js` renders the introduction and references the local
+`learn/img/architecture-reference.jpg` illustration. Maintain the image's
+alternative text and HTML caption. Keep the financial example tied to its
+exact requirement and existing cases. The native disclosure holds the full
+technical reference. Check both direct fragment navigation and keyboard
+operation with JavaScript disabled, including links from search results.
 
 The same helper draws the four original responsibility diagrams as static SVG,
 with labelled solid/dotted relationships and conceptual captions. Each drawing

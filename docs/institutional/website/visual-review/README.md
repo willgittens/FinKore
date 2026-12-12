@@ -4,7 +4,7 @@ These PNGs capture the actual local static site at 1440px desktop or 390px mobil
 with a 1000px viewport height. `before-` images precede M07 changes; `after-`
 images show the implemented portal. They are browser captures, not mockups.
 The public deployed version was unavailable for comparison. See the
-[milestone report](../milestone-07-report.md#20-visual-assessment-and-internal-audience-simulations)
+[milestone report](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/website/milestone-07-report.md#20-visual-assessment-and-internal-audience-simulations)
 for the review scope, corrections and seven internal audience simulations.
 
 | Reading path | Before | Implemented |

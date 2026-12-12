@@ -23,7 +23,6 @@ It does not certify sources, accept financial rules or authorize publication.
 | [Templates](templates.md) | Fifteen reusable worksheets or adaptations of canonical formats. |
 | [Public methodology](public-methodology.md) | Short copy, institutional overview, technical reference and sixteen FAQs. |
 | [Decisions and improvements](decisions-and-improvements.md) | Approval states, versioning, prioritized gaps and adoption proposals. |
-| [Milestone 03 report](milestone-03-report.md) | Delivery, internal critical assessment, validation, checklist and handoff. |
 
 ## Baseline and dependencies
 

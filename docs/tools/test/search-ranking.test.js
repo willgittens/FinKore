@@ -99,6 +99,7 @@ test('general, partial, filtered, unknown and empty queries preserve public sear
   assert.ok(money.some(entry => entry.collection === 'Core' && /Money/.test(entry.title)))
   assert.equal(visitor.search('Legacy Archive')[0]?.href, 'legacy.html')
   assert.equal(visitor.search('Will Gittens')[0]?.href, 'about.html#who')
+  assert.equal(visitor.search('financial rounding')[0]?.href, 'spec-money-rounding.html')
   for (const partial of ['financial dom', 'MONEY-ROUND']) assert.ok(visitor.search(partial).length, partial)
   const filtered = visitor.search('Money', 'Core')
   assert.ok(filtered.length); assert.ok(filtered.every(entry => entry.collection === 'Core'))

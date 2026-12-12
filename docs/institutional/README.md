@@ -67,8 +67,3 @@ their own evidence or authorization.
   or [external evaluation and relaunch](relaunch/README.md) for the relevant
   workflow. Exact approved GitHub metadata remains in the
   [metadata manifest](github-restructuring/github-metadata.md).
-
-The [M01](milestone-01-report.md), [M04](github-restructuring/milestone-04-report.md),
-and [M06](milestone-06-report.md) reports retain the historical deliveries and
-handoffs. The M01 report retention decision is recorded under
-[INST-D008](decision-log.md#inst-d008).

@@ -64,5 +64,5 @@ employment, specialist sign-off, merge rights or an operational Club program.
 Potentially exploitable findings use the [Security Policy](../../SECURITY.md).
 
 Public audience-specific copy belongs in [messaging](messaging.md). The
-[simulated comprehension assessment](milestone-01-report.md#simulated-comprehension-assessment)
+[simulated comprehension assessment](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/milestone-01-report.md#simulated-comprehension-assessment)
 tests these routes as a desk exercise; it is not research with real users.

@@ -167,7 +167,7 @@ successor reference where applicable. Do not infer approval from repository pres
 - **Context:** Root AGENTS discourages closure reports and completed plans;
   the current explicit request requires a milestone report and execution checklist.
 - **Decision / proposal:** Include only the requested
-  [Milestone 01 report](milestone-01-report.md), with its checklist and results.
+  [Milestone 01 report](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/milestone-01-report.md), with its checklist and results.
   Keep enduring identity decisions in their owning institutional documents.
 - **Evidence:** The user's explicit Milestone 01 phases 10, 14 and execution
   instructions; [AGENTS.md](../../AGENTS.md#documentation-synchronization).
@@ -299,7 +299,7 @@ not a request to reapprove existing authority. No new role or permission is crea
 repository artifact/history inspection, attribution checks and an internal
 nine-perspective simulation by the working agent, not outside professional review.
 Evidence and limitations are in the [founder register](founder/evidence-register.md)
-and [M06 report](milestone-06-report.md). The founder supplied explicit M06
+and [M06 report](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/milestone-06-report.md). The founder supplied explicit M06
 acceptance. This wording and bounded governance guidance take effect prospectively
 on 2026-11-25; underlying financial, research and metric versions are unchanged.
 
@@ -399,7 +399,7 @@ financial conformance execution, external user testing or accessibility certific
 
 **Status:** Accepted scope recorded on 2026-11-26 in [M08 acceptance](#m08-acceptance).
 M01–M07 acceptance remains unchanged. The [M08 delivery](editorial/README.md) and
-[report](editorial/milestone-08-report.md) preserve remaining permission and action limits.
+[report](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/editorial/milestone-08-report.md) preserve remaining permission and action limits.
 
 | Decision | Context, recommendation and evidence | Alternatives / consequence | Required approval |
 | --- | --- | --- | --- |
@@ -567,16 +567,15 @@ records the founder's explicit approval without inventing an external execution 
 
 | Decision / context | Recommended scope and supporting evidence | Alternative / consequence | Authority and blocking status |
 | --- | --- | --- | --- |
-| REL-D001 — M09 delivery and institutional launch copy | Accept the bounded [M09 result](relaunch/milestone-09-report.md), manifesto/institutional channel drafts, public-safe participation guidance, review/feedback/adoption workflow and event-driven operating model. Existing M01 identity, M03 method and M05 metrics retained. | Request specific corrections or omit an optional channel/visual; do not reopen already accepted milestones without a real defect. | Founder; **accepted on 2026-11-26** under the explicit M09 approval, including delivered institutional copy, visual application and local improvements. |
+| REL-D001 — M09 delivery and institutional launch copy | Accept the bounded [M09 result](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/relaunch/milestone-09-report.md), manifesto/institutional channel drafts, public-safe participation guidance, review/feedback/adoption workflow and event-driven operating model. Existing M01 identity, M03 method and M05 metrics retained. | Request specific corrections or omit an optional channel/visual; do not reopen already accepted milestones without a real defect. | Founder; **accepted on 2026-11-26** under the explicit M09 approval, including delivered institutional copy, visual application and local improvements. |
 | REL-D002 — New personal founder announcements | Review the English and Brazilian Portuguese drafts in the [communication package](relaunch/communication-package.md), including first-person interpretation; existing M06 accepted BIO copy remains valid. | Reuse only accepted BIO copy, revise personal statements or omit a founder announcement. No credential, employment or commercial availability claim added. | Founder; **accepted on 2026-11-26**, including the delivered English and Brazilian Portuguese first-person announcements. No repeat copy approval needed. |
 | REL-D003 — Concrete website delivery | After actual main commit, account/protocol/destination and recoverable prior state are verified, authorize the exact deployment/diagnostic scope under the [procedure](relaunch/readiness-and-deployment.md). Current plain-FTP and non-atomic/non-deleting limitations must be part of the decision. | Keep local candidate; independently approve a reviewed hosting/protocol change if needed. No backup or remote access is assumed. | Founder/maintainer; **conditional procedure accepted on 2026-11-26**, including disclosed protocol/transfer limitations. Actual main candidate, access, destination, recovery and execution scope remain unconfirmed; no upload, merge or push performed. |
 | REL-D004 — Announcement and outreach actions | Select approved copy, actual available URLs, specific channel/recipient context and at most a bounded voluntary review request; preserve separate participant permissions. | No announcement/contact, or only a selected audience after availability. No automated campaign, follow-up, appointment, payment or partnership. | Founder; **delivered copy and bounded engagement approach accepted on 2026-11-26**. Live destinations, concrete account/channel/recipient context and applicable participant permissions remain execution prerequisites; no messages/posts sent. |
 | REL-D005 — Remote configuration/metadata execution | Reuse exact approved M04 description/topics/homepage; inspect authentication/remote result and existing CONTRIBUTING controls without inferring activation. No repeat approval of those exact metadata values is needed. | Defer until access exists; new social artwork, permissions, hosting or changed metadata need their own concrete authorization. Cached public page is not a settings audit. | Existing M04 scope already accepted; **access/result verification pending**, not a new blanket metadata approval request. Any remote authority change needs explicit review. |
 | REL-D006 — Sustainable priorities and observation | Prefer one comprehension review, one available scoped methodological/financial review and one voluntary consumer attempt. Use existing M05 definitions; recognition/visibility indicators stay unavailable unless actual evidence exists. | Do fewer activities or none until capacity permits. No dates, outreach tasks, staff or new composite metrics committed. | Founder; **priorities and conditional operating model accepted on 2026-11-26**; no dates/staffing committed. Real participation and outcomes remain external dependencies. |
 
-M09 report/checklist and the completion matrix are retained because the explicit
-M09 request requires them. They are bounded delivery records, not new release
-summaries, financial authority or dependencies of published contract documents.
+The original [delivery report](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/relaunch/milestone-09-report.md) and
+[dependency assessment](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/relaunch/milestone-completion-audit.md) remain available in Git history.
 
 
 ## M09 acceptance
@@ -837,6 +836,12 @@ The current derived PUB-0021 fingerprint is
 `c4da001744dccbe6a4baa12f70e8fba9363ea0770c9cd58405dee2cc88411910`. The published release text, original
 approval and publication event, attribution and permissions were preserved.
 This records source synchronization for the original selection.
+
+Release-source synchronization on 2026-12-12 reflects the consolidated
+Unreleased 2.2.3 notes. The complete file hash for PUB-0004 and PUB-0021 is
+`07417fa1db48f3fdd74408f9c717c35899e74ca5f0564b4f2ab66682ff90482e`. The current derived PUB-0021 fingerprint is
+`773c1358ef5aea0bd2c25c86e3fe8d48b64d99ef8d0cc6846614019225337443`. Published release sections, the original approval,
+publication event, attribution and permissions retain their recorded scope.
 
 ## Knowledge Explorer selection approval
 

@@ -24,7 +24,6 @@ validation, inferred relationships and publication permissions remain separate.
 | What can be attributed to the founder? | [Founder contribution evidence](founder-contributions.md). |
 | What needs work, and which quantities can be counted? | [Gaps and metric candidates](gaps-and-metrics.md). |
 | How do I query or update the system? | [Maintenance](maintenance.md), [inventory JSON](inventory.json), [schema](inventory.schema.json) and [derived snapshot](snapshot.json). |
-| What was delivered and validated? | [Milestone 02 report](milestone-02-report.md). |
 
 The 27 selected assets add contextual and editorial interpretation. They are not
 all repository findings, a quality ranking of libraries or a count of validated

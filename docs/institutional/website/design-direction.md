@@ -105,5 +105,4 @@ homepage headline's tracking was relaxed and dark-band focus contrast improved.
 
 The selected before/after images in `visual-review/` show the actual local
 rendering. They do not establish external audience success, full screen-reader
-compatibility or consistency with an inaccessible deployed baseline. See the
-report for measured checks and limitations.
+compatibility or consistency with an inaccessible deployed baseline. See the [historical visual review](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/website/milestone-07-report.md#20-visual-assessment-and-internal-audience-simulations) for the recorded checks.

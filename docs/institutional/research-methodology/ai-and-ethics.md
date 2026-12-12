@@ -64,7 +64,7 @@ interpretation, absent context, dependence/circularity, overstated certainty,
 financial impact and source/permission problems. Reviewer checks must reopen
 references rather than only critique the summary when feasible. Record what was
 checked and what changed. Repeated agent analyses are useful internal challenges,
-not independent source corroboration. [M03's assessment](milestone-03-report.md#internal-adversarial-assessment)
+not independent source corroboration. [M03's assessment](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/research-methodology/milestone-03-report.md#internal-adversarial-assessment)
 records actual fixes and residual limitations.
 
 ## Attribution, intellectual property and confidentiality

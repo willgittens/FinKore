@@ -7,15 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
   <title>Building financial software with FinKore — FinKore</title>
-  <meta name="description" content="A language-independent financial domain contract and structured knowledge for engineers and AI agents, guiding design, implementation and consumer-owned verification." />
+  <meta name="description" content="Use financial rules, research and acceptance cases to guide design, implementation and verification in your own stack." />
   <link rel="canonical" href="https://finkore.dev/architecture.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Building financial software with FinKore — FinKore" />
-  <meta name="twitter:description" content="A language-independent financial domain contract and structured knowledge for engineers and AI agents, guiding design, implementation and consumer-owned verification." />
+  <meta name="twitter:description" content="Use financial rules, research and acceptance cases to guide design, implementation and verification in your own stack." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FinKore" />
   <meta property="og:title" content="Building financial software with FinKore — FinKore" />
-  <meta property="og:description" content="A language-independent financial domain contract and structured knowledge for engineers and AI agents, guiding design, implementation and consumer-owned verification." />
+  <meta property="og:description" content="Use financial rules, research and acceptance cases to guide design, implementation and verification in your own stack." />
   <meta property="og:url" content="https://finkore.dev/architecture.html" />
   <meta property="og:image" content="https://finkore.dev/img/imageOpenGraph.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -23,10 +23,10 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="FinKore — Financial software. Open to investigation." />
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
-  <link rel="stylesheet" href="css/coredoc.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
-  <link rel="stylesheet" href="css/documents.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
-  <link rel="stylesheet" href="css/design.css?v=e1604824-67c1-42a1-bbdb-0b9a25b1533e" />
+  <link rel="stylesheet" href="css/styles.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
+  <link rel="stylesheet" href="css/coredoc.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
+  <link rel="stylesheet" href="css/documents.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
+  <link rel="stylesheet" href="css/design.css?v=9d6c5482-674d-4119-b045-70dd3732e47f" />
 </head>
 <body id="top" class="core-reader learn-document" itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html">
   <meta itemprop="url" content="https://finkore.dev/architecture.html" />
@@ -38,60 +38,52 @@
     </div>
   </header>
   <main id="main">
-    <header class="container core-reader-heading">
+    <header class="container core-reader-heading architecture-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">Architecture</p>
-      <h1 id="building-financial-software-with-finkore" itemprop="name">Building financial software with FinKore</h1>
-      <p class="core-reader-lead">A language-independent financial domain contract and structured knowledge for engineers and AI agents, guiding design, implementation and consumer-owned verification.</p>
-      <div class="actions"><a class="text-link" href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/architectural-positioning.md" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>
-      </div><img class="image-placeholder image-placeholder-hero" src="img/implementation-guide.jpg" width="1402" height="1122" alt="Implementation checklist surrounded by code, connected components and an archive." decoding="async" /></div>
-      <nav class="learn-document-links" aria-label="Learn documents"><a href="where-to-start.html">Where to start</a><a href="licensing.html">Licensing</a><a href="contributing.html">Contribute</a><a href="implementation-guide.html">Implementation guide</a><a href="releases.html">Release notes</a><a href="legacy.html">Legacy Archive</a><a href="specification.html">Specifications</a><a href="coredoc.html">CoreDoc</a></nav>
+      <h1 id="building-financial-software-with-finkore" itemprop="name">Build financial software on <span class="heading-accent">shared knowledge</span></h1>
+      <p class="core-reader-lead">Use financial rules, research and acceptance cases to guide design, implementation and verification in your own stack.</p>
+      <div class="actions opening-links"><a href="#rounding-example">See the rounding example</a><a href="#executive-summary">Open the technical reference</a></div>
+      </div><figure class="architecture-illustration">
+    <img src="img/architecture-reference.jpg" width="1536" height="1024" alt="An engineer consults an open specification beside research papers, books and a magnifying glass." decoding="async" />
+    <figcaption id="architecture-fit-caption">Research, software evidence, professional experience and specialist perspectives inform FinKore. Engineers and AI agents consult its financial principles, specifications, acceptance cases and operation semantics as they design and verify software in their own stack.</figcaption>
+  </figure></div>
     </header>
-<section class="container architecture-overview" aria-labelledby="where-finkore-fits">
-  <div class="architecture-overview-heading">
+<div class="container architecture-overview">
+  <section class="architecture-overview-prose" aria-labelledby="where-finkore-fits">
     <h2 id="where-finkore-fits">Where FinKore <span class="heading-accent">fits</span></h2>
-    <p>Use financial rules and evidence to guide decisions in your own stack.</p>
-  </div>
-  <figure class="architecture-fit" aria-labelledby="architecture-fit-caption">
-    <div class="architecture-fit-groups">
-      <div class="architecture-fit-runtime">
-        <h3>Consumer runtime</h3>
-        <p>Your team implements and evaluates the behavior.</p>
-        <ol class="architecture-runtime-path" aria-label="Illustrative consumer interactions">
-          <li>Presentation</li>
-          <li>Application orchestration</li>
-          <li>Financial domain implementation</li>
-          <li>Infrastructure</li>
-          <li>Persistence and integrations</li>
-        </ol>
-      </div>
-      <div class="architecture-fit-guidance"><span aria-hidden="true">←</span><p>Informs design<br />and review</p></div>
-      <div class="architecture-fit-reference">
-        <h3>FinKore engineering reference</h3>
-        <dl>
-          <div><dt>CoreDoc</dt><dd>Foundation obligations</dd></div>
-          <div><dt>Specifications</dt><dd>Precise financial behavior</dd></div>
-          <div><dt>Conformance</dt><dd>Acceptance expectations</dd></div>
-          <div><dt>Agentic</dt><dd>Canonical operation semantics</dd></div>
-          <div><dt>Contextual knowledge</dt><dd>Evidence and alternatives</dd></div>
-        </dl>
-      </div>
+    <p>Financial software has to preserve meaning across application layers and changes in technology. A team needs to decide how monetary amounts retain precision, when a workflow can change state, what makes an approval effective and which events belong in the audit history. FinKore gives teams shared language for these decisions and artifacts they can use to check the consequences.</p>
+    <p>The <a href="#financial-domain-contract-layer">Financial Domain Contract Layer</a> is the formal part of that knowledge. <a href="coredoc.html">CoreDoc</a> states the financial obligations. <a href="specification.html">Specifications</a> define observable behavior and errors. <a href="conformance.html">Portable acceptance cases</a> pair inputs with expected observations, and the <a href="agentic.html">Agentic Contract</a> describes operation semantics for machine clients.</p>
+    <p>The <a href="#financial-domain-knowledge-layer">Financial Domain Knowledge Layer</a> includes that contract and the <a href="evidence.html">research and evidence</a> that help explain the problem and compare alternatives. A recorded software choice or specialist perspective can inform a design or a proposal. Use the owning specification when you need the exact financial rule.</p>
+    <p>Use these sources during requirements, design, implementation and review. Your team chooses the language, libraries, application boundaries and storage. It owns the product's code, integrations, authorization and operation. Transactions run in that consumer-owned software.</p>
+  </section>
+  <section class="architecture-example" aria-labelledby="rounding-example">
+    <div>
+      <h2 id="rounding-example">One amount, <span class="heading-accent">two rounding modes</span></h2>
+      <p>At scale 2, <strong>10.005 EUR</strong> is a tie between 10.00 EUR and 10.01 EUR. The mode determines which value to return. Your team chooses the applicable business policy and implementation technology. The specification defines what each selected mode means, so the expected result stays the same across implementations.</p>
+      <p class="architecture-source-links"><a href="spec-money-rounding.html#money-rounding-003">Read the rounding requirement</a><a href="https://github.com/willgittens/FinKore/blob/main/conformance/money/rounding.json" target="_blank" rel="noopener noreferrer">Inspect the rounding acceptance cases <span aria-hidden="true">↗</span></a></p>
     </div>
-    <figcaption id="architecture-fit-caption">
-      <span class="architecture-fit-legend"><span><i class="architecture-runtime-key" aria-hidden="true"></i>Solid: illustrative consumer interactions</span><span><i class="architecture-reference-key" aria-hidden="true"></i>Dotted: engineering guidance</span></span>
-      FinKore guides engineering decisions outside the operational request path. Specifications govern financial behavior.
-    </figcaption>
-  </figure>
-  <ul class="architecture-adoption-notes" aria-label="Adoption characteristics">
-    <li>Read the sources directly</li>
-    <li>Adopt one domain at a time</li>
-    <li>Use the same sources with an AI agent</li>
-  </ul>
-  <nav class="architecture-overview-links" aria-label="Start using FinKore">
-    <a href="where-to-start.html">Follow a worked case</a><a href="#adoption-modes">Choose an adoption mode</a><a href="#responsibility-diagrams">Explore the responsibility diagrams</a>
-  </nav>
-</section>
-    <div class="container core-reader-layout">
+    <dl aria-label="Expected results at scale 2">
+      <dt><code>HALF_UP</code></dt><dd>10.01 EUR</dd>
+      <dt><code>HALF_EVEN</code></dt><dd>10.00 EUR</dd>
+    </dl>
+  </section>
+  <section class="architecture-overview-prose" aria-labelledby="start-with-one-rule">
+    <h2 id="start-with-one-rule">Start with <span class="heading-accent">one rule</span></h2>
+    <p>Start where the financial risk already appears in your product. If an approval can become invalid after a change, examine the facts your application evaluates and the evidence it keeps. If amounts diverge across services, trace where each calculation selects its scale and mode. Either investigation can start with a single requirement.</p>
+    <ol>
+      <li><strong>Choose a decision.</strong> Identify one financial behavior your product needs to preserve, and follow the <a href="where-to-start.html">technical starting guide</a> to its obligation and requirement.</li>
+      <li><strong>Compare evidence.</strong> Read the applicable acceptance cases and any related research or implementation observations. Note where the policy belongs to your product and where the contract fixes the expected result.</li>
+      <li><strong>Verify in your stack.</strong> Use the <a href="implementation-guide.html">implementation guide</a> to connect the requirement and cases to your tests. Keep track of which cases you ran and what your application actually produced.</li>
+    </ol>
+    <p>AI agents can inspect the same sources and cite the relevant requirements and cases when proposing changes. Engineers review those proposals and verify expected outcomes against their own implementation.</p>
+    <p>Go deeper in the <a href="#responsibility-diagrams">responsibility diagrams</a>, <a href="#adoption-modes">adoption modes</a> or <a href="#illustrative-stack-examples">illustrative stack examples</a>.</p>
+  </section>
+</div>
+    <details class="container architecture-reference">
+      <summary>Read the full technical reference</summary>
+      <p class="architecture-markdown"><a class="text-link" href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/architectural-positioning.md" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></p>
+    <div class="core-reader-layout">
       <aside class="core-sidebar"><nav aria-label="Table of contents"><p class="eyebrow">On this page</p><a class="core-nav-intro" href="#where-finkore-fits">Where FinKore fits</a>
 <a class="core-nav-intro" href="#executive-summary">Executive summary</a>
 <a class="core-nav-intro" href="#the-missing-financial-knowledge-layer">The missing financial knowledge layer</a>
@@ -355,6 +347,7 @@ No FinKore executable component is required in either runtime.</code></pre></det
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>
     </div>
+    </details>
   </main>
   <footer class="site-footer"><div class="container footer-layout">
     <a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p>
