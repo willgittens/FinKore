@@ -407,8 +407,9 @@ test('architecture overview separates runtime from engineering guidance and pres
  const runtime=overview.match(/<ol class="architecture-runtime-path"[\s\S]*?<\/ol>/)[0]
  for(const name of ['Presentation','Application orchestration','Financial domain implementation','Infrastructure','Persistence and integrations'])assert.ok(runtime.includes(name))
  assert.doesNotMatch(runtime,/CoreDoc|Conformance|FinKore|Agentic/)
- for(const label of ['FinKore engineering reference','Foundation obligations','Precise financial behavior','Acceptance expectations','Canonical operation semantics','Evidence and alternatives','Dotted: engineering guidance','outside the operational request path','Contextual evidence does not override specifications'])assert.ok(overview.includes(label))
- for(const href of ['core.html','where-to-start.html','implementation-guide.html','#adoption-modes','#responsibility-diagrams'])assert.ok(overview.includes('href="'+href+'"'))
+ for(const label of ['FinKore engineering reference','Foundation obligations','Precise financial behavior','Acceptance expectations','Canonical operation semantics','Evidence and alternatives','Dotted: engineering guidance','outside the operational request path','Specifications govern financial behavior'])assert.ok(overview.includes(label))
+ for(const href of ['where-to-start.html','#adoption-modes','#responsibility-diagrams'])assert.ok(overview.includes('href="'+href+'"'))
+ for(const href of ['core.html','implementation-guide.html'])assert.ok(html.includes('href="'+href+'"'))
  assert.doesNotMatch(overview,/<script\b|onclick=|role="img"/)
  const body=renderLearnMarkdown(markdown,page.source).html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/,'').replaceAll('<div class="core-table">','<div class="core-table" tabindex="0" role="region" aria-label="Scrollable architectural reference table">').replaceAll('<pre>','<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
  const article=html.match(/<article class="core-prose learn-document-prose"[^>]*>\n([\s\S]*?)\n        <\/article>/)[1].replace(/<figure class="architecture-diagram"[\s\S]*?<\/figure><details class="architecture-diagram-original"><summary>Original text diagram<\/summary>(<pre\b[\s\S]*?<\/pre>)<\/details>/g,'$1').replace(/<nav class="architecture-pilot-navigation"[\s\S]*?<\/nav>/,'')

@@ -2622,10 +2622,7 @@
       "path": "README.md",
       "style": "headline",
       "metric_ids": [
-        "code.scoped_reading_ratio",
         "code.observations",
-        "research.current_considerations",
-        "legacy.interviews",
         "spec.requirements",
         "conformance.vectors"
       ]

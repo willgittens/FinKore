@@ -27,7 +27,7 @@ in their owning collections. New M09 external feedback is not yet recorded.
 | Decide or execute a separately authorized launch | [Readiness and deployment](readiness-and-deployment.md): gate evidence, candidate, authorization, actual hosting constraints, rollback and launch sequence. |
 | Continue after repositioning | [Operating model](operating-model.md): event-driven maintenance, evaluation windows, priorities and recognition roadmap. |
 | Select a modest distribution/review packet | [FK22-M12 strategy](operating-model.md#conditional-distribution-and-review-strategy-fk22-m12): channel/resource priorities, three optional T0-relative slots and shared five-hour capacity. Preparation grants no posting, contact or payment authority. |
-| Inspect task coverage and observed results | [Execution checklist](execution-checklist.md) and [M09 report](milestone-09-report.md). These are explicitly requested task records, not publication prerequisites or financial sources. |
+| Inspect task coverage and observed results | [Execution checklist](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/relaunch/execution-checklist.md) and [M09 report](milestone-09-report.md). These are explicitly requested task records, not publication prerequisites or financial sources. |
 
 Public participation guidance is selected explicitly from [participation](participation.md)
 into the existing Network page. No relaunch draft, contact database, outreach log,

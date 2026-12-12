@@ -1,9 +1,8 @@
 # FinKore Experts
 
-Financial software knowledge lives in implementation choices, publications and
-people's experience. FinKore Experts investigates and preserves that knowledge so
-readers can examine assumptions, learn from past systems and ask better questions.
-You can start with a story or an open question without adopting the Core.
+FinKore Experts investigates implementation choices, reads research and preserves
+professional experience. Use these collections to examine a financial decision
+and understand the evidence and questions behind it.
 
 | Collection | What you can explore |
 | --- | --- |
@@ -11,6 +10,9 @@ You can start with a story or an open question without adopting the Core.
 | [Academic Research](research/README.md) | What source readings support, what they leave unresolved and which initial interpretations did not hold. |
 | [Legacy Archive](legacy/README.md) | Approved accounts of mainframes, migrations, failures and preserving business knowledge. |
 | [Expert Reviews](reviews/README.md) | Specialist experience with reconciliation, accounting adjustments and financial controls. |
+
+The [research methodology](../docs/institutional/research-methodology/README.md)
+describes the accepted common framework, version 0.1.0.
 
 ## Follow a question
 
@@ -35,27 +37,23 @@ preserves that distinction.
 
 ## Evidence, method and participation
 
-These collections are non-normative. The
-[methodology](../docs/institutional/research-methodology/README.md) explains existing
-controls and the accepted common framework, version 0.1.0. Scope, uncertainty,
-negative findings and attribution remain attached to the original records.
+These collections are non-normative. Read each record with its scope, uncertainty,
+negative findings and attribution.
 To suggest a source, share experience or challenge a finding, use
 [knowledge contribution routes](../CONTRIBUTING.md#contribute-knowledge).
 
 ## Traceability and maintenance
 
 Start from the [unified rule index](traceability.md#by-rule) when comparing a
-particular Core obligation with retained evidence. The saved index is navigation;
-its optional freshness check currently has
-[documented inherited metadata staleness](../docs/institutional/research-methodology/current-practices.md#demonstrated-controls-and-their-limits).
-Use collection-local records for exact claims and limitations.
+Core obligation with retained evidence. The index shows availability and links to
+collection-local records for exact claims and limitations. The
+[methodology baseline](../docs/institutional/research-methodology/current-practices.md#demonstrated-controls-and-their-limits)
+records the metadata staleness observed during that earlier assessment.
 
-The [global JSON index](traceability.json) is generated from local curation using
-one comparison model. Each collection retains its source-specific validation;
-shared utilities and commands live in [tools/](tools/README.md). Use
-`npm run experts:build` to refresh the indexes and `npm run experts:check` to
-check them without writing. An unavailable collection remains explicit.
+The [global JSON index](traceability.json) is generated from local curation.
+The [shared tooling guide](tools/README.md) owns build and check instructions.
+Each collection retains its source-specific validation.
 
-Evidence does not create a requirement, establish implementation conformance or
-imply specialist approval of an entire release. Proposed financial changes follow
-the existing [specification-first workflow](../CONTRIBUTING.md).
+Evidence informs proposals through the
+[specification-first workflow](../CONTRIBUTING.md). Specialist review applies
+within its recorded scope. Consumers own implementation conformance evidence.

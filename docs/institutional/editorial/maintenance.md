@@ -1,36 +1,35 @@
 # Editorial maintenance and distribution
 
-Use the [policy](policy.md), [briefs](briefs.md) and canonical [registry](publications.json).
-M08 and six manuscripts have [founder acceptance](../decision-log.md#m08-acceptance);
-PUB-0011/0013 remain on permission hold. Deployment and external distribution
-remain separate. The existing [website workflow](../website/maintenance.md), collection instructions
-and institutional/source approval limits remain authoritative.
+The [policy](policy.md) owns editorial judgment and correction rules. The
+[registry](publications.json) owns publication status and exact approval receipts.
+PUB-0011 and PUB-0013 remain on derivative-permission hold under the
+[M08 acceptance](../decision-log.md#m08-acceptance).
 
 ## Identify, draft and inspect
 
-1. Run `npm run editorial:scan`. Review new/changed source fingerprints in the
-   derived inbox. Start with M02's existing opportunities; do not infer research
-   quality from a new record or duplicate an article because its title changed.
-2. Select an actual reader question, prepare a brief and preserve the source
-   identity, version, access extent, contrary evidence and rights. Use a new PUB
-   identifier after checking the registry and history; never recycle one.
-3. Write canonical English Markdown under `articles/PUB-NNNN.md` and a strict
-   registry record. Distinguish the institutional byline, original authors,
-   investigator/translator, founder responsibility and AI assistance.
-   The accepted Applied knowledge model has two exact exceptions: PUB-0017 uses
-   `website/applied/auditability.md` and `applied-auditability.html`; PUB-0018 uses
-   `website/applied/monetary-integrity.md` and `applied-monetary-integrity.html`.
-   Both remain article-format records using the same source hashes, permissions,
-   approval fingerprints, correction and deployment boundaries. Other source/route
-   combinations cannot inherit these exceptions. Review trees remain outside `learn/`.
-4. Keep visibility `review` or `restricted`. Missing participant/derivative scope
-   is a permission hold. Source availability is not permission. Do not add a first-person
-   founder story merely because a technical case already exists.
-5. Review claims and exact examples against their canonical sources. Internal
-   agent checks are assistance, not human specialist validation. Record what is
-   actually known and what evidence would reopen the claim.
-6. Run the separate editorial source/schema check and generate a review preview.
-   Prepare selected distribution variants as internal drafts; no tool posts them.
+1. Choose a reader's question and check for an existing publication or
+   [opportunity](../knowledge-inventory/editorial-opportunities.md). Use a brief to
+   record source identity, actual access, counterevidence and reuse scope.
+2. Add the canonical Markdown and a registry record under an unused PUB ID.
+   Credit authorship, analysis, translation and AI assistance as applicable.
+   Keep the draft in review or restricted visibility and record any permission hold.
+3. Review claims and examples against their sources. Run the
+   [source check and isolated preview](#commands-and-isolated-preview).
+   Record unresolved limitations and the actual scope of human review.
+4. Obtain the required source and participant permissions and record the
+   [exact human approval](#approval-and-publication-are-different-events) for
+   public eligibility. Record any later [publication event](#record-an-article-publication-event)
+   with its actual date.
+
+Use `articles/PUB-NNNN.md` for standard manuscripts. The accepted Applied knowledge
+guides retain their exact registrations. PUB-0017 uses
+`website/applied/auditability.md` and `applied-auditability.html`. PUB-0018 uses
+`website/applied/monetary-integrity.md` and `applied-monetary-integrity.html`.
+Both use the standard source, rights, receipt and correction rules.
+
+For planning, `npm run editorial:scan` refreshes derived candidates from existing
+opportunities and saved public sources. Use the scanner when the check reports a
+stale inbox. Candidate fingerprints indicate work for editorial triage.
 
 ## Static checklist resource
 
@@ -68,7 +67,6 @@ Use supported Node `>=24.11.0 <25` and the existing lockfile:
 ```bash
 node --version
 npm ci --no-audit
-npm run editorial:scan
 npm run editorial:check
 npm run website:build
 npm run editorial:preview
@@ -79,7 +77,7 @@ Open `http://127.0.0.1:8766/`. Ctrl-C stops the owned loopback server.
 `/tmp/finkore-editorial-review-*` tree rather than writing drafts into `learn/`.
 The current public build must already pass its non-writing check before copying.
 Stale or unregistered generated article files are refused. Symlinked destinations
-are rejected, including dangling scanner outputs. No internal backlog, inbox,
+are rejected, including a dangling inbox symlink. No internal backlog, inbox,
 distribution package or restricted manuscript is copied. Draft pages have visible
 review labels, no canonical claim and noindex/nofollow metadata; the review tree
 also disallows indexing. Loopback/development isolation is not an authenticated
@@ -180,7 +178,6 @@ After source/package/AGENTS changes that affect M05 fingerprints, run:
 
 ```bash
 npm run metrics:build
-npm run editorial:scan
 npm run website:build
 npm run editorial:check
 npm run metrics:check

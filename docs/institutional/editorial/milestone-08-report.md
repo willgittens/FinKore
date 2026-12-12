@@ -384,7 +384,7 @@ Open `http://127.0.0.1:8766/` for an isolated draft review; stop with Ctrl-C.
 The preview is outside the deployable site. [Maintenance](maintenance.md) explains
 approval fingerprints, sources, corrections, deterministic builds and exact gates.
 Owned preview/browser processes were stopped after inspection; the command above
-starts a fresh review when needed. The [155-task checklist](execution-checklist.md) records bounded activity and
+starts a fresh review when needed. The [155-task checklist](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/editorial/execution-checklist.md) records bounded activity and
 unverified limits. **Final state: Accepted — not deployed and not externally
 published.**
 

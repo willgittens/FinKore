@@ -338,6 +338,6 @@ explicit deployment authorization. No future milestone is asserted done.
 
 Implementation and maintenance artifacts were delivered for founder review and
 accepted through the maintainer's statement, “M07 Approvado”.
-The [170-task checklist](execution-checklist.md) records the bounded work and
+The [170-task checklist](https://github.com/willgittens/FinKore/blob/5842e9c6cb850be912353d553e5e1a227acfffb3/docs/institutional/website/execution-checklist.md) records the bounded work and
 limitations. Local validation outcomes and their practical limits are recorded above.
 **Final state: Accepted — not deployed.**

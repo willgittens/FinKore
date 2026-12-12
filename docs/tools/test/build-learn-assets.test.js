@@ -199,7 +199,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   }
   for (const asset of ['learn/feed.xml','learn/robots.txt','learn/sitemap.xml']) cpSync(new URL(asset,repository),join(root,asset))
   const fixturePackage=join(root,'package.json'), fixtureMetadata=JSON.parse(readFileSync(fixturePackage,'utf8'))
-  fixtureMetadata.scripts['learn:build']=fixtureMetadata.scripts['learn:build'].replace(' && node docs/tools/build-learn-portal.js --write','')
+  fixtureMetadata.scripts['website:build']=fixtureMetadata.scripts['website:build'].replace(' && node docs/tools/build-learn-portal.js --write','')
   fixtureMetadata.scripts['learn:check']=fixtureMetadata.scripts['learn:check'].replace(' && node docs/tools/build-learn-portal.js --check','')
   writeFileSync(fixturePackage,JSON.stringify(fixtureMetadata))
   run(root, 'learn:build')

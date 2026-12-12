@@ -141,7 +141,7 @@ specific-claim/counterevidence route; sensitive information follows SECURITY.md.
 
 ## Cadence, series and measures
 
-The [10-week backlog](backlog.md) proposes at most one substantial article per
+The [10-week backlog](backlog.json) proposes at most one substantial article per
 fortnight after authorization and actual capacity. It is a ceiling/planning aid,
 not a weekly promise. Permission/specialist holds are real; reserve articles or
 skipped windows are preferable to rushed output. Evergreen explanations,

@@ -158,8 +158,8 @@ The Home prompt library reads its four non-normative prompts from
 and copies only the selected visible prompt text on visitor request. All prompts
 remain readable without JavaScript; denied clipboard access offers manual
 selection of the prompt text. Its script and eight controls have their own exact
-Home interaction profile; Search's profile remains separate. The library appears
-immediately after the Home opening, replacing the former investigation feature.
+Home interaction profile. Search has its own profile. The library appears
+after the CoreDoc and evidence introductions.
 The initial topic is FinKore core, with the prompt “How can I use FinKore in my
 project?”. The section uses no illustration.
 
@@ -167,8 +167,8 @@ Home's hero includes the single `architecture-entry` after the research/Core
 links and before the Core status. Its restrained “Explore the architecture” link
 retains the original fragment; the later CoreDoc block no longer duplicates it.
 
-Home's content order is Hero → Prompt Library → Explore the CoreDoc → Four ways
-into the evidence → From the Legacy Archive → Find a way to contribute → Founder.
+Home's content order is Hero → Explore the CoreDoc → Four ways into the evidence
+→ Prompt Library → From the Legacy Archive → Find a way to contribute → Founder.
 The selected findings remain available through Research & Evidence; their former
 introduction is not a Home section. The Home visual-identity acknowledgment has been
 removed; source attribution remains in the repository introduction. Preserve original

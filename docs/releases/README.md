@@ -11,6 +11,33 @@ current execution evidence.
 
 ## Unreleased
 
+### FinKore 2.2.2 — Complexity Reduction
+
+This project release candidate makes financial knowledge and the contract easier
+to find, use and maintain. Core remains **FinKore Core 2.1.0 stable**.
+
+- Open the [README](../../README.md) for a worked rounding example and direct
+  routes into evidence, the contract, implementation guidance and the local AI pilot.
+- Start from the financial contract or evidence on Home. The architecture reader
+  offers a shorter overview with the complete approved chapter and deep links.
+  Home also leads directly to the existing engineering case studies.
+- Follow a four-step contribution guide and one governance table organized by
+  consequence. Completed execution records are available in Git history, and the
+  editorial backlog has one canonical source.
+- Use the deterministic `npm run website:build` for routine reader edits. The full Learn
+  build reuses it after refreshing evidence and the asset version.
+
+The specification, portable acceptance vectors, Agentic semantics, evidence
+sources and frozen eighteen-case Money pilot are preserved. Published routes,
+existing fragments, search destinations and feeds retain their identities. The
+manifest and vector formats remain 0.1, and private maintenance tooling remains
+0.1.0.
+
+Release verification passed on Node 24.15.0, including 250 maintenance tests
+and the stable publication gate. A network-backed npm audit on 2026-12-12
+reported zero known vulnerabilities across the five locked maintenance
+dependencies. These checks cover repository artifacts and tooling.
+
 ### FinKore 2.2.1 — Architectural Positioning & Knowledge Interface Pilot
 
 Editorial and architectural release preparation for FinKore's independent research

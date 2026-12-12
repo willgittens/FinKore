@@ -3530,7 +3530,7 @@
   "schema_version": "0.1.0",
   "source_baseline": {
     "algorithm": "sha256",
-    "digest": "3b458aaa433e186b1add116b1939c43b2e3ebf1b8418156ae0e8a7de6b90b018",
+    "digest": "a866040434b3185370fdca0e694a5964eac1e7a1b560dc1f27a083483ca4be77",
     "inputs": [
       {
         "path": "AGENTS.md",
@@ -3794,7 +3794,7 @@
       },
       {
         "path": "docs/institutional/metrics/metric-registry.json",
-        "sha256": "69f11ac4c2af4f12536319d2e30cc719d534a4a022ce8f8e1da8882d9cf0e5da"
+        "sha256": "928ee61be6faca906b18cb290d465b0cd68e29ea066360726c6345cf8fc30578"
       },
       {
         "path": "docs/institutional/metrics/metric-registry.schema.json",
@@ -3846,7 +3846,7 @@
       },
       {
         "path": "docs/tools/learn-portal-pages.js",
-        "sha256": "a7806a58ea9884f40538329bfbdd13686d4d5d25fe2b95ea2886e2b5feeb9959"
+        "sha256": "8910e768235f058209f55ff69316548569ab0feca4104e6c46621631c09ab770"
       },
       {
         "path": "docs/tools/learn-specifications.js",
@@ -4186,7 +4186,7 @@
       },
       {
         "path": "package.json",
-        "sha256": "f5a99ce3ff730c286c7d0179cef20cc0f27543f2d36aa968b5d1b459a358150e"
+        "sha256": "23c8e73d5e01d11a493b22d8a3d36eca67be078d3e9029d7b1f6ef075cb39bd5"
       },
       {
         "path": "spec/README.md",
