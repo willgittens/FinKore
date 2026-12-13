@@ -55,6 +55,161 @@
         "A repeated ID with a different charge/status is ignored on this method path. Concurrent duplicates depend on the unique constraint and transaction boundary; no local conflict recovery occurs here. Delivery authentication, provider scopes, null status and event ordering remain unreviewed or undefined at this boundary."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0430",
+      "title": "Ledger UUID replay checks the posted amounts and accounts",
+      "library_id": "CE-REPO-0066",
+      "edition_id": "CE-EDITION-0066",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0066:CE-EDITION-0066:fn01",
+          "path": "src/journal.cc",
+          "name": "is_equivalent_posting",
+          "start_line": 546,
+          "end_line": 555
+        },
+        {
+          "id": "CE-REPO-0066:CE-EDITION-0066:fn02",
+          "path": "src/journal.cc",
+          "name": "journal_t::add_xact",
+          "start_line": 573,
+          "end_line": 650
+        }
+      ],
+      "explanation": [
+        "A repeated textual UUID is suppressed when its prepared postings compare equivalent to the original by account, amount, and count. A posting mismatch instead reports an inconsistency. The predicate does not compare the entire transaction metadata. Ordering among distinct accounts is normalized, while same-account grouping needs its own case analysis.",
+        "Regression sources for duplicate and mismatched UUIDs and the replay assertion check document intended observations. The journal prepares the incoming transaction and can apply deferred postings before checking the UUID, so a replay guarantee for all side effects requires a wider reading. This is parsed journal behavior, with no distributed idempotency or full Audit event equivalence."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0431",
+      "title": "Import overlap detection remembers a date and same-date count per source",
+      "library_id": "CE-REPO-0067",
+      "edition_id": "CE-EDITION-0067",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0067:CE-EDITION-0067:fn01",
+          "path": "hledger-lib/Hledger/Read/LatestDates.hs",
+          "name": "journalFilterSinceLatestDates",
+          "start_line": 97,
+          "end_line": 111
+        },
+        {
+          "id": "CE-REPO-0067:CE-EDITION-0067:fn02",
+          "path": "hledger-lib/Hledger/Read/LatestDates.hs",
+          "name": "saveLatestDates",
+          "start_line": 55,
+          "end_line": 77
+        },
+        {
+          "id": "CE-REPO-0067:CE-EDITION-0067:fn03",
+          "path": "hledger/Hledger/Cli/Commands/Import.hs",
+          "name": "importcmd",
+          "start_line": 61,
+          "end_line": 122
+        }
+      ],
+      "explanation": [
+        "The import path drops dates before its saved latest date and discards the first saved count on that date. It relies on retained source filename, dates and order among same-date transactions. It does not check transaction identities or compare content. Legitimate identical entries farther in the input can remain distinct.",
+        "The cursor normally advances after journal appends and after applicable strict validation. Catch-up can advance it without appending and dry-run does not advance it. The journal and cursor have separate writes. Source tests and documentation cover selected archive and dry-run behavior, while replacement of a same-date item and crash timing need further evidence."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0479",
+      "title": "Historical fixing duplicates compare values by index name and date",
+      "library_id": "CE-REPO-0010",
+      "edition_id": "CE-EDITION-0010",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn40",
+          "path": "ql/index.cpp",
+          "name": "QuantLib::Index::addFixing",
+          "start_line": 24,
+          "end_line": 29
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn41",
+          "path": "ql/index.hpp",
+          "name": "QuantLib::Index::addFixings (iterator overload)",
+          "start_line": 99,
+          "end_line": 108
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn42",
+          "path": "ql/indexes/indexmanager.hpp",
+          "name": "QuantLib::IndexManager::CaseInsensitiveCompare::operator()",
+          "start_line": 52,
+          "end_line": 58
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn43",
+          "path": "ql/indexes/indexmanager.hpp",
+          "name": "QuantLib::IndexManager::addFixings",
+          "start_line": 69,
+          "end_line": 113
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn44",
+          "path": "ql/math/comparison.hpp",
+          "name": "QuantLib::close(Real, Real)",
+          "start_line": 59,
+          "end_line": 76
+        }
+      ],
+      "explanation": [
+        "The public single-fixing path forwards to the batch implementation. The manager stores observations in date-indexed time series keyed by case-insensitive index name. By default a valid missing date receives the supplied value. At a populated date, a value accepted by the floating-point close predicate leaves the recorded value in place, while a conflict is reported. An explicit forceOverwrite flag replaces the value at a valid date.",
+        "The source test in test-suite/indexes.cpp:83–122 checks shared-date presence across instances with the same index name and absence for a different index. The UK RPI fixture in test-suite/inflationcpiswap.cpp:126–144 passes forceOverwrite to the inflation override, which forwards it to the shared batch path at ql/indexes/inflationindex.cpp:141–156. These sources establish the fixture and name-sharing cases. The close-duplicate and conflict outcomes are static observations."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0484",
+      "title": "A linked account creation can return exists for an account rolled back with its chain",
+      "library_id": "CE-REPO-0014",
+      "edition_id": "CE-EDITION-0014",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn05",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).execute_create",
+          "start_line": 3002,
+          "end_line": 3213
+        },
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn09",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).create_account",
+          "start_line": 3613,
+          "end_line": 3689
+        },
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn10",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).create_account_exists",
+          "start_line": 3691,
+          "end_line": 3703
+        }
+      ],
+      "explanation": [
+        "A matching account created earlier in a still-open linked chain can satisfy the duplicate account check. The result carries exists and the earlier account's timestamp. Since the chain requires created for every event, this duplicate causes the scope to be discarded and rewrites the earlier result to linked_event_failed. The duplicate itself retains its exists status and timestamp in the reply.",
+        "The pinned linked-accounts cases at src/state_machine_tests.zig:1127–1179 expect both a successful new submission after rollback and an absent account on lookup when it is not resubmitted. For the dense response, the test harness at lines 711–735 explicitly expects the timestamp of the earlier rolled-back event. This is scoped to an otherwise matching duplicate within the same linked operation."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

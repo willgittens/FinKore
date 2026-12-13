@@ -215,6 +215,196 @@
         "The exposed registry and closure-backed defaults are mutable local policy; loading is not an atomic snapshot replacement.",
         "A previously populated registry and a later per-calendar refresh that fails or overwrites the same name. A failed refresh can leave an older named calendar while other names update; no distributed coordination or actual failed dependency call is asserted. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
+    },
+    {
+      "id": "CE-FINDING-0427",
+      "title": "Calendar bounds govern whether a month-preserving fallback can be known",
+      "library_id": "CE-REPO-0094",
+      "edition_id": "CE-EDITION-0094",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0094:CE-EDITION-0094:fn01",
+          "path": "bizdays/calendar.py",
+          "name": "Calendar._bad_inputs",
+          "start_line": 351,
+          "end_line": 375
+        },
+        {
+          "id": "CE-REPO-0094:CE-EDITION-0094:fn02",
+          "path": "bizdays/calendar.py",
+          "name": "Calendar._apply",
+          "start_line": 393,
+          "end_line": 411
+        },
+        {
+          "id": "CE-REPO-0094:CE-EDITION-0094:fn03",
+          "path": "bizdays/dateindex.py",
+          "name": "DateIndex.adjust",
+          "start_line": 115,
+          "end_line": 140
+        }
+      ],
+      "explanation": [
+        "The pinned calendar validates nonmissing input dates and collects out-of-range input and result positions instead of returning a partial vector. A month-preserving adjustment may take its opposite-direction fallback when known calendar coverage establishes that the primary result would be outside the month. When coverage leaves that question unresolved, the adjustment errors.",
+        "Source tests in tests/test_range.py:91–109,121–134 distinguish mid-month failure, known-month fallback, mixed input/result positions and an empty broadcast. The rules assume the supplied holiday calendar and its bounds. Calendar correctness, market convention and independence from the related R project are separate questions."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0441",
+      "title": "Schedule generation uses adjusted accrual endpoints before fixing and payment offsets",
+      "library_id": "CE-REPO-0047",
+      "edition_id": "CE-EDITION-0047",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0047:CE-EDITION-0047:fn01",
+          "path": "src/main/java/net/finmath/time/ScheduleGenerator.java",
+          "name": "ScheduleGenerator.createScheduleFromConventions",
+          "start_line": 169,
+          "end_line": 358
+        },
+        {
+          "id": "CE-REPO-0047:CE-EDITION-0047:fn02",
+          "path": "src/main/java/net/finmath/time/ScheduleFromPeriods.java",
+          "name": "ScheduleFromPeriods constructor",
+          "start_line": 49,
+          "end_line": 72
+        },
+        {
+          "id": "CE-REPO-0047:CE-EDITION-0047:fn03",
+          "path": "src/main/java/net/finmath/time/businessdaycalendar/AbstractBusinessdayCalendar.java",
+          "name": "AbstractBusinessdayCalendar.getRolledDate",
+          "start_line": 63,
+          "end_line": 74
+        },
+        {
+          "id": "CE-REPO-0047:CE-EDITION-0047:fn04",
+          "path": "src/test/java/net/finmath/time/ScheduleGeneratorTest.java",
+          "name": "ScheduleGeneratorTest.testPeriodStartPeriodEnd",
+          "start_line": 68,
+          "end_line": 92
+        },
+        {
+          "id": "CE-REPO-0047:CE-EDITION-0047:fn06",
+          "path": "src/test/java/net/finmath/time/ScheduleGeneratorTest.java",
+          "name": "ScheduleGeneratorTest.testPeriodLength",
+          "start_line": 95,
+          "end_line": 120
+        },
+        {
+          "id": "CE-REPO-0047:CE-EDITION-0047:fn05",
+          "path": "src/test/java/net/finmath/time/businessdaycalendar/BusinessdayCalendarAdjustmentTest.java",
+          "name": "BusinessdayCalendarAdjustmentTest.signedBusinessDayOffsetsSkipWeekends",
+          "start_line": 44,
+          "end_line": 51
+        }
+      ],
+      "explanation": [
+        "The generator anchors the unadjusted grid at the start for a last short period and at maturity for a first short period. It adjusts accrual endpoints, skips equal adjusted endpoints, and rolls fixing from the adjusted start and payment from the adjusted end. Schedule construction computes the accrual fraction from those adjusted endpoints.",
+        "The inspected schedule tests cover adjacent adjusted periods and an Actual/360 fraction from the returned endpoints. Separate calendar tests cover signed offsets and zero across a weekend. The composed effect of nonzero offsets and the collapsed-period branch remain source observations in this reading."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0447",
+      "title": "Date adjustment retains coincident schedule entries",
+      "library_id": "CE-REPO-0095",
+      "edition_id": "CE-EDITION-0095",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0095:CE-EDITION-0095:fn01",
+          "path": "businessdate/businessrange.py",
+          "name": "BusinessRange.__init__",
+          "start_line": 19,
+          "end_line": 49
+        },
+        {
+          "id": "CE-REPO-0095:CE-EDITION-0095:fn02",
+          "path": "businessdate/businessschedule.py",
+          "name": "BusinessSchedule.__init__",
+          "start_line": 19,
+          "end_line": 47
+        },
+        {
+          "id": "CE-REPO-0095:CE-EDITION-0095:fn03",
+          "path": "businessdate/businessrange.py",
+          "name": "BusinessRange.adjust",
+          "start_line": 94,
+          "end_line": 110
+        },
+        {
+          "id": "CE-REPO-0095:CE-EDITION-0095:fn04",
+          "path": "test/unittests.py",
+          "name": "BusinessScheduleUnitTests.test_constructors",
+          "start_line": 955,
+          "end_line": 974
+        }
+      ],
+      "explanation": [
+        "BusinessRange constructs a sorted, unique unadjusted grid. BusinessSchedule inserts contractual endpoints that are missing from the grid. The inherited adjust method replaces the list with one mapped entry per original date, preserving order and multiplicity when separate dates roll to the same date.",
+        "The upstream test constructs eight schedule entries, invokes the imm adjustment, and expects the last two entries to both equal 2016-09-15. This is a useful comparison with finmath-lib, whose generator drops an accrual period when both adjusted endpoints coincide. The comparison concerns date output and schedule membership. It does not imply how this library prices any downstream cash flow."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0469",
+      "title": "A payment schedule places residual accrual periods according to stub direction",
+      "library_id": "CE-REPO-0046",
+      "edition_id": "CE-EDITION-0046",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0046:CE-EDITION-0046:fn01",
+          "path": "modules/product/src/main/java/com/opengamma/strata/product/swap/PaymentSchedule.java",
+          "name": "PaymentSchedule.createSchedule",
+          "start_line": 197,
+          "end_line": 243
+        },
+        {
+          "id": "CE-REPO-0046:CE-EDITION-0046:fn02",
+          "path": "modules/basics/src/main/java/com/opengamma/strata/basics/schedule/Schedule.java",
+          "name": "Schedule.mergeRegular",
+          "start_line": 473,
+          "end_line": 505
+        },
+        {
+          "id": "CE-REPO-0046:CE-EDITION-0046:fn03",
+          "path": "modules/basics/src/main/java/com/opengamma/strata/basics/schedule/Schedule.java",
+          "name": "Schedule.createSchedulePeriod",
+          "start_line": 508,
+          "end_line": 519
+        },
+        {
+          "id": "CE-REPO-0046:CE-EDITION-0046:fn04",
+          "path": "modules/product/src/test/java/com/opengamma/strata/product/swap/PaymentScheduleTest.java",
+          "name": "PaymentScheduleTest.test_createSchedule_partMergeForwards",
+          "start_line": 197,
+          "end_line": 211
+        },
+        {
+          "id": "CE-REPO-0046:CE-EDITION-0046:fn05",
+          "path": "modules/product/src/test/java/com/opengamma/strata/product/swap/PaymentScheduleTest.java",
+          "name": "PaymentScheduleTest.test_createSchedule_initialStubPartMergeBackwards",
+          "start_line": 214,
+          "end_line": 229
+        }
+      ],
+      "explanation": [
+        "With no explicit regular boundaries, the swap payment schedule divides the selected frequency by the accrual frequency and merges regular accrual periods. An initial stub makes the merge roll backward, otherwise it rolls forward. The merge retains actual initial and final stubs and places any incomplete regular group at the beginning or end according to the direction.",
+        "The tests assert a forward merge with a short last payment period and a backward merge with a retained initial stub followed by a short first regular payment period. Both preserve adjusted and unadjusted interval boundaries. The scope covers the schedule construction, with pricing and cash movements outside the inspected path."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

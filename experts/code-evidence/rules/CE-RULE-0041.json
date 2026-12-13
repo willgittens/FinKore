@@ -586,6 +586,50 @@
         "Same source/dependency family, not independent corroboration. Rate validity and caller mortality basis remain external inputs; no claim that independence is appropriate for a real portfolio."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0450",
+      "title": "Cause-specific probabilities use the starting risk set and a branch-specific fractional rule",
+      "library_id": "CE-REPO-0101",
+      "edition_id": "CE-EDITION-0101",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0101:CE-EDITION-0101:fn01",
+          "path": "R/3_demographicFunctions.R",
+          "name": ".qxtDecrementMdt",
+          "start_line": 143,
+          "end_line": 160
+        },
+        {
+          "id": "CE-REPO-0101:CE-EDITION-0101:fn02",
+          "path": "R/3_demographicFunctions.R",
+          "name": "pxt",
+          "start_line": 229,
+          "end_line": 246
+        },
+        {
+          "id": "CE-REPO-0101:CE-EDITION-0101:fn03",
+          "path": "R/3_demographicFunctions.R",
+          "name": ".qxtComplement",
+          "start_line": 485,
+          "end_line": 498
+        },
+        {
+          "id": "CE-REPO-0101:CE-EDITION-0101:fn04",
+          "path": "R/8_mdtFunctions.R",
+          "name": "Axn.mdt",
+          "start_line": 343,
+          "end_line": 372
+        }
+      ],
+      "explanation": [
+        "For selected decrements, the multiple-decrement method adds the selected cause counts over completed years plus the fractional share of the next row, then divides by the starting risk-set count. It requires the starting age to identify a row. This branch always uses linear within-year interpolation, warning when non-linear interpolation is requested with a fractional duration. The total-survival path calculates from the survivor series and passes through the chosen fractional convention.",
+        "Pinned tests in tests/testthat/test-mdt-s4-actuarial-long.R:54–81 assert denominator changes by starting age, additivity of separate cause probabilities, and the fractional formula for one specified cause. Lines 104–112 assert that the cause-weighted benefit present value equals the corresponding weighted sum of separate cause present values. The fractional fixture asserts the default linear case. The warning branch was reviewed in source alone."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

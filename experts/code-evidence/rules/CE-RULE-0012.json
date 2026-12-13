@@ -1857,6 +1857,94 @@
         "Source tests explicitly distinguish the APIs. Immutable wrapper does not freeze caller-owned mortality arrays or curves. No regulatory reserve method or independent actuarial correctness accepted."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0449",
+      "title": "Rejected discount curve construction can retain its evaluation and settlement dates",
+      "library_id": "CE-REPO-0100",
+      "edition_id": "CE-EDITION-0100",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "suspected_defect",
+      "functions": [
+        {
+          "id": "CE-REPO-0100:CE-EDITION-0100:fn01",
+          "path": "R/discount.R",
+          "name": "DiscountCurve.default",
+          "start_line": 29,
+          "end_line": 63
+        },
+        {
+          "id": "CE-REPO-0100:CE-EDITION-0100:fn02",
+          "path": "src/discount.cpp",
+          "name": "discountCurveEngine",
+          "start_line": 26,
+          "end_line": 104
+        },
+        {
+          "id": "CE-REPO-0100:CE-EDITION-0100:fn03",
+          "path": "src/curves.cpp",
+          "name": "ObservableDB::getRateHelper",
+          "start_line": 73,
+          "end_line": 88
+        },
+        {
+          "id": "CE-REPO-0100:CE-EDITION-0100:fn04",
+          "path": "src/vanilla.cpp",
+          "name": "europeanOptionEngine",
+          "start_line": 26,
+          "end_line": 49
+        }
+      ],
+      "explanation": [
+        "The R wrapper checks the structure, numeric values and existence of quote labels. The engine writes its requested settlement date into RQLContext and sets the QuantLib evaluation date before resolving named curve instruments. An unregistered ticker reaches the rate helper and throws before the engine reaches the evaluation-date restoration on its normal path. The engine has no settlement-date restoration in that function.",
+        "A subsequent European option calculation in the same context reads the QuantLib evaluation date to establish expiry and term-structure anchors. The pinned R tests exercise successful flat curves and downstream bond calls in tests/RQuantlib.R:91–97,133–143,196–203. No discovered fixture asserts post-rejection state or runs this subsequent option sequence. This is a static exception-path observation in the integration layer."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0489",
+      "title": "Dated FX lookup can depend on evaluation context and the last overlapping registration",
+      "library_id": "CE-REPO-0010",
+      "edition_id": "CE-EDITION-0010",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn52",
+          "path": "ql/currencies/exchangeratemanager.cpp",
+          "name": "QuantLib::ExchangeRateManager::add",
+          "start_line": 45,
+          "end_line": 50
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn53",
+          "path": "ql/currencies/exchangeratemanager.cpp",
+          "name": "QuantLib::ExchangeRateManager::lookup",
+          "start_line": 52,
+          "end_line": 82
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn54",
+          "path": "ql/currencies/exchangeratemanager.cpp",
+          "name": "QuantLib::valid_at::operator()",
+          "start_line": 34,
+          "end_line": 36
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn55",
+          "path": "ql/currencies/exchangeratemanager.cpp",
+          "name": "QuantLib::ExchangeRateManager::fetch",
+          "start_line": 194,
+          "end_line": 200
+        }
+      ],
+      "explanation": [
+        "Lookup substitutes the evaluation date for an unspecified date. Registration places a new rate at the front of the list for the currency pair. The lookup helper takes the first rate whose inclusive date range covers the selected date. In the inspected direct path this makes the most recently inserted covering rate take precedence.",
+        "The direct lookup fixture in test-suite/exchangerate.cpp:102–162 sets overlapping ranges and expects the newer inverse-direction registration from its start date. Smart lookup may chain available entries when a direct rate is missing, following the source-specific lookup policy. The fixture assertions were read statically and concern the in-memory registered rates."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

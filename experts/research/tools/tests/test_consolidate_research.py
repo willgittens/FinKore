@@ -166,11 +166,22 @@ class ResearchMemoryTests(unittest.TestCase):
         path.write_text(review)
         self.run_catalog()
         path.write_text(review.replace("needs_more_evidence", "not_recommended"))
+        self.run_catalog()
+        path.write_text("# Revised notebook header\n\n" + path.read_text())
         views = self.run_catalog()
-        self.assertEqual(2, len(views["allFindings.json"]["reviews"]))
-        self.assertEqual({"needs_more_evidence", "not_recommended"}, {r["readiness"] for r in views["allFindings.json"]["reviews"]})
-        self.assertEqual("Exact source wording.", views["allFindings.json"]["evidence"][0]["exact_quote"])
-        self.assertEqual(1, views["allFindings.json"]["counts"]["current_reviews"])
+        catalog = views["allFindings.json"]
+        first, repeated, current = catalog["reviews"]
+        self.assertIn("needs_more_evidence", first["notes"])
+        self.assertIn("not_recommended", current["notes"])
+        self.assertEqual("not_recommended", repeated["readiness"])
+        self.assertNotIn("notes", repeated)
+        snapshot = self.root / repeated["source"]["snapshot"]
+        lines = gzip.decompress(snapshot.read_bytes()).decode().splitlines()
+        self.assertEqual(repeated["source"]["heading"], lines[repeated["source"]["line"] - 1][4:])
+        self.assertEqual("Exact source wording.", catalog["evidence"][0]["exact_quote"])
+        self.assertNotIn("notes", catalog["evidence"][0])
+        self.assertEqual(1, catalog["counts"]["current_reviews"])
+        mod.synchronize(self.root, check=True)
 
     def test_concurrent_optional_notebook_creation_rejects_mixed_capture(self):
         path = self.session(notebook=False)

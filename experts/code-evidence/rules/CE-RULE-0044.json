@@ -1,0 +1,287 @@
+{
+  "schema_version": "2.1.0",
+  "id": "CE-RULE-0044",
+  "title": "Local account-identifier checks declare their representation and registry policy",
+  "scope": "candidate_rule",
+  "question": "Compare normalization, canonical checksum verification, country field boundaries, scheme eligibility and historical registry facts in local IBAN checks. Which observations describe the string, the selected acceptance policy or the bundled registry?",
+  "evidence": [
+    {
+      "id": "CE-FINDING-0455",
+      "title": "QR-IBAN classification is separate from the caller’s acceptance policy",
+      "library_id": "CE-REPO-0081",
+      "edition_id": "CE-EDITION-0081",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0081:CE-EDITION-0081:fn01",
+          "path": "src/ibantools.ts",
+          "name": "isValidIBAN",
+          "start_line": 48,
+          "end_line": 65
+        },
+        {
+          "id": "CE-REPO-0081:CE-EDITION-0081:fn02",
+          "path": "src/ibantools.ts",
+          "name": "validateIBAN",
+          "start_line": 105,
+          "end_line": 147
+        },
+        {
+          "id": "CE-REPO-0081:CE-EDITION-0081:fn03",
+          "path": "src/ibantools.ts",
+          "name": "isQRIBAN",
+          "start_line": 217,
+          "end_line": 224
+        }
+      ],
+      "explanation": [
+        "The QR classifier checks for a Swiss or Liechtenstein country code and a five-digit prefix of the BBAN in the 30000 through 31999 range. The public validators apply their country layout, checksum, and available domestic checks and also enforce allowQRIBAN. The option defaults to true. A false option can make the same otherwise valid value fail the boolean predicate or receive QRIBANNotAllowed in the diagnostic result.",
+        "The tests in test/ibantools_test.js:315–320 and 434–446 use the same fixture for default acceptance and explicit rejection through each interface. The classifier is a local type check. Its result has no account ownership or routing authority meaning."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0456",
+      "title": "Remainder-only validation permits checksum aliases that the generator never emits",
+      "library_id": "CE-REPO-0082",
+      "edition_id": "CE-EDITION-0082",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0082:CE-EDITION-0082:fn01",
+          "path": "php-iban.php",
+          "name": "verify_iban",
+          "start_line": 12,
+          "end_line": 42
+        },
+        {
+          "id": "CE-REPO-0082:CE-EDITION-0082:fn02",
+          "path": "php-iban.php",
+          "name": "iban_verify_checksum",
+          "start_line": 114,
+          "end_line": 128
+        },
+        {
+          "id": "CE-REPO-0082:CE-EDITION-0082:fn03",
+          "path": "php-iban.php",
+          "name": "iban_find_checksum",
+          "start_line": 132,
+          "end_line": 145
+        },
+        {
+          "id": "CE-REPO-0082:CE-EDITION-0082:fn04",
+          "path": "php-iban.php",
+          "name": "iban_mod97_10",
+          "start_line": 174,
+          "end_line": 201
+        }
+      ],
+      "explanation": [
+        "The public validator checks the registered length and country pattern before using remainder one as the complete international checksum test. The generator zeros the checksum field and emits the padded two-digit result of 98 minus the remainder. For a registered pattern that permits two arbitrary checksum digits, replacing canonical 02 with 99 preserves the raw remainder because the numeric payload changes by 97. The validator can therefore accept two representations of the same country and BBAN even though its generator emits only the canonical one.",
+        "The German pinned row in registry.txt:55 allows two decimal checksum digits. The upstream cases in utils/other-tests.php:14–35 exercise raw electronic versus prefixed/grouped text input, and utils/test.php:163–178 checks registered examples. Those cases do not assert alias behavior. Schwifty’s separate test_checksum_digit_aliases_are_rejected in tests/test_iban_edge_cases.py:13–32 explicitly verifies a remainder-one alias and rejects it via canonical recomputation. The php-iban comparison is a static deduction."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0457",
+      "title": "A noninitial bank identifier can include a character from the following field",
+      "library_id": "CE-REPO-0083",
+      "edition_id": "CE-EDITION-0083",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "suspected_defect",
+      "functions": [
+        {
+          "id": "CE-REPO-0083:CE-EDITION-0083:fn01",
+          "path": "src/Iban.php",
+          "name": "Iban::bbanBankIdentifier",
+          "start_line": 86,
+          "end_line": 93
+        },
+        {
+          "id": "CE-REPO-0083:CE-EDITION-0083:fn02",
+          "path": "src/Swift/Registry.php",
+          "name": "Registry::getBbanBankIdentifierStartPos",
+          "start_line": 99,
+          "end_line": 111
+        },
+        {
+          "id": "CE-REPO-0083:CE-EDITION-0083:fn03",
+          "path": "src/Swift/Registry.php",
+          "name": "Registry::getBbanBankIdentifierEndPos",
+          "start_line": 113,
+          "end_line": 125
+        },
+        {
+          "id": "CE-REPO-0083:CE-EDITION-0083:fn04",
+          "path": "src/Swift/PhpRegistryLoader.php",
+          "name": "PhpRegistryLoader::load",
+          "start_line": 21,
+          "end_line": 24
+        }
+      ],
+      "explanation": [
+        "The bundled Italian registry row specifies the IBAN’s BBAN bank identifier at one-based inclusive positions 2 through 6, with a five-digit bank grammar and branch starting at position 7. The start getter translates 2 to offset 1. The end getter returns 6, which bbanBankIdentifier passes to substr as a length. Applied to the bundled Italian example, this statically yields six digits and includes the first branch digit.",
+        "The default loader selects Resource/iban_registry.php. Its Italian row and example are at lines 670–685. The README example at lines 103–113 documents the accessor for Germany, whose bank identifier begins at position 1 and does not expose this boundary. No test source tree is present in the pinned archive, and the Italian result is a static deduction."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0458",
+      "title": "A merged bank code retains its historical checksum method while exposing successor routing metadata",
+      "library_id": "CE-REPO-0084",
+      "edition_id": "CE-EDITION-0084",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0084:CE-EDITION-0084:fn01",
+          "path": "scripts/get_bank_registry_de.py",
+          "name": "alias",
+          "start_line": 89,
+          "end_line": 110
+        },
+        {
+          "id": "CE-REPO-0084:CE-EDITION-0084:fn02",
+          "path": "schwifty/bban.py",
+          "name": "_get_national_checksum_algorithm",
+          "start_line": 62,
+          "end_line": 64
+        },
+        {
+          "id": "CE-REPO-0084:CE-EDITION-0084:fn03",
+          "path": "schwifty/bban.py",
+          "name": "BBAN.validate_national_checksum",
+          "start_line": 308,
+          "end_line": 336
+        },
+        {
+          "id": "CE-REPO-0084:CE-EDITION-0084:fn04",
+          "path": "tests/test_retired_banks.py",
+          "name": "test_merged_bank_code_keeps_its_checksum_method",
+          "start_line": 107,
+          "end_line": 114
+        }
+      ],
+      "explanation": [
+        "The German registry generator gives the merged code a record with its historic code and checksum algorithm when known, plus successor name and BIC, a merged status, and legacy metadata where available. BBAN national checksum validation looks up the original bank code carried in the identifier and selects the method from its record.",
+        "The pinned registry examples at schwifty/bank_registry/generated_de.json:1650–1658 and 2315–2327 carry methods 32 for the successor and 06 for the merged code. The upstream test asserts both methods and their successor link. tests/test_retired_banks.py:62–87 also asserts successor BIC lookup and legacy BIC linkage, while test_closed_bank_is_returned_with_its_status at lines 19–29 verifies a delisted record remains discoverable. These are local registry statements and do not establish live acceptance by a payment network."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0477",
+      "title": "National check digits are enforced only when enabled and registered",
+      "library_id": "CE-REPO-0108",
+      "edition_id": "CE-EDITION-0108",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0108:CE-EDITION-0108:fn01",
+          "path": "src/main/java/org/iban4j/IbanUtil.java",
+          "name": "IbanUtil.validate",
+          "start_line": 67,
+          "end_line": 83
+        },
+        {
+          "id": "CE-REPO-0108:CE-EDITION-0108:fn02",
+          "path": "src/main/java/org/iban4j/IbanValidator.java",
+          "name": "IbanValidator.validate",
+          "start_line": 55,
+          "end_line": 68
+        },
+        {
+          "id": "CE-REPO-0108:CE-EDITION-0108:fn03",
+          "path": "src/main/java/org/iban4j/countryrules/CountrySpecificRules.java",
+          "name": "CountrySpecificRules.isValid",
+          "start_line": 20,
+          "end_line": 24
+        },
+        {
+          "id": "CE-REPO-0108:CE-EDITION-0108:fn04",
+          "path": "src/main/java/org/iban4j/countryrules/CountryRulesRegistry.java",
+          "name": "CountryRulesRegistry.get",
+          "start_line": 47,
+          "end_line": 49
+        },
+        {
+          "id": "CE-REPO-0108:CE-EDITION-0108:fn05",
+          "path": "src/main/java/org/iban4j/ValidationConfig.java",
+          "name": "ValidationConfig.Builder.enableNationalCheckDigitValidation",
+          "start_line": 77,
+          "end_line": 80
+        }
+      ],
+      "explanation": [
+        "The base validation checks the country, BBAN structure and international check digit. The configurable validator runs those checks before consulting its optional country algorithm. The default configuration leaves national checking disabled. With this option enabled, a registered algorithm may reject the IBAN, and a missing registry entry lets the result of the base checks stand.",
+        "The assertions at src/test/java/org/iban4j/IbanUtilCountryRulesTest.java:55–72 expect a Portuguese fixture to pass the base checks and fail the national check. They also expect a British fixture to pass with national checking enabled and no algorithm registered. The examples describe the registry and behavior shipped in the pinned edition."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0478",
+      "title": "A reserved marker identifies a domestic representation with its own validation rules",
+      "library_id": "CE-REPO-0114",
+      "edition_id": "CE-EDITION-0114",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0114:CE-EDITION-0114:fn01",
+          "path": "lib/ibandit/iban.rb",
+          "name": "Ibandit::IBAN#initialize",
+          "start_line": 11,
+          "end_line": 36
+        },
+        {
+          "id": "CE-REPO-0114:CE-EDITION-0114:fn02",
+          "path": "lib/ibandit/iban.rb",
+          "name": "Ibandit::IBAN#valid?",
+          "start_line": 98,
+          "end_line": 107
+        },
+        {
+          "id": "CE-REPO-0114:CE-EDITION-0114:fn03",
+          "path": "lib/ibandit/iban.rb",
+          "name": "Ibandit::IBAN#valid_pseudo_iban?",
+          "start_line": 425,
+          "end_line": 437
+        },
+        {
+          "id": "CE-REPO-0114:CE-EDITION-0114:fn04",
+          "path": "lib/ibandit/iban.rb",
+          "name": "Ibandit::IBAN#build_iban_from_local_details",
+          "start_line": 461,
+          "end_line": 480
+        },
+        {
+          "id": "CE-REPO-0114:CE-EDITION-0114:fn05",
+          "path": "lib/ibandit/iban.rb",
+          "name": "Ibandit::IBAN#extract_swift_details_from_iban!",
+          "start_line": 482,
+          "end_line": 498
+        },
+        {
+          "id": "CE-REPO-0114:CE-EDITION-0114:fn06",
+          "path": "lib/ibandit/pseudo_iban_assembler.rb",
+          "name": "Ibandit::PseudoIBANAssembler#assemble",
+          "start_line": 15,
+          "end_line": 25
+        }
+      ],
+      "explanation": [
+        "Ibandit recognizes a pseudo-IBAN string when positions three and four contain ZZ and the country belongs to its pseudo-IBAN country list. It parses domestic fields, attempts to construct an IBAN and can re-encode the domestic fields as a pseudo-IBAN. When only a pseudo-IBAN can be assembled, valid? checks the reserved marker, local field lengths and formats and applicable country-specific rules. A normal IBAN supplied for a pseudo-IBAN country yields SWIFT fields without filling the corresponding domestic fields.",
+        "The assertions at spec/ibandit/iban_spec.rb:257–270 and 281–294 distinguish a Swedish pseudo-IBAN that preserves domestic details and produces an IBAN from a directly supplied Swedish IBAN whose domestic account field and pseudo-IBAN are absent. The Australian fixture at lines 493–507 expects a valid pseudo-IBAN and no IBAN value. A second Australian fixture at lines 527–538 expects rejection for excessive local account-number length."
+      ],
+      "context_requirement_ids": []
+    }
+  ]
+}

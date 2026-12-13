@@ -538,9 +538,31 @@
       "required": [
         "work_ids",
         "source",
-        "is_current",
-        "notes"
+        "is_current"
       ],
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "is_current": {
+                "const": true
+              }
+            }
+          },
+          {
+            "properties": {
+              "origin_id": {}
+            },
+            "required": ["origin_id"]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "notes": {}
+        },
+        "required": ["notes"]
+      },
       "properties": {
         "work_ids": {
           "type": "array",
@@ -555,7 +577,8 @@
           "type": "boolean"
         },
         "notes": {
-          "type": "string"
+          "type": "string",
+          "description": "Inline section text. An archived duplicate can be read from its source snapshot and line."
         },
         "exact_quote": {
           "type": [

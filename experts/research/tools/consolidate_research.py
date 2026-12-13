@@ -325,6 +325,16 @@ class Identities:
         return winner, inconsistent
 
 
+def omit_repeated_archived_notes(records):
+    seen = {(record["id"], record["notes"]) for record in records if record["is_current"]}
+    for record in records:
+        identity = (record["id"], record["notes"])
+        if not record["is_current"] and identity in seen:
+            del record["notes"]
+        else:
+            seen.add(identity)
+
+
 def build_views(root, state, snapshots):
     identity = Identities(state)
     occurrences, readings, findings, reviews, evidence, downloads = [], [], [], [], [], []
@@ -523,6 +533,10 @@ def build_views(root, state, snapshots):
                          "identity_conflicts": work["identity_conflicts"], "reading_history": reading,
                          "finding_origins": work["finding_origins"], "review_history": work["review_history"],
                          "occurrences": [{k: v for k, v in o.items() if k not in {"metadata", "identity_conflicts", "work_id"}} for o in work["occurrences"]]})
+    # Keep every report occurrence and its source locator. Identical section
+    # text only needs an inline copy in the current record or first archived occurrence.
+    omit_repeated_archived_notes(reviews)
+    omit_repeated_archived_notes(evidence)
     header = {"schema_version": VERSION, "generation_id": state["generation_id"], "updated_at": state["updated_at"]}
     return {
         "allPublications.json": {**header, "kind": "publications", "total": len(works), "redirects": state["redirects"], "publications": sorted(works.values(), key=lambda x: x["work_id"])},

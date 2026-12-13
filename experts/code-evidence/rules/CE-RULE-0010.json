@@ -120,6 +120,210 @@
         "Academicexample withillustrativeuncalibrated forces, no native parameter-admissibility guarantee and no statutory/policy acceptance. Own tests include seededMonteCarlo and pathenumeration source assertions, but neitherwasexecuted. Engine state is not a FinKore Workflow operation."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0425",
+      "title": "An open period admits unposting before dependent edits resume",
+      "library_id": "CE-REPO-0064",
+      "edition_id": "CE-EDITION-0064",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0064:CE-EDITION-0064:fn01",
+          "path": "django_ledger/models/journal_entry.py",
+          "name": "JournalEntryModel.can_unpost",
+          "start_line": 568,
+          "end_line": 574
+        },
+        {
+          "id": "CE-REPO-0064:CE-EDITION-0064:fn02",
+          "path": "django_ledger/models/journal_entry.py",
+          "name": "JournalEntryModel.mark_as_unposted",
+          "start_line": 869,
+          "end_line": 902
+        },
+        {
+          "id": "CE-REPO-0064:CE-EDITION-0064:fn03",
+          "path": "django_ledger/models/journal_entry.py",
+          "name": "JournalEntryModel.mark_as_unlocked",
+          "start_line": 946,
+          "end_line": 971
+        },
+        {
+          "id": "CE-REPO-0064:CE-EDITION-0064:fn04",
+          "path": "django_ledger/models/transactions.py",
+          "name": "TransactionModelQuerySet.posted",
+          "start_line": 92,
+          "end_line": 107
+        }
+      ],
+      "explanation": [
+        "A posted journal entry in an unlocked ledger outside the closed period can be unposted, keeping the same entry while clearing its posted flag and activity. An explicit unlock after unposting can reopen editing. Reports whose query selects only posted entries on posted ledgers omit the unposted entry.",
+        "The inspected view tests cover lock handling. The full unpost and edit sequence is traced statically, and its independent Audit retention is unestablished. A reversible accounting visibility state is a different mechanism from the committed financial history described by FinKore."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0443",
+      "title": "A reconciled transaction blocks cancellation before the document update",
+      "library_id": "CE-REPO-0062",
+      "edition_id": "CE-EDITION-0062",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn01",
+          "path": "app/Jobs/Document/CancelDocument.php",
+          "name": "CancelDocument.handle",
+          "start_line": 21,
+          "end_line": 35
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn06",
+          "path": "app/Jobs/Document/CancelDocument.php",
+          "name": "CancelDocument.authorize",
+          "start_line": 42,
+          "end_line": 50
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn02",
+          "path": "app/Traits/Relationships.php",
+          "name": "Relationships.deleteRelationships",
+          "start_line": 48,
+          "end_line": 76
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn03",
+          "path": "app/Listeners/Document/MarkDocumentCancelled.php",
+          "name": "MarkDocumentCancelled.handle",
+          "start_line": 20,
+          "end_line": 41
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn04",
+          "path": "app/Jobs/Document/CreateDocumentHistory.php",
+          "name": "CreateDocumentHistory.handle",
+          "start_line": 31,
+          "end_line": 47
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn05",
+          "path": "tests/Feature/Document/CancelDocumentTest.php",
+          "name": "CancelDocumentTest.testItShouldThrowWhenCancellingDocumentWithReconciledTransaction",
+          "start_line": 20,
+          "end_line": 37
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn07",
+          "path": "tests/Feature/Document/CancelDocumentTest.php",
+          "name": "CancelDocumentTest.testItShouldDeleteTransactionsOnCancelSuccess",
+          "start_line": 62,
+          "end_line": 74
+        }
+      ],
+      "explanation": [
+        "The job checks for reconciled linked transactions before entering its transaction. The allowed path soft-deletes related active transactions and updates the same document status to cancelled. The listener dispatches creation of a document-history summary after the cancellation job.",
+        "The inspected tests assert a reconciled-case exception, same-document cancellation and soft deletion of an unreconciled linked transaction. They do not cover a concurrently changed reconciliation state or history-write failure. The status summary contains descriptive history rather than a relationship to each removed transaction."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0459",
+      "title": "Gateway acknowledgement can leave the recorded payment status unchanged",
+      "library_id": "CE-REPO-0056",
+      "edition_id": "CE-EDITION-0056",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0056:CE-EDITION-0056:fn01",
+          "path": "src/Payum/Core/Result/CaptureResult.php",
+          "name": "Payum\\Core\\Result\\CaptureResult::accepted",
+          "start_line": 55,
+          "end_line": 61
+        },
+        {
+          "id": "CE-REPO-0056:CE-EDITION-0056:fn02",
+          "path": "src/Payum/Core/Middleware/RecordPaymentStatusMiddleware.php",
+          "name": "Payum\\Core\\Middleware\\RecordPaymentStatusMiddleware::process",
+          "start_line": 40,
+          "end_line": 63
+        },
+        {
+          "id": "CE-REPO-0056:CE-EDITION-0056:fn03",
+          "path": "src/Payum/Core/Idempotency/ResultNormalizer.php",
+          "name": "Payum\\Core\\Idempotency\\ResultNormalizer::normalize",
+          "start_line": 38,
+          "end_line": 71
+        },
+        {
+          "id": "CE-REPO-0056:CE-EDITION-0056:fn04",
+          "path": "src/Payum/Core/Idempotency/ResultNormalizer.php",
+          "name": "Payum\\Core\\Idempotency\\ResultNormalizer::denormalize",
+          "start_line": 78,
+          "end_line": 114
+        }
+      ],
+      "explanation": [
+        "The typed capture acknowledgement carries the gateway request reference, an accepted flag and no payment status. The standard status middleware leaves the existing status alone and emits no change event for this result. The replay representation stores the status and acknowledgement separately and reconstructs the accepted capture, refund and cancellation outcomes.",
+        "Pinned tests in src/Payum/Core/Tests/Result/AcceptedResultTest.php:29–57, src/Payum/Core/Tests/Middleware/RecordPaymentStatusMiddlewareTest.php:69–101 and src/Payum/Core/Tests/Idempotency/ResultNormalizerTest.php:30–54 distinguish acknowledgement from completion, exercise unchanged status and check the result round trip. This is core middleware and result-model evidence. Processor finality and durable delivery remain outside the reading."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0474",
+      "title": "Batch processing and individual NF-e authorization are separate status observations",
+      "library_id": "CE-REPO-0089",
+      "edition_id": "CE-EDITION-0089",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn01",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/webservices/WSLoteConsulta.java",
+          "name": "com.fincatto.documentofiscal.nfe400.webservices.WSLoteConsulta#consultaLote",
+          "start_line": 28,
+          "end_line": 36
+        },
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn02",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/classes/lote/consulta/NFLoteConsultaRetorno.java",
+          "name": "com.fincatto.documentofiscal.nfe400.classes.lote.consulta.NFLoteConsultaRetorno#getStatus",
+          "start_line": 82,
+          "end_line": 84
+        },
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn03",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/classes/lote/consulta/NFLoteConsultaRetorno.java",
+          "name": "com.fincatto.documentofiscal.nfe400.classes.lote.consulta.NFLoteConsultaRetorno#getProtocolos",
+          "start_line": 106,
+          "end_line": 108
+        },
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn04",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/classes/NFProtocoloInfo.java",
+          "name": "com.fincatto.documentofiscal.nfe400.classes.NFProtocoloInfo#getStatus",
+          "start_line": 110,
+          "end_line": 112
+        },
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn05",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/classes/NFRetornoStatus.java",
+          "name": "com.fincatto.documentofiscal.nfe400.classes.NFRetornoStatus#isAutorizado",
+          "start_line": 650,
+          "end_line": 652
+        }
+      ],
+      "explanation": [
+        "The NF-e 4.00 receipt query deserializes a batch-level status and a separate list of invoice protocols. Each protocol carries its own invoice key and disposition. The native status code table labels 103 and 104 as batch reception and processing, while the authorization predicate tests the set 100, 120 and 150. A processed batch therefore leaves a separate invoice outcome to inspect.",
+        "The pinned batch DTO test at src/test/java/com/fincatto/documentofiscal/nfe400/classes/lote/consulta/NFLoteConsultaRetornoTest.java:23–39 asserts distinct serialized status fields. The enum test at src/test/java/com/fincatto/documentofiscal/nfe400/classes/NFRetornoStatusTest.java:18–52 asserts selected authorization, denial and rejection statuses, plus a null result for an unrecognized numeric code. This scoped static evidence describes the representation and local classification. Live authority results and fiscal effects remain outside the reading."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

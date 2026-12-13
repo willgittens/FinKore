@@ -70,7 +70,7 @@ per finding. Its traceability.json is canonical curation, with no persisted
 resolved duplicate. The Node validator exports typed comparisons in memory for
 the shared builder and writes only the local Markdown navigation.
 
-The 356 current comparisons preserve stable IDs, actual target bindings or an
+Current comparisons preserve stable IDs, actual target bindings or an
 explicit unmapped reason, reviewer/date and deferred questions. The 18 selected
 Learn comparisons preserve their bounded interpretations separately in the rule
 JSON. Builds detect changed records and reviewed clauses without renewing hashes,

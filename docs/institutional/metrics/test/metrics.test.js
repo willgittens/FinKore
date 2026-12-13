@@ -179,12 +179,20 @@ test('a bad marker prevents all generated writes, rather than publishing a parti
 
 test('registry integrity rejects duplicate IDs, wrong units, unknown metadata and invalid denominator definitions', t => {
   const root = fixture(t), original = read(root, `${METRICS_DIR}/metric-registry.json`)
+  const repositoriesPath = 'experts/code-evidence/repositories.json'
+  const repositories = json(root, repositoriesPath)
+  // Completed readings and registered editions must have equal values in this fixture.
+  for (const project of repositories.libraries) {
+    for (const edition of project.editions) edition.reading_status = 'complete'
+  }
+  put(root, repositoriesPath, repositories)
   for (const change of [
     d => d.metrics.push(d.metrics[0]),
     d => { d.metrics.find(m => m.id === 'code.observations').unit = 'specification_requirement' },
     d => { d.metrics[0].private_notes = 'RESTRICTED_VALUE' },
     d => { d.metrics.find(m => m.id === 'code.scoped_reading_ratio').denominator = null },
     d => { d.metrics.find(m => m.id === 'code.scoped_reading_ratio').denominator.denominator = 'code.readings_complete' },
+    d => { d.metrics.find(m => m.id === 'code.scoped_reading_ratio').denominator.numerator = 'code.editions' },
   ]) {
     put(root, `${METRICS_DIR}/metric-registry.json`, original); mutateRegistry(root, change)
     assert.throws(() => prepareMetrics(root), /duplicate|unit|schema|denominator|disagree/i)

@@ -40,9 +40,9 @@ FinKore helps engineers understand those decisions and preserve their meaning.
   perspectives on financial controls.
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `6f174d523934` (content fingerprint; no financial execution).
+Source snapshot `aa6b8d86c07b` (content fingerprint; no financial execution).
 
-**403** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
+**490** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
 
 [Definitions and interpretation](docs/institutional/metrics/README.md) · [Public data](learn/data/metrics.json).
 These units are separate: recorded activity and published cases do not establish

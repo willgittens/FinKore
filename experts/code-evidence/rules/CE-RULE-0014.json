@@ -1310,6 +1310,50 @@
           "money.multiply.bounded-operands-product-growth-001"
         ]
       }
+    },
+    {
+      "id": "CE-FINDING-0466",
+      "title": "The Pix demo omits the amount for both absent and explicit zero input",
+      "library_id": "CE-REPO-0086",
+      "edition_id": "CE-EDITION-0086",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0086:CE-EDITION-0086:fn01",
+          "path": "brcode-json.php",
+          "name": "BR Code JSON entry point (top level)",
+          "start_line": 50,
+          "end_line": 93
+        },
+        {
+          "id": "CE-REPO-0086:CE-EDITION-0086:fn02",
+          "path": "index.php",
+          "name": "QR form amount input (top level)",
+          "start_line": 41,
+          "end_line": 46
+        },
+        {
+          "id": "CE-REPO-0086:CE-EDITION-0086:fn03",
+          "path": "index.php",
+          "name": "QR form serialization (top level)",
+          "start_line": 130,
+          "end_line": 144
+        },
+        {
+          "id": "CE-REPO-0086:CE-EDITION-0086:fn04",
+          "path": "funcoes_pix.php",
+          "name": "montaPix",
+          "start_line": 15,
+          "end_line": 36
+        }
+      ],
+      "explanation": [
+        "The JSON endpoint checks whether an amount input is available and numeric, then assigns an internal 0.00 default if it is missing or nonnumeric. Both the JSON and form flows include amount field 54 only after their prepared value compares greater than zero. When an amount reaches the serializer, it is formatted to two decimal places. The serializer itself iterates the fields supplied by its caller rather than imposing the endpoint's inclusion rule.",
+        "With otherwise suitable demo inputs, omission, an explicitly supplied zero and a failed numeric input check therefore converge on a BR Code with no preset amount. The form labels zero as the way to request no fixed amount, so zero omission has an explicitly documented demo meaning. The example in exemplo.php shows a preset amount separately. This scoped static reading covers local construction only. It establishes no general Pix validation, current scheme rule, or financial effect."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

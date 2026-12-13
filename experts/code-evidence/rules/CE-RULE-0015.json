@@ -561,6 +561,212 @@
         "Snapping is floating time policy, not exact Money comparison. Source regression assertions were read but never executed; curve correctness and timing applicability depend on caller context."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0435",
+      "title": "Suffix valuation uses the previous payment's effective time as the anchor",
+      "library_id": "CE-REPO-0027",
+      "edition_id": "CE-EDITION-0027",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0027:CE-EDITION-0027:fn009",
+          "path": "src/financial_math/valuation.jl",
+          "name": "ActuaryUtilities.present_values",
+          "start_line": 34,
+          "end_line": 34
+        },
+        {
+          "id": "CE-REPO-0027:CE-EDITION-0027:fn010",
+          "path": "src/financial_math/valuation.jl",
+          "name": "ActuaryUtilities._present_values",
+          "start_line": 35,
+          "end_line": 49
+        },
+        {
+          "id": "CE-REPO-0027:CE-EDITION-0027:fn011",
+          "path": "src/financial_math/cashflow_risk.jl",
+          "name": "ActuaryUtilities._cashflow_inputs",
+          "start_line": 12,
+          "end_line": 30
+        }
+      ],
+      "explanation": [
+        "Each result values the remaining suffix as of the preceding payment's effective time, with time zero for the first suffix. A wrapped flow supplies its own time and a numeric amount uses its fallback. In the positional input path, normalization requires a supplied time for each payment even if wrapped and discards trailing times.",
+        "The source tests in test/audit.jl:91–142 and test/zero_cashflows.jl:14–74,138–146 cover mixed and typed amounts, short and trailing inputs and direct valuation comparisons. The present-value operator depends on the selected FinanceCore profile and supplied order and curve. This is scoped time-axis evidence."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0436",
+      "title": "Refined premium grids preserve contractual death-benefit settlement timing",
+      "library_id": "CE-REPO-0028",
+      "edition_id": "CE-EDITION-0028",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0028:CE-EDITION-0028:fn206",
+          "path": "src/policies.jl",
+          "name": "LifeContingencies.prepare_product [policies.jl:84]",
+          "start_line": 84,
+          "end_line": 101
+        },
+        {
+          "id": "CE-REPO-0028:CE-EDITION-0028:fn235",
+          "path": "src/policy_values.jl",
+          "name": "LifeContingencies.policy_grid [policy_values.jl:66]",
+          "start_line": 66,
+          "end_line": 73
+        },
+        {
+          "id": "CE-REPO-0028:CE-EDITION-0028:fn232",
+          "path": "src/policy_values.jl",
+          "name": "LifeContingencies.fixed_step_values [policy_values.jl:42]",
+          "start_line": 42,
+          "end_line": 60
+        }
+      ],
+      "explanation": [
+        "Policy valuation merges benefit, premium and query times. When a premium date introduces a fractional death-transition edge under the selected products, the callback discounts a nonzero claim from its contractual year-end back to that edge. The recurrence then applies the ordinary per-edge discount. Stops after the benefit term contribute zero.",
+        "Source tests in test/policies.jl:107–118 compare the combined reserve with standalone prospective benefit less premiums for four and twelve installments, selected horizons and valuation phases. The observation assumes the selected product types and curve behavior, with other payment timing and dependencies outside the verified extent."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0438",
+      "title": "The evaluation-date setting can override an explicit cash-flow inclusion flag",
+      "library_id": "CE-REPO-0010",
+      "edition_id": "CE-EDITION-0010",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn36",
+          "path": "ql/cashflows/cashflows.cpp",
+          "name": "CashFlows::npv(InterestRate)",
+          "start_line": 861,
+          "end_line": 911
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn37",
+          "path": "ql/cashflow.cpp",
+          "name": "CashFlow::hasOccurred",
+          "start_line": 27,
+          "end_line": 49
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn38",
+          "path": "ql/event.cpp",
+          "name": "Event::hasOccurred",
+          "start_line": 28,
+          "end_line": 39
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn39",
+          "path": "test-suite/cashflows.cpp",
+          "name": "testSettings",
+          "start_line": 51,
+          "end_line": 181
+        }
+      ],
+      "explanation": [
+        "The interest-rate NPV overload defaults a missing settlement cutoff to the evaluation date and a missing discount reference to the settlement date. It selects flows using the settlement cutoff and forwards the inclusion flag. For a flow on a settlement cutoff equal to the evaluation date, an explicitly set includeTodaysCashFlows setting replaces the passed flag.",
+        "The pinned test describes a zero-rate leg with one flow on the cutoff. With the override unset, passing false and true yields expected values of 2 and 3. With the override false, both calls expect 2. The test was read statically. Treat settlement selection and the NPV reference as distinct inputs. Crossed-date behavior was reviewed in source only."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0439",
+      "title": "Beginning-of-period cash flows enter the recurrence before discounting their suffix",
+      "library_id": "CE-REPO-0044",
+      "edition_id": "CE-EDITION-0044",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0044:CE-EDITION-0044:fn01",
+          "path": "lifelib/libraries/ifrs17a/ifrs17/ImportScopeCalculation.py",
+          "name": "DiscountedCashflow.ComputeDiscountAndCumulate",
+          "start_line": 665,
+          "end_line": 707
+        },
+        {
+          "id": "CE-REPO-0044:CE-EDITION-0044:fn02",
+          "path": "lifelib/libraries/ifrs17a/ifrs17/ImportStorage.py",
+          "name": "ImportStorage.GetYieldCurve",
+          "start_line": 373,
+          "end_line": 384
+        },
+        {
+          "id": "CE-REPO-0044:CE-EDITION-0044:fn03",
+          "path": "lifelib/libraries/ifrs17a/ifrs17/ImportStorage.py",
+          "name": "ImportStorage.GetPeriodType",
+          "start_line": 397,
+          "end_line": 406
+        },
+        {
+          "id": "CE-REPO-0044:CE-EDITION-0044:fn04",
+          "path": "lifelib/libraries/ifrs17a/tests/test_present_value.py",
+          "name": "test_present_values_ep2",
+          "start_line": 9,
+          "end_line": 22
+        },
+        {
+          "id": "CE-REPO-0044:CE-EDITION-0044:fn05",
+          "path": "lifelib/libraries/ifrs17a/tests/test_present_value.py",
+          "name": "test_present_values",
+          "start_line": 25,
+          "end_line": 43
+        }
+      ],
+      "explanation": [
+        "The IFRS17a ordinary cash-flow path adds a beginning-of-period nominal amount after discounting the later cumulative value. Its alternative branch discounts the nominal amount with the later value. The period type is selected from the amount dimension, then the estimate dimension, with an end-of-period default. The reserve view separately reverses the output sign.",
+        "Current and locked curve lookups have distinct recorded bases. The upstream spreadsheet fixtures compare locked-basis grouped best-estimate outputs. They supply no isolated timing-branch or current-basis assertion in the inspected ranges. This static review covers the ordinary recurrence and its context selection."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0440",
+      "title": "A final bond coupon period can use simple or compounded fractional discounting",
+      "library_id": "CE-REPO-0045",
+      "edition_id": "CE-EDITION-0045",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0045:CE-EDITION-0045:fn01",
+          "path": "financepy/products/bonds/bond.py",
+          "name": "Bond.dirty_price_from_ytm",
+          "start_line": 368,
+          "end_line": 459
+        },
+        {
+          "id": "CE-REPO-0045:CE-EDITION-0045:fn02",
+          "path": "financepy/products/bonds/bond.py",
+          "name": "Bond.accrued_interest",
+          "start_line": 1291,
+          "end_line": 1326
+        },
+        {
+          "id": "CE-REPO-0045:CE-EDITION-0045:fn03",
+          "path": "tests/unit/test_bond.py",
+          "name": "test_bond_us_treasury_final_period_uses_simple_interest",
+          "start_line": 499,
+          "end_line": 530
+        }
+      ],
+      "explanation": [
+        "With no full coupon periods left, UK_DMO applies fractional compounding. The US_TREASURY and US_STREET modes use simple fractional discounting. The accrued-interest calculation establishes the remaining fraction. Identical amount and date inputs can therefore produce distinct values under different selected yield conventions.",
+        "The pinned fixture compares both simple branches with the compounded branch and checks a Treasury clean-price/yield round trip. The pricing function itself bumps the numerical input yield slightly. The observations concern approximate native pricing for the final period of a fixed-rate bullet bond. The tests were inspected without execution."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

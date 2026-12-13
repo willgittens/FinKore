@@ -41,6 +41,479 @@
         "At this isolated recording boundary, a valid complete event and an event with unknown actor omitted survive the payload round trip. The method has no Audit-specific timestamp or actor validation and does not look up an existing producer eventId before save. Its technical row UUID is not a uniqueness check on payload event identity.",
         "On 2026-11-23, the unchanged pinned adapter/entity/repository interface were compiled and invoked with JDK 21.0.12.1, Jackson 2.19.1, Spring 6.2.8 and Spring Data JPA 3.5.1. A repository port double stored the actual entities emitted by record without adding validation; observations decoded getPayload rather than copying expected results. No SQL, transaction rollback, relay, actor authorization or deployment-level audit policy was executed. Required control may exist outside this function; the result is not a general defect or a full Audit implementation claim."
       ]
+    },
+    {
+      "id": "CE-FINDING-0412",
+      "title": "Committed charge evidence and broker acknowledgement have distinct lifecycles",
+      "library_id": "CE-REPO-0016",
+      "edition_id": "CE-EDITION-0016",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0016:CE-EDITION-0016:fn34",
+          "path": "src/main/java/com/lmoraesdev/payment/application/usecase/ChargeCreationCoordinator.java",
+          "name": "ChargeCreationCoordinator.createAndPersist",
+          "start_line": 36,
+          "end_line": 70
+        },
+        {
+          "id": "CE-REPO-0016:CE-EDITION-0016:fn35",
+          "path": "src/main/java/com/lmoraesdev/payment/adapter/out/messaging/OutboxClaimCoordinator.java",
+          "name": "OutboxClaimCoordinator.claimBatch",
+          "start_line": 23,
+          "end_line": 30
+        },
+        {
+          "id": "CE-REPO-0016:CE-EDITION-0016:fn36",
+          "path": "src/main/java/com/lmoraesdev/payment/adapter/out/messaging/OutboxRelay.java",
+          "name": "OutboxRelay.publish",
+          "start_line": 48,
+          "end_line": 58
+        },
+        {
+          "id": "CE-REPO-0016:CE-EDITION-0016:fn37",
+          "path": "src/main/java/com/lmoraesdev/payment/adapter/out/messaging/OutboxClaimCoordinator.java",
+          "name": "OutboxClaimCoordinator.markPublished",
+          "start_line": 32,
+          "end_line": 41
+        }
+      ],
+      "explanation": [
+        "Charge creation writes its charge, outbox event and idempotency record within a transactional method. The relay reclaims sufficiently old in-flight rows, claims pending work and sends a broker message keyed by aggregate ID before separately recording publication. An acknowledgement followed by an unavailable local update can therefore leave a publish attempt eligible for retry.",
+        "A transactional test source checks that a mid-claim exception restores the pending row. Relay tests use mocked responses. The inspected path establishes distinct persistence and acknowledgement boundaries, with consumer deduplication, broker behavior and crash recovery outside the observed scope."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0432",
+      "title": "Balanced prototype entries can fail before their history action is recorded",
+      "library_id": "CE-REPO-0068",
+      "edition_id": "CE-EDITION-0068",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "suspected_defect",
+      "functions": [
+        {
+          "id": "CE-REPO-0068:CE-EDITION-0068:fn01",
+          "path": "abacus/book.py",
+          "name": "Book.post",
+          "start_line": 28,
+          "end_line": 29
+        },
+        {
+          "id": "CE-REPO-0068:CE-EDITION-0068:fn02",
+          "path": "abacus/entry.py",
+          "name": "Multiple.validate",
+          "start_line": 81,
+          "end_line": 91
+        },
+        {
+          "id": "CE-REPO-0068:CE-EDITION-0068:fn03",
+          "path": "abacus/ledger.py",
+          "name": "Ledger.run_iterable",
+          "start_line": 240,
+          "end_line": 245
+        },
+        {
+          "id": "CE-REPO-0068:CE-EDITION-0068:fn04",
+          "path": "abacus/ledger.py",
+          "name": "Ledger.run",
+          "start_line": 247,
+          "end_line": 277
+        },
+        {
+          "id": "CE-REPO-0068:CE-EDITION-0068:fn05",
+          "path": "abacus/ledger.py",
+          "name": "Ledger.apply",
+          "start_line": 306,
+          "end_line": 314
+        }
+      ],
+      "explanation": [
+        "The prototype checks equal debit and credit totals, then applies individual movements before appending the action and primitives to history. A later unknown account can raise after an earlier valid movement mutated a balance. The inspected path has no rollback step before the exception propagates.",
+        "Source tests inspect balanced entries and successful replay. They do not execute the failure path here. Replaying only the recorded action list would miss a balance effect from the failed-action scenario. The project is scoped to a prototype journal, not a financial Audit interface."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0433",
+      "title": "Validating a journal entry's balance does not establish a preserved historical record",
+      "library_id": "CE-REPO-0069",
+      "edition_id": "CE-EDITION-0069",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0069:CE-EDITION-0069:fn01",
+          "path": "app/models/plutus/entry.rb",
+          "name": "Plutus::Entry nested amount association and balance validation",
+          "start_line": 33,
+          "end_line": 68
+        },
+        {
+          "id": "CE-REPO-0069:CE-EDITION-0069:fn02",
+          "path": "app/models/plutus/amounts_extension.rb",
+          "name": "Plutus::AmountsExtension#balance_for_new_record",
+          "start_line": 32,
+          "end_line": 40
+        },
+        {
+          "id": "CE-REPO-0069:CE-EDITION-0069:fn03",
+          "path": "app/controllers/plutus/entries_controller.rb",
+          "name": "Plutus::EntriesController#index",
+          "start_line": 19,
+          "end_line": 31
+        }
+      ],
+      "explanation": [
+        "The journal model accepts nested changes and permits destruction of linked amounts. Its validation computes a balance over the surviving association membership. The package's end-user route examined exposes an index, so a read-side view alone cannot establish how model writes preserve earlier financial facts.",
+        "The model spec rejects deleting a sole balancing amount and checks a fractional mismatch. These cases are proposed model validation, not a successful historical edit or a retention test. No committed lifecycle or correction semantics were established in this bounded source read."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0445",
+      "title": "Manual-journal audit summaries retain less than the supplied previous journal",
+      "library_id": "CE-REPO-0073",
+      "edition_id": "CE-EDITION-0073",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn01",
+          "path": "packages/server/src/modules/ManualJournals/commands/EditManualJournal.service.ts",
+          "name": "EditManualJournal.editJournalEntries",
+          "start_line": 106,
+          "end_line": 177
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn05",
+          "path": "packages/server/src/modules/ManualJournals/commands/DeleteManualJournal.service.ts",
+          "name": "DeleteManualJournalService.deleteManualJournal",
+          "start_line": 35,
+          "end_line": 76
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn06",
+          "path": "packages/server/src/modules/EE/AuditLogs/subscribers/FinancialAuditLog.subscriber.ts",
+          "name": "FinancialAuditLogSubscriber.onManualJournalEdited",
+          "start_line": 644,
+          "end_line": 659
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn09",
+          "path": "packages/server/src/modules/EE/AuditLogs/subscribers/FinancialAuditLog.subscriber.ts",
+          "name": "FinancialAuditLogSubscriber.onManualJournalDeleted",
+          "start_line": 661,
+          "end_line": 673
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn07",
+          "path": "packages/server/src/modules/EE/AuditLogs/AuditLog.service.ts",
+          "name": "AuditLogService.record",
+          "start_line": 36,
+          "end_line": 85
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn08",
+          "path": "packages/server/test/manual-journal.e2e-spec.ts",
+          "name": "/manual-journals/:id (DELETE)",
+          "start_line": 69,
+          "end_line": 84
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn10",
+          "path": "packages/server/test/manual-journal.e2e-spec.ts",
+          "name": "/manual-journals/:id (PUT)",
+          "start_line": 132,
+          "end_line": 148
+        }
+      ],
+      "explanation": [
+        "The edit and delete events supply the old journal and transaction to subscribers. The active EE audit adapter records the edited journal's new number and total for update and empty metadata for deletion. That stored summary does not carry the old posting fields supplied to the subscriber.",
+        "The endpoint tests inspected cover successful journal mutation. The saved audit metadata and possible rollback observations were read in their own implementation path, with no runtime check. The finding is scoped to the active EE summary adapter."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0446",
+      "title": "Saved journal bytes can outlive a reported projection failure",
+      "library_id": "CE-REPO-0115",
+      "edition_id": "CE-EDITION-0115",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "suspected_defect",
+      "functions": [
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn01",
+          "path": "internal/server/editor.go",
+          "name": "SaveFile",
+          "start_line": 80,
+          "end_line": 141
+        },
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn02",
+          "path": "internal/server/editor.go",
+          "name": "DeleteBackups",
+          "start_line": 59,
+          "end_line": 78
+        },
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn03",
+          "path": "internal/server/editor.go",
+          "name": "validateFile",
+          "start_line": 148,
+          "end_line": 178
+        },
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn04",
+          "path": "internal/server/sync.go",
+          "name": "Sync",
+          "start_line": 16,
+          "end_line": 47
+        },
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn05",
+          "path": "internal/model/model.go",
+          "name": "SyncJournal",
+          "start_line": 35,
+          "end_line": 67
+        },
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn06",
+          "path": "internal/model/posting/posting.go",
+          "name": "UpsertAll",
+          "start_line": 117,
+          "end_line": 136
+        },
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn07",
+          "path": "internal/server/editor_test.go",
+          "name": "TestDeleteBackupsDoesNotExpandFilename",
+          "start_line": 73,
+          "end_line": 90
+        },
+        {
+          "id": "CE-REPO-0115:CE-EDITION-0115:fn08",
+          "path": "internal/server/editor_test.go",
+          "name": "TestSaveFileKeepsFilenameWithCorrectExtension",
+          "start_line": 121,
+          "end_line": 151
+        }
+      ],
+      "explanation": [
+        "The writable editor validates candidate text, writes previous bytes to a backup when replacing an existing source file, and then overwrites that file. SaveFile invokes whole-journal Sync and returns saved:true without consulting the result. Sync can return unsuccessful when validation of the main journal fails, so a saved file and unsuccessful projection refresh can coexist according to the control flow.",
+        "Successful projection refresh replaces derived postings in a database transaction. The editor can remove separate backup files. The inspected tests exercise successful saves and backup deletion without injecting a main-journal synchronization failure after write."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0452",
+      "title": "Transaction deletion changes historical balance views before physical purge",
+      "library_id": "CE-REPO-0072",
+      "edition_id": "CE-EDITION-0072",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0072:CE-EDITION-0072:fn01",
+          "path": "finac/core.py",
+          "name": "transaction_delete",
+          "start_line": 1679,
+          "end_line": 1698
+        },
+        {
+          "id": "CE-REPO-0072:CE-EDITION-0072:fn02",
+          "path": "finac/core.py",
+          "name": "account_balance",
+          "start_line": 2447,
+          "end_line": 2512
+        },
+        {
+          "id": "CE-REPO-0072:CE-EDITION-0072:fn03",
+          "path": "finac/core.py",
+          "name": "transaction_info",
+          "start_line": 1115,
+          "end_line": 1150
+        },
+        {
+          "id": "CE-REPO-0072:CE-EDITION-0072:fn04",
+          "path": "finac/core.py",
+          "name": "transaction_purge",
+          "start_line": 1702,
+          "end_line": 1729
+        }
+      ],
+      "explanation": [
+        "Deletion marks the transaction and its linked ordinary movement. Balance queries exclude deleted rows before applying the historical date cutoff. A direct lookup still selects the stored row by ID, and permitted purge physically removes marked transactions. Restriction level 1 blocks purge. Level 2 also blocks the decorated delete path.",
+        "The source tests in tests/test.py:123–129,309–323 check the purge count and balance changes after deleting either leg of a linked exchange. They do not compare a past-date balance before and after deletion or inspect purge retention. The evidence describes the local transaction and read views."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0462",
+      "title": "The ISO 8583 diagnostic renderer masks a representation of message fields",
+      "library_id": "CE-REPO-0078",
+      "edition_id": "CE-EDITION-0078",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0078:CE-EDITION-0078:fn01",
+          "path": "describe.go",
+          "name": "Describe",
+          "start_line": 45,
+          "end_line": 73
+        },
+        {
+          "id": "CE-REPO-0078:CE-EDITION-0078:fn02",
+          "path": "describe.go",
+          "name": "DescribeFieldContainer",
+          "start_line": 76,
+          "end_line": 153
+        },
+        {
+          "id": "CE-REPO-0078:CE-EDITION-0078:fn03",
+          "path": "field_filter.go",
+          "name": "DefaultFilters",
+          "start_line": 34,
+          "end_line": 45
+        },
+        {
+          "id": "CE-REPO-0078:CE-EDITION-0078:fn04",
+          "path": "field_filter.go",
+          "name": "PANFilter",
+          "start_line": 73,
+          "end_line": 78
+        }
+      ],
+      "explanation": [
+        "The diagnostic renderer applies default field filters to display strings before writing the rendered view. The default card-number filter returns a masked string, while the message field remains the source for other representations.",
+        "The source test in field_filter_test.go:10–93 compares distinct rendered views of the same message and checks the default masking output. The evidence is specific to display-time filtering with the default policy. It does not establish a stored Audit Event, policy authorization or recorded redaction action."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0481",
+      "title": "Transaction dry runs stage postings and history before returning a preview",
+      "library_id": "CE-REPO-0013",
+      "edition_id": "CE-EDITION-0013",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn09",
+          "path": "internal/controller/ledger/controller_default.go",
+          "name": "ledger.DefaultController.createTransaction",
+          "start_line": 427,
+          "end_line": 520
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn10",
+          "path": "internal/controller/ledger/controller_default.go",
+          "name": "ledger.DefaultController.upsertTransactionAccounts",
+          "start_line": 384,
+          "end_line": 395
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn07",
+          "path": "internal/controller/ledger/log_process.go",
+          "name": "ledger.logProcessor.runLog",
+          "start_line": 107,
+          "end_line": 134
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn08",
+          "path": "internal/controller/ledger/log_process.go",
+          "name": "ledger.logProcessor.forgeLog",
+          "start_line": 137,
+          "end_line": 182
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn11",
+          "path": "internal/storage/ledger/transactions.go",
+          "name": "ledger.Store.CommitTransaction",
+          "start_line": 28,
+          "end_line": 84
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn12",
+          "path": "internal/storage/ledger/accounts.go",
+          "name": "ledger.Store.UpsertAccounts",
+          "start_line": 116,
+          "end_line": 187
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn13",
+          "path": "internal/storage/ledger/store.go",
+          "name": "ledger.Store.BeginTX",
+          "start_line": 111,
+          "end_line": 123
+        }
+      ],
+      "explanation": [
+        "Ordinary creation reads the script result and rejects an execution error or an empty posting list. It stages the transaction and volume changes, account upserts and a typed creation log through the same transaction-bound store. The outer processor makes the database commit decision. For dry runs it calls rollback and returns the computed log and output. A rollback error is logged and the preview is still returned.",
+        "The warm-ledger regression at test/e2e/api_transactions_dry_run_accounts_test.go:49–118 submits a successful backdated dry run and checks that the transaction count remains at one, the touched new account is absent, and the existing account retains its original first_usage. The script dry-run assertion in test/e2e/api_transactions_create_test.go:620–641 checks success. These tests check response success and the stated transaction and account rows. They do not establish sequence continuity, rollback-error behavior or external event delivery."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0487",
+      "title": "A payment edit and creation use the same attributed document-history description",
+      "library_id": "CE-REPO-0062",
+      "edition_id": "CE-EDITION-0062",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn12",
+          "path": "app/Http/Controllers/Api/Document/DocumentTransactions.php",
+          "name": "DocumentTransactions.update",
+          "start_line": 87,
+          "end_line": 104
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn13",
+          "path": "app/Jobs/Banking/UpdateBankingDocumentTransaction.php",
+          "name": "UpdateBankingDocumentTransaction.handle",
+          "start_line": 31,
+          "end_line": 50
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn14",
+          "path": "app/Jobs/Banking/UpdateBankingDocumentTransaction.php",
+          "name": "UpdateBankingDocumentTransaction.createHistory",
+          "start_line": 121,
+          "end_line": 126
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn15",
+          "path": "app/Jobs/Banking/CreateBankingDocumentTransaction.php",
+          "name": "CreateBankingDocumentTransaction.createHistory",
+          "start_line": 125,
+          "end_line": 130
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn04",
+          "path": "app/Jobs/Document/CreateDocumentHistory.php",
+          "name": "CreateDocumentHistory.handle",
+          "start_line": 31,
+          "end_line": 47
+        }
+      ],
+      "explanation": [
+        "The API resolves an existing transaction using both document and transaction IDs and dispatches the edit job. The job updates the transaction, saves the document and dispatches document history inside its transaction closure. Its history description uses the resulting formatted payment amount and the payment label, the same construction used when a payment is created.",
+        "The history job records the document ID, current document status, source name, and the authenticated user ID when available in its execution context. For a creation and an edit with the same formatted amount and document status, those history rows can share their substantive fields even though the actions differ. The writer does not receive a transaction ID, explicit create-or-edit field or prior amount. This observation covers the native document history rows, with database behavior and auxiliary records outside scope."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

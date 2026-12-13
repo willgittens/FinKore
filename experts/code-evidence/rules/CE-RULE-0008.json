@@ -160,6 +160,383 @@
         "get_limit_value returns None on code mismatch or absent mapping entry; __call__ skips only None and compares cleaned.amount for int/Decimal limits. Min/max use strict < or >, so equality passes. This is selected-domain validation, not a universal available-budget check.",
         "A successfully cleaned Money value and supported limit shape; callable limits may depend on application facts. Nonfinite Decimal admission and validator side effects are not proved by these comparisons. A mapping containing EUR only performs no bound comparison for USD. A minimum of zero still rejects an ordinary negative amount. Neither branch promises FX conversion or an all-currency economic limit. No upstream operation was executed. The conclusion is a bounded static source trace; deployment/runtime-dependent outputs are not certified. This behavior is not currently defined by FinKore Core."
       ]
+    },
+    {
+      "id": "CE-FINDING-0406",
+      "title": "Partial posting releases the remainder of a pending transfer",
+      "library_id": "CE-REPO-0014",
+      "edition_id": "CE-EDITION-0014",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn04",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).post_or_void_pending_transfer",
+          "start_line": 4053,
+          "end_line": 4299
+        }
+      ],
+      "explanation": [
+        "A resolution must identify a different, existing pending transfer and pass status, deadline, configured field and amount checks. A successful resolution inserts a distinct transfer and updates pending status. Both pending counters release the original reservation in full. Partial posting adds only the posted amount to the corresponding posted counters, and void leaves posted counters alone.",
+        "The fresh-ID case in src/state_machine_tests.zig:1386–1429 exercises rejection after a previous resolution. A distinct test distinguishes matching-ID replay from changing the inputs. The pinned behavior describes one reservation lifecycle. Replay results, failed-ID recording, legacy amount conventions, persistence guarantees and replication are separate concerns."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0407",
+      "title": "Early repayment gives currently effective loan charges first access to the amount",
+      "library_id": "CE-REPO-0012",
+      "edition_id": "CE-EDITION-0012",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn05",
+          "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/DuePenFeeIntPriInAdvancePriPenFeeIntLoanRepaymentScheduleTransactionProcessor.java",
+          "name": "DuePenFeeIntPriInAdvancePriPenFeeIntLoanRepaymentScheduleTransactionProcessor.handleTransactionThatIsPaymentInAdvanceOfInstallment",
+          "start_line": 72,
+          "end_line": 176
+        },
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn06",
+          "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/DuePenFeeIntPriInAdvancePriPenFeeIntLoanRepaymentScheduleTransactionProcessor.java",
+          "name": "DuePenFeeIntPriInAdvancePriPenFeeIntLoanRepaymentScheduleTransactionProcessor.handleTransactionThatIsOnTimePaymentOfInstallment",
+          "start_line": 195,
+          "end_line": 260
+        }
+      ],
+      "explanation": [
+        "One loan processor applies a normal early payment to active unpaid penalty and fee charges effective by payment date or lacking an effective date, followed by principal. Scheduled interest is skipped before the installment due date on this first pass. A remaining amount triggers a second pass whose component ordering and date treatment allow prepayment.",
+        "The processor consumes each amount that the installment reports applied and carries the remainder to the next eligible component. Source tests in DuePenFeeIntPriInAdvancePriPenFeeIntLoanRepaymentScheduleTransactionProcessorTest.java:120–182,490–530,734–825 inspect representative calls under a controlled Money context. The observation assumes a positive repayment and ordinary nonnegative outstanding state. Other processors and persistence boundaries were outside this reading."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0413",
+      "title": "Successful partial capture creates a separate payment for the remainder",
+      "library_id": "CE-REPO-0035",
+      "edition_id": "CE-EDITION-0035",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0035:CE-EDITION-0035:fn01",
+          "path": "spree/core/app/workflows/spree/payments/capture.rb",
+          "name": "Spree::Payments::Capture#record_capture",
+          "start_line": 115,
+          "end_line": 143
+        },
+        {
+          "id": "CE-REPO-0035:CE-EDITION-0035:fn02",
+          "path": "spree/core/app/models/spree/payment.rb",
+          "name": "Spree::Payment#split_uncaptured_amount",
+          "start_line": 416,
+          "end_line": 432
+        },
+        {
+          "id": "CE-REPO-0035:CE-EDITION-0035:fn03",
+          "path": "spree/core/app/workflows/spree/payments/handle_modification_webhook.rb",
+          "name": "Spree::Payments::HandleModificationWebhook#capture_succeeded",
+          "start_line": 87,
+          "end_line": 97
+        }
+      ],
+      "explanation": [
+        "The native path records a successful partial capture, shrinks the captured payment to the sum of captured amounts and creates a new pending payment for the difference. It seeks a new authorization for that remainder. An asynchronous request waits for the completion callback before the split.",
+        "The source tests exercise 45.75 splitting to 10.00 and 35.75, a requested state with no initial split, and failed remainder authorization. A reported failure in that later step can coexist with a prior successful capture. The inspected local lock and provider response path do not establish external atomicity or exactly-once capture."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0414",
+      "title": "Stored refunds impose a lower bound on payment capture",
+      "library_id": "CE-REPO-0036",
+      "edition_id": "CE-EDITION-0036",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0036:CE-EDITION-0036:fn01",
+          "path": "core/app/models/spree/payment/processing.rb",
+          "name": "Spree::Payment::Processing#capture!",
+          "start_line": 73,
+          "end_line": 96
+        },
+        {
+          "id": "CE-REPO-0036:CE-EDITION-0036:fn02",
+          "path": "core/app/models/spree/payment.rb",
+          "name": "Spree::Payment#credit_allowed",
+          "start_line": 94,
+          "end_line": 101
+        },
+        {
+          "id": "CE-REPO-0036:CE-EDITION-0036:fn03",
+          "path": "core/app/models/spree/refund.rb",
+          "name": "Spree::Refund#amount_is_less_than_or_equal_to_allowed_amount",
+          "start_line": 89,
+          "end_line": 93
+        }
+      ],
+      "explanation": [
+        "The native capture path rejects a requested value below total recorded refunds before it claims work or calls the gateway. The refund path checks against the payment amount less prior refunds. Its capture method records successful local capture amounts against the original payment without creating a separate remainder in that method.",
+        "The source tests in core/spec/models/spree/payment_spec.rb:484–538 cover 100-to-60 capture, rejection when 80 was already refunded, success at exactly 80 and gateway decline. A decline test lacks a full before/after of the amount and capture records. One method's behavior cannot establish the surrounding transaction and gateway semantics."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0417",
+      "title": "Explicit refund amounts are converted at two decimal places before balance checks",
+      "library_id": "CE-REPO-0055",
+      "edition_id": "CE-EDITION-0055",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0055:CE-EDITION-0055:fn01",
+          "path": "src/Converter/RefundUnitsConverter.php",
+          "name": "Sylius\\RefundPlugin\\Converter\\RefundUnitsConverter::getAmount",
+          "start_line": 73,
+          "end_line": 83
+        },
+        {
+          "id": "CE-REPO-0055:CE-EDITION-0055:fn02",
+          "path": "src/Calculator/UnitRefundTotalCalculator.php",
+          "name": "Sylius\\RefundPlugin\\Calculator\\UnitRefundTotalCalculator::calculateForUnitWithIdAndType",
+          "start_line": 25,
+          "end_line": 32
+        },
+        {
+          "id": "CE-REPO-0055:CE-EDITION-0055:fn03",
+          "path": "src/Validator/RefundAmountValidator.php",
+          "name": "Sylius\\RefundPlugin\\Validator\\RefundAmountValidator::validateUnits",
+          "start_line": 28,
+          "end_line": 51
+        },
+        {
+          "id": "CE-REPO-0055:CE-EDITION-0055:fn04",
+          "path": "src/Provider/RemainingTotalProvider.php",
+          "name": "Sylius\\RefundPlugin\\Provider\\RemainingTotalProvider::getTotalLeftToRefund",
+          "start_line": 30,
+          "end_line": 47
+        }
+      ],
+      "explanation": [
+        "The selected form path turns an explicit value into a float and the calculator rounds hundredths to an integer. A full refund instead retrieves the stored integer remainder. Validation compares the positive amount with that remainder after deducting recorded refunds for the unit. The order currency is attached to the event downstream.",
+        "Calculator and validator test sources cover selected full, explicit and invalid amounts. The calculator receives no currency scale. This evidence establishes its local representation and limit, with non-two-place currency policy, concurrent refunds and external payment settlement outside the verified extent."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0419",
+      "title": "Paired transfer relies on rollback when a late balance guard rejects",
+      "library_id": "CE-REPO-0070",
+      "edition_id": "CE-EDITION-0070",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0070:CE-EDITION-0070:fn01",
+          "path": "lib/double_entry/transfer.rb",
+          "name": "DoubleEntry::Transfer.process",
+          "start_line": 78,
+          "end_line": 96
+        },
+        {
+          "id": "CE-REPO-0070:CE-EDITION-0070:fn02",
+          "path": "lib/double_entry/transfer.rb",
+          "name": "DoubleEntry::Transfer.create_lines",
+          "start_line": 98,
+          "end_line": 121
+        },
+        {
+          "id": "CE-REPO-0070:CE-EDITION-0070:fn03",
+          "path": "lib/double_entry/locking.rb",
+          "name": "DoubleEntry::Locking.lock_accounts",
+          "start_line": 35,
+          "end_line": 51
+        },
+        {
+          "id": "CE-REPO-0070:CE-EDITION-0070:fn04",
+          "path": "lib/double_entry/locking.rb",
+          "name": "DoubleEntry::Locking::Lock#lock_and_call",
+          "start_line": 127,
+          "end_line": 144
+        },
+        {
+          "id": "CE-REPO-0070:CE-EDITION-0070:fn05",
+          "path": "lib/double_entry/line.rb",
+          "name": "DoubleEntry::Line#check_balance_will_remain_valid",
+          "start_line": 156,
+          "end_line": 163
+        }
+      ],
+      "explanation": [
+        "The source rejects same-account and mismatched-currency routes before posting. Under the account lock it stages equal and opposite balance movements and writes paired lines with mutual references. Balance-direction rules on the Line model run after balance arithmetic, so rollback matters when a guard rejects.",
+        "The source tests in locking_spec.rb:125–143 expect both amounts restored after propagated failure. line_spec.rb:67–84 checks the model guards separately. Missing balance rows can be initialized before the lock transaction. With an enclosing library lock, the routine joins that scope without its own savepoint. The finding covers the observed transaction and test intent, with no crash or fully unchanged row-inventory claim."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0420",
+      "title": "Gift card charge rechecks current value after checkout authorization",
+      "library_id": "CE-REPO-0037",
+      "edition_id": "CE-EDITION-0037",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0037:CE-EDITION-0037:fn01",
+          "path": "saleor/giftcard/gateway.py",
+          "name": "transaction_initialize_session_with_gift_card_payment_method",
+          "start_line": 62,
+          "end_line": 104
+        },
+        {
+          "id": "CE-REPO-0037:CE-EDITION-0037:fn02",
+          "path": "saleor/giftcard/gateway.py",
+          "name": "charge_gift_card_transactions",
+          "start_line": 273,
+          "end_line": 369
+        },
+        {
+          "id": "CE-REPO-0037:CE-EDITION-0037:fn03",
+          "path": "saleor/order/actions.py",
+          "name": "order_confirmed",
+          "start_line": 348,
+          "end_line": 380
+        }
+      ],
+      "explanation": [
+        "Built-in gift-card authorization records a payment intent without deducting the card. The confirmed-order charge creates a request, locks the card row, rechecks present balance and on sufficient funds deducts value and records the before-balance ledger event. The selector excludes transactions with an existing charge request. That includes prior failed attempts recorded under this path.",
+        "The gateway test source covers debit, insufficient funds with no gift-card use entry and refund to the same card with balance observations. The request selector and balance lock have different responsibilities. This scoped reading leaves retry recovery, order/gateway atomicity and exactly-once operation guarantees open."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0453",
+      "title": "An insufficient alternative funding source is rewound before the next source is considered",
+      "library_id": "CE-REPO-0074",
+      "edition_id": "CE-EDITION-0074",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0074:CE-EDITION-0074:fn01",
+          "path": "internal/interpreter/interpreter.go",
+          "name": "(*programState).tryTakingUpTo",
+          "start_line": 557,
+          "end_line": 716
+        },
+        {
+          "id": "CE-REPO-0074:CE-EDITION-0074:fn02",
+          "path": "internal/funds/funds.go",
+          "name": "(*RunState).MarkPush",
+          "start_line": 486,
+          "end_line": 491
+        },
+        {
+          "id": "CE-REPO-0074:CE-EDITION-0074:fn03",
+          "path": "internal/funds/funds.go",
+          "name": "(*RunState).MarkEnd",
+          "start_line": 512,
+          "end_line": 536
+        },
+        {
+          "id": "CE-REPO-0074:CE-EDITION-0074:fn04",
+          "path": "internal/interpreter/interpreter.go",
+          "name": "(*programState).tryTakingExact",
+          "start_line": 505,
+          "end_line": 520
+        }
+      ],
+      "explanation": [
+        "The feature-gated oneof source probes alternatives in order. A successful partial draw from a leading source is rewound before trying the next source. The rewind restores queued funds and removes in-region postings while preserving observations queued before the mark. An interpreter error propagates, and the final candidate remains subject to the enclosing exact-funding check.",
+        "The bytecode tests in internal/vm/ir_test.go:360–420 expect the first sufficient source to contribute the full posting and a short first source to contribute nothing when a later source succeeds. They also check that funds queued before a mark survive rewind. Tests were read statically. The region is transient evaluation state and provides no collection, persistence, or correction guarantee."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0454",
+      "title": "An execution failure does not clear postings accumulated by earlier sends",
+      "library_id": "CE-REPO-0075",
+      "edition_id": "CE-EDITION-0075",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0075:CE-EDITION-0075:fn01",
+          "path": "vm/machine.go",
+          "name": "(*Machine).tick",
+          "start_line": 193,
+          "end_line": 444
+        },
+        {
+          "id": "CE-REPO-0075:CE-EDITION-0075:fn02",
+          "path": "vm/machine.go",
+          "name": "(*Machine).Execute",
+          "start_line": 446,
+          "end_line": 466
+        },
+        {
+          "id": "CE-REPO-0075:CE-EDITION-0075:fn03",
+          "path": "vm/machine.go",
+          "name": "(*Machine).withdrawAll",
+          "start_line": 132,
+          "end_line": 151
+        }
+      ],
+      "explanation": [
+        "The VM draws against working balances and appends postings immediately when a send instruction completes. A later exact funding operation can return an insufficient-funds exit code. Execute returns that status without clearing the machine's accumulated postings or restoring its working balances. The application must decide whether to consume staged output on failure.",
+        "The source test in vm/machine_test.go:460–487 declares an empty expected posting list for one insufficient send. Its helper at lines 119–162 returns as soon as the exit code indicates failure, before asserting postings. It does not check the machine state after a failed send. The state distinction follows from the static execution path. No persistent ledger was observed."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0460",
+      "title": "The refund response covers the principal even when a separate fee refund fails",
+      "library_id": "CE-REPO-0080",
+      "edition_id": "CE-EDITION-0080",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0080:CE-EDITION-0080:fn01",
+          "path": "lib/active_merchant/billing/gateways/stripe.rb",
+          "name": "ActiveMerchant::Billing::StripeGateway#refund",
+          "start_line": 141,
+          "end_line": 165
+        },
+        {
+          "id": "CE-REPO-0080:CE-EDITION-0080:fn02",
+          "path": "lib/active_merchant/billing/gateways/stripe.rb",
+          "name": "ActiveMerchant::Billing::StripeGateway#refund_application_fee",
+          "start_line": 175,
+          "end_line": 179
+        },
+        {
+          "id": "CE-REPO-0080:CE-EDITION-0080:fn03",
+          "path": "lib/active_merchant/billing/gateways/stripe.rb",
+          "name": "ActiveMerchant::Billing::StripeGateway#commit",
+          "start_line": 684,
+          "end_line": 706
+        }
+      ],
+      "explanation": [
+        "The Stripe adapter issues the principal refund first. A successful response and a nonzero separate fee-refund request trigger a charge lookup and, when an application fee identifier is available, a separate fee refund. The method retains and returns the principal response. That response can indicate success when the fee cannot be looked up or the fee refund returns an error response.",
+        "Ordered stubbed tests in test/unit/gateways/stripe_test.rb:602–648 inspect the primary refund ID, explicitly expect success for both fee failure paths, and expect no further calls after a failed principal refund. The evidence covers native response selection with a separate fee call. Exception handling, retries and final processor settlement were outside this reading."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

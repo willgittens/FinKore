@@ -10008,6 +10008,2258 @@
         "on": "2026-11-23"
       },
       "reason": "R1-C2 applicability: context_only. Charge identity-only equals/hashCode and UUID representability are not Entity create/mutate/import/evolution operations. Equal IDs do not observe full state; zero native Entity executions cannot be reported as four financial failures. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Earlier static review attribution: Codex /root, 2026-11-23. R1-C4 audit by Codex /root on 2026-11-23: withdrew the historical conformance score; The old0/4 assessment performed UUID preflight only and executed zero native Entity operations. No full Entity state/history/evolution boundary existed for those vectors. The dated native observation is contextual, not a portable-operation result. Original collection identity and static reading remain unchanged. R1-C7 publication review by Codex /root on 2026-11-23 narrowed the already-selected supplemental profile to contextual native observations, consistent with the C4 score withdrawal. The current comparison remains editorially ineligible; no financial conformance, new interpretation selection or independent approval is published."
+    },
+    {
+      "id": "CE-COMPARISON-0406",
+      "finding_id": "CE-FINDING-0404",
+      "rule_id": "CE-RULE-0006",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "c69cbe86447180397a65b692691bf0ec66e0b3b41e0e0e10b725215b50c4010d",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "defer",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13",
+        "question": "When is generating an earlier-dated adjustment appropriate, and what posting evidence should a reconciliation workflow retain?",
+        "role": "Ledger and reconciliation specialist"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The bounded balance and padding scope extends CE-FINDING-0009. The source supports a ledger-policy comparison. Exact Money equality and portable Audit history have different responsibilities."
+    },
+    {
+      "id": "CE-COMPARISON-0407",
+      "finding_id": "CE-FINDING-0405",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "898da734351081a0fdfd4a0896c94389edc63bea75c282b8af4d23d1deee4e77",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "defer",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13",
+        "question": "Which accounting and settlement effects can a consumer compensate, and what authority and effective date should the resulting evidence record?",
+        "role": "Ledger and accounting controls specialist"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Extends the posting inversion in CE-FINDING-0013. The inspected local commit boundary illustrates coupled evidence and financial effects. Core's logical fact preservation and its portable reversal association have their own semantics."
+    },
+    {
+      "id": "CE-COMPARISON-0408",
+      "finding_id": "CE-FINDING-0406",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "8156fc5454fac47d9cfa213fa8cf76e4d3993994cf8d534c8c4cf945609e390f",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "defer",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13",
+        "question": "Under which product policies should partial capture release the remainder, and when should additional capture remain possible?",
+        "role": "Payments and ledger specialist"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Extends the reservation opening mechanism in CE-FINDING-0014. A single partial capture and release is a ledger policy. The portable Workflow transition contract defines a different subject."
+    },
+    {
+      "id": "CE-COMPARISON-0409",
+      "finding_id": "CE-FINDING-0407",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "c398395a207efab01f880fd21bc7bb096dcb0faee013c5b51fabacdda043b8f7",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "defer",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13",
+        "question": "Which dated facts and contractual priorities control early payment allocation after an installment or charge changes?",
+        "role": "Lending and loan servicing specialist"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Completes the selected positive payment path around CE-FINDING-0012. Repayment priority is lending policy and differs from Core's declared-order ratio allocation."
+    },
+    {
+      "id": "CE-COMPARISON-0410",
+      "finding_id": "CE-FINDING-0408",
+      "rule_id": "CE-RULE-0043",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "ddcaae5f5542c94c7e4955b2337f8bccd31d2eb163a82186dc40e529b6fbe6f1",
+      "requirement_ids": [
+        "APPROVAL-DECISION-001",
+        "APPROVAL-DECISION-002",
+        "APPROVAL-DECISION-003"
+      ],
+      "vector_ids": [
+        "approval.decision.subject-facts-changed-001"
+      ],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-004.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "4ee8d0bdbc31496c3c51ac20cdd63015dd24da36c6d4b52fb54aff71711fa1f4",
+          "relationship": "application_policy",
+          "evidence_role": "limits_claim",
+          "implementation_relationship": "related_control",
+          "explanation": "Both distinguish current facts from an earlier context. This ERPNext authorization gate checks current actors and amounts, while the FinKore rule concerns the factual association and history of a committed decision. The cited vector is relevant to the distinction, beyond this gate's responsibility."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The read covers the payment validation and selected authorization consumer paths. An authority gate cannot establish that a previous approval is effective or preserved. Separate Frappe mechanisms were not evaluated."
+    },
+    {
+      "id": "CE-COMPARISON-0411",
+      "finding_id": "CE-FINDING-0015",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "e1e31a88ed9807b4cdc98503e041a116e61dac82fc44f4181f57a89f8a12cd2b",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The payment entry validation compares signed running voucher totals after each supplied row, even when different payment-request identifiers distinguish rows. Source tests in test_payment_entry.py:2092\u20132153 cover split rows, rejection and preserved ledger or schedule. Lines 2015\u20132024 and 2155\u20132166 cover sequential stale drafts. This supports a current-state preflight interpretation, with no established concurrent commit isolation or exact-decimal equivalence. Payment application and term policy are separate from Core Workflow."
+    },
+    {
+      "id": "CE-COMPARISON-0412",
+      "finding_id": "CE-FINDING-0409",
+      "rule_id": "CE-RULE-0004",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "cbd357fa691c318e76dddc54f2242cd5296060b5f6a67715564661d2d9179f56",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Interest accrual and ex-coupon entitlement are outside the current Core Rate application boundary."
+    },
+    {
+      "id": "CE-COMPARISON-0413",
+      "finding_id": "CE-FINDING-0032",
+      "rule_id": "CE-RULE-0019",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "f6065d4f28896fddb2ee120c65df203454d05893962ac8a1be65d4d5f63a661a",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scope covers named dispatch, the null-strategy branch and the StandardCalculator stored-price path. The sole local pricing spec checks the observed stored-price return. The pinned component leaves other named strategies to registry configuration, with units and rounding undefined in this path."
+    },
+    {
+      "id": "CE-COMPARISON-0414",
+      "finding_id": "CE-FINDING-0043",
+      "rule_id": "CE-RULE-0011",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "8160c6ec33ac4d0c9c7d62e9d750addfbae3c73219f8bb91514c27b2721d07c8",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scope covers the default included/excluded formulas and calculator dispatch. DefaultCalculatorSpec.php:27\u201347 includes a gross 315 case with a 53 included tax result. The float-derived intermediate and final rounded integer are tax-component behavior. No jurisdiction or portable Money result is established."
+    },
+    {
+      "id": "CE-COMPARISON-0415",
+      "finding_id": "CE-FINDING-0044",
+      "rule_id": "CE-RULE-0020",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "73763a550d20728f5cd8b854e23cab384ba6173cb6f17ca239e8d9a97c7d77f7",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. The pinned resolution and calculation scopes were reviewed through the public component paths. The caller criteria precedence is a source-grounded refinement. Persistence and tax effective dates belong to the injected repository."
+    },
+    {
+      "id": "CE-COMPARISON-0416",
+      "finding_id": "CE-FINDING-0048",
+      "rule_id": "CE-RULE-0011",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "fabdf851dbe6cc7f30c55cc64541ed5f3c8a09fd9e1f82c15b7d55101a18cd14",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Qualifies the earlier ambiguous description of the chosen component by identifying which previous operand each branch uses. The tax scope remains contextual."
+    },
+    {
+      "id": "CE-COMPARISON-0417",
+      "finding_id": "CE-FINDING-0047",
+      "rule_id": "CE-RULE-0024",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "4ddbb0a751b925e1fe9b56cdd1bec68c8c81d8d00833bb44bd84536d6decd817",
+      "requirement_ids": [
+        "MONEY-ROUNDING-001",
+        "MONEY-ROUNDING-007"
+      ],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-001.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "4317664c45a67fd420616bfc3d41af0321cca216c1c7732e93fbf6497379f37b",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "A delegated endpoint loses a caller's rounding mode. This illustrates the risk that CORE-001.2 addresses. Discount and range operations lie outside the canonical Money rounding operation."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Treat the mode loss as a static suspected defect at this composite API boundary. Source reading establishes the forwarding difference, with no claim about intended range business policy or complete contract conformance."
+    },
+    {
+      "id": "CE-COMPARISON-0418",
+      "finding_id": "CE-FINDING-0029",
+      "rule_id": "CE-RULE-0003",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "7cbffb41850340397276eb6bee949091b1b9061324779d01d6b10bfe8a473b21",
+      "requirement_ids": [
+        "MONEY-COMPARISON-001"
+      ],
+      "vector_ids": [
+        "money.compare.less-001"
+      ],
+      "agentic_operations": [
+        "finkore.money.compare"
+      ],
+      "bindings": [
+        {
+          "target_id": "CORE-001.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "4317664c45a67fd420616bfc3d41af0321cca216c1c7732e93fbf6497379f37b",
+          "relationship": "possible_conflict",
+          "evidence_role": "counterpoint",
+          "implementation_relationship": "different_policy",
+          "explanation": "The native constructor admits decimal strings past six places, but public comparison gives only six to BCMath. Under its documented semantics, compatible native values 1.0000001 and 1.0000002 compare equal. Core requires exact compatible-currency numeric comparison. The portable less-than vector covers ordering, with different inputs from this static example."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Reviewed first-party price construction, arithmetic and comparison and the PHP BCMath comparison contract. No upstream tests were present in this edition. The static result assumes two native-compatible currency objects and a functioning BCMath extension."
+    },
+    {
+      "id": "CE-COMPARISON-0419",
+      "finding_id": "CE-FINDING-0410",
+      "rule_id": "CE-RULE-0032",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "525046144d1e2c00b5d3ee001a747d89803a6aeb898ca31207fa90fe1c5e0117",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Current Core rate application has a distinct scalar contract. FX eligibility, an omitted FX quote and quantity relabeling are deferred."
+    },
+    {
+      "id": "CE-COMPARISON-0420",
+      "finding_id": "CE-FINDING-0061",
+      "rule_id": "CE-RULE-0032",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "488abda8b476ec5b5ff4c3255481492edef3853ce51b435b238f6658b92ac69a",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. The investigation covers first-party quote fallback, error translation and arithmetic delegation. It describes selected dependency profiles rather than asserting uniform behavior across permitted versions or live rate sources."
+    },
+    {
+      "id": "CE-COMPARISON-0421",
+      "finding_id": "CE-FINDING-0411",
+      "rule_id": "CE-RULE-0007",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "9418e3d11881547110ba82277a64bf76c767446cfbadbcee57859bd745606b10",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-002.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "11233e3eeb3e6ed4148654c16755dcd97e149e90166d654165fb7af545cd7fa7",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "Verification can inadvertently acquire normalization effects through a classification helper. ACH file total checks concern a separate boundary from Financial Workflow guard evaluation."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Qualifies the scoped interpretation of CE-FINDING-0011 without altering its historical observation on already populated totals. The control sum does not establish audit-history integrity."
+    },
+    {
+      "id": "CE-COMPARISON-0422",
+      "finding_id": "CE-FINDING-0412",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "cb04063836443d3237e131c66507d986fa7a9ef67d16dbe5552cebb26c19c9b0",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Extends CE-FINDING-0402 from an envelope to the actual relay path. Technical envelope identity and acknowledgement are different from essential business event evidence in CORE-003.1."
+    },
+    {
+      "id": "CE-COMPARISON-0423",
+      "finding_id": "CE-FINDING-0413",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "34aa785987a0a9cfcf66c3c70c4ac386fb4d818543721bc0c04a37111163cabd",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "defer",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13",
+        "question": "When should the remaining amount become a separately authorized payment, and which partial outcomes must the caller observe?",
+        "role": "Payments and settlement specialist"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Codex /root/code_state independently checked the static source and the capture tests. Compare CE-FINDING-0406, whose partial post releases the remainder of an existing reservation. Here the remainder is a new payment with a new authorization step. Concrete payment and settlement policy are deferred."
+    },
+    {
+      "id": "CE-COMPARISON-0424",
+      "finding_id": "CE-FINDING-0414",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "028f42116846aa87da578411454593ad0b14fa6c74b7b2b9d2cc024529f4452e",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Shows a payment-specific lower bound as well as a refund ceiling. Contrast the explicit split in pinned Spree CE-EDITION-0035. Spree and Solidus share ancestry and do not provide independent recurrence."
+    },
+    {
+      "id": "CE-COMPARISON-0425",
+      "finding_id": "CE-FINDING-0415",
+      "rule_id": "CE-RULE-0020",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "d83dfb44082aa2374006a577af050c90b11bb9f2b98e6aa8cb3281e7cef8a9a2",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Related to the existing nullable Sylius lookup, with a different mechanism: a dedicated stop signal controls dispatch. Different product vocabulary and the deferred tax scope preclude a direct Core Approval outcome mapping."
+    },
+    {
+      "id": "CE-COMPARISON-0426",
+      "finding_id": "CE-FINDING-0416",
+      "rule_id": "CE-RULE-0019",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "9c8cc1bacc11091afe25336b3ac26b2b2ce9e9f5b9cd02f0eb8b862fdb01fd24",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. An application discount-selection policy. No equivalence to Core's declared Workflow graph or rollback behavior is established."
+    },
+    {
+      "id": "CE-COMPARISON-0427",
+      "finding_id": "CE-FINDING-0417",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "38f9b67d1f1ada8f77d1c4c2e9c3c936133fe7c29cf03356aebc347d4cf01226",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. An application refund amount boundary. Core deliberate rounding and its portable exact decimal representation are separate from submitted form conversion."
+    },
+    {
+      "id": "CE-COMPARISON-0428",
+      "finding_id": "CE-FINDING-0418",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "89a822cf367f22633dfcb2b6c76932136ed53214ee7e3b0a00f0f0de59ca0bae",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "defer",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13",
+        "question": "Which party owns each fee and under what policy can the amount returned differ from the original payer debit?",
+        "role": "Payment and accounting policy specialist"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A refund and fee basis in one pinned application. Whether to return a fee is outside FinKore's concrete correction and reversal accounting effects."
+    },
+    {
+      "id": "CE-COMPARISON-0429",
+      "finding_id": "CE-FINDING-0419",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "238fc18cb24bf23ff7ee018a1ec06462fcb30a6274a83f1d257146fbb0e7c8e2",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-002.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "20b537b4b61f75741bc518b9819bb8bd37e300ca2b7058ecd682a83e66028c67",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "A check after staging writes illustrates why an explicit operation boundary matters for unchanged financial effects. This ledger posting API has distinct inputs, effects and context from the portable workflow operation."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Codex /root/code_money separately reopened the pinned transfer, Line, transaction wrapper and tests. The ordinary restored amount and late Line validation were inspected as distinct cases, without claiming their joint upstream execution."
+    },
+    {
+      "id": "CE-COMPARISON-0430",
+      "finding_id": "CE-FINDING-0420",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "bb33762cc36ddb9b7a6d12ef9b4df1de83b9a45dd48d7836296bf6281350b96a",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Alternative temporal placement of a funds check to the reserved-pending model in CE-FINDING-0014. It does not specify the same financial operation or aggregate as the Core Workflow contract."
+    },
+    {
+      "id": "CE-COMPARISON-0431",
+      "finding_id": "CE-FINDING-0421",
+      "rule_id": "CE-RULE-0016",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "4c0780b45c473c232b4a4cb8384e1dba46ad05a945b71b110bfcc55c77e08361",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Return analytics are outside current Money rate application. This is a source versus documentation qualification within one pinned edition."
+    },
+    {
+      "id": "CE-COMPARISON-0432",
+      "finding_id": "CE-FINDING-0422",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "8b52d985b6e2a48f1e3553e1c43c7ac5c38ddb9457effe19c85d895eee185a1e",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "b9acdb2fec7191d7c12a7192a212c3d234ccfbbea47769a5f73d20dae4df82d3",
+          "relationship": "application_policy",
+          "evidence_role": "context_only",
+          "implementation_relationship": "related_control",
+          "explanation": "The linked corrective entry illustrates preserving source facts through separately identified effects. The application-specific invoice adjustment and cap do not establish Core Entity reversal semantics or complete Audit history."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A materially distinct mechanism from replacing a voided invoice, as inspected for CE-EDITION-0059. Concrete invoicing, credit and posting policies remain deferred."
+    },
+    {
+      "id": "CE-COMPARISON-0433",
+      "finding_id": "CE-FINDING-0423",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "0d4b44b5c802b4266b1c5338ffd5ae3853c01288b2524dc1244cb70d8c56cf65",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The retained link and distinct identity provide invoice-replacement context. The mechanism does not implement the consumer's Core Entity revision or correction contract."
+    },
+    {
+      "id": "CE-COMPARISON-0434",
+      "finding_id": "CE-FINDING-0424",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "56ce50a07f5819f33475571432ae52eae22271de5af38edef4515e89496b5eba",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-002.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "20b537b4b61f75741bc518b9819bb8bd37e300ca2b7058ecd682a83e66028c67",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "Protected object state does not by itself establish failure atomicity across separately committed ledger writes. A later fault is a reason to challenge an atomicity claim at the consumer's financial boundary, not a Core conformance result."
+        }
+      ],
+      "decision": {
+        "action": "defer",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13",
+        "question": "Can the normal session leave a partial posting after a failed later allocation, and how should a consumer detect and reconcile it?",
+        "role": "Ledger persistence and accounting controls specialist"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Concrete ledger posting is outside the present Core contract. The static risk calls for testing with a permitted consumer and inspecting post-failure rows and retry behavior."
+    },
+    {
+      "id": "CE-COMPARISON-0435",
+      "finding_id": "CE-FINDING-0425",
+      "rule_id": "CE-RULE-0010",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "631a2a79837ebf1a41c0842e1fb8e3b23b712f11121744c17e20716134442e80",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "99a4c08eb469182dabdee30b7c634917f5de2d98a14aad425ee276da806d9e9e",
+          "relationship": "application_policy",
+          "evidence_role": "limits_claim",
+          "implementation_relationship": "related_control",
+          "explanation": "Disappearance from a posted view and erasure of a committed audit record are different observations. The open-period path is direct evidence of reporting visibility policy and does not settle separate history retention."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Contrast the selected PythonAccounting read CE-EDITION-0063, where logged rows close the normal edit path. Investigate separate adjustment/history evidence before inferring logical destruction from a mutable accounting view."
+    },
+    {
+      "id": "CE-COMPARISON-0436",
+      "finding_id": "CE-FINDING-0426",
+      "rule_id": "CE-RULE-0020",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "6110eb7d524ad4fbc1f2b2b789f3f2851f5ffdd8777dc476726d5ddd97d894ef",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-005.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "71458e789b57057989aba49da570f51d1c5ee6a0cddc1b4c3cb173e46517b5c2",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "The native checkout representation preserves the material distinction between unknown and known inclusive totals. It supplies concrete context for the foundation rule without implying identical semantics for portable Money or Approval facts."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. The actual unknown-total path grounds a direct conceptual comparison. The classic tax checkout rules remain application policy."
+    },
+    {
+      "id": "CE-COMPARISON-0437",
+      "finding_id": "CE-FINDING-0427",
+      "rule_id": "CE-RULE-0040",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "15ea2389a6a4dce3b14df3c9be6d7e48f03b973631d7bb2efc8ddc3d381a8f84",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Contrast CE-FINDING-0378 within the existing calendar family. Business-date rules are outside the present contract."
+    },
+    {
+      "id": "CE-COMPARISON-0438",
+      "finding_id": "CE-FINDING-0428",
+      "rule_id": "CE-RULE-0016",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "a5f7c2cae2c49d485ec688b69458e170320a1d9e220c8b304a7cde765432fbf6",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Educational comparison to checking a completed result against the original observations, outside Core rate application and exact Money conformance."
+    },
+    {
+      "id": "CE-COMPARISON-0439",
+      "finding_id": "CE-FINDING-0429",
+      "rule_id": "CE-RULE-0019",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "d5d6badc1ae0ac3e071d83ee6596f4fb433dc6f552b1435a59ecfedc05261b31",
+      "requirement_ids": [
+        "ENTITY-MUTABILITY-001",
+        "ENTITY-MUTABILITY-002"
+      ],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-002.4",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "933db1d98da6471e6e2cc351c2040bdd4edda780627d606dee33f06e8c508980",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "The cart-state and item policy illustrates one enforcement boundary for declared field mutability. Core requires the evaluated business boundary to respect the declared policy, beyond what a skip in one repricing path establishes."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. A consumer illustrates the difference between a repricing-specific state and field gate and the protection of a continuing Entity across relevant changes."
+    },
+    {
+      "id": "CE-COMPARISON-0440",
+      "finding_id": "CE-FINDING-0430",
+      "rule_id": "CE-RULE-0028",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "96894cc1ed05c5dff87091e868abb1685987b982194ff67871972865f1546335",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A payload-aware financial replay policy distinct from hledger's date cursor and the webhook identity marker in CE-FINDING-0053. Core's duplicate Audit event rejection has a distinct boundary."
+    },
+    {
+      "id": "CE-COMPARISON-0441",
+      "finding_id": "CE-FINDING-0431",
+      "rule_id": "CE-RULE-0028",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "db7e4aebe637257ff5c16216e19a2afaa64e2e0fa0a569bdee324867312bd07a",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. An import-overlap policy distinct from Ledger's UUID and posting comparison. Source-file and journal management effects extend beyond this cursor."
+    },
+    {
+      "id": "CE-COMPARISON-0442",
+      "finding_id": "CE-FINDING-0432",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "1afd585b5f6142f76862b6ddb6dcc1e5b0121aae3ff51d10499335299b229e24",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The material risk concerns sequential mutation plus separate history publication. The balance check and happy-path replay alone cannot establish recoverability."
+    },
+    {
+      "id": "CE-COMPARISON-0443",
+      "finding_id": "CE-FINDING-0433",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "f99c1cc2f2bbe55dcf05fbdb28a35f370bfcf7c4f683e184599eb636caaf0850",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A negative result for inferring immutable history from per-entry balance validation or a read-only route. The evidence supports keeping the questions separate."
+    },
+    {
+      "id": "CE-COMPARISON-0444",
+      "finding_id": "CE-FINDING-0434",
+      "rule_id": "CE-RULE-0016",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "8cda9d1e319f6b27a399adefa74c58ea07f2da08fe0a8f0435cf82451406c8f2",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Alternative valuation input semantics. Neither pinned library defines FinKore's core rate application."
+    },
+    {
+      "id": "CE-COMPARISON-0445",
+      "finding_id": "CE-FINDING-0057",
+      "rule_id": "CE-RULE-0032",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "6a9f983daf5863ac74868c5a2cb44909e1eca83af33c53e95c8742f720335d28",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Qualifies the snapshot claim with an actual decoder boundary and hypothetical multi-cube input. Current FX provider responses and exact Money rate application are independent questions."
+    },
+    {
+      "id": "CE-COMPARISON-0446",
+      "finding_id": "CE-FINDING-0059",
+      "rule_id": "CE-RULE-0024",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "644f152e5fcbc09513eaae424e3f7c0351d32bf4a6c73ccde1ab4c0a4f5a7514",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped financial-validation integration configuration. The source supports the configuration mismatch. Historical test-order speculation was removed after rereading the exact test bodies."
+    },
+    {
+      "id": "CE-COMPARISON-0447",
+      "finding_id": "CE-FINDING-0435",
+      "rule_id": "CE-RULE-0015",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "3909154f3f9034d47d5b68c267148c647c1962d5ef5029c3e1fdf1e8530400dc",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Complements existing duration observations and leaves the actuarial package's other functions outside this bounded read. No Core valuation or rate application mapping."
+    },
+    {
+      "id": "CE-COMPARISON-0448",
+      "finding_id": "CE-FINDING-0436",
+      "rule_id": "CE-RULE-0015",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "4a24de0d8329bf9257de635c9b07e6af04f47482b896ab1fdaafaed23c04dd01",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Complements the phase and schedule observations without converting the chosen policy timing into a universal actuarial rule."
+    },
+    {
+      "id": "CE-COMPARISON-0449",
+      "finding_id": "CE-FINDING-0075",
+      "rule_id": "CE-RULE-0037",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "f42d13c3c4ff379226148f7851eab26daaa6057608ded15f59f9f3efbf017ae3",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Reopened both serialization routes at the pinned edition. Group payment IDs and per-party identity fields are emitted without deduplication. No bank, scheme or portable financial operation is claimed."
+    },
+    {
+      "id": "CE-COMPARISON-0450",
+      "finding_id": "CE-FINDING-0437",
+      "rule_id": "CE-RULE-0007",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "dc3706efa5069d53cac652a53dfb7254adf5271f0c1a0b4c197ff3166ba255c0",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Complements the SEPA and ACH control-total family with a snapshot-versus-live-source distinction. Scheme conformance and eligibility are beyond this read."
+    },
+    {
+      "id": "CE-COMPARISON-0451",
+      "finding_id": "CE-FINDING-0438",
+      "rule_id": "CE-RULE-0015",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "5e7b80d043c927ecd817b4aee2691fa32a6be2ed3b53d2a9f75376992ccb9c7f",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. This bounded valuation observation is separate from the existing accrual and ex-coupon finding. The wider QuantLib edition remains partial. Fixed-income valuation conventions sit outside current Core."
+    },
+    {
+      "id": "CE-COMPARISON-0452",
+      "finding_id": "CE-FINDING-0439",
+      "rule_id": "CE-RULE-0015",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "9d479c69051d625d067476b5b15100c232b80e6f02a6bc04e5816ca54d7f9716",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. The observed recurrence illustrates how timing policy changes a valuation. Its application-specific model does not establish a portable Core valuation rule or IFRS compliance."
+    },
+    {
+      "id": "CE-COMPARISON-0453",
+      "finding_id": "CE-FINDING-0440",
+      "rule_id": "CE-RULE-0015",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "660e4b31d9519bf52ca667e1d6b70d7303d9c03b7e274e8ef8a18ffa2b38229b",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. The library's named yield modes are valuation policy choices. They do not establish market compliance or exact-decimal Money behavior."
+    },
+    {
+      "id": "CE-COMPARISON-0454",
+      "finding_id": "CE-FINDING-0441",
+      "rule_id": "CE-RULE-0040",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "1f4e9b57413962f8455c515b3b093429e4fea1d54e1f7c5bf3bb198686c6e254",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. The distinct accrual and payment dates add schedule-level context beyond individual calendar functions. Core does not define this native day-count or date-roll contract."
+    },
+    {
+      "id": "CE-COMPARISON-0455",
+      "finding_id": "CE-FINDING-0442",
+      "rule_id": "CE-RULE-0029",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "353b4f336b9fcd53964ec2014b8e432394c622906a8ee478f7929238e93aca9e",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-005.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "dcb226bdfff8d7285f2a33f0896a7aede46032bd6033284f16bae7745d216873",
+          "relationship": "application_policy",
+          "evidence_role": "context_only",
+          "implementation_relationship": "related_control",
+          "explanation": "The selected entitlement can change when processing time moves across a subscription boundary. This makes the fallback's time basis material evaluation context. The source does not establish native billing settlement or a Core operation."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The fallback is an expressly scoped native eligibility policy. It introduces processing time as a second fact and does not establish equivalent observations when processing time changes."
+    },
+    {
+      "id": "CE-COMPARISON-0456",
+      "finding_id": "CE-FINDING-0443",
+      "rule_id": "CE-RULE-0010",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "2d368f0516e7f3765bb839ec8db2aba4a46b08bf292c11bd65aa4f7777153b9f",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "b9acdb2fec7191d7c12a7192a212c3d234ccfbbea47769a5f73d20dae4df82d3",
+          "relationship": "application_policy",
+          "evidence_role": "limits_claim",
+          "implementation_relationship": "related_control",
+          "explanation": "The cancellation and status summary preserve the document as a subject. They supply no per-transaction relationship in the observed summary and do not establish the history-preserving effects of a Core correction or reversal."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. This native cancellation policy shows how a transaction-specific guard and a later history writer occupy different boundaries. Neither a linked inverse posting nor the preservation of every original fact was demonstrated."
+    },
+    {
+      "id": "CE-COMPARISON-0457",
+      "finding_id": "CE-FINDING-0444",
+      "rule_id": "CE-RULE-0024",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "bd682edc9f106017a4b0860329ff082f3602827746ca66d4f6334853b033ba13",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. Reference eligibility is local policy for this editable journal. It does not show general carry-forward of an approval or unchanged business facts."
+    },
+    {
+      "id": "CE-COMPARISON-0458",
+      "finding_id": "CE-FINDING-0445",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "7a9c52a9ddb592c87dc47841e1cc59621fc1c2d789fdbe3685bd405806c95d57",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "99a4c08eb469182dabdee30b7c634917f5de2d98a14aad425ee276da806d9e9e",
+          "relationship": "application_policy",
+          "evidence_role": "limits_claim",
+          "implementation_relationship": "related_control",
+          "explanation": "The summary establishes an action record with reduced metadata. Preservation of original committed Audit Event content would require separate evidence and cannot be inferred from this summary."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. An application can receive old facts at an audit boundary and persist only a smaller summary. The observed summary cannot alone prove reconstructibility or capture across the application."
+    },
+    {
+      "id": "CE-COMPARISON-0459",
+      "finding_id": "CE-FINDING-0446",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "b7344b2400e42baa69e6ec93c397a3606e2ee781ca6e1a548373c2b170dd77e7",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The file, backup and derived database have different lifecycles. The suspected reporting issue is static only. Disposable versions are distinct from a financial Audit Event history."
+    },
+    {
+      "id": "CE-COMPARISON-0460",
+      "finding_id": "CE-FINDING-0447",
+      "rule_id": "CE-RULE-0040",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "5e8aef92aee37cbaaf3e4f5ad101a4ceebbe12e837d90952a920fef36375debb",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to the registered businessdate edition at f7102a95c484aa30b8ac70bec00cd7e448ee2c5d and its pinned grid, endpoint, and adjustment functions. Existing Core does not define business schedule generation. Upstream assertions read statically on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0461",
+      "finding_id": "CE-FINDING-0448",
+      "rule_id": "CE-RULE-0032",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "f2b6d8f879084d73a77907c96e3ab5225cc39d4818721bfab649bcd9abb15af9",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to the registered rateslib pin 1c4e6f060e1b251f166221a03323336c295ba68a, forward conversion and date/collateral lookup. Collateralized derivatives valuation remains outside current Core. Tests read statically on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0462",
+      "finding_id": "CE-FINDING-0449",
+      "rule_id": "CE-RULE-0012",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "99e52401b0e7b38f0c17f2e96c4c863ae135a866d1922c823b73c49616139fae",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to the registered RQuantLib wrapper pin 0d915541fa76e076c09153cfdf5c460a03ad6958 and the module-owned discount curve state writes and one downstream reader. Distinct from QuantLib cash-flow admission policy. No assumption about independently installed QuantLib edition, concurrent settings scope, or financial output after failure. Source read statically on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0463",
+      "finding_id": "CE-FINDING-0450",
+      "rule_id": "CE-RULE-0041",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "83f6d7277c9a07f77fed2c8f043ce688700a529032791bef378ac0971ff79a76",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to registered lifecontingencies pin 103e6851f253056bbbf9102c781eb195e6b12daf and the public multiple-decrement probability and benefit valuation paths. Conditional age/table policy extends the mortality family without a Core requirement or whole-table validation claim. Tests read statically on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0464",
+      "finding_id": "CE-FINDING-0451",
+      "rule_id": "CE-RULE-0006",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "098eb210d9c134ebd88bade6446c3a08696f0ab14d94a9fb96cbbe3c1efc7381",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A financial invariant over computed amounts has a narrower validation boundary when the check depends on input syntax. The candidate does not address alternative imbalance policies or portable Core Money behavior."
+    },
+    {
+      "id": "CE-COMPARISON-0465",
+      "finding_id": "CE-FINDING-0452",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "5c47772529ccb42ff40f01b704a30af246a09b6ac2c20dff92cf0ef071991f53",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "99a4c08eb469182dabdee30b7c634917f5de2d98a14aad425ee276da806d9e9e",
+          "relationship": "application_policy",
+          "evidence_role": "limits_claim",
+          "implementation_relationship": "related_control",
+          "explanation": "A marked transaction can be absent from historical balance reads while storage still holds the row. The subsequent purge is a separate lifecycle action. The observed paths provide no committed Audit Event preservation claim."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The policy separates storage retention, visibility in dated economic views, and physical purge. It cannot establish preservation or redaction of committed Core Audit Events."
+    },
+    {
+      "id": "CE-COMPARISON-0466",
+      "finding_id": "CE-FINDING-0453",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "5fc4c8aaabb40b87950427e83f25f03869262f5ac8c54eb78fc40d5b1e6482a4",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. An either-or funding policy distinguishes restored probes from sources deliberately combined in order. It also distinguishes a short funding result from an error during lookup or evaluation."
+    },
+    {
+      "id": "CE-COMPARISON-0467",
+      "finding_id": "CE-FINDING-0454",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "793caca94a009b65c4d8a6fd8d0629880ba6785fa18ad8cc94ea75e094d3dc4a",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-002.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "20b537b4b61f75741bc518b9819bb8bd37e300ca2b7058ecd682a83e66028c67",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "The VM exit status does not establish a non-mutating business boundary. Staged machine postings and committed application financial effects require separate observations."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A failing VM result and the contents of a mutable execution object are distinct observations. A consumer-level financial rollback guarantee cannot be inferred from this engine's exit status."
+    },
+    {
+      "id": "CE-COMPARISON-0468",
+      "finding_id": "CE-FINDING-0455",
+      "rule_id": "CE-RULE-0044",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "4c129c51eaac122b5a1517170915de3034e5ad3d1fa593483cdaf62a6cc3bec3",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to the two IBAN validators and QR subtype classification in Simplify/ibantools d42c8af6f6dd8ee29033bc98cc41baf8323b0744. Finance-facing evidence concerns the pinned package policy. No current market or network validity claim. Source and tests read statically on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0469",
+      "finding_id": "CE-FINDING-0456",
+      "rule_id": "CE-RULE-0044",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "1fed31f209b1cd5dd3f626f7e0d79b5a82c7ffec6ae05c2ffbaa047ea7de9139",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to globalcitizen/php-iban 9dd1884d9b62235eceed0918e9538753ec5988cb public international checksum admission and generation, including both remainder paths. Representation policy differs from canonical recomputation without implying bank existence or payment eligibility. Source and tests read statically on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0470",
+      "finding_id": "CE-FINDING-0457",
+      "rule_id": "CE-RULE-0044",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "d7477d9276442bdd99732f5e2fe2f5a2a74c450b591cd6c1497e2f4c9fc4780d",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to jschaedl/iban-validation af9987299645a8f85c703e36b6e7fed409a7fe84 public extraction from bundled registry coordinates. The evidence concerns the extraction boundary after selecting a registry, independent of successful checksum validation. Source and documented example read statically on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0471",
+      "finding_id": "CE-FINDING-0458",
+      "rule_id": "CE-RULE-0044",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "d9cd2d5765e7348f3018daa9ab42048dd2e77da20aa5a0f0847ee6111669af49",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scoped to mdomke/schwifty 53a4adf2c203df507502053816ee6c4325c1e685 generated German bank registry merge records, separate checksum and BIC purposes, and the stated static fixture coverage. Source and tests read on 2026-12-13."
+    },
+    {
+      "id": "CE-COMPARISON-0472",
+      "finding_id": "CE-FINDING-0459",
+      "rule_id": "CE-RULE-0010",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "7e7dd2f668db8b6dbd0c94d82b5836d3dc8171652844ea992ec0a0a0dd2de700",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-005.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "71458e789b57057989aba49da570f51d1c5ee6a0cddc1b4c3cb173e46517b5c2",
+          "relationship": "application_policy",
+          "evidence_role": "context_only",
+          "implementation_relationship": "related_control",
+          "explanation": "The typed result preserves a material difference between a gateway taking a request on and a payment changing lifecycle status. The application-specific status model supplies context without establishing a comparable Core operation."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. In the scoped result model an accepted request, recorded status transition and completed operation are separately observable. Preserve the correspondence when describing the typed middleware and replay path."
+    },
+    {
+      "id": "CE-COMPARISON-0473",
+      "finding_id": "CE-FINDING-0460",
+      "rule_id": "CE-RULE-0008",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "3b0a6e9a9afd53cb1633a2c6a09f3d24c14ad7647eb9454ca02793d12923891c",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The reported outcome covers the principal refund response. A separately requested application fee refund has its own effect and outcome."
+    },
+    {
+      "id": "CE-COMPARISON-0474",
+      "finding_id": "CE-FINDING-0461",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "3710216a759d4e8ae2484b732bfd86532b0ef222b4d3366c26caa676a42fc744",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "b9acdb2fec7191d7c12a7192a212c3d234ccfbbea47769a5f73d20dae4df82d3",
+          "relationship": "application_policy",
+          "evidence_role": "context_only",
+          "implementation_relationship": "related_control",
+          "explanation": "A prior-message field supplies concrete evidence of a protocol-level linkage. The validator supplies no corresponding evidence about original economic facts, inverse postings or committed history."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The bounded message format carries a reference to the original, which is distinct from verifying a referenced movement or preserving it in a committed financial history."
+    },
+    {
+      "id": "CE-COMPARISON-0475",
+      "finding_id": "CE-FINDING-0462",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "3c33831f2ac14d501c1c03542b287d9aa719d65de2bd642f9519d7f50199bb73",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.4",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "101b27133fab06bee8eb1e333ba7d260d22a5da04677f1889e1f8d1d5e907fa9",
+          "relationship": "application_policy",
+          "evidence_role": "limits_claim",
+          "implementation_relationship": "related_control",
+          "explanation": "Rendering an alternate view illustrates access-time presentation independently of a committed source. Evidence of policy authorization, preserved logical history and a redaction action would require separate inspection."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A masked diagnostic view and a policy-authorized redaction of committed history have different observable effects. The rendered view supports the former alone."
+    },
+    {
+      "id": "CE-COMPARISON-0476",
+      "finding_id": "CE-FINDING-0463",
+      "rule_id": "CE-RULE-0007",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "325d720e53a264c472c8f4402ed3165461df7e28eb6b9e6ac8c20ea4b8cf7396",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. A message reader can perform typed structural checks while leaving batch reconciliation to another layer. No network profile, external file acceptance or downstream settlement was assessed."
+    },
+    {
+      "id": "CE-COMPARISON-0477",
+      "finding_id": "CE-FINDING-0464",
+      "rule_id": "CE-RULE-0007",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "ee48ed021f93f4863dfd5f227d75f2dd22164fdda08729ca73ea431679c42b54",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. The package is a historical Publication 1220 representation. A total can be valid only under its declared record scope. Current filing authority, tax liability, acceptance and IRIS output were outside this static review."
+    },
+    {
+      "id": "CE-COMPARISON-0478",
+      "finding_id": "CE-FINDING-0465",
+      "rule_id": "CE-RULE-0037",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "9051c6eb515afcc72b6294caf4365e119205f38ca04d95c6186ea069f5deda02",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. The evidence concerns one jPOS component and its selected amount-field entry points. It identifies source-dependent decimal interpretation without establishing the policy of other packagers, a network profile or a financial posting."
+    },
+    {
+      "id": "CE-COMPARISON-0479",
+      "finding_id": "CE-FINDING-0466",
+      "rule_id": "CE-RULE-0014",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "b5ed9ab498fe731c89d8eb58cd4152ae1efa00c918197a9601e022c8c6d4c391",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. The endpoint's optional payment-request representation explains the local collapse of input states. It is not a Money parser or a FinKore operation."
+    },
+    {
+      "id": "CE-COMPARISON-0480",
+      "finding_id": "CE-FINDING-0467",
+      "rule_id": "CE-RULE-0031",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "4b720625c2e642640941a5c7574aba8a17e1b64d1ac1a1936a5a615478b4608b",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. The matched receipt uses both a document identifier and content-related data, while the contained result codes remain independent facts. This is a fiscal document protocol comparison outside the FinKore Entity contract."
+    },
+    {
+      "id": "CE-COMPARISON-0481",
+      "finding_id": "CE-FINDING-0468",
+      "rule_id": "CE-RULE-0037",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "e10ff9714f266e2195d857e47ddd22366de63502f9fbacdfe8a72756710376c9",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. The diagnostic is an observation while constructing an invoice document and does not by itself show that the working tree is unchanged or that an invalid invoice is submitted."
+    },
+    {
+      "id": "CE-COMPARISON-0482",
+      "finding_id": "CE-FINDING-0469",
+      "rule_id": "CE-RULE-0040",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "650645ac54db96f36db62479a331506a9fcc9a3467059029e94cfcbd3bdd4bc9",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. The observation concerns an explicit merge policy for swap schedules rather than a universal rule for calendar offsets."
+    },
+    {
+      "id": "CE-COMPARISON-0483",
+      "finding_id": "CE-FINDING-0470",
+      "rule_id": "CE-RULE-0036",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "309c972ae6c4685700975321f25c2aa444fc6cc3d774acadfd67d92b2cb7f00a",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_payments. Codex /root checked the exact revision and comparison. A date-dependent artifact can select a fixed cutover and explicit maximum as local policy. The source does not establish issuer acceptance or the current rules of a payment rail."
+    },
+    {
+      "id": "CE-COMPARISON-0484",
+      "finding_id": "CE-FINDING-0471",
+      "rule_id": "CE-RULE-0036",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "738674f99cb73920328716dc3c90dc1fc2b576a84ea7bbf95cac7c26f64bae5f",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-005.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "dcb226bdfff8d7285f2a33f0896a7aede46032bd6033284f16bae7745d216873",
+          "relationship": "application_policy",
+          "evidence_role": "context_only",
+          "implementation_relationship": "related_control",
+          "explanation": "The native factor calculation consults host current date for its eligibility interval. This is material evaluation context for the date-to-field operation. The application-specific factor format is outside current Core."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_payments. Codex /root checked the exact revision and comparison. The eligibility window and encoded date factor perform different jobs. This contrasts with the fixed cap in the separately registered BoletoNet edition. Source evidence does not establish business-day adjustment, issuer acceptance or deployed behavior."
+    },
+    {
+      "id": "CE-COMPARISON-0485",
+      "finding_id": "CE-FINDING-0472",
+      "rule_id": "CE-RULE-0037",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "3ff2a43dcde5e1ace7c10c8bef996c0119dda61299aae7349a44b31b21f6fa93",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_payments. Codex /root checked the exact revision and comparison. This scoped counterpoint separates a check digit from validation of the represented amounts and field widths. Other application guards and issuer acceptance were not investigated."
+    },
+    {
+      "id": "CE-COMPARISON-0486",
+      "finding_id": "CE-FINDING-0473",
+      "rule_id": "CE-RULE-0036",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "0669fcb87e4b5b626ee495657d7a1a0b1d14fae6cbb91764dc902a1f4202d8ba",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_payments. Codex /root checked the exact revision and comparison. Date recovery from a repeated short representation requires a choice of epoch or contextual policy. The inspected library makes such a choice, but no bank acceptance or current rail policy was validated."
+    },
+    {
+      "id": "CE-COMPARISON-0487",
+      "finding_id": "CE-FINDING-0474",
+      "rule_id": "CE-RULE-0010",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "36a7f3153ddbc1a21e479949f34d4cc26a4010993e90cbe10d149df6d6c3d58d",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-005.2",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "71458e789b57057989aba49da570f51d1c5ee6a0cddc1b4c3cb173e46517b5c2",
+          "relationship": "application_policy",
+          "evidence_role": "context_only",
+          "implementation_relationship": "related_control",
+          "explanation": "The batch and individual document statuses represent independent observations. This protocol representation illustrates the distinction without establishing a Core lifecycle transition or authority response."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. A batch result and an invoice status concern distinct subjects. The examples describe native fiscal status model boundaries outside the Core contract."
+    },
+    {
+      "id": "CE-COMPARISON-0488",
+      "finding_id": "CE-FINDING-0475",
+      "rule_id": "CE-RULE-0037",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "4bbe0ba38ce0e168d709f7af58c2d01f72248000703b26ce8e633a1ef49e7463",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. Rejection before any transmission and preservation of caller-visible state are separate observations. The boundary here is native fiscal XML preparation rather than a Core financial action."
+    },
+    {
+      "id": "CE-COMPARISON-0489",
+      "finding_id": "CE-FINDING-0476",
+      "rule_id": "CE-RULE-0036",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "93be3473703653271e8f99beb3410200a33ebe693dc3a5a7053d60bef2f4ef11",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. An encoded date factor is evidence of a serialization policy. It needs cycle context for reverse interpretation and does not establish acceptance of the boleto by a payment network."
+    },
+    {
+      "id": "CE-COMPARISON-0490",
+      "finding_id": "CE-FINDING-0477",
+      "rule_id": "CE-RULE-0044",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "d2c85d4ed2bfa230f5b0d5bf6a3c81307b7b0d7f507f70f55d17ff5751f1423d",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by /root/code_payments. Codex /root checked the exact revision and comparison. A single validation result can cover different checks depending on configuration and available country algorithms. The evidence supports a local eligibility decision and establishes no account existence or routing status."
+    },
+    {
+      "id": "CE-COMPARISON-0491",
+      "finding_id": "CE-FINDING-0478",
+      "rule_id": "CE-RULE-0044",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "0a3616e34d21213ebd303a9e5769f8ac8ba8bd3de79dc4043a85843705d55cbe",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by /root/code_payments. Codex /root checked the exact revision and comparison. The two output fields carry different representations and support different validation decisions. The pinned behavior supplies no evidence of acceptance by a payment rail."
+    },
+    {
+      "id": "CE-COMPARISON-0492",
+      "finding_id": "CE-FINDING-0479",
+      "rule_id": "CE-RULE-0028",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "3ef2bf653bc1500167df189ef62002044222ee90d6abf168b914bb4a34c1c124",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. A historical observation uses name and date for identity, with numeric compatibility and explicit overwriting as separate choices. This is a rate-observation comparison alongside existing duplicate-event evidence."
+    },
+    {
+      "id": "CE-COMPARISON-0493",
+      "finding_id": "CE-FINDING-0480",
+      "rule_id": "CE-RULE-0024",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "49b5b929a4ca853ec6371a898940a56b3e64005ec71023817160c837e0f5c95b",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. The scope is the in-memory history and direct notification within one invocation. A reported batch failure and the resulting financial input state are distinct observations."
+    },
+    {
+      "id": "CE-COMPARISON-0494",
+      "finding_id": "CE-FINDING-0481",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "1a13b7841dd5410c4777d838cd190206300ef9ba441471accfa5ac61c116fb3f",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by /root/code_payments. Codex /root checked the exact revision and comparison. A successful computed posting and typed log can be provisional until the database transaction commits. The observation concerns ledger history and account state in the pinned creation path."
+    },
+    {
+      "id": "CE-COMPARISON-0495",
+      "finding_id": "CE-FINDING-0482",
+      "rule_id": "CE-RULE-0027",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "2f757a6c3a7c691cb272104d3bc03b6143c428ec123a389d47a075b565faeebd",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by /root/code_payments. Codex /root checked the exact revision and comparison. Transaction identity, command compatibility and downstream notification have separate boundaries. Reusing the transaction result alone supplies no once-only delivery guarantee."
+    },
+    {
+      "id": "CE-COMPARISON-0496",
+      "finding_id": "CE-FINDING-0483",
+      "rule_id": "CE-RULE-0027",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "3102d6a446555aacb8229b83381b70fe97b7ccaeead328a0081cd8899d3f03fb",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-002.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "20b537b4b61f75741bc518b9819bb8bd37e300ca2b7058ecd682a83e66028c67",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "The linked transfer chain discards its staged financial effects but retains failed-attempt identity for one transfer. A comparison of failure observations needs both the financial state and any retry-visible attempt state. The concrete retry policy is TigerBeetle's."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. Rolled-back accounting effects and recorded attempt identity are separate. A native retry can return a different status while preserving the original failure outcome. The finding adds failure and retry evidence beyond the recorded transfer-budget and pending-resolution findings."
+    },
+    {
+      "id": "CE-COMPARISON-0497",
+      "finding_id": "CE-FINDING-0484",
+      "rule_id": "CE-RULE-0028",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "41c17b05e7d1de49c3c0f424d9cd52f2adb23c223f23aa664e5dae07c4203d3a",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. An exists reply can describe the duplicate check inside a linked operation even when no corresponding account survives the operation. Reply compatibility and post-operation existence require different observations."
+    },
+    {
+      "id": "CE-COMPARISON-0498",
+      "finding_id": "CE-FINDING-0485",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "6ec83b6d4f96c1487e95c412bd68bea8f68863758de47205b4093bd5f37019fd",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "b9acdb2fec7191d7c12a7192a212c3d234ccfbbea47769a5f73d20dae4df82d3",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "The pinned path preserves the monetary effects as original and compensating entries while updating allocation references in place. Reconstruction of that relationship needs evidence about earlier reference values. The observation does not determine the accounting or audit contract for a consumer."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by /root/code_payments. Codex /root checked the exact revision and comparison. Offsetting rows can preserve monetary history while allocation fields use an in-place update policy. The comparison is limited to the inspected invoice cancellation path and says nothing about financial acceptance or complete audit attribution."
+    },
+    {
+      "id": "CE-COMPARISON-0499",
+      "finding_id": "CE-FINDING-0486",
+      "rule_id": "CE-RULE-0009",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "not_mapped",
+      "record_sha256": "1a297ffd75ee095ee7b369d90dc31ac66d845fd777763b637e3942064a78fe8d",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. A document reopening changes the status of the original document. Recovery or compensating movement for its former payments requires separate evidence."
+    },
+    {
+      "id": "CE-COMPARISON-0500",
+      "finding_id": "CE-FINDING-0487",
+      "rule_id": "CE-RULE-0042",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "1edfb9da1ad7e7ee13056b62732f45a792984d5ad75d101db7226036a5a58829",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-003.1",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "c83537a4e1a56972adeee898744b596e1f599926848d331ca64403e0aed54bb8",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "A document-history row records attribution and the document identity, yet its repeated payment summary does not distinguish an edit from creation or name the affected payment. The comparison concerns this summary surface only."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root/code_tax. Codex /root checked the exact revision and comparison. Attribution to a document and current actor can coexist with a summary that cannot identify the payment or tell a creation from an edit. That row does not establish a reconstructable correction."
+    },
+    {
+      "id": "CE-COMPARISON-0501",
+      "finding_id": "CE-FINDING-0488",
+      "rule_id": "CE-RULE-0002",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "e72e16bb21eef4a703d8544c4d7e46b6d6c5a4d8c232a6b9a1912bc19a9a9b88",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-001.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "15c2b7a30962c5f3322debb4c5758a35fe8c61f40f602a56a0c4a33f8302eff2",
+          "relationship": "application_policy",
+          "evidence_role": "counterpoint",
+          "implementation_relationship": "related_control",
+          "explanation": "In the pinned opt-in automated mode the arithmetic operator can use the configured conversion without a quote or conversion request on the arithmetic call. That policy supplies a contrast for the declared conversion boundary in the current FinKore rule."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. This concludes the scoped review of the pinned QuantLib Money conversion path together with the previously investigated day-count, coupon accrual, cash-flow observation boundary and fixing paths. QuantLib arithmetic settings are policy alternatives to FinKore's explicit, currency-compatible Money operations."
+    },
+    {
+      "id": "CE-COMPARISON-0502",
+      "finding_id": "CE-FINDING-0489",
+      "rule_id": "CE-RULE-0012",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "8a88acc7af869109720857bc87a8cdfde6b57c34772a844ecf57f2d4e0510e4f",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-005.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "dcb226bdfff8d7285f2a33f0896a7aede46032bd6033284f16bae7745d216873",
+          "relationship": "application_policy",
+          "evidence_role": "illustrates_risk",
+          "implementation_relationship": "related_control",
+          "explanation": "The selected evaluation date and eligible rate registrations affect the financial observation. The source illustrates why the evaluation context needs to identify facts that determine the result. It supplies no FinKore FX operation."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. A currency pair and amount alone do not identify the inputs to this conversion. The date and registration precedence matter for replay. This concerns supplied rates rather than FX market sourcing or settlement."
+    },
+    {
+      "id": "CE-COMPARISON-0503",
+      "finding_id": "CE-FINDING-0490",
+      "rule_id": "CE-RULE-0043",
+      "reviewed_by": "Codex /root",
+      "reviewed_on": "2026-12-13",
+      "disposition": "mapped",
+      "record_sha256": "f12bb4e7d451fef09ac7a8131f08279e22c5223cc1cdbcb2a6cdec8f98319955",
+      "requirement_ids": [],
+      "vector_ids": [],
+      "agentic_operations": [],
+      "bindings": [
+        {
+          "target_id": "CORE-004.3",
+          "target_path": "docs/coreDoc/core-doc.md",
+          "clause_sha256": "4ee8d0bdbc31496c3c51ac20cdd63015dd24da36c6d4b52fb54aff71711fa1f4",
+          "relationship": "application_policy",
+          "evidence_role": "context_only",
+          "implementation_relationship": "related_control",
+          "explanation": "The checker identity and time illustrate decision evidence in a command workflow. Replay of a saved command alone does not establish whether an earlier set of relevant financial facts still holds or provide a portable immutable approval history."
+        }
+      ],
+      "decision": {
+        "action": "keep_evidence",
+        "priority": "medium",
+        "by": "Codex /root",
+        "on": "2026-12-13"
+      },
+      "reason": "2026-12-13 static investigation by Codex /root. Codex /root checked the exact revision and comparison. The receipt identifies who acted on a pending command and when. A consumer evaluation would need separate evidence of the material facts that still apply to the authorized command."
     }
   ],
   "publications": {

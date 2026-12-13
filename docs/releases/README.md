@@ -43,6 +43,15 @@ Conformance manifest and vector formats remain 0.1, the search index remains
 1.1.0, research methodology remains 0.1.0 and private maintenance tooling remains
 0.1.0.
 
+### Experts evidence review
+
+The evidence review closes with scoped readings for all 115 registered software
+editions and 504 of 876 academic publication identities reassessed. Archived
+review versions remain recoverable from their verified snapshots. The 372
+remaining publication reassessments and open evidence and specialist validation
+questions carry forward to future versions through the
+[research catalog](../../experts/research/README.md#resume-an-evidence-completion-pass).
+
 ## FinKore 2.2.0 — 2026-12-08
 
 Project/editorial release published on GitHub as **Finkore 2.2.0**, using tag

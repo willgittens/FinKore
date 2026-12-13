@@ -106,6 +106,189 @@
         "No currency compatibility or exact decimal accumulator is shown. Mixed-currency parties are summed numerically; no local exactness/scale or duplicate check establishes that sum as portable Money. Commented schema validation and source examples do not prove XML or bank acceptance."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0411",
+      "title": "ACH file total validation initializes missing batch controls before checking totals",
+      "library_id": "CE-REPO-0011",
+      "edition_id": "CE-EDITION-0011",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0011:CE-EDITION-0011:fn05",
+          "path": "file.go",
+          "name": "ach.File.ValidateWith",
+          "start_line": 1072,
+          "end_line": 1129
+        },
+        {
+          "id": "CE-REPO-0011:CE-EDITION-0011:fn01",
+          "path": "file.go",
+          "name": "ach.(*File).ValidateTotals",
+          "start_line": 1170,
+          "end_line": 1192
+        },
+        {
+          "id": "CE-REPO-0011:CE-EDITION-0011:fn06",
+          "path": "file.go",
+          "name": "ach.File.IsADV",
+          "start_line": 1340,
+          "end_line": 1353
+        }
+      ],
+      "explanation": [
+        "The file and batch validation paths compare entry counts, amount totals and a truncated routing-number sum. On already populated input, the checked mismatch can be returned with the original control amounts. ValidateTotals first calls IsADV, which can create a missing domestic batch header or control before returning a totals error.",
+        "Separately checking totals still makes sense when per-record grammar checks were deferred. But this path does not establish a general non-mutating validator for arbitrary in-memory inputs. The source tests in file_test.go:2583–2607,2697–2743,2755–2812 cover parsing and staged file and entry validation, with no dedicated assertion for initialized missing batch controls."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0437",
+      "title": "Direct debit file controls can lag changes to attached payment groups",
+      "library_id": "CE-REPO-0107",
+      "edition_id": "CE-EDITION-0107",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "suspected_defect",
+      "functions": [
+        {
+          "id": "CE-REPO-0107:CE-EDITION-0107:fn01",
+          "path": "lib/Digitick/Sepa/PaymentInformation.php",
+          "name": "Digitick\\Sepa\\PaymentInformation::addTransfer",
+          "start_line": 152,
+          "end_line": 157
+        },
+        {
+          "id": "CE-REPO-0107:CE-EDITION-0107:fn02",
+          "path": "lib/Digitick/Sepa/TransferFile/BaseTransferFile.php",
+          "name": "Digitick\\Sepa\\TransferFile\\BaseTransferFile::addPaymentInformation",
+          "start_line": 61,
+          "end_line": 69
+        },
+        {
+          "id": "CE-REPO-0107:CE-EDITION-0107:fn03",
+          "path": "lib/Digitick/Sepa/TransferFile/BaseTransferFile.php",
+          "name": "Digitick\\Sepa\\TransferFile\\BaseTransferFile::accept",
+          "start_line": 74,
+          "end_line": 83
+        },
+        {
+          "id": "CE-REPO-0107:CE-EDITION-0107:fn04",
+          "path": "lib/Digitick/Sepa/TransferFile/Facade/BaseCustomerTransferFileFacade.php",
+          "name": "Digitick\\Sepa\\TransferFile\\Facade\\BaseCustomerTransferFileFacade::asXML",
+          "start_line": 58,
+          "end_line": 66
+        }
+      ],
+      "explanation": [
+        "A payment group updates its own amount and count when a transfer is attached. Adding that group to a file copies its current controls, while serialization visits the live group and transfers. Later attachment to the same group can therefore make header totals lag the current rows and group totals. The facade also reattaches accumulated groups to the same file when called again.",
+        "The source exposes group, aggregate and row observations at different times. This is a static candidate mismatch when the caller uses the mutable assembly order or repeatedly renders the same object. There are example inputs but no upstream test suite in the archive and no established bank acceptance or arbitrary-scale exactness."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0463",
+      "title": "Direct debit message validation leaves header reconciliation outside the field checks",
+      "library_id": "CE-REPO-0077",
+      "edition_id": "CE-EDITION-0077",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0077:CE-EDITION-0077:fn01",
+          "path": "pkg/pacs_v08/pacs.go",
+          "name": "FIToFICustomerDirectDebitV08.Validate",
+          "start_line": 360,
+          "end_line": 369
+        },
+        {
+          "id": "CE-REPO-0077:CE-EDITION-0077:fn02",
+          "path": "pkg/pacs_v08/pacs.go",
+          "name": "GroupHeader94.Validate",
+          "start_line": 504,
+          "end_line": 521
+        },
+        {
+          "id": "CE-REPO-0077:CE-EDITION-0077:fn03",
+          "path": "pkg/utils/validate.go",
+          "name": "Validate",
+          "start_line": 67,
+          "end_line": 103
+        },
+        {
+          "id": "CE-REPO-0077:CE-EDITION-0077:fn04",
+          "path": "pkg/common/types.go",
+          "name": "Max15NumericText.Validate",
+          "start_line": 368,
+          "end_line": 377
+        },
+        {
+          "id": "CE-REPO-0077:CE-EDITION-0077:fn05",
+          "path": "pkg/document/document.go",
+          "name": "Iso20022DocumentObject.Validate",
+          "start_line": 319,
+          "end_line": 331
+        }
+      ],
+      "explanation": [
+        "The pinned pacs.003.001.08 parser dispatches to a direct debit struct containing a group header and a slice of transaction entries. Its document, message and header methods delegate to field callbacks. The transaction count is checked as text, while the control sum is stored as a float64 without a field callback. The inspected call path neither compares the count with the slice length nor reconciles the control sum against a collection of amounts.",
+        "The source tests in pkg/pacs_v08/pacs_test.go:35–59 reject empty direct debit transaction, message and header values. They do not assert rejection of a mismatched count or control sum. This is a static observation about one library validator and one message version."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0464",
+      "title": "Payer reconciliation uses equality for payee details and a bound for state totals",
+      "library_id": "CE-REPO-0079",
+      "edition_id": "CE-EDITION-0079",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0079:CE-EDITION-0079:fn01",
+          "path": "pkg/file/file_instance.go",
+          "name": "(*fileInstance).Validate",
+          "start_line": 49,
+          "end_line": 66
+        },
+        {
+          "id": "CE-REPO-0079:CE-EDITION-0079:fn02",
+          "path": "pkg/file/person.go",
+          "name": "(*paymentPerson).integrationCheck",
+          "start_line": 309,
+          "end_line": 363
+        },
+        {
+          "id": "CE-REPO-0079:CE-EDITION-0079:fn03",
+          "path": "pkg/file/person.go",
+          "name": "(*paymentPerson).validatePaymentCodes",
+          "start_line": 398,
+          "end_line": 437
+        },
+        {
+          "id": "CE-REPO-0079:CE-EDITION-0079:fn04",
+          "path": "pkg/file/person.go",
+          "name": "(*paymentPerson).validateAmounts",
+          "start_line": 439,
+          "end_line": 494
+        },
+        {
+          "id": "CE-REPO-0079:CE-EDITION-0079:fn05",
+          "path": "pkg/file/person.go",
+          "name": "(*paymentPerson).validateFSCodes",
+          "start_line": 539,
+          "end_line": 596
+        }
+      ],
+      "explanation": [
+        "The legacy FIRE file validator checks each payer group separately. Declared payer codes bound the payee and state record codes. The end-of-payer total codes equal the union of payee codes. For each end-of-payer total code, the validator subtracts all payee amounts and requires a zero remainder. For the same codes it allows the sum of state records to fall below the payer total, but rejects an excess. Separate state-code checks address duplicate records and participation.",
+        "The assertions in pkg/file/file_test.go:220–255 separate a payment-code failure from the amount result and exercise the file-level error for mismatched totals. The fixtures at lines 357–371 cover missing or inconsistent state declarations. The inspected amount check pools state records and does not reconcile each state code to the corresponding payee subset."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

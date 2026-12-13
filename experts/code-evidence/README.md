@@ -272,15 +272,15 @@ The completed Round 1 working plan is preserved in ordinary local Git history
 at branch `codex/code-evidence-round1-completion`, commit
 `99a08302ccfc19f35bf75eb0a8ca9cb6939ac4bb`.
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `6f174d523934` (content fingerprint; no financial execution).
+Source snapshot `aa6b8d86c07b` (content fingerprint; no financial execution).
 
 - **115** — [Cataloged software projects](../../docs/institutional/metrics/metric-definitions.md#code-projects).
 - **115** — [Registered pinned software editions](../../docs/institutional/metrics/metric-definitions.md#code-editions).
-- **38** — [Completed scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-complete).
-- **17** — [Partial scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-partial).
-- **60** — [Unstarted registered code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-pending).
-- **403** — [Recorded implementation observations](../../docs/institutional/metrics/metric-definitions.md#code-observations).
-- **356** — [Collection-local code comparisons](../../docs/institutional/metrics/metric-definitions.md#code-comparisons).
+- **115** — [Completed scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-complete).
+- **0** — [Partial scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-partial).
+- **0** — [Unstarted registered code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-pending).
+- **490** — [Recorded implementation observations](../../docs/institutional/metrics/metric-definitions.md#code-observations).
+- **454** — [Collection-local code comparisons](../../docs/institutional/metrics/metric-definitions.md#code-comparisons).
 - **18** — [Selected historical code interpretations](../../docs/institutional/metrics/metric-definitions.md#code-selected-comparisons).
 
 [Definitions and interpretation](../../docs/institutional/metrics/README.md) · [Public data](../../learn/data/metrics.json).

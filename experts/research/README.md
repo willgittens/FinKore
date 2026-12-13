@@ -31,15 +31,15 @@ or [suggest a source or correction](../../CONTRIBUTING.md#contribute-knowledge).
 ## Cumulative research memory
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `6f174d523934` (content fingerprint; no financial execution).
+Source snapshot `aa6b8d86c07b` (content fingerprint; no financial execution).
 
 - **876** — [Cataloged publication identities](../../docs/institutional/metrics/metric-definitions.md#research-publications).
-- **462** — [Works with abstract-only reading](../../docs/institutional/metrics/metric-definitions.md#research-abstract-reviewed).
-- **126** — [Works with partial-text reading](../../docs/institutional/metrics/metric-definitions.md#research-partial-text).
-- **1** — [Works with reported full-text reading](../../docs/institutional/metrics/metric-definitions.md#research-full-text).
-- **168** — [Works with metadata only](../../docs/institutional/metrics/metric-definitions.md#research-metadata-only).
-- **119** — [Works with inaccessible reading attempts](../../docs/institutional/metrics/metric-definitions.md#research-inaccessible).
-- **38** — [Current critical research considerations](../../docs/institutional/metrics/metric-definitions.md#research-current-considerations).
+- **249** — [Works with abstract-only reading](../../docs/institutional/metrics/metric-definitions.md#research-abstract-reviewed).
+- **378** — [Works with partial-text reading](../../docs/institutional/metrics/metric-definitions.md#research-partial-text).
+- **29** — [Works with reported full-text reading](../../docs/institutional/metrics/metric-definitions.md#research-full-text).
+- **124** — [Works with metadata only](../../docs/institutional/metrics/metric-definitions.md#research-metadata-only).
+- **96** — [Works with inaccessible reading attempts](../../docs/institutional/metrics/metric-definitions.md#research-inaccessible).
+- **320** — [Current critical research considerations](../../docs/institutional/metrics/metric-definitions.md#research-current-considerations).
 
 [Definitions and interpretation](../../docs/institutional/metrics/README.md) · [Public data](../../learn/data/metrics.json).
 These units are separate: recorded activity and published cases do not establish
@@ -252,7 +252,11 @@ invariants without requiring an installed JSON Schema validator.
   `source.path` records only the historical import path; `source.snapshot` is
   the file used to retrieve the data. The historical path need not exist.
 - Findings use `session_id/FND-*`, and PUB labels are local to a session. REV/EVD
-  IDs belong to the consolidated report; the index retains each record's version.
+  IDs belong to the consolidated report. The findings index retains each version
+  and its `source.snapshot`, `source.heading`, and `source.line`. Current records
+  include `notes` inline. Archived records can omit `notes` when identical text
+  for the same ID appears elsewhere in the index. The snapshot at the recorded
+  line preserves that version's exact text, including its original context.
 - `is_current` distinguishes the current unified version from earlier versions.
   Removing a publication, notebook, or session from staging does not remove or
   invalidate the imported version. `storage_mode: "unified"` identifies this
@@ -280,6 +284,17 @@ the catalog neither checks whether the PDFs still exist nor opens them. The loca
 download tool has been removed. `preliminary-rules.json` and `.rule-mining*` files
 from the discarded experiment are not imported as evidence of reading or current
 findings.
+
+## Resume an evidence completion pass
+
+In [allSessions.json](allSessions.json), select sessions whose
+`source_snapshot.path` contains `evidence-completion`. In
+[allSeen.json](allSeen.json), begin with work identities that have no current
+reading in those sessions. Within the reassessed set, use
+`repeat_policy.eligible_for_deeper_reading` and the recorded source and version
+limits to identify follow-up readings. The
+[research traceability index](traceability.md) retains open evidence questions
+and their dispositions for later review.
 
 ## Persistence, interruptions, and evolution
 

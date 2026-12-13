@@ -12,7 +12,7 @@
       "edition_id": "CE-EDITION-0112",
       "collected_on": "2026-11-20",
       "relationship": "proposes",
-      "qualification": "not_critically_reviewed",
+      "qualification": "candidate",
       "functions": [
         {
           "id": "CE-REPO-0112:CE-EDITION-0112:fn01",
@@ -30,8 +30,8 @@
         }
       ],
       "explanation": [
-        "Fetched EUR-based float rates are flattened without dates and conversion computes value/fromRate*toRate. Each conversion fetches again, even when source and target labels match.",
-        "HTTP status, date freshness, positive/finite rates and schema completeness are not checked locally. A EUR identity request can depend on remote availability. Lowercase caller labels do not match uppercased map keys. Source tests assert nonzero/error properties, not an independently pinned exact conversion."
+        "Fetched EUR-based float rates are flattened under currency-only keys, even though the decoded input can carry a date per cube. A later occurrence of a key replaces earlier ones by traversal order. Disjoint keys from different dated cubes could coexist. The configured provider's actual daily responses were outside this reading.",
+        "ConvertRate refetches then multiplies by the target rate after dividing by the source rate. The function checks key presence, with date coherence and positive finite rates outside its checks. Source tests cover nonzero results and errors, without dated duplicates or an exact comparison."
       ],
       "context_requirement_ids": []
     },
@@ -65,7 +65,7 @@
       "edition_id": "CE-EDITION-0061",
       "collected_on": "2026-11-20",
       "relationship": "proposes",
-      "qualification": "not_critically_reviewed",
+      "qualification": "candidate",
       "functions": [
         {
           "id": "CE-REPO-0061:CE-EDITION-0061:fn01",
@@ -83,8 +83,8 @@
         }
       ],
       "explanation": [
-        "Conversion multiplies the externally obtained rate by the supplied amount through injected MathService and returns a string; the call contains no explicit scale or rounding mode.",
-        "Float inputs may already have host precision loss. A returned string does not prove exact decimal arithmetic or settle currency units. Reading a wrapper and its math provider must not count as independent formula support."
+        "Conversion multiplies the quote and supplied amount through injected MathService, with no explicit rounding parameter in the wrapper. Even the identity quote is multiplied. The package permits wallet versions under ^12.0. In the inspected 12.0.0 and 12.1.3 wallet profiles, the product is reduced to configurable scale using DOWN. The dependency range and configuration determine whether this profile applies.",
+        "The quote provider tests mock exception classes or compare with the configured provider. The USD-to-BTC fixture in tests/TestCase.php:38–51 uses a three-place rounded quote which is zero, so that case provides no evidence about preserving small nonzero quotes. A string return type alone cannot establish input precision, currency semantics or a faithful end-to-end FX calculation."
       ],
       "context_requirement_ids": []
     },
@@ -1301,6 +1301,80 @@
         "The cross-leg calls, builders and AbstractCurrencyConversion were read. LazyBound.with changes exposed context while retaining the captured query, so those contexts cannot be assumed interchangeable.",
         "The relevant provider/conversion implementations and a query whose legs or contexts differ; caller expects the requested target and dated snapshot. Two latest IMF legs can have different dates. A provider returning a different term can pass the local base-only guard; no actual provider response was executed. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
+    },
+    {
+      "id": "CE-FINDING-0410",
+      "title": "Currency conversion permits an omitted rate with an identity multiplier",
+      "library_id": "CE-REPO-0050",
+      "edition_id": "CE-EDITION-0050",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0050:CE-EDITION-0050:fn05",
+          "path": "src/Price.php",
+          "name": "CommerceGuys\\Pricing\\Price::convert",
+          "start_line": 67,
+          "end_line": 73
+        },
+        {
+          "id": "CE-REPO-0050:CE-EDITION-0050:fn18",
+          "path": "src/Price.php",
+          "name": "CommerceGuys\\Pricing\\Price::newPrice",
+          "start_line": 213,
+          "end_line": 224
+        }
+      ],
+      "explanation": [
+        "Price::convert accepts a target currency and defaults the multiplicative rate to one. It multiplies at a fixed six-place BCMath scale and creates a new Price with the supplied currency. The same multiplication runs when the labels match.",
+        "The API leaves quote sourcing and permission to use parity to the caller. A value with more than six fractional places can lose precision via this path even when the multiplier is one. The pinned edition provides README examples and source, without a native test covering this call. This is a bounded FX interface policy."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0448",
+      "title": "Forward FX conversion separates exchange settlement from the cash flow valuation date",
+      "library_id": "CE-REPO-0096",
+      "edition_id": "CE-EDITION-0096",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0096:CE-EDITION-0096:fn01",
+          "path": "python/rateslib/fx/fx_forwards.py",
+          "name": "FXForwards.convert",
+          "start_line": 597,
+          "end_line": 683
+        },
+        {
+          "id": "CE-REPO-0096:CE-EDITION-0096:fn02",
+          "path": "python/rateslib/fx/fx_forwards.py",
+          "name": "FXForwards._rate_without_validation",
+          "start_line": 457,
+          "end_line": 491
+        },
+        {
+          "id": "CE-REPO-0096:CE-EDITION-0096:fn03",
+          "path": "python/rateslib/fx/fx_forwards.py",
+          "name": "FXForwards.curve",
+          "start_line": 843,
+          "end_line": 911
+        },
+        {
+          "id": "CE-REPO-0096:CE-EDITION-0096:fn04",
+          "path": "python/tests/test_fx.py",
+          "name": "test_fxforwards_convert",
+          "start_line": 604,
+          "end_line": 629
+        }
+      ],
+      "explanation": [
+        "Forward conversion selects an oriented FX rate at the cash flow settlement date. A missing settlement uses the framework immediate date. A missing value date uses settlement. On matching dates the result is amount times FX. On different dates, conversion also multiplies by the target-currency discount factor at settlement divided by its factor at the value date. The projection curve uses the given collateral currency and defaults it to the source currency.",
+        "The upstream test asserts precise numeric and sensitivity values for USD-to-EUR conversion with explicit January 15 settlement and January 30 valuation, and separately for the immediate same-date defaults. The snapshot changes both dates between the two cases. The separate test_generate_proxy_curve fixture at lines 868–893 covers collateral-keyed direct and proxy lookup. It does not isolate a collateral switch on the conversion call itself."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }
