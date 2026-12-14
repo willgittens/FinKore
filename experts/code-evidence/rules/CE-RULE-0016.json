@@ -117,7 +117,7 @@
       ],
       "explanation": [
         "XIRR assigns null when its final iterate strings still differ, then uses that null in numeric rounding; under the recorded ECMAScript coercion contract the branch can expose zero instead of a distinct nonconvergence observation.",
-        "The assignment and final multiplication were read together with sumEq. This supports a conditional control-flow finding; it does not show that a particular input actually exhausts the loop.",
+        "The branch checks equality of iterate spellings rounded to five decimal places. That stopping condition does not measure how close the computed net present value is to zero. The observation follows from static control flow and no particular dataset was shown to exhaust the loop.",
         "A supplied mixed-sign, equally sized cash-flow/date input that reaches the exhaustion branch; native ECMAScript numeric coercion. A genuine zero rate and exhaustion mapped through null may become observationally identical. NaN/derivative/date behavior is not certified by the success fixture. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
     },
@@ -209,36 +209,6 @@
         "If the preceding amount calculations complete, the periods expression invokes BigDecimal.pow(-1) without MathContext, an overload whose recorded JDK8 contract rejects negative exponents.",
         "The exact chained call was read. Earlier operations can fail first, so the defensible conclusion is no ordinary success through this expression under that contract, not one universally observed exception path.",
         "Recorded JDK BigDecimal pow(int) contract and a backend that reaches that call after valid preceding monetary operations. The negative exponent is a literal-1 in the rejecting overload; adding a MathContext or reciprocal would be a different operation. No upstream JVM call was executed. No JVM execution. The Java8 BigDecimal pow(int) contract already read during R1-M1 is reused explicitly; backend errors before pow remain possible. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0358",
-      "title": "XIRR convergence failure is rounded into a zero rate",
-      "library_id": "CE-REPO-0103",
-      "edition_id": "CE-EDITION-0103",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "suspected_defect",
-      "functions": [
-        {
-          "id": "CE-REPO-0103:CE-EDITION-0103:fn21",
-          "path": "finance.js",
-          "name": "Finance.prototype.XIRR",
-          "start_line": 205,
-          "end_line": 240
-        },
-        {
-          "id": "CE-REPO-0103:CE-EDITION-0103:fn24",
-          "path": "finance.js",
-          "name": "sumEq",
-          "start_line": 256,
-          "end_line": 266
-        }
-      ],
-      "explanation": [
-        "When XIRR reaches its explicit unequal-iterate exhaustion branch, xirr becomes null and the recorded ECMAScript null-to-number semantics make the following rounding expression zero.",
-        "The source branch is unambiguous once entered. Whether any selected real dataset enters it is unobserved; stopping by toFixed(5) also does not certify an NPV residual.",
-        "Exhaustion with unequal final iterate spellings, standard recorded native numeric coercion, and no earlier exception. The same returned zero can represent a genuine zero rate or the failure branch; no concrete failed-root execution was performed. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
     },
     {

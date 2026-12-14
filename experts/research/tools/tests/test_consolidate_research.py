@@ -48,6 +48,8 @@ class ResearchMemoryTests(unittest.TestCase):
         self.assertEqual(wid, pub["work_id"])
         self.assertEqual(2, len(pub["reading_history"]))
         self.assertIn("title", pub["metadata_conflicts"])
+        self.assertEqual({"First study", "Changed title"}, {v["value"] for v in pub["metadata_variants"]["title"]})
+        self.assertNotIn("publication_year", pub["metadata_variants"])
         self.assertTrue(views["allSeen.json"]["works"][0]["repeat_policy"]["needs_follow_up"])
         self.assertFalse(pub["status"]["full_text_reviewed"])
         self.assertEqual(2, len(views["allFindings.json"]["findings"]))  # Session-local FND IDs are independent.
@@ -73,6 +75,11 @@ class ResearchMemoryTests(unittest.TestCase):
         self.assertEqual({"partial_text", "inaccessible"}, {r["reading_extent"] for r in work["reading_history"]})
         archive = self.root / "catalog/snapshots" / (mod.digest(original) + ".gz")
         self.assertEqual(original, gzip.decompress(archive.read_bytes()))
+        occurrence = next(row for row in work["occurrences"] if row["is_current"])
+        source = occurrence["source"]
+        manifest = json.loads(gzip.decompress((self.root / source["snapshot"]).read_bytes()))
+        index = int(source["json_pointer"].split("/")[-1])
+        self.assertEqual({"important": True}, manifest["publications"][index]["future_field"])
         (path / "manifest.json").unlink()
         views = self.run_catalog()
         self.assertEqual("unified", views["allSessions.json"]["sessions"][0]["storage_mode"])
@@ -88,6 +95,44 @@ class ResearchMemoryTests(unittest.TestCase):
         self.assertEqual(0, views["allSeen.json"]["total"])
         self.assertEqual(1, len(views["allPublications.json"]["publications"][0]["download_history"]))
         self.assertFalse(views["allPublications.json"]["publications"][0]["status"]["source_text_read"])
+
+    def test_curated_catalog_keeps_review_sources_and_specific_open_questions(self):
+        self.session(sid="reviewed")
+        self.session("candidate", "candidate", [{"id": "doi:10.1234/b"}], extent="abstract_only")
+        self.session("peripheral", "peripheral", [{"id": "doi:10.1234/c"}])
+        baseline = self.run_catalog()["allPublications.json"]["publications"]
+        ids = {w["identifiers"][0]: w["work_id"] for w in baseline}
+        candidate = ids["doi:10.1234/b"]
+        report = self.root / "allFindings.md"
+        report.write_text(f"""# Review
+
+## Open research questions
+
+- Can the reported result distinguish two stages? Candidate `{candidate}`.
+
+## Considerations
+
+### REV-0001 — Retained negative result
+
+- **Origin:** `reviewed/FND-0001`.
+- **Evidence assessment:** `not_supported`. **Progress:** `limited`.
+- **Learn reuse:** `not_recommended`.
+""")
+        views = self.run_catalog()
+        state = mod.load_state(self.root)
+        self.assertIn(ids["doi:10.1234/c"], state["identities"])
+        expected = {ids["doi:10.1234/a"], candidate}
+        self.assertEqual(expected, {w["work_id"] for w in views["allPublications.json"]["publications"]})
+        self.assertEqual(expected, {w["work_id"] for w in views["allSeen.json"]["works"]})
+        findings = views["allFindings.json"]
+        self.assertEqual({"reviewed", "candidate"}, {f["session_id"] for f in findings["findings"]})
+        self.assertEqual("not_supported", findings["reviews"][0]["assessment"])
+        mod.synchronize(self.root, check=True)
+
+        report.write_text(report.read_text().replace(candidate, "work:missing"))
+        with self.assertRaisesRegex(ValueError, "Unknown work under Open research questions"):
+            self.run_catalog()
+        self.assertEqual(state, mod.load_state(self.root))
 
     def test_blocked_and_unknown_are_never_reported_as_text_read(self):
         self.session(extent="inaccessible")
@@ -158,30 +203,65 @@ class ResearchMemoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_catalog()
 
-    def test_reviewer_updates_preserve_original_quote_and_previous_disposition(self):
+    def test_reviewer_updates_index_current_report_without_new_snapshots(self):
         sid = "60ae7dd3-c56f-4aa7-a6ac-23796248a017"
         self.session(sid=sid)
         path = self.root / "allFindings.md"
         review = f"### REV-0001 — Consideration\n\n- **Origin:** `{sid}/FND-0001`\n- **Evidence assessment:** `supported_with_limits`. **Progress:** `limited`.\n- **Evidence for reuse:** [EVD-0001](#evd-0001)\n\n**Learn reuse:** `needs_more_evidence`.\n\n### EVD-0001 — Source\n\n- **Origins:** `{sid}/FND-0001`\n\n> Exact source wording.\n"
         path.write_text(review)
         self.run_catalog()
+        snapshots = set((self.root / "catalog/snapshots").glob("*.gz"))
         path.write_text(review.replace("needs_more_evidence", "not_recommended"))
         self.run_catalog()
         path.write_text("# Revised notebook header\n\n" + path.read_text())
         views = self.run_catalog()
         catalog = views["allFindings.json"]
-        first, repeated, current = catalog["reviews"]
-        self.assertIn("needs_more_evidence", first["notes"])
+        current, = catalog["reviews"]
         self.assertIn("not_recommended", current["notes"])
-        self.assertEqual("not_recommended", repeated["readiness"])
-        self.assertNotIn("notes", repeated)
-        snapshot = self.root / repeated["source"]["snapshot"]
-        lines = gzip.decompress(snapshot.read_bytes()).decode().splitlines()
-        self.assertEqual(repeated["source"]["heading"], lines[repeated["source"]["line"] - 1][4:])
-        self.assertEqual("Exact source wording.", catalog["evidence"][0]["exact_quote"])
-        self.assertNotIn("notes", catalog["evidence"][0])
-        self.assertEqual(1, catalog["counts"]["current_reviews"])
+        self.assertEqual("not_recommended", current["readiness"])
+        self.assertEqual("allFindings.md", current["source"]["path"])
+        self.assertEqual(mod.digest(path.read_bytes()), current["source"]["sha256"])
+        lines = path.read_text().splitlines()
+        self.assertEqual(current["source"]["heading"], lines[current["source"]["line"] - 1][4:])
+        evidence, = catalog["evidence"]
+        self.assertEqual("Exact source wording.", evidence["exact_quote"])
+        self.assertEqual([f"{sid}/FND-0001"], evidence["origins"])
+        self.assertIn("snapshot", catalog["findings"][0]["source"])
+        self.assertEqual(snapshots, set((self.root / "catalog/snapshots").glob("*.gz")))
+        self.assertEqual([], mod.load_state(self.root)["review_revisions"])
         mod.synchronize(self.root, check=True)
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing canonical research review"):
+            mod.synchronize(self.root, check=True)
+
+    def test_legacy_review_snapshot_registry_migrates_without_deleting_old_bytes(self):
+        self.session()
+        report = self.root / "allFindings.md"
+        report.write_text("### REV-0001 — Current\n\n- **Origin:** `s1/FND-0001`.\n")
+        self.run_catalog()
+        state_path = self.root / "catalog/state.json"
+        state = mod.load_state(self.root)
+        old = mod.Snapshots(self.root, writing=True).capture(report)
+        state["review_revisions"] = [old]
+        state["current_review"] = old
+        state_path.write_bytes(mod.encoded(state))
+        with self.assertRaisesRegex(ValueError, "Catalog requires consolidation"):
+            mod.synchronize(self.root, check=True)
+        self.run_catalog()
+        self.assertEqual([], mod.load_state(self.root)["review_revisions"])
+        self.assertEqual(report.read_bytes(), gzip.decompress((self.root / old["snapshot"]).read_bytes()))
+        mod.synchronize(self.root, check=True)
+
+    def test_free_form_assessment_is_not_an_active_classification(self):
+        sid = "60ae7dd3-c56f-4aa7-a6ac-23796248a017"
+        self.session(sid=sid)
+        report = self.root / "allFindings.md"
+        report.write_text(
+            f"### REV-0001 — Consideration\n\n- **Origin:** `{sid}/FND-0001`\n"
+            "- **Evidence assessment:** `The paper describes a bounded example.`\n"
+        )
+        with self.assertRaisesRegex(ValueError, "Unknown evidence assessment for REV-0001"):
+            self.run_catalog()
 
     def test_concurrent_optional_notebook_creation_rejects_mixed_capture(self):
         path = self.session(notebook=False)
@@ -290,7 +370,7 @@ class ResearchMemoryTests(unittest.TestCase):
         self.assertEqual(legacy["sessions"]["s1"]["revisions"], state["sessions"]["s1"]["revisions"])
         mod.synchronize(self.root, check=True)
 
-    def test_unify_links_preserves_report_quotes_and_historical_bytes(self):
+    def test_unify_links_preserves_report_quotes_without_archiving_report_versions(self):
         self.session()
         original = "# Report\n\n## Scope and coverage\n\n[manifest](manifests/first/manifest.json) and [notebook](manifests/first/findings.md).\n\n> Exact source text remains unchanged.\n"
         report = self.root / "allFindings.md"
@@ -305,8 +385,8 @@ class ResearchMemoryTests(unittest.TestCase):
         self.assertIn(refs["manifest.json"]["snapshot"], updated)
         self.assertIn(refs["findings.md"]["snapshot"], updated)
         self.assertIn("> Exact source text remains unchanged.", updated)
-        archive = self.root / "catalog/snapshots" / (mod.digest(original.encode()) + ".gz")
-        self.assertEqual(original.encode(), gzip.decompress(archive.read_bytes()))
+        self.assertEqual({x["snapshot"] for x in refs.values()},
+                         {p.relative_to(self.root).as_posix() for p in (self.root / "catalog/snapshots").glob("*.gz")})
         state_bytes = (self.root / "catalog/state.json").read_bytes()
         mod.synchronize(self.root, unify_links=True)
         self.assertEqual(state_bytes, (self.root / "catalog/state.json").read_bytes())

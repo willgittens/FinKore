@@ -260,50 +260,6 @@
       }
     },
     {
-      "id": "CE-FINDING-0204",
-      "title": "Style equality omits an observable grouping field",
-      "library_id": "CE-REPO-0004",
-      "edition_id": "CE-EDITION-0004",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "suspected_defect",
-      "functions": [
-        {
-          "id": "CE-REPO-0004:CE-EDITION-0004:fn256",
-          "path": "src/main/java/org/joda/money/format/MoneyAmountStyle.java",
-          "name": "org.joda.money.format.MoneyAmountStyle.withExtendedGroupingSize",
-          "start_line": 514,
-          "end_line": 527
-        },
-        {
-          "id": "CE-REPO-0004:CE-EDITION-0004:fn263",
-          "path": "src/main/java/org/joda/money/format/MoneyAmountStyle.java",
-          "name": "org.joda.money.format.MoneyAmountStyle.equals",
-          "start_line": 626,
-          "end_line": 644
-        },
-        {
-          "id": "CE-REPO-0004:CE-EDITION-0004:fn264",
-          "path": "src/main/java/org/joda/money/format/MoneyAmountStyle.java",
-          "name": "org.joda.money.format.MoneyAmountStyle.hashCode",
-          "start_line": 651,
-          "end_line": 664
-        },
-        {
-          "id": "CE-REPO-0004:CE-EDITION-0004:fn230",
-          "path": "src/main/java/org/joda/money/format/AmountPrinterParser.java",
-          "name": "org.joda.money.format.AmountPrinterParser.print",
-          "start_line": 46,
-          "end_line": 112
-        }
-      ],
-      "explanation": [
-        "MoneyAmountStyle equality and hashing omit extendedGroupingSize although amount printing uses it.",
-        "withExtendedGroupingSize changes an immutable style property; equals/hashCode compare other style fields but omit this one. AmountPrinterParser obtains extendedGroupingSize and uses it to determine grouping boundaries. Thus styles differing only there can compare equal yet produce different grouping for sufficiently long amounts. This concerns configuration identity, not numerical Money equality.",
-        "Two otherwise identical grouping-enabled styles with different effective extended grouping sizes and enough integer digits. A short amount or disabled grouping may render identical text; no observed hash collision value or runtime formatted output is asserted. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
       "id": "CE-FINDING-0210",
       "title": "Variadic comparisons can accept nonmonotonic four-value sequences",
       "library_id": "CE-REPO-0024",

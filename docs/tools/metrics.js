@@ -214,7 +214,9 @@ function researchSources(root, r, requirementIds) {
   const pubs = r.json('experts/research/allPublications.json'), seen = r.json('experts/research/allSeen.json'), findings = r.json('experts/research/allFindings.json')
   for (const [label, doc] of [['state', state], ['publications', pubs], ['seen', seen], ['findings', findings]]) r.validate('experts/research/schemas/catalog.schema.json', doc, `research ${label}`)
   assert(state.generation_id === pubs.generation_id, 'Research state/view generation mismatch')
-  assert(Object.keys(state.identities).length === pubs.total, 'Research identity registry/view mismatch')
+  // The consolidator checks the complete active selection against the current
+  // review. The backing registry also knows identities from archived sessions.
+  assert(pubs.publications.every(work => Object.hasOwn(state.identities, work.work_id)), 'Research identity registry/view mismatch')
   const checked = new Set()
   function checkSnapshots(value) {
     if (!value || typeof value !== 'object') return

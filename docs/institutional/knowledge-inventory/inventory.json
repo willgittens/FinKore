@@ -567,12 +567,6 @@
       "area": "Experts",
       "sources": [
         {
-          "path": "experts/research/allFindings.json",
-          "canonical_id": "REV-0001",
-          "pointer": "/reviews/76",
-          "id_field": "id"
-        },
-        {
           "path": "experts/research/allFindings.md",
           "canonical_id": "REV-0001",
           "anchor": "rev-0001"
@@ -623,12 +617,6 @@
       "domain": "Audit",
       "area": "Experts",
       "sources": [
-        {
-          "path": "experts/research/allFindings.json",
-          "canonical_id": "REV-0011",
-          "pointer": "/reviews/86",
-          "id_field": "id"
-        },
         {
           "path": "experts/research/allFindings.md",
           "canonical_id": "REV-0011",
@@ -681,12 +669,6 @@
       "area": "Experts",
       "sources": [
         {
-          "path": "experts/research/allFindings.json",
-          "canonical_id": "REV-0035",
-          "pointer": "/reviews/109",
-          "id_field": "id"
-        },
-        {
           "path": "experts/research/allFindings.md",
           "canonical_id": "REV-0035",
           "anchor": "rev-0035"
@@ -735,12 +717,6 @@
       "domain": "Verification",
       "area": "Experts",
       "sources": [
-        {
-          "path": "experts/research/allFindings.json",
-          "canonical_id": "REV-0025",
-          "pointer": "/reviews/100",
-          "id_field": "id"
-        },
         {
           "path": "experts/research/allFindings.md",
           "canonical_id": "REV-0025",
@@ -1835,12 +1811,6 @@
           "id_field": "id"
         },
         {
-          "path": "experts/research/allFindings.json",
-          "canonical_id": "REV-0001",
-          "pointer": "/reviews/76",
-          "id_field": "id"
-        },
-        {
           "path": "experts/research/allFindings.md",
           "canonical_id": "REV-0001",
           "anchor": "rev-0001"
@@ -1946,12 +1916,6 @@
       "rationale": "The not_supported/not_recommended disposition demonstrates retaining negative findings rather than promoting all evidence.",
       "limitations": "Do not publish the rejected conflict as a positive claim.",
       "sources": [
-        {
-          "path": "experts/research/allFindings.json",
-          "canonical_id": "REV-0011",
-          "pointer": "/reviews/86",
-          "id_field": "id"
-        },
         {
           "path": "experts/research/allFindings.md",
           "canonical_id": "REV-0011",

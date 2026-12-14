@@ -158,7 +158,7 @@ REV-0001 distinguishes an application quantum from the existing obligation to de
 - **Contradictory assets:** No contradiction asserted
 - **Last inventory review:** 2026-11-25
 
-**Canonical sources:** [REV-0001](../../../experts/research/allFindings.json) (JSON pointer `/reviews/76`); [REV-0001](../../../experts/research/allFindings.md#rev-0001).
+**Canonical sources:** [REV-0001](../../../experts/research/allFindings.md#rev-0001).
 
 ## KI-ASSET-0007
 
@@ -184,7 +184,7 @@ REV-0011 rejects the proposed inference that an editing convenience establishes 
 - **Contradictory assets:** No contradiction asserted
 - **Last inventory review:** 2026-11-25
 
-**Canonical sources:** [REV-0011](../../../experts/research/allFindings.json) (JSON pointer `/reviews/86`); [REV-0011](../../../experts/research/allFindings.md#rev-0011).
+**Canonical sources:** [REV-0011](../../../experts/research/allFindings.md#rev-0011).
 
 ## KI-ASSET-0008
 
@@ -210,7 +210,7 @@ REV-0035 separates snapshot coherence, business freshness and supplied-observati
 - **Contradictory assets:** No contradiction asserted
 - **Last inventory review:** 2026-11-25
 
-**Canonical sources:** [REV-0035](../../../experts/research/allFindings.json) (JSON pointer `/reviews/109`); [REV-0035](../../../experts/research/allFindings.md#rev-0035).
+**Canonical sources:** [REV-0035](../../../experts/research/allFindings.md#rev-0035).
 
 ## KI-ASSET-0009
 
@@ -236,7 +236,7 @@ REV-0025 explains why case existence, executed observations and universal correc
 - **Contradictory assets:** No contradiction asserted
 - **Last inventory review:** 2026-11-25
 
-**Canonical sources:** [REV-0025](../../../experts/research/allFindings.json) (JSON pointer `/reviews/100`); [REV-0025](../../../experts/research/allFindings.md#rev-0025).
+**Canonical sources:** [REV-0025](../../../experts/research/allFindings.md#rev-0025).
 
 ## KI-ASSET-0010
 

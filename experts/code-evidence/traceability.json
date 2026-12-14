@@ -580,7 +580,7 @@
       "reviewed_by": "Codex /root/r1_m3_future",
       "reviewed_on": "2026-11-21",
       "disposition": "not_mapped",
-      "record_sha256": "b8e5ea75f62f1415daab8a6ff8caf380813c6877aa759979af7d547f84aa7653",
+      "record_sha256": "6a494e99f0c3f247ad7712a6edad39021c83c91f3340cf2455ba517b6141f22b",
       "requirement_ids": [],
       "vector_ids": [],
       "agentic_operations": [],
@@ -591,31 +591,9 @@
         "by": "Codex /root",
         "on": "2026-11-23",
         "question": "Which cash-flow sign, period count and beginning/end convention define the zero-rate payment limit?",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Annuity/numerical-finance domain owner"
+        "role": "FinKore maintainers — triage and scope; specialist/domain owner unassigned: Annuity/numerical-finance domain owner"
       },
-      "reason": "R1-C2 applicability: deferred_candidate. PMT zero-rate limiting branches and ndarray timing coercion belong to a future annuity contract, not Core scalar Money division. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
-      "id": "CE-COMPARISON-0019",
-      "finding_id": "CE-FINDING-0019",
-      "rule_id": "CE-RULE-0005",
-      "reviewed_by": "Codex /root/r1_m3_future",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "2f6f8c0e7af8b4e9ec83f3c5cae8774c86e563d902c53297d2e0ea11e2619189",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "defer",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-23",
-        "question": "Should FinKore define the installment boundary recurs through a declared port? An annuity proposal should state scalar/array scope, period units and invalid timing before reuse; retain the declared NumPy port lineage.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Annuity/numerical finance domain owner"
-      },
-      "reason": "R1-C2 applicability: deferred_candidate. The PMT TypeScript port shares NumPy ancestry; Core defines no annuity timing/sign formula to execute here. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
+      "reason": "R1-C2 applicability: deferred_candidate. PMT zero-rate limiting branches and ndarray timing coercion belong to a future annuity contract, not Core scalar Money division. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Curated consultation uses CE-FINDING-0363 for the declared scalar port and its separate timing admission behavior."
     },
     {
       "id": "CE-COMPARISON-0020",
@@ -954,7 +932,7 @@
       "reviewed_by": "Codex /root/r1_m3_future",
       "reviewed_on": "2026-11-21",
       "disposition": "not_mapped",
-      "record_sha256": "16d490da4d1d69bfb470b852f56733e21f1c5833e35e50a5d2092178fb3095d7",
+      "record_sha256": "a6fe21e2bcad2b6c5bf3c88de1baaceedba97f5fd9be40c97f19d78444d17337",
       "requirement_ids": [],
       "vector_ids": [],
       "agentic_operations": [],
@@ -965,9 +943,9 @@
         "by": "Codex /root",
         "on": "2026-11-23",
         "question": "Does valuation start at period zero or one, and are scheduled intervals civil dates or elapsed hours?",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Valuation/numerical-finance domain owner"
+        "role": "FinKore maintainers — triage and scope; specialist/domain owner unassigned: Valuation/numerical-finance domain owner"
       },
-      "reason": "R1-C2 applicability: deferred_candidate. Periodic versus dated NPV origins and duration denominators are deferred cash-flow valuation semantics. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
+      "reason": "R1-C2 applicability: deferred_candidate. Periodic versus dated NPV origins and duration denominators are deferred cash-flow valuation semantics. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Curated consultation retains the first-flow origin and corresponding derivative scope from the same pinned source."
     },
     {
       "id": "CE-COMPARISON-0035",
@@ -1108,7 +1086,7 @@
       "reviewed_by": "Codex /root/r1_m3_future",
       "reviewed_on": "2026-11-21",
       "disposition": "not_mapped",
-      "record_sha256": "e58d8c03df0c4472bd7c791c958f69af8ef167c5e3500ba03ee38bb6f2205167",
+      "record_sha256": "16a5c4eaaa07bcb00e2f3dff5a7901502ebd9c38e25fce8542cfa5631edb3ef7",
       "requirement_ids": [],
       "vector_ids": [],
       "agentic_operations": [],
@@ -1119,9 +1097,9 @@
         "by": "Codex /root",
         "on": "2026-11-23",
         "question": "Should FinKore define nonconvergence must remain distinguishable from a genuine zero result? Numerical-finance review should separate failure, residual and valid-zero observations and define supported date ordering.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Financial solvers/actuarial numerics domain owner"
+        "role": "FinKore maintainers — triage and scope; specialist/domain owner unassigned: Financial solvers/actuarial numerics domain owner"
       },
-      "reason": "R1-C2 applicability: deferred_candidate. XIRR nonconvergence collapsing to zero is a solver outcome question; Core does not define XIRR or reinterpret it as Money construction. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
+      "reason": "R1-C2 applicability: deferred_candidate. XIRR nonconvergence collapsing to zero is a solver outcome question; Core does not define XIRR or reinterpret it as Money construction. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Curated consultation keeps the exhaustion branch and iterate comparison together at the same pinned source location."
     },
     {
       "id": "CE-COMPARISON-0042",
@@ -2941,28 +2919,6 @@
       "reason": "R1-C2 applicability: deferred_candidate. Greedy expense-debt matching/minimum transfer count is a settlement optimization problem outside Core Money allocation. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0128",
-      "finding_id": "CE-FINDING-0128",
-      "rule_id": "CE-RULE-0024",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "98b4acc2b9d501bc06321ba1a2492b4648c26d49a0409f9c56d785117b8c3c7c",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "defer",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-23",
-        "question": "Should FinKore define editing expense participants rewrites allocation context and requires callback guards? A composing application should define backend validation and expense-history evolution explicitly; do not promote demo UI behavior to a financial control guarantee.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Financial integration/composition domain owner"
-      },
-      "reason": "R1-C2 applicability: deferred_candidate. Expense participant deletion and UI percentage selection are application policies; Core allocation does not require participant percentages to total 100 or define demo history. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0129",
       "finding_id": "CE-FINDING-0129",
       "rule_id": "CE-RULE-0021",
@@ -3454,29 +3410,6 @@
       "reason": "R1-C2 applicability: deferred_candidate. Changing a rate-table base without rebasing quotes is an FX source contract, not ordinary Money arithmetic. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0147",
-      "finding_id": "CE-FINDING-0147",
-      "rule_id": "CE-RULE-0013",
-      "reviewed_by": "Codex /root",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "f9168da60095c4fa8097a969479951ce94ff55a41b6d1704efc1ac2342644cc4",
-      "requirement_ids": [
-        "MONEY-SERIALIZATION-001",
-        "MONEY-ROUNDING-001"
-      ],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "low",
-        "by": "Codex /root",
-        "on": "2026-11-21"
-      },
-      "reason": "R1-C2 applicability: context_only. Fixed-two-place and Babel formatters are native presentation functions, explicitly distinct from the Money serializer. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0148",
       "finding_id": "CE-FINDING-0148",
       "rule_id": "CE-RULE-0024",
@@ -3906,26 +3839,6 @@
         "on": "2026-11-21"
       },
       "reason": "R1-C2 applicability: context_only. Bare-number JSON from a wrapper with no stored ISO currency does not implement the complete tagged Money interchange responsibility; retain the format limitation without manufacturing missing serialization in a binding. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. R1-C4 audit by Codex /root on 2026-11-23: withdrew the historical conformance score; The old0/1 numeric parsing observation did not evaluate storage/default hooks. The dated native observation is contextual, not a portable-operation result. Original collection identity and static reading remain unchanged."
-    },
-    {
-      "id": "CE-COMPARISON-0165",
-      "finding_id": "CE-FINDING-0165",
-      "rule_id": "CE-RULE-0013",
-      "reviewed_by": "Codex /root",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "343c5e9ea8a44c40fcee07e1b132d7aeb450419dd50f9e48d240a990e8db201e",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "low",
-        "by": "Codex /root",
-        "on": "2026-11-21"
-      },
-      "reason": "R1-C2 applicability: context_only. The documentary callback formats a value incorrectly, but Core does not define that display grammar and it is not the shipped serializer. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
       "id": "CE-COMPARISON-0166",
@@ -4960,26 +4873,6 @@
       "reason": "R1-C2 applicability: deferred_candidate. Registry replacement transactions and supplied-rate conversion object-identity shortcuts are outside current Core registry/FX scope. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0204",
-      "finding_id": "CE-FINDING-0204",
-      "rule_id": "CE-RULE-0025",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "fa0b8f9ae3cafad2dae6ebdd767a978ac97a4062b18a9727f975f22a9a08b3b5",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-21"
-      },
-      "reason": "R1-C2 applicability: context_only. Formatter-style equality/hash omit a display grouping attribute; Core Money numeric equality does not define equality of formatter configuration. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0205",
       "finding_id": "CE-FINDING-0205",
       "rule_id": "CE-RULE-0030",
@@ -5232,28 +5125,6 @@
         "on": "2026-11-23"
       },
       "reason": "R1-C2 applicability: comparable_with_profile. The public native Money construction/exactness path can be assessed with its actual Number/long/BigDecimal dispatch. Minor-unit accessors and Monger storage are not automatically portable JSON serialization. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. R1-C5 (Codex /root, 2026-11-23): all declared profiles assessed; primary results, separate controls and unresolved execution limits are recorded in the finding conformance summary."
-    },
-    {
-      "id": "CE-COMPARISON-0214",
-      "finding_id": "CE-FINDING-0214",
-      "rule_id": "CE-RULE-0012",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "7f749813c7b80ea1b1047a71983ee2e2d3a884c3431d4012c8d48f77e2a9b52a",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "defer",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-23",
-        "question": "Should FinKore define formatting arity selects different dynamic configuration roots? If exposing a stable presentation policy, specify which arities share configuration and when snapshots are rebuilt.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Metadata/integration domain owner"
-      },
-      "reason": "R1-C2 applicability: deferred_candidate. Dynamic localized formatter configuration/snapshot selection is presentation policy, with no Core formatting operation. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
       "id": "CE-COMPARISON-0215",
@@ -5869,30 +5740,6 @@
       "reason": "R1-C2 applicability: deferred_candidate. extractPercentage decomposes an included gross component using p/(100+p); Core Rate application is multiplication by p/100 and does not define included tax/base extraction. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0237",
-      "finding_id": "CE-FINDING-0237",
-      "rule_id": "CE-RULE-0030",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "2331cefa8bb01c5308da99eb50ad91e67932c032d56eccc5463cea539eb6abe2",
-      "requirement_ids": [
-        "MONEY-SERIALIZATION-001",
-        "MONEY-SERIALIZATION-002",
-        "MONEY-SERIALIZATION-008"
-      ],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-21"
-      },
-      "reason": "R1-C2 applicability: context_only. The native integer-minor serializer and ICU display are additional profiles; no reverse portable parser or numerical round-trip defect is established by direct schema differences. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0238",
       "finding_id": "CE-FINDING-0238",
       "rule_id": "CE-RULE-0003",
@@ -6407,26 +6254,6 @@
         "on": "2026-11-23"
       },
       "reason": "R1-C2 applicability: comparable_with_profile. Compare Money2 wrapper plus the pinned compatible Fixed allocation as one mechanism; require matched scale and observe zero-weight admission rather than counting dependency reuse as independent support. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. R1-C4 audit by Codex /root on 2026-11-23: replaced the earlier selected-set score after source/function/policy review and actual native reevaluation. The explicit conformance.test_ids identify the corrected selection; comparison vector references remain reading context. Broader R1-C3 profile coverage and independent financial validation are not implied. R1-C5 (Codex /root, 2026-11-23): all declared profiles assessed; primary results, separate controls and unresolved execution limits are recorded in the finding conformance summary."
-    },
-    {
-      "id": "CE-COMPARISON-0253",
-      "finding_id": "CE-FINDING-0253",
-      "rule_id": "CE-RULE-0013",
-      "reviewed_by": "Codex /root",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "f60eba0f539b47701506d667f17b39de105f89a33325fcb83b514d3a3789281f",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "low",
-        "by": "Codex /root",
-        "on": "2026-11-21"
-      },
-      "reason": "R1-C2 applicability: context_only. PatternEncoder reuse requires a direct internal import and is not the root Money.format path; no Core display-encoder lifecycle is specified. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
       "id": "CE-COMPARISON-0254",
@@ -8044,26 +7871,6 @@
       "reason": "R1-C2 applicability: context_only. Localize human grammar and default/token currency selection are outside portable JSON; no Core rule selects the human ambiguity policy. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0311",
-      "finding_id": "CE-FINDING-0311",
-      "rule_id": "CE-RULE-0012",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "d5f502fb6817f446b9ee8b2922011b2ffea3f18ec6d253030b4145e04ebb6b31",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "low",
-        "by": "Codex /root",
-        "on": "2026-11-21"
-      },
-      "reason": "R1-C2 applicability: context_only. Shallow context-container copying does not itself mutate Money amount/currency. There is no portable context-clone operation, and Core does not require every provider list to be deeply immutable. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0312",
       "finding_id": "CE-FINDING-0312",
       "rule_id": "CE-RULE-0012",
@@ -8128,26 +7935,6 @@
       "reason": "R1-C2 applicability: deferred_candidate. Provider membership versus pair availability is an FX service discovery contract. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0315",
-      "finding_id": "CE-FINDING-0315",
-      "rule_id": "CE-RULE-0024",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "c0df7ba2bc89d202dc7f8a1bec60601befa1322f90d0f8245d432c2dd6c0743e",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-21"
-      },
-      "reason": "R1-C2 applicability: context_only. Callback effect obligations and provider selection are consumer-owned extension context, not an executable generic Entity/Workflow or Money operation of this API alone. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0316",
       "finding_id": "CE-FINDING-0316",
       "rule_id": "CE-RULE-0025",
@@ -8170,28 +7957,6 @@
         "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Money comparison/operator owner"
       },
       "reason": "R1-C2 applicability: context_only. NumberValue supplies a provider-dependent number conversion/compare template, not a concrete currency-bearing Money comparison. A specific provider/monetary entry would need separate source correspondence. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
-      "id": "CE-COMPARISON-0317",
-      "finding_id": "CE-FINDING-0317",
-      "rule_id": "CE-RULE-0033",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "9161922fedd870bf9d716131d61fdcb395bf61676dd0bb9ed6ab09a8d7796bc8",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "defer",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-23",
-        "question": "Should FinKore define jsr354 api: service cache exposes different mutation behavior on hit and first load? Return a consistently immutable snapshot or document mutable service-list lifecycle and ordering.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Financial provider integration domain owner"
-      },
-      "reason": "R1-C2 applicability: deferred_candidate. Service-cache list ownership is extension infrastructure, not Core immutable Money or Audit history. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
       "id": "CE-COMPARISON-0318",
@@ -9025,28 +8790,6 @@
       "reason": "R1-C2 applicability: deferred_candidate. DateTime-to-Date loss occurs in a business-day arithmetic API; Core does not define business-day timestamp arithmetic. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0358",
-      "finding_id": "CE-FINDING-0358",
-      "rule_id": "CE-RULE-0016",
-      "reviewed_by": "Codex /root/r1_m3_future",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "380079dd9708c976acf22ee429dc5b65ad08541367195f11dc544e55d724e9cf",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "defer",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-23",
-        "question": "Should FinKore define xirr convergence failure is rounded into a zero rate? A solver-specific change should retain distinct nonconvergence evidence and paired valid-zero controls, without inventing a Core solver error.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Financial solvers/actuarial numerics domain owner"
-      },
-      "reason": "R1-C2 applicability: deferred_candidate. The XIRR null-to-zero exhaustion path is deferred solver evidence, not a defined Core portable error. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0359",
       "finding_id": "CE-FINDING-0359",
       "rule_id": "CE-RULE-0004",
@@ -9243,28 +8986,6 @@
       "reason": "R1-C2 applicability: deferred_candidate. IRR sign admission, finite checks and Newton convergence certificates belong to a future solver contract. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
-      "id": "CE-COMPARISON-0368",
-      "finding_id": "CE-FINDING-0368",
-      "rule_id": "CE-RULE-0015",
-      "reviewed_by": "Codex /root/r1_m3_future",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "5bc1cee437473cfb7905d15974fb669c570b2e7734ac13e17b3a03e4bb61506a",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "defer",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-11-23",
-        "question": "Should FinKore define periodic and scheduled valuation have different time origins? Valuation review should preserve both policies as distinct interfaces and avoid treating their numerical solvers as equivalent.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Cash-flow valuation domain owner"
-      },
-      "reason": "R1-C2 applicability: deferred_candidate. Period-one versus first-date-zero NPV discount origins are outside Core. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
       "id": "CE-COMPARISON-0369",
       "finding_id": "CE-FINDING-0369",
       "rule_id": "CE-RULE-0018",
@@ -9329,28 +9050,6 @@
         "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Valuation/market data domain owner"
       },
       "reason": "R1-C2 applicability: deferred_candidate. Comparative chart date alignment is an investment-series presentation policy, not a Core timestamp or Money operation. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
-    },
-    {
-      "id": "CE-COMPARISON-0372",
-      "finding_id": "CE-FINDING-0372",
-      "rule_id": "CE-RULE-0012",
-      "reviewed_by": "Codex /root/r1_m3_context",
-      "reviewed_on": "2026-11-21",
-      "disposition": "not_mapped",
-      "record_sha256": "b883dd38f25e371c864bffecfdd523de1b3857df43b14964ac953aabc4a1d5f5",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "defer",
-        "priority": "low",
-        "by": "Codex /root",
-        "on": "2026-11-23",
-        "question": "Should FinKore define chart helpers alter warning context for subsequent financial calls? Restore warning options with a scoped cleanup and keep diagnostics independent of plotting history.",
-        "role": "FinKore maintainers \u2014 triage and scope; specialist/domain owner unassigned: Metadata/integration domain owner"
-      },
-      "reason": "R1-C2 applicability: deferred_candidate. Chart wrappers changing R warning options are session/presentation context; Core defines neither chart behavior nor those valuation functions. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases."
     },
     {
       "id": "CE-COMPARISON-0373",
@@ -9853,20 +9552,9 @@
       "rule_id": "CE-RULE-0042",
       "reviewed_by": "Codex /root (R1-C2)",
       "reviewed_on": "2026-11-23",
-      "disposition": "mapped",
+      "disposition": "not_mapped",
       "record_sha256": "b3b01eeb21ab2fef612cb10c36627aacb290e336a26ee0dfdeb674f81e65a5c4",
-      "requirement_ids": [
-        "AUDIT-EVENT-001",
-        "AUDIT-EVENT-002",
-        "AUDIT-EVENT-004",
-        "AUDIT-EVENT-005",
-        "AUDIT-EVENT-007",
-        "AUDIT-ACTOR-001",
-        "AUDIT-ACTOR-004",
-        "AUDIT-APPEND-003",
-        "AUDIT-ERROR-001",
-        "AUDIT-ACTOR-009"
-      ],
+      "requirement_ids": [],
       "vector_ids": [
         "audit.event.append-complete-001",
         "audit.event.unknown-actor-omitted-001",
@@ -9875,27 +9563,15 @@
         "audit.actor.missing-id-001",
         "audit.actor.null-type-001"
       ],
-      "agentic_operations": [
-        "finkore.audit.append"
-      ],
-      "bindings": [
-        {
-          "target_id": "CORE-003.1",
-          "target_path": "docs/coreDoc/core-doc.md",
-          "clause_sha256": "c83537a4e1a56972adeee898744b596e1f599926848d331ca64403e0aed54bb8",
-          "relationship": "application_policy",
-          "evidence_role": "context_only",
-          "implementation_relationship": "related_control",
-          "explanation": "Outbox.record transports arbitrary producer JSON and pending technical rows; it does not own committed Audit Event validation/history. Preserved payload fields and accepted malformed payloads are native transport observations, not finkore.audit.append conformance."
-        }
-      ],
+      "agentic_operations": [],
+      "bindings": [],
       "decision": {
         "action": "keep_evidence",
         "priority": "medium",
         "by": "Codex /root",
         "on": "2026-11-23"
       },
-      "reason": "R1-C2 applicability: context_only. Outbox.record transports arbitrary producer JSON and pending technical rows; it does not own committed Audit Event validation/history. Preserved payload fields and accepted malformed payloads are native transport observations, not finkore.audit.append conformance. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Earlier static review attribution: Codex /root, 2026-11-23. R1-C4 audit by Codex /root on 2026-11-23: withdrew the historical conformance score; The old2/6 payload-transport score compared caller payloads stored by a repository port double. Native outbox recording did not supply Audit event validity, identity uniqueness or committed-history semantics. The dated native observation is contextual, not a portable-operation result. Original collection identity and static reading remain unchanged. R1-C7 publication review by Codex /root on 2026-11-23 narrowed the already-selected supplemental profile to contextual native observations, consistent with the C4 score withdrawal. The current comparison remains editorially ineligible; no financial conformance, new interpretation selection or independent approval is published."
+      "reason": "R1-C2 applicability: context_only. Outbox.record transports arbitrary producer JSON and pending technical rows; it does not own committed Audit Event validation/history. Preserved payload fields and accepted malformed payloads are native transport observations, not finkore.audit.append conformance. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Earlier static review attribution: Codex /root, 2026-11-23. R1-C4 audit by Codex /root on 2026-11-23: withdrew the historical conformance score; The old2/6 payload-transport score compared caller payloads stored by a repository port double. Native outbox recording did not supply Audit event validity, identity uniqueness or committed-history semantics. The dated native observation is contextual, not a portable-operation result. Original collection identity and static reading remain unchanged. R1-C7 publication review by Codex /root on 2026-11-23 narrowed the already-selected supplemental profile to contextual native observations, consistent with the C4 score withdrawal. The current comparison remains editorially ineligible; no financial conformance, new interpretation selection or independent approval is published. Current curation retains this observation for payload transport. The repository double leaves committed event validation and history, transaction rollback, relay and consumer effects outside its scope. The vector references preserve the earlier probe selection."
     },
     {
       "id": "CE-COMPARISON-0404",
@@ -9903,16 +9579,9 @@
       "rule_id": "CE-RULE-0043",
       "reviewed_by": "Codex /root (R1-C2)",
       "reviewed_on": "2026-11-23",
-      "disposition": "mapped",
+      "disposition": "not_mapped",
       "record_sha256": "28ff8ac4a31ae3c374934730c759f56bc8f72324044be171f78af3ce9cdfdd79",
-      "requirement_ids": [
-        "APPROVAL-REQUIREMENT-003",
-        "APPROVAL-ERROR-001",
-        "APPROVAL-REQUIREMENT-001",
-        "APPROVAL-REQUIREMENT-002",
-        "APPROVAL-REQUIREMENT-005",
-        "APPROVAL-ERROR-003"
-      ],
+      "requirement_ids": [],
       "vector_ids": [
         "approval.requirement.missing-eligibility-001",
         "approval.association.evaluate-null-eligibility-001",
@@ -9921,24 +9590,14 @@
         "approval.requirement.pending-001"
       ],
       "agentic_operations": [],
-      "bindings": [
-        {
-          "target_id": "CORE-004.1",
-          "target_path": "docs/coreDoc/core-doc.md",
-          "clause_sha256": "670f59e0882a2b9bab0709abfd48b45ea7a32480e13762c16d36ce53a35d797a",
-          "relationship": "application_policy",
-          "evidence_role": "context_only",
-          "implementation_relationship": "related_control",
-          "explanation": "validate_rule owns approval configuration eligibility checks, not concrete Requirement-state evaluation. Missing Requirement ID/subject may be checked by surrounding Frappe layers; isolated normal return is neither PENDING nor a failed complete approval evaluation."
-        }
-      ],
+      "bindings": [],
       "decision": {
         "action": "keep_evidence",
         "priority": "medium",
         "by": "Codex /root",
         "on": "2026-11-23"
       },
-      "reason": "R1-C2 applicability: context_only. validate_rule owns approval configuration eligibility checks, not concrete Requirement-state evaluation. Missing Requirement ID/subject may be checked by surrounding Frappe layers; isolated normal return is neither PENDING nor a failed complete approval evaluation. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Earlier static review attribution: Codex /root, 2026-11-23. R1-C4 audit by Codex /root on 2026-11-23: withdrew the historical conformance score; The old2/5 score concerned an isolated native configuration validator: two eligibility declarations were rejected and two other declarations returned normally. It did not evaluate Requirement Decision history or current state; normal void return was not PENDING. The dated native observation is contextual, not a portable-operation result. Original collection identity and static reading remain unchanged. R1-C7 publication review by Codex /root on 2026-11-23 narrowed the already-selected supplemental profile to contextual native observations, consistent with the C4 score withdrawal. The current comparison remains editorially ineligible; no financial conformance, new interpretation selection or independent approval is published."
+      "reason": "R1-C2 applicability: context_only. validate_rule owns approval configuration eligibility checks, not concrete Requirement-state evaluation. Missing Requirement ID/subject may be checked by surrounding Frappe layers; isolated normal return is neither PENDING nor a failed complete approval evaluation. Applicability reviewed by Codex /root on 2026-11-23. Requirement, vector and Agentic references remain comparison context; they do not by themselves identify executed cases. Earlier static review attribution: Codex /root, 2026-11-23. R1-C4 audit by Codex /root on 2026-11-23: withdrew the historical conformance score; The old2/5 score concerned an isolated native configuration validator: two eligibility declarations were rejected and two other declarations returned normally. It did not evaluate Requirement Decision history or current state; normal void return was not PENDING. The dated native observation is contextual, not a portable-operation result. Original collection identity and static reading remain unchanged. R1-C7 publication review by Codex /root on 2026-11-23 narrowed the already-selected supplemental profile to contextual native observations, consistent with the C4 score withdrawal. The current comparison remains editorially ineligible; no financial conformance, new interpretation selection or independent approval is published. Current curation retains this observation for approver configuration. Approval conditions depend on identified subject facts during evaluation. This method checks the configured approving user or role. The vector references preserve the earlier probe selection."
     },
     {
       "id": "CE-COMPARISON-0405",
@@ -10172,26 +9831,6 @@
         "on": "2026-12-13"
       },
       "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Interest accrual and ex-coupon entitlement are outside the current Core Rate application boundary."
-    },
-    {
-      "id": "CE-COMPARISON-0413",
-      "finding_id": "CE-FINDING-0032",
-      "rule_id": "CE-RULE-0019",
-      "reviewed_by": "Codex /root",
-      "reviewed_on": "2026-12-13",
-      "disposition": "not_mapped",
-      "record_sha256": "f6065d4f28896fddb2ee120c65df203454d05893962ac8a1be65d4d5f63a661a",
-      "requirement_ids": [],
-      "vector_ids": [],
-      "agentic_operations": [],
-      "bindings": [],
-      "decision": {
-        "action": "keep_evidence",
-        "priority": "medium",
-        "by": "Codex /root",
-        "on": "2026-12-13"
-      },
-      "reason": "2026-12-13 static investigation by Codex /root/code_money. Codex /root independently reopened the pinned source and checked the comparison. Scope covers named dispatch, the null-strategy branch and the StandardCalculator stored-price path. The sole local pricing spec checks the observed stored-price return. The pinned component leaves other named strategies to registry configuration, with units and rounding undefined in this path."
     },
     {
       "id": "CE-COMPARISON-0414",
@@ -11238,7 +10877,7 @@
       "reviewed_by": "Codex /root",
       "reviewed_on": "2026-12-13",
       "disposition": "not_mapped",
-      "record_sha256": "b7344b2400e42baa69e6ec93c397a3606e2ee781ca6e1a548373c2b170dd77e7",
+      "record_sha256": "7e7c70e7898573e5084347cf19b40babe8420d3e5f48fee39d30a0f254a951f3",
       "requirement_ids": [],
       "vector_ids": [],
       "agentic_operations": [],
@@ -11249,7 +10888,7 @@
         "by": "Codex /root",
         "on": "2026-12-13"
       },
-      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The file, backup and derived database have different lifecycles. The suspected reporting issue is static only. Disposable versions are distinct from a financial Audit Event history."
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. The file, backup and derived database have different lifecycles. The suspected reporting issue is static only. Disposable versions are distinct from a financial Audit Event history. An editorial recheck confirmed that the internal Sync result is discarded and that the caller receives saved:true after the successful write."
     },
     {
       "id": "CE-COMPARISON-0460",
@@ -11597,29 +11236,19 @@
       "rule_id": "CE-RULE-0042",
       "reviewed_by": "Codex /root",
       "reviewed_on": "2026-12-13",
-      "disposition": "mapped",
+      "disposition": "not_mapped",
       "record_sha256": "3c33831f2ac14d501c1c03542b287d9aa719d65de2bd642f9519d7f50199bb73",
       "requirement_ids": [],
       "vector_ids": [],
       "agentic_operations": [],
-      "bindings": [
-        {
-          "target_id": "CORE-003.4",
-          "target_path": "docs/coreDoc/core-doc.md",
-          "clause_sha256": "101b27133fab06bee8eb1e333ba7d260d22a5da04677f1889e1f8d1d5e907fa9",
-          "relationship": "application_policy",
-          "evidence_role": "limits_claim",
-          "implementation_relationship": "related_control",
-          "explanation": "Rendering an alternate view illustrates access-time presentation independently of a committed source. Evidence of policy authorization, preserved logical history and a redaction action would require separate inspection."
-        }
-      ],
+      "bindings": [],
       "decision": {
         "action": "keep_evidence",
         "priority": "medium",
         "by": "Codex /root",
         "on": "2026-12-13"
       },
-      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A masked diagnostic view and a policy-authorized redaction of committed history have different observable effects. The rendered view supports the former alone."
+      "reason": "2026-12-13 static investigation by Codex /root/code_state. Codex /root independently reopened the pinned source and checked the comparison. A masked diagnostic view and a policy-authorized redaction of committed history have different observable effects. The rendered view supports the former alone. Current curation retains this observation for access-time masking. Authorization to redact committed financial history, preserved event linkage and evidence of the redaction remain open questions for implementation evidence."
     },
     {
       "id": "CE-COMPARISON-0476",
@@ -12316,7 +11945,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "moneyphp/money",
         "status": "pending_validation",
-        "title": "Money PHP \u2014 Allocation rules",
+        "title": "Money PHP — Allocation rules",
         "version": "v4.9.0",
         "publication_format": "code-evidence-v2"
       },
@@ -12356,7 +11985,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "brick/money",
         "status": "pending_validation",
-        "title": "Brick Money \u2014 Ordered allocation in explicit integer steps",
+        "title": "Brick Money — Ordered allocation in explicit integer steps",
         "version": "0.15.2",
         "publication_format": "code-evidence-v2"
       },
@@ -12384,7 +12013,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "RubyMoney/money",
         "status": "pending_validation",
-        "title": "RubyMoney \u2014 Allocation carries residual value through successive splits",
+        "title": "RubyMoney — Allocation carries residual value through successive splits",
         "version": "v7.1.1",
         "publication_format": "code-evidence-v2"
       },
@@ -12416,7 +12045,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "JodaOrg/joda-money",
         "status": "pending_validation",
-        "title": "Joda-Money \u2014 Money addition checks currency before combining amounts",
+        "title": "Joda-Money — Money addition checks currency before combining amounts",
         "version": "v2.0.3",
         "publication_format": "code-evidence-v2"
       },
@@ -12448,7 +12077,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "dinerojs/dinero.js",
         "status": "pending_validation",
-        "title": "Dinero.js \u2014 Allocation prioritizes larger weights for residual units",
+        "title": "Dinero.js — Allocation prioritizes larger weights for residual units",
         "version": "v2.0.2",
         "publication_format": "code-evidence-v2"
       },
@@ -12480,7 +12109,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "Rhymond/go-money",
         "status": "pending_validation",
-        "title": "GoMoney \u2014 Signed splitting preserves residual units, except the zero-weight fallback",
+        "title": "GoMoney — Signed splitting preserves residual units, except the zero-weight fallback",
         "version": "v1.0.15",
         "publication_format": "code-evidence-v2"
       },
@@ -12516,7 +12145,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "RemyDuijkeren/NodaMoney",
         "status": "pending_validation",
-        "title": "NodaMoney \u2014 Context-selected rounding can change a value at construction",
+        "title": "NodaMoney — Context-selected rounding can change a value at construction",
         "version": "2.10.0",
         "publication_format": "code-evidence-v2"
       },
@@ -12548,7 +12177,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "py-moneyed/py-moneyed",
         "status": "pending_validation",
-        "title": "py-moneyed \u2014 Addition is currency-checked, but numeric context remains observable",
+        "title": "py-moneyed — Addition is currency-checked, but numeric context remains observable",
         "version": "v3.0",
         "publication_format": "code-evidence-v2"
       },
@@ -12576,7 +12205,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "beancount/beancount",
         "status": "pending_validation",
-        "title": "Beancount \u2014 Balance assertions use a separate decimal tolerance policy",
+        "title": "Beancount — Balance assertions use a separate decimal tolerance policy",
         "version": "3.2.3",
         "publication_format": "code-evidence-v2"
       },
@@ -12608,7 +12237,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "lballabio/QuantLib",
         "status": "pending_validation",
-        "title": "QuantLib \u2014 Interest year fractions depend on day-count and endpoint policy",
+        "title": "QuantLib — Interest year fractions depend on day-count and endpoint policy",
         "version": "v1.44",
         "publication_format": "code-evidence-v2"
       },
@@ -12644,7 +12273,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "moov-io/ach",
         "status": "pending_validation",
-        "title": "Moov ACH \u2014 Payment control totals are checked at file and batch levels",
+        "title": "Moov ACH — Payment control totals are checked at file and batch levels",
         "version": "v1.69.0",
         "publication_format": "code-evidence-v2"
       },
@@ -12676,7 +12305,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "formancehq/ledger",
         "status": "pending_validation",
-        "title": "Formance Ledger \u2014 Reversal swaps posting direction and reverses posting order",
+        "title": "Formance Ledger — Reversal swaps posting direction and reverses posting order",
         "version": "v2.4.18",
         "publication_format": "code-evidence-v2"
       },
@@ -12708,7 +12337,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "tigerbeetle/tigerbeetle",
         "status": "pending_validation",
-        "title": "TigerBeetle \u2014 Pending debits consume a configured posted-credit budget",
+        "title": "TigerBeetle — Pending debits consume a configured posted-credit budget",
         "version": "0.17.9",
         "publication_format": "code-evidence-v2"
       },
@@ -12736,7 +12365,7 @@
         "reading_extent": "selected_code_and_tests",
         "repository": "frappe/erpnext",
         "status": "pending_validation",
-        "title": "ERPNext \u2014 Payment allocation is checked against fresh aggregate outstanding amounts",
+        "title": "ERPNext — Payment allocation is checked against fresh aggregate outstanding amounts",
         "version": "v16.60.0",
         "publication_format": "code-evidence-v2"
       },
@@ -12744,7 +12373,7 @@
         "id": "CE-FINDING-0016",
         "kind": "code",
         "publication_format": "code-evidence-v2",
-        "title": "java-payment-core \u2014 Bounded unguarded transition observations",
+        "title": "java-payment-core — Bounded unguarded transition observations",
         "project": "java-payment-core",
         "repository": "lmoraesdev/java-payment-core",
         "owner": "lmoraesdev",
@@ -12768,7 +12397,7 @@
         "id": "CE-FINDING-0402",
         "kind": "code",
         "publication_format": "code-evidence-v2",
-        "title": "java-payment-core \u2014 Outbox payload transport and Audit applicability",
+        "title": "java-payment-core — Outbox payload transport and Audit applicability",
         "project": "java-payment-core",
         "repository": "lmoraesdev/java-payment-core",
         "owner": "lmoraesdev",
@@ -12800,7 +12429,7 @@
         "id": "CE-FINDING-0403",
         "kind": "code",
         "publication_format": "code-evidence-v2",
-        "title": "ERPNext \u2014 Approver configuration checks",
+        "title": "ERPNext — Approver configuration checks",
         "project": "ERPNext",
         "repository": "frappe/erpnext",
         "owner": "frappe",
@@ -12824,7 +12453,7 @@
         "id": "CE-FINDING-0056",
         "kind": "code",
         "publication_format": "code-evidence-v2",
-        "title": "java-payment-core \u2014 Native identity and Entity applicability limits",
+        "title": "java-payment-core — Native identity and Entity applicability limits",
         "project": "java-payment-core",
         "repository": "lmoraesdev/java-payment-core",
         "owner": "lmoraesdev",

@@ -30,32 +30,9 @@
         }
       ],
       "explanation": [
-        "The NumPy PMT implementation masks a zero rate with1 before evaluating the ordinary factor, then selects nper for zero-rate entries and negates the resulting cash-flow quotient.",
-        "The eager factor expression and _convert_when dispatch were read. This is evidence for an explicit limiting-case branch, not a portable annuity or exact Money implementation.",
+        "The NumPy PMT implementation substitutes 1 for the zero rate while evaluating its ordinary factor, then selects the period count for zero-rate entries and negates the resulting cash-flow quotient.",
+        "The declared TypeScript port carries the same limiting case into scalar Number inputs. CE-FINDING-0363 keeps the pinned port’s period and timing behavior, including the fallthrough for unrecognized timing. The shared implementation lineage makes this an example of portability.",
         "NumPy-coercible inputs with compatible broadcast shape, meaningful nper and timing; ndarray timing bypasses alias conversion. A zero-rate positive-count scalar selects nper instead of a vanished annuity denominator. Zero count and dtype-dependent precision remain separate. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0019",
-      "title": "The installment boundary recurs through a declared port",
-      "library_id": "CE-REPO-0104",
-      "edition_id": "CE-EDITION-0104",
-      "collected_on": "2026-11-20",
-      "relationship": "corroborates",
-      "qualification": "partial_support",
-      "functions": [
-        {
-          "id": "CE-REPO-0104:CE-EDITION-0104:fn01",
-          "path": "src/index.ts",
-          "name": "pmt",
-          "start_line": 133,
-          "end_line": 149
-        }
-      ],
-      "explanation": [
-        "The scalar TypeScript PMT port explicitly selects the zero-rate factor nper and preserves sign/timing structure; recurrence with the Python source is attributable shared-port behavior.",
-        "rate===0 masks the division and uses nper, while Begin alone selects the timing multiplier. A matching expression is evidence of shared mechanism, not independent derivation or complete conformance.",
-        "Finite scalar number inputs, nper nonzero, and the declared Begin/End enumeration; no arbitrary array equivalence is asserted. At zero rate PMT reduces to -(fv+pv)/nper; nper=0 remains a singular case. An invalid runtime timing value is treated as End. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
     },
     {

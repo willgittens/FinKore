@@ -83,6 +83,17 @@ and include the regenerated outputs in the same change.
 | Selected public Code, Research or Legacy content | Complete source curation and check permissions, then run `npm run website:content:build` to refresh the explicit public projection before rebuilding the readers. |
 | CSS, assets or the selected comparison export | Run `npm run learn:build` to refresh the saved comparison export, rotate the shared cache identifier and rebuild the readers. Refresh an affected public projection first using the preceding row. |
 
+For an engineering question on Research & Evidence, link the exact requirement
+and an existing public reader with relevant source limits. The portal uses its
+visible question and summary in search. Add English or Portuguese search terms
+only where they lead to that question, then run `npm run website:build` and the
+search-ranking tests.
+
+Search first matches every query term after removing common question words.
+When a longer query has no strict matches, the browser can rank records with
+several matching words, giving more weight to titles and keywords. Identifier
+lookups and short topic searches retain their strict behavior.
+
 `website:build` is deterministic for fixed sources, saved selections and the
 committed cache identifier. The home page's `css/styles.css?v=<identifier>`
 supplies that identifier to all generated stylesheet URLs. `learn:build`

@@ -1,6 +1,6 @@
 # Ferramentas de pesquisa
 
-As ferramentas Python desta pasta organizam a memória cumulativa das pesquisas
+As ferramentas Python desta pasta organizam os registros ativos de pesquisa
 (`consolidate_research.py`) e sua rastreabilidade (`build_traceability.py`),
 sem chamadas de rede ou download de PDFs.
 Requer Python 3.10+ em Linux/macOS, somente com a biblioteca padrão.
@@ -18,11 +18,12 @@ não são exigidas. Depois de atualizar `allFindings.md`, unifique também seus 
 python3 experts/research/tools/consolidate_research.py --unify-links
 ```
 
-Essa opção preserva o relatório anterior e ajusta os links de sessão para snapshots,
-sem alterar citações ou conclusões.
+Essa opção ajusta os links de sessão para snapshots e conserva as citações e
+conclusões. As versões anteriores do relatório ficam no histórico do Git.
 
 O comando atualiza `allSeen.json`, `allPublications.json`, `allSessions.json` e
-`allFindings.json`, preservando as versões importadas. Para consultar um trabalho
+`allFindings.json` a partir das sessões retidas e da revisão vigente em
+`allFindings.md`. Para consultar um trabalho
 ou verificar a atualidade dos índices sem escrever arquivos:
 
 ```bash
@@ -65,10 +66,10 @@ A definição versionada está em
 $research-analyst Analise o manifesto em /caminho/absoluto/da/sessao.
 ```
 
-Por padrão, cada execução investiga cinco publicações ainda não examinadas.
-É possível pedir outra quantidade ou toda a sessão. Consulte a memória cumulativa
-antes de selecionar o lote e preserve as diferenças entre leitura completa,
-parcial, resumo, metadados e acesso malsucedido.
+Selecione fontes para uma pergunta concreta de engenharia financeira. Consulte
+as considerações existentes e preserve as diferenças entre leitura completa,
+parcial, resumo, metadados e acesso malsucedido. Quando uma fonte qualifica um
+achado vigente, acrescente a evidência à consideração.
 
 O `research-reviewer` revisa os achados e mantém `experts/research/allFindings.md`.
 O consolidador indexa esse relatório sem alterar suas conclusões.

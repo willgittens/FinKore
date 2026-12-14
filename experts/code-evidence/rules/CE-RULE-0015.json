@@ -44,8 +44,8 @@
         }
       ],
       "explanation": [
-        "Periodic NPV discounts its first flow at period1; scheduled NPV anchors the first supplied date at0 and divides signed elapsed hours by24 and365.",
-        "The loops use i versus dates[i-1]-dates[0]; the difference is explicit source policy and not interchangeable naming.",
+        "Periodic NPV discounts its first flow at period 1. Scheduled NPV anchors the first supplied date at period 0 and divides signed elapsed hours by 24 and 365.",
+        "The valuation loops and their derivatives follow their respective exponents. With equally spaced flows, a regular finite rate and finite arithmetic, multiplying the period-one NPV by one plus the rate gives the time-zero value. Numerical convergence still depends on the solver and its evaluation context.",
         "Finite periodic flows or equally sized amount/date arrays; rate outside singular domains; supplied date order/time instants are retained. A one-flow periodic value is discounted once, whereas a one-flow scheduled value is undiscounted. No sorting or civil-calendar accrual rule is implemented. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
     },
@@ -314,50 +314,6 @@
         "NPV discounts array position0 at time zero. MIRR preserves the original periodic positions while separately masking positive and negative flows and applying finance/reinvestment rates over n-1 periods.",
         "The reduce exponent is the index; the two MIRR masks retain length and locations, so removing zero/nonmatching flows would change the observation.",
         "Periodic scalar-number flows with both signs and meaningful finance/reinvestment rates; this is not a dated schedule. npv([initial, later]) and a first-period-one function differ by a factor of1+rate. NaN entries fail both sign tests in the masks and may become zero contributions. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0368",
-      "title": "Periodic and scheduled valuation have different time origins",
-      "library_id": "CE-REPO-0113",
-      "edition_id": "CE-EDITION-0113",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "alternative_policy",
-      "functions": [
-        {
-          "id": "CE-REPO-0113:CE-EDITION-0113:fn18",
-          "path": "fin/cashflow.go",
-          "name": "fin.NetPresentValue",
-          "start_line": 12,
-          "end_line": 19
-        },
-        {
-          "id": "CE-REPO-0113:CE-EDITION-0113:fn20",
-          "path": "fin/cashflow.go",
-          "name": "fin.dNetPresentValue",
-          "start_line": 40,
-          "end_line": 47
-        },
-        {
-          "id": "CE-REPO-0113:CE-EDITION-0113:fn22",
-          "path": "fin/cashflow.go",
-          "name": "fin.ScheduledNetPresentValue",
-          "start_line": 79,
-          "end_line": 91
-        },
-        {
-          "id": "CE-REPO-0113:CE-EDITION-0113:fn24",
-          "path": "fin/cashflow.go",
-          "name": "fin.dScheduledNetPresentValue",
-          "start_line": 117,
-          "end_line": 129
-        }
-      ],
-      "explanation": [
-        "The periodic and scheduled NPV paths have distinct origins: periodic starts at1, while scheduled starts at the first supplied instant with signed duration/365 exponents.",
-        "Their derivative loops match those selected exponents. The origin difference can rescale finite NPV, but does not justify a universal claim about numerical trajectories or all roots.",
-        "Comparable periodic spacing, finite arithmetic and r not equal-1 for the simple rescaling argument; scheduled dates remain caller ordered. For finite equally spaced inputs, multiplying periodic NPV by1+r relates it to time-zero NPV. Rounding, singular rates and solver iteration need separate evidence. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
     },
     {

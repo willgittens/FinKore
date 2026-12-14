@@ -226,66 +226,6 @@
       ]
     },
     {
-      "id": "CE-FINDING-0147",
-      "title": "Fixed display and localized display apply different rounding controls",
-      "library_id": "CE-REPO-0041",
-      "edition_id": "CE-EDITION-0041",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "alternative_policy",
-      "functions": [
-        {
-          "id": "CE-REPO-0041:CE-EDITION-0041:fn031",
-          "path": "money/money.py",
-          "name": "money.money.py::Money.__unicode__",
-          "start_line": 75,
-          "end_line": 76
-        },
-        {
-          "id": "CE-REPO-0041:CE-EDITION-0041:fn060",
-          "path": "money/money.py",
-          "name": "money.money.py::Money.format",
-          "start_line": 256,
-          "end_line": 292
-        },
-        {
-          "id": "CE-REPO-0041:CE-EDITION-0041:fn029",
-          "path": "money/money.py",
-          "name": "money.money.py::Money.__repr__",
-          "start_line": 65,
-          "end_line": 66
-        }
-      ],
-      "explanation": [
-        "Carlos Palol Money has a fixed two-place native string formatter and a separately delegated Babel locale formatter; neither is its portable Money serializer.",
-        "__unicode__ formats the stored Decimal with :,.2f, while format forwards amount/currency/pattern/locale to an available supported Babel. __repr__ uses the unquantized stored Decimal spelling. A selected Babel2.3 rounding path cannot be generalized to every runtime satisfying the open supported-version check.",
-        "The inspected wrapper, ordinary finite Decimal amounts and declared formatting options; installed Babel/CLDR and Decimal settings remain environment context. An amount with more than two fractional digits can have a shorter __unicode__ display while __repr__ retains its stored spelling. That is not evidence that arithmetic or portable JSON changed the value. No upstream operation was executed. The conclusion is a bounded static source trace; deployment/runtime-dependent outputs are not certified. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0165",
-      "title": "Documented custom formatter loses fractional zero-padding",
-      "library_id": "CE-REPO-0018",
-      "edition_id": "CE-EDITION-0018",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "suspected_defect",
-      "functions": [
-        {
-          "id": "CE-REPO-0018:CE-EDITION-0018:fn022",
-          "path": "docs/03-options.md",
-          "name": "example::format@61",
-          "start_line": 61,
-          "end_line": 63
-        }
-      ],
-      "explanation": [
-        "The documented currency.js custom formatter joins whole and numeric fractional components without zero-padding, so it is not a faithful fixed-two-place formatter.",
-        "The example returns a template of dollars() and cents() with a decimal point and no padStart or formatting step. The runtime cents accessor yields an ordinary numeric remainder, so a fractional component of one becomes text1 rather than01.",
-        "The illustrative docs callback with default precision2 and a finite, modest amount; this is not the shipped default formatter or every user callback. For the documented callback, 1.01 follows the components 1 and1 and therefore spells1.1. Negative component signs and native whole-part narrowing are additional boundaries, not a universal observed execution result. No upstream operation was executed. The conclusion is a bounded static source trace; deployment/runtime-dependent outputs are not certified. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
       "id": "CE-FINDING-0179",
       "title": "Cash step, display precision and locale text use distinct contexts",
       "library_id": "CE-REPO-0003",
@@ -528,43 +468,6 @@
         "Bojanz formatting may select a custom display symbol, while parsing removes a registry symbol and normalizes separators/parentheses without an identical grammar contract.",
         "Format rounds a new result using MaxDigits/RoundingMode and formatCurrency may read SymbolMap. Parse independently calls GetSymbol and performs global string replacements before NewAmount. The displayed custom symbol is not automatically a parser token.",
         "The pinned locale format, configured SymbolMap/AccountingStyle and valid Amount. A display round trip is not promised to preserve all original fractional digits or admit every custom symbol. A non-registry custom symbol may survive Parse normalization and cause rejection. With AccountingStyle, replacing an opening parenthesis by minus does not itself validate a balanced closing parenthesis. No upstream operation was executed. The conclusion is a bounded static source trace; deployment/runtime-dependent outputs are not certified. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0253",
-      "title": "Reusable formatter loses the alternate sign pattern",
-      "library_id": "CE-REPO-0032",
-      "edition_id": "CE-EDITION-0032",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "suspected_defect",
-      "functions": [
-        {
-          "id": "CE-REPO-0032:CE-EDITION-0032:fn153",
-          "path": "lib/src/pattern_encoder.dart",
-          "name": "PatternEncoder::encode",
-          "start_line": 59,
-          "end_line": 107
-        },
-        {
-          "id": "CE-REPO-0032:CE-EDITION-0032:fn156",
-          "path": "lib/src/pattern_encoder.dart",
-          "name": "PatternEncoder::_processMinorPart",
-          "start_line": 149,
-          "end_line": 176
-        },
-        {
-          "id": "CE-REPO-0032:CE-EDITION-0032:fn075",
-          "path": "lib/src/money.dart",
-          "name": "Money::format",
-          "start_line": 523,
-          "end_line": 524
-        }
-      ],
-      "explanation": [
-        "Reusing the implementation class PatternEncoder through a direct src import can discard the unused sign-specific pattern. The package root does not export that class, and Money.format creates a new encoder for each call.",
-        "encode splits the current pattern, selects a sign branch and assigns that branch back to the instance pattern before rendering. A subsequent opposite-sign call can no longer select the lost branch. The result is about public encoder reuse, not every Money.format call. The root export list includes encoder interfaces but not pattern_encoder.dart; naming the class public without this qualification overstates the supported entry point.",
-        "A direct import of package:money2/src/pattern_encoder.dart, one retained encoder with a two-section pattern and sequential opposite-sign calls. This is not an exported-root API claim or the ordinary Money.format path. After a positive call chooses the first section, an opposite-sign call sees a single-section pattern. Any implicit minus processing is not restoration of the original negative-section layout. No upstream operation was executed. The conclusion is a bounded static source trace; deployment/runtime-dependent outputs are not certified. This behavior is not currently defined by FinKore Core."
       ]
     },
     {

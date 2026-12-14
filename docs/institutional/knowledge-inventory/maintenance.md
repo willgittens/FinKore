@@ -19,17 +19,16 @@ on global evidence for normative verification or automatic publication.
 ```bash
 node --version
 npm ci --no-audit
-node docs/tools/knowledge-inventory.js --check
-node --test docs/institutional/knowledge-inventory/test/knowledge-inventory.test.js
+node --test --test-isolation=none docs/institutional/knowledge-inventory/test/knowledge-inventory.test.js
 node docs/tools/knowledge-inventory.js --audience Auditors --find approval
 ```
 
-For curation changes, run `node docs/tools/knowledge-inventory.js --write`,
-inspect all three generated diffs, then repeat `--check` and optional tests.
-Run the repository's normal `npm run verify` for meaningful changes. No npm
-scripts or workflow changes are necessary. Optional inventory tests live here,
-outside the root `docs/tools/test` pattern, so financial artifact verification
-does not become dependent on evidence discovery data.
+Use the tests above for current inventory references. Run
+`node docs/tools/knowledge-inventory.js --check` in the pinned source tree
+described below. For a reviewed inventory update, follow the change procedure
+before running `node docs/tools/knowledge-inventory.js --write`, inspect the three
+generated diffs, then repeat the pinned check and reference tests. The optional
+inventory tests run separately from `npm run verify` and `npm run release:check`.
 
 ## What checks establish
 
@@ -78,11 +77,16 @@ integrity, not proof that the quoted scope supports the claim.
 
 ## Reproduction and limitations
 
-The baseline is [recorded](baseline-and-coverage.md#reproducible-baseline),
-including branch, full commit and institutional acceptance. After these files
-are versioned, inspect that inventory version together with its pinned source
-commit; source checks intentionally fail on unreviewed source changes. The
-branch name is context, not a prerequisite for using a disposable checkout.
+The [recorded baseline](baseline-and-coverage.md#reproducible-baseline) identifies
+the pinned source commit `c6441e7cc34e0d6b1592b5d906e2c4e403a53260`. To
+reproduce the saved views, use a disposable checkout of that commit with the
+original inventory directory and its tool from `3a9fb70`, then run `--check`.
+
+After reference validation, the check compares tracked paths in the declared
+source scopes and the collection, asset and relationship locators against the
+pinned commit. Any difference stops the check before it compares the generated
+views. Current reference tests and collection validators check the present-day
+sources independently.
 
 ## Use after later accepted milestones
 
@@ -93,3 +97,16 @@ it a current snapshot pass or silently rebase it. Use the checked M05 metrics an
 M08 publication selections for current public counts/permissions. A future bounded
 inventory refresh must review the changed annotations and source relationships
 under the procedure above. See the [actual M09 result](https://github.com/willgittens/FinKore/blob/775f9e027ddc53ae9a6ad82602418e75351c9dc6/docs/institutional/relaunch/milestone-09-report.md#executed-validation).
+
+FinKore 2.2.4 removed six redundant positional references to the Academic
+Research JSON view. The existing Markdown anchors resolve the same four REV
+identities after the view was reordered and historical copies were retired.
+The original inventory baseline and its recorded measurements remain in
+effect for reproduction of that investigation.
+
+At 2.2.4 assurance, the frozen comparison reported 514 differing paths versus
+695 at the pre-simplification commit `69e0644`. Both lists contain 502 shared
+paths. The 193 paths exclusive to the older list were subsequently removed
+research snapshots added after the frozen commit. The 12 paths exclusive to the
+candidate's list are three removed snapshots already present at the frozen commit
+and nine changed evidence or maintenance files.

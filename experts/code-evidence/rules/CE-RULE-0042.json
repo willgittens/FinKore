@@ -241,7 +241,7 @@
     },
     {
       "id": "CE-FINDING-0446",
-      "title": "Saved journal bytes can outlive a reported projection failure",
+      "title": "SaveFile returns saved:true when its internal journal sync fails",
       "library_id": "CE-REPO-0115",
       "edition_id": "CE-EDITION-0115",
       "collected_on": "2026-12-13",
@@ -306,8 +306,8 @@
         }
       ],
       "explanation": [
-        "The writable editor validates candidate text, writes previous bytes to a backup when replacing an existing source file, and then overwrites that file. SaveFile invokes whole-journal Sync and returns saved:true without consulting the result. Sync can return unsuccessful when validation of the main journal fails, so a saved file and unsuccessful projection refresh can coexist according to the control flow.",
-        "Successful projection refresh replaces derived postings in a database transaction. The editor can remove separate backup files. The inspected tests exercise successful saves and backup deletion without injecting a main-journal synchronization failure after write."
+        "The writable editor validates candidate text, writes previous bytes to a backup when replacing an existing source file, and then overwrites that file. After the write, SaveFile calls Sync for the whole journal and discards its result. If main-journal validation fails, Sync returns success:false internally and SaveFile still returns saved:true to the caller.",
+        "Successful journal synchronization replaces derived postings in a database transaction. The editor can remove separate backup files. The cited tests cover successful saves and backup deletion. The separation of a successful save response and failed journal refresh follows from static control flow; no synchronization failure after write was injected."
       ],
       "context_requirement_ids": []
     },

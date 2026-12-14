@@ -1,5 +1,5 @@
 {
-  "generation_id": "d011e720-cb7b-4b6e-b075-3de6acd5b569",
+  "generation_id": "931c59d8-3620-4003-ab71-44c9e1f2dd1b",
   "kind": "sessions",
   "schema_version": "1.1.0",
   "sessions": [
@@ -149,54 +149,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T13:12:29+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "0a644331-7751-470e-a81c-0169063f980f",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 83: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "25d2cec1b069f6677364b50fe051e8096c27154f08b4cd4f98c7c35f046a173f",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T12:12:30.172272Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave83/findings.md",
-              "sha256": "e2d00a31baaba13b9839a4c00ce054f27cbeca12cb8a291281c2bce5eacefd63",
-              "size_bytes": 4537,
-              "snapshot": "catalog/snapshots/e2d00a31baaba13b9839a4c00ce054f27cbeca12cb8a291281c2bce5eacefd63.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave83/manifest.json",
-              "sha256": "2d98c1f6fbaf59854b788b0c24a9c06378775c09d0b0ff81405e8f5c04cab71a",
-              "size_bytes": 151446,
-              "snapshot": "catalog/snapshots/2d98c1f6fbaf59854b788b0c24a9c06378775c09d0b0ff81405e8f5c04cab71a.gz"
-            }
-          },
-          "revision_id": "25d2cec1b069f6677364b50fe051e8096c27154f08b4cd4f98c7c35f046a173f"
-        }
-      ],
-      "session_id": "0a644331-7751-470e-a81c-0169063f980f",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave83/manifest.json",
-        "sha256": "2d98c1f6fbaf59854b788b0c24a9c06378775c09d0b0ff81405e8f5c04cab71a",
-        "size_bytes": 151446,
-        "snapshot": "catalog/snapshots/2d98c1f6fbaf59854b788b0c24a9c06378775c09d0b0ff81405e8f5c04cab71a.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 83: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T12:39:59+01:00",
         "providers": [],
         "query_plan": [],
@@ -242,54 +194,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 45: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T13:10:57+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "0c68198a-83a1-467a-ae9c-15ca1ce61dcd",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 81: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "89f4ae5bae23cedf81b1d8969eee92d3feac5280f66477078a35417a7136fd7a",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T12:10:58.405594Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave81/findings.md",
-              "sha256": "ce4dfa5fa4592249448407f7f7d86323d10b61b444f2f05bb8d60362a7503523",
-              "size_bytes": 4476,
-              "snapshot": "catalog/snapshots/ce4dfa5fa4592249448407f7f7d86323d10b61b444f2f05bb8d60362a7503523.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave81/manifest.json",
-              "sha256": "141428abdb1bbcbbc192e6fb056304925e7f4a4e95f17963f13e654fddf8b192",
-              "size_bytes": 92264,
-              "snapshot": "catalog/snapshots/141428abdb1bbcbbc192e6fb056304925e7f4a4e95f17963f13e654fddf8b192.gz"
-            }
-          },
-          "revision_id": "89f4ae5bae23cedf81b1d8969eee92d3feac5280f66477078a35417a7136fd7a"
-        }
-      ],
-      "session_id": "0c68198a-83a1-467a-ae9c-15ca1ce61dcd",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave81/manifest.json",
-        "sha256": "141428abdb1bbcbbc192e6fb056304925e7f4a4e95f17963f13e654fddf8b192",
-        "size_bytes": 92264,
-        "snapshot": "catalog/snapshots/141428abdb1bbcbbc192e6fb056304925e7f4a4e95f17963f13e654fddf8b192.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 81: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -386,54 +290,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 93: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T13:16:12+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "1194676b-e7ff-46a4-b4ef-50edec0724f8",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 88: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "8a3038a6f3d708eb9b86a1a77ce535c8b3cb281ced63a336bcf49612d5176f7c",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T12:16:12.585553Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave88/findings.md",
-              "sha256": "733fa7f045a32441dd56e0571227d91c6de3f1c9683f9a896cce3ad1f242d43e",
-              "size_bytes": 4698,
-              "snapshot": "catalog/snapshots/733fa7f045a32441dd56e0571227d91c6de3f1c9683f9a896cce3ad1f242d43e.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave88/manifest.json",
-              "sha256": "6e543ee85860d2d67ce364437ccc77fa81d90d94f0fdc119c08b34888e7b97a5",
-              "size_bytes": 146509,
-              "snapshot": "catalog/snapshots/6e543ee85860d2d67ce364437ccc77fa81d90d94f0fdc119c08b34888e7b97a5.gz"
-            }
-          },
-          "revision_id": "8a3038a6f3d708eb9b86a1a77ce535c8b3cb281ced63a336bcf49612d5176f7c"
-        }
-      ],
-      "session_id": "1194676b-e7ff-46a4-b4ef-50edec0724f8",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave88/manifest.json",
-        "sha256": "6e543ee85860d2d67ce364437ccc77fa81d90d94f0fdc119c08b34888e7b97a5",
-        "size_bytes": 146509,
-        "snapshot": "catalog/snapshots/6e543ee85860d2d67ce364437ccc77fa81d90d94f0fdc119c08b34888e7b97a5.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 88: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -647,54 +503,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T15:05:21+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "173447bb-f872-4cb5-b716-ff0b3f4dba8e",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 116: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "1946526e0ef184c0b80228874f818491833284fa30bd8b368a8dc6d8749edee3",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T14:05:22.266653Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave116/findings.md",
-              "sha256": "f0ee158c983e864bbbe69468890c5eb925d6db07afadce49076c341c8b3bbef6",
-              "size_bytes": 4551,
-              "snapshot": "catalog/snapshots/f0ee158c983e864bbbe69468890c5eb925d6db07afadce49076c341c8b3bbef6.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave116/manifest.json",
-              "sha256": "cf5c79100925114c03a48ccc0f177f8b04684d012a313ac148ec54b1fdefd22e",
-              "size_bytes": 109317,
-              "snapshot": "catalog/snapshots/cf5c79100925114c03a48ccc0f177f8b04684d012a313ac148ec54b1fdefd22e.gz"
-            }
-          },
-          "revision_id": "1946526e0ef184c0b80228874f818491833284fa30bd8b368a8dc6d8749edee3"
-        }
-      ],
-      "session_id": "173447bb-f872-4cb5-b716-ff0b3f4dba8e",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave116/manifest.json",
-        "sha256": "cf5c79100925114c03a48ccc0f177f8b04684d012a313ac148ec54b1fdefd22e",
-        "size_bytes": 109317,
-        "snapshot": "catalog/snapshots/cf5c79100925114c03a48ccc0f177f8b04684d012a313ac148ec54b1fdefd22e.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 116: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T09:12:39+01:00",
         "providers": [],
         "query_plan": [],
@@ -836,54 +644,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 131: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T15:35:57+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "1e5f8a66-9f0d-4272-a212-13859cd21e19",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 143: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "b5fa3eba78bdc10137898d5da153712a2f2867bde27aaf84baca806898ceb4aa",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T14:35:58.469267Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave143/findings.md",
-              "sha256": "dee245cb8a88f6b32838846985b44b3a58432f766c68e0917a279f9b31db33df",
-              "size_bytes": 6149,
-              "snapshot": "catalog/snapshots/dee245cb8a88f6b32838846985b44b3a58432f766c68e0917a279f9b31db33df.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave143/manifest.json",
-              "sha256": "e07a4e24d9db88de5fcb8656be78b132cd6a7c73374f45404320e0f012ba1a6c",
-              "size_bytes": 102344,
-              "snapshot": "catalog/snapshots/e07a4e24d9db88de5fcb8656be78b132cd6a7c73374f45404320e0f012ba1a6c.gz"
-            }
-          },
-          "revision_id": "b5fa3eba78bdc10137898d5da153712a2f2867bde27aaf84baca806898ceb4aa"
-        }
-      ],
-      "session_id": "1e5f8a66-9f0d-4272-a212-13859cd21e19",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave143/manifest.json",
-        "sha256": "e07a4e24d9db88de5fcb8656be78b132cd6a7c73374f45404320e0f012ba1a6c",
-        "size_bytes": 102344,
-        "snapshot": "catalog/snapshots/e07a4e24d9db88de5fcb8656be78b132cd6a7c73374f45404320e0f012ba1a6c.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 143: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -1094,54 +854,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 70: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T12:45:18+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "30938778-cbbb-4fd2-b4b5-7e50d334dfb8",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 52: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "00cdd4ae48fff6dc5aa99e293846c0d91265bd2816b4eae5d48d8cd35faf1c30",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T11:45:19.091372Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave52/findings.md",
-              "sha256": "883c75336a00378ae6e4b35b4ea757b26368022e6eefd168e7e14315b3a1c8a2",
-              "size_bytes": 5180,
-              "snapshot": "catalog/snapshots/883c75336a00378ae6e4b35b4ea757b26368022e6eefd168e7e14315b3a1c8a2.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave52/manifest.json",
-              "sha256": "23755eeb818089221619b85a3e0da7f85e1b0045e4a4bae50c6cf4cb139df619",
-              "size_bytes": 151052,
-              "snapshot": "catalog/snapshots/23755eeb818089221619b85a3e0da7f85e1b0045e4a4bae50c6cf4cb139df619.gz"
-            }
-          },
-          "revision_id": "00cdd4ae48fff6dc5aa99e293846c0d91265bd2816b4eae5d48d8cd35faf1c30"
-        }
-      ],
-      "session_id": "30938778-cbbb-4fd2-b4b5-7e50d334dfb8",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave52/manifest.json",
-        "sha256": "23755eeb818089221619b85a3e0da7f85e1b0045e4a4bae50c6cf4cb139df619",
-        "size_bytes": 151052,
-        "snapshot": "catalog/snapshots/23755eeb818089221619b85a3e0da7f85e1b0045e4a4bae50c6cf4cb139df619.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 52: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -1400,102 +1112,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 13: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T15:29:43+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "3e06f463-863e-443f-b3c9-94052800a3a7",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 138: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "8a066ade9fff49e1890d45d9a6ba40c8c6fbc434b45d1017fd658c01114779f5",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T14:29:43.840150Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave138/findings.md",
-              "sha256": "2ec816a4b4d5167ffe978b2124d3898524927e432740e736f499adb36b7fe8ec",
-              "size_bytes": 6238,
-              "snapshot": "catalog/snapshots/2ec816a4b4d5167ffe978b2124d3898524927e432740e736f499adb36b7fe8ec.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave138/manifest.json",
-              "sha256": "93ceee2f50aeb68b9c4b44da15c46cf0f949e579496f263a05b1d174cf3e5f81",
-              "size_bytes": 169893,
-              "snapshot": "catalog/snapshots/93ceee2f50aeb68b9c4b44da15c46cf0f949e579496f263a05b1d174cf3e5f81.gz"
-            }
-          },
-          "revision_id": "8a066ade9fff49e1890d45d9a6ba40c8c6fbc434b45d1017fd658c01114779f5"
-        }
-      ],
-      "session_id": "3e06f463-863e-443f-b3c9-94052800a3a7",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave138/manifest.json",
-        "sha256": "93ceee2f50aeb68b9c4b44da15c46cf0f949e579496f263a05b1d174cf3e5f81",
-        "size_bytes": 169893,
-        "snapshot": "catalog/snapshots/93ceee2f50aeb68b9c4b44da15c46cf0f949e579496f263a05b1d174cf3e5f81.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 138: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T15:10:07+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "3f0c10a9-e76a-42c6-81f6-c4946e44707f",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 121: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "0af33da6335527d94354b50777f09f2263464a4c9f4e565d552e24ec2cabb2f2",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T14:10:08.466623Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave121/findings.md",
-              "sha256": "1e98a921b0eb9c0fa3ad1923458636f743100b47f88865efac831338c11b6e32",
-              "size_bytes": 4695,
-              "snapshot": "catalog/snapshots/1e98a921b0eb9c0fa3ad1923458636f743100b47f88865efac831338c11b6e32.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave121/manifest.json",
-              "sha256": "4f101bcd9291bd694c12834d8a0fe46f200e41829c63d0c46f8a84cf63cded75",
-              "size_bytes": 120235,
-              "snapshot": "catalog/snapshots/4f101bcd9291bd694c12834d8a0fe46f200e41829c63d0c46f8a84cf63cded75.gz"
-            }
-          },
-          "revision_id": "0af33da6335527d94354b50777f09f2263464a4c9f4e565d552e24ec2cabb2f2"
-        }
-      ],
-      "session_id": "3f0c10a9-e76a-42c6-81f6-c4946e44707f",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave121/manifest.json",
-        "sha256": "4f101bcd9291bd694c12834d8a0fe46f200e41829c63d0c46f8a84cf63cded75",
-        "size_bytes": 120235,
-        "snapshot": "catalog/snapshots/4f101bcd9291bd694c12834d8a0fe46f200e41829c63d0c46f8a84cf63cded75.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 121: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -1784,54 +1400,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 114: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T13:07:28+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "46ad6eba-8c1c-45c0-b804-a29666d1c16c",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 78: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "ceb5fa4cdd5ba5c992da9d09e6e4e4507603a8aa913da8726387705c48945514",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T12:07:29.118927Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave78/findings.md",
-              "sha256": "c069b6c687df9e87482fad7f36d11b98c6abf940d8fd2fbf80782f5cabf275a1",
-              "size_bytes": 6138,
-              "snapshot": "catalog/snapshots/c069b6c687df9e87482fad7f36d11b98c6abf940d8fd2fbf80782f5cabf275a1.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave78/manifest.json",
-              "sha256": "9bc8a1a30e03c5eec60130e7326fea1e4c4514f669c6767546ba1d081159171c",
-              "size_bytes": 140085,
-              "snapshot": "catalog/snapshots/9bc8a1a30e03c5eec60130e7326fea1e4c4514f669c6767546ba1d081159171c.gz"
-            }
-          },
-          "revision_id": "ceb5fa4cdd5ba5c992da9d09e6e4e4507603a8aa913da8726387705c48945514"
-        }
-      ],
-      "session_id": "46ad6eba-8c1c-45c0-b804-a29666d1c16c",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave78/manifest.json",
-        "sha256": "9bc8a1a30e03c5eec60130e7326fea1e4c4514f669c6767546ba1d081159171c",
-        "size_bytes": 140085,
-        "snapshot": "catalog/snapshots/9bc8a1a30e03c5eec60130e7326fea1e4c4514f669c6767546ba1d081159171c.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 78: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -2408,54 +1976,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 96: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T14:58:27+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "5f1acce4-f2da-4d54-ae11-26d3d74c4f9f",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 110: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "00fbb78e7d64c658a599136473c24c21c164fda7303f2b6431fa91010b4c22d1",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T13:58:28.102306Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave110/findings.md",
-              "sha256": "f72f0d2f5edcc88c47f048d527105e4dd34c9b7d3d1bce857ba8eee8a070ceda",
-              "size_bytes": 8062,
-              "snapshot": "catalog/snapshots/f72f0d2f5edcc88c47f048d527105e4dd34c9b7d3d1bce857ba8eee8a070ceda.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave110/manifest.json",
-              "sha256": "c34136cafed1b22425ee443a028bf41b0bf18643e3afe07e68de21bd7591d507",
-              "size_bytes": 191251,
-              "snapshot": "catalog/snapshots/c34136cafed1b22425ee443a028bf41b0bf18643e3afe07e68de21bd7591d507.gz"
-            }
-          },
-          "revision_id": "00fbb78e7d64c658a599136473c24c21c164fda7303f2b6431fa91010b4c22d1"
-        }
-      ],
-      "session_id": "5f1acce4-f2da-4d54-ae11-26d3d74c4f9f",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave110/manifest.json",
-        "sha256": "c34136cafed1b22425ee443a028bf41b0bf18643e3afe07e68de21bd7591d507",
-        "size_bytes": 191251,
-        "snapshot": "catalog/snapshots/c34136cafed1b22425ee443a028bf41b0bf18643e3afe07e68de21bd7591d507.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 110: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -3091,54 +2611,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T14:47:04+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "68be3ac5-aa41-4759-b6d3-b7293b228c06",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 97: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "ff16aa3216634a0f07dec97ecdef01ab42cf0a9bc69620e30ceb4b64e02a9299",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T13:47:04.480794Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave97/findings.md",
-              "sha256": "4678e0f984f167ad1d02b01dc4579dbfda392bff2c2825cdd991af85654873a9",
-              "size_bytes": 4762,
-              "snapshot": "catalog/snapshots/4678e0f984f167ad1d02b01dc4579dbfda392bff2c2825cdd991af85654873a9.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave97/manifest.json",
-              "sha256": "fc9611a0f0518258848cb2e0e590e2a4167466741cc94e91cf19acac4359b35d",
-              "size_bytes": 132616,
-              "snapshot": "catalog/snapshots/fc9611a0f0518258848cb2e0e590e2a4167466741cc94e91cf19acac4359b35d.gz"
-            }
-          },
-          "revision_id": "ff16aa3216634a0f07dec97ecdef01ab42cf0a9bc69620e30ceb4b64e02a9299"
-        }
-      ],
-      "session_id": "68be3ac5-aa41-4759-b6d3-b7293b228c06",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave97/manifest.json",
-        "sha256": "fc9611a0f0518258848cb2e0e590e2a4167466741cc94e91cf19acac4359b35d",
-        "size_bytes": 132616,
-        "snapshot": "catalog/snapshots/fc9611a0f0518258848cb2e0e590e2a4167466741cc94e91cf19acac4359b35d.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 97: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T13:10:24+01:00",
         "providers": [],
         "query_plan": [],
@@ -3328,102 +2800,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 95: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T15:33:07+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "836c4b90-2f15-49dd-812f-d9537f1d61c5",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 141: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "399c84ef31bf079227af8857c24f37533f05ab12d8c8362b99ee734fda877b8e",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T14:33:08.163874Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave141/findings.md",
-              "sha256": "db83ad019d9494f9f51c8483d8d767b155c3af59fea5de76392d737e5d38ac63",
-              "size_bytes": 5806,
-              "snapshot": "catalog/snapshots/db83ad019d9494f9f51c8483d8d767b155c3af59fea5de76392d737e5d38ac63.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave141/manifest.json",
-              "sha256": "a9be14abd0eba1aa0cf43c08cecb8ddd4816bc0ba9f6b372adbf75a537505179",
-              "size_bytes": 77023,
-              "snapshot": "catalog/snapshots/a9be14abd0eba1aa0cf43c08cecb8ddd4816bc0ba9f6b372adbf75a537505179.gz"
-            }
-          },
-          "revision_id": "399c84ef31bf079227af8857c24f37533f05ab12d8c8362b99ee734fda877b8e"
-        }
-      ],
-      "session_id": "836c4b90-2f15-49dd-812f-d9537f1d61c5",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave141/manifest.json",
-        "sha256": "a9be14abd0eba1aa0cf43c08cecb8ddd4816bc0ba9f6b372adbf75a537505179",
-        "size_bytes": 77023,
-        "snapshot": "catalog/snapshots/a9be14abd0eba1aa0cf43c08cecb8ddd4816bc0ba9f6b372adbf75a537505179.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 141: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T15:06:13+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "869cf6bd-9b81-4f7d-bcc3-34f66c3ca9bb",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 117: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "02b0c2aa04ffddf7db68b01664a0046d6f5454cbbbc4be12c399fd86ae3f99bd",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T14:06:14.345466Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave117/findings.md",
-              "sha256": "a22daf42c4572cc56e6ccbd5a5ae33c4aee1b7dbcabac3a1a016e5cfa6cf584d",
-              "size_bytes": 3914,
-              "snapshot": "catalog/snapshots/a22daf42c4572cc56e6ccbd5a5ae33c4aee1b7dbcabac3a1a016e5cfa6cf584d.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave117/manifest.json",
-              "sha256": "65f8a9eec56479e72d38c0c5ca4183f2453ae234f8d9300fbe0a651d4a3ea739",
-              "size_bytes": 118399,
-              "snapshot": "catalog/snapshots/65f8a9eec56479e72d38c0c5ca4183f2453ae234f8d9300fbe0a651d4a3ea739.gz"
-            }
-          },
-          "revision_id": "02b0c2aa04ffddf7db68b01664a0046d6f5454cbbbc4be12c399fd86ae3f99bd"
-        }
-      ],
-      "session_id": "869cf6bd-9b81-4f7d-bcc3-34f66c3ca9bb",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave117/manifest.json",
-        "sha256": "65f8a9eec56479e72d38c0c5ca4183f2453ae234f8d9300fbe0a651d4a3ea739",
-        "size_bytes": 118399,
-        "snapshot": "catalog/snapshots/65f8a9eec56479e72d38c0c5ca4183f2453ae234f8d9300fbe0a651d4a3ea739.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 117: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -3715,54 +3091,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T11:01:28+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "928919ff-a80d-4348-978f-d8a2aeab9885",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 42: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "71f1ada06b9aa91842ecd1279a3c5ddea1c3f570d2d433fc2fa6d1a4535b436f",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T10:01:29.130019Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave42/findings.md",
-              "sha256": "c198ea7d2d79c8f09a87b0675ab6819495dc304c8d363911d8ee94c554280683",
-              "size_bytes": 9181,
-              "snapshot": "catalog/snapshots/c198ea7d2d79c8f09a87b0675ab6819495dc304c8d363911d8ee94c554280683.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave42/manifest.json",
-              "sha256": "f3eac1c1ecebac67eb59695308d02e90f2337c54209ad8f23e076203fe292e15",
-              "size_bytes": 247421,
-              "snapshot": "catalog/snapshots/f3eac1c1ecebac67eb59695308d02e90f2337c54209ad8f23e076203fe292e15.gz"
-            }
-          },
-          "revision_id": "71f1ada06b9aa91842ecd1279a3c5ddea1c3f570d2d433fc2fa6d1a4535b436f"
-        }
-      ],
-      "session_id": "928919ff-a80d-4348-978f-d8a2aeab9885",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave42/manifest.json",
-        "sha256": "f3eac1c1ecebac67eb59695308d02e90f2337c54209ad8f23e076203fe292e15",
-        "size_bytes": 247421,
-        "snapshot": "catalog/snapshots/f3eac1c1ecebac67eb59695308d02e90f2337c54209ad8f23e076203fe292e15.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 42: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T12:42:31+01:00",
         "providers": [],
         "query_plan": [],
@@ -3955,54 +3283,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T14:53:30+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "97bbc80a-5322-492e-989d-21af51a5c1f6",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 104: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "3446b7fa5155cab52f7620c796e32afc4f8c66a53de57e744b42696d3167b6ea",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T13:53:31.203606Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave104/findings.md",
-              "sha256": "aab08efd81f19c933a28de96ee7359918c0e5027efd663a7b59623614b17941e",
-              "size_bytes": 5409,
-              "snapshot": "catalog/snapshots/aab08efd81f19c933a28de96ee7359918c0e5027efd663a7b59623614b17941e.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave104/manifest.json",
-              "sha256": "24058f91db70a9890c0852b495a078beea011f4b9c540b9bac37ebb6f6879cee",
-              "size_bytes": 158585,
-              "snapshot": "catalog/snapshots/24058f91db70a9890c0852b495a078beea011f4b9c540b9bac37ebb6f6879cee.gz"
-            }
-          },
-          "revision_id": "3446b7fa5155cab52f7620c796e32afc4f8c66a53de57e744b42696d3167b6ea"
-        }
-      ],
-      "session_id": "97bbc80a-5322-492e-989d-21af51a5c1f6",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave104/manifest.json",
-        "sha256": "24058f91db70a9890c0852b495a078beea011f4b9c540b9bac37ebb6f6879cee",
-        "size_bytes": 158585,
-        "snapshot": "catalog/snapshots/24058f91db70a9890c0852b495a078beea011f4b9c540b9bac37ebb6f6879cee.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 104: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T13:16:52+01:00",
         "providers": [],
         "query_plan": [],
@@ -4048,54 +3328,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 89: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T13:09:47+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "99699366-ab30-4110-b515-f22d35e96c7e",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 79: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "944ef55044ade697b058bf7e0b8d4fc2c842ff3298326a57d49b348c607b0824",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T12:09:47.981084Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave79/findings.md",
-              "sha256": "965085ca11d66a5c11bf973f96f5e0f600835503d0e29447fc9db5fd9a389a02",
-              "size_bytes": 5614,
-              "snapshot": "catalog/snapshots/965085ca11d66a5c11bf973f96f5e0f600835503d0e29447fc9db5fd9a389a02.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave79/manifest.json",
-              "sha256": "bfc5a4cc59e055da11d9e65e1aee51e8214c5c84838fb22f383e448de6a92b26",
-              "size_bytes": 120462,
-              "snapshot": "catalog/snapshots/bfc5a4cc59e055da11d9e65e1aee51e8214c5c84838fb22f383e448de6a92b26.gz"
-            }
-          },
-          "revision_id": "944ef55044ade697b058bf7e0b8d4fc2c842ff3298326a57d49b348c607b0824"
-        }
-      ],
-      "session_id": "99699366-ab30-4110-b515-f22d35e96c7e",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave79/manifest.json",
-        "sha256": "bfc5a4cc59e055da11d9e65e1aee51e8214c5c84838fb22f383e448de6a92b26",
-        "size_bytes": 120462,
-        "snapshot": "catalog/snapshots/bfc5a4cc59e055da11d9e65e1aee51e8214c5c84838fb22f383e448de6a92b26.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 79: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -4243,54 +3475,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T14:57:39+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "9f764e70-43df-4bf8-b4ee-be3f1856ca6b",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 109: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "8f0aadac4a79fc6f93649e666a37ad7f19406a2bc06e3250db54a3a6ecc30bad",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T13:57:39.786837Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave109/findings.md",
-              "sha256": "242e1d57604a514fe32c5268f2cb3aea80d3c15b9eb6e96f758f36993988dc9b",
-              "size_bytes": 5478,
-              "snapshot": "catalog/snapshots/242e1d57604a514fe32c5268f2cb3aea80d3c15b9eb6e96f758f36993988dc9b.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave109/manifest.json",
-              "sha256": "15d4e809242d2d33d9867994439aa3a51dbf9e83eef58907235cf084faa84731",
-              "size_bytes": 165403,
-              "snapshot": "catalog/snapshots/15d4e809242d2d33d9867994439aa3a51dbf9e83eef58907235cf084faa84731.gz"
-            }
-          },
-          "revision_id": "8f0aadac4a79fc6f93649e666a37ad7f19406a2bc06e3250db54a3a6ecc30bad"
-        }
-      ],
-      "session_id": "9f764e70-43df-4bf8-b4ee-be3f1856ca6b",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave109/manifest.json",
-        "sha256": "15d4e809242d2d33d9867994439aa3a51dbf9e83eef58907235cf084faa84731",
-        "size_bytes": 165403,
-        "snapshot": "catalog/snapshots/15d4e809242d2d33d9867994439aa3a51dbf9e83eef58907235cf084faa84731.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 109: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T15:01:23+01:00",
         "providers": [],
         "query_plan": [],
@@ -4432,54 +3616,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 137: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T14:44:21+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "a5c3534c-6517-44b3-bc4f-910d03f4ea2b",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 94: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "752366200df6df56e1d640d49192866659cc1796acec75be6e54715d18cc6dcf",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T13:44:22.301645Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave94/findings.md",
-              "sha256": "3da4fac5fdb777df503fef9d76012fc39a5873f760729a6162fca39b5aa3f4b9",
-              "size_bytes": 4398,
-              "snapshot": "catalog/snapshots/3da4fac5fdb777df503fef9d76012fc39a5873f760729a6162fca39b5aa3f4b9.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave94/manifest.json",
-              "sha256": "8c8e436a171c33387eecbd6877271f6343de7d2b488feadbd60c4f3ca499f0b1",
-              "size_bytes": 129994,
-              "snapshot": "catalog/snapshots/8c8e436a171c33387eecbd6877271f6343de7d2b488feadbd60c4f3ca499f0b1.gz"
-            }
-          },
-          "revision_id": "752366200df6df56e1d640d49192866659cc1796acec75be6e54715d18cc6dcf"
-        }
-      ],
-      "session_id": "a5c3534c-6517-44b3-bc4f-910d03f4ea2b",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave94/manifest.json",
-        "sha256": "8c8e436a171c33387eecbd6877271f6343de7d2b488feadbd60c4f3ca499f0b1",
-        "size_bytes": 129994,
-        "snapshot": "catalog/snapshots/8c8e436a171c33387eecbd6877271f6343de7d2b488feadbd60c4f3ca499f0b1.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 94: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -4912,54 +4048,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 30: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T12:51:29+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "ba16a87a-bd52-4b75-8fd4-fd8daec0d4e8",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 61: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "9bd4bf7722b39b050ea3c57d4226fd93b6c83e7132080d7c946b59030b7a4b57",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T11:51:29.959613Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave61/findings.md",
-              "sha256": "f6ccbca7b9ed8d8fccee230407952f5dac7d8d418ecc419441e36abd2657f531",
-              "size_bytes": 5696,
-              "snapshot": "catalog/snapshots/f6ccbca7b9ed8d8fccee230407952f5dac7d8d418ecc419441e36abd2657f531.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave61/manifest.json",
-              "sha256": "1c7d71d1be092ab2fa9e63d2f0210cd14ab764b4a44e57c020af4b066b9333e4",
-              "size_bytes": 164865,
-              "snapshot": "catalog/snapshots/1c7d71d1be092ab2fa9e63d2f0210cd14ab764b4a44e57c020af4b066b9333e4.gz"
-            }
-          },
-          "revision_id": "9bd4bf7722b39b050ea3c57d4226fd93b6c83e7132080d7c946b59030b7a4b57"
-        }
-      ],
-      "session_id": "ba16a87a-bd52-4b75-8fd4-fd8daec0d4e8",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave61/manifest.json",
-        "sha256": "1c7d71d1be092ab2fa9e63d2f0210cd14ab764b4a44e57c020af4b066b9333e4",
-        "size_bytes": 164865,
-        "snapshot": "catalog/snapshots/1c7d71d1be092ab2fa9e63d2f0210cd14ab764b4a44e57c020af4b066b9333e4.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 61: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -5789,54 +4877,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T10:59:45+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "c41137b9-0a5a-4ee9-b8f3-241c3207d9e3",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 41: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "c5070e974c18cfa551fe92d09401fc27aa65f6145e47cabd720085fd1fd9df24",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T09:59:45.704018Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave41/findings.md",
-              "sha256": "9ee9470154eb293ec8f9961d5a7e97965696ca896854ca2ae629872ab9282a95",
-              "size_bytes": 5936,
-              "snapshot": "catalog/snapshots/9ee9470154eb293ec8f9961d5a7e97965696ca896854ca2ae629872ab9282a95.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave41/manifest.json",
-              "sha256": "0c37e1b1f60036f6824fdaa260e3e38b213be9f143c9eb95ebd66fccd6d3e330",
-              "size_bytes": 134168,
-              "snapshot": "catalog/snapshots/0c37e1b1f60036f6824fdaa260e3e38b213be9f143c9eb95ebd66fccd6d3e330.gz"
-            }
-          },
-          "revision_id": "c5070e974c18cfa551fe92d09401fc27aa65f6145e47cabd720085fd1fd9df24"
-        }
-      ],
-      "session_id": "c41137b9-0a5a-4ee9-b8f3-241c3207d9e3",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave41/manifest.json",
-        "sha256": "0c37e1b1f60036f6824fdaa260e3e38b213be9f143c9eb95ebd66fccd6d3e330",
-        "size_bytes": 134168,
-        "snapshot": "catalog/snapshots/0c37e1b1f60036f6824fdaa260e3e38b213be9f143c9eb95ebd66fccd6d3e330.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 41: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T15:03:51+01:00",
         "providers": [],
         "query_plan": [],
@@ -5930,54 +4970,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 56: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T10:49:15+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "c9c42000-e578-4c04-bea4-235770ba1140",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 35: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "3442a55b79077787856c889702e586179022acfd6358452f1abd54c702e1cc13",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T09:49:15.951809Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave35/findings.md",
-              "sha256": "6e7bc90059a5f411bc52361155a9a6556a8c43f2bd58e1c8bf6f6fff69042835",
-              "size_bytes": 9023,
-              "snapshot": "catalog/snapshots/6e7bc90059a5f411bc52361155a9a6556a8c43f2bd58e1c8bf6f6fff69042835.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave35/manifest.json",
-              "sha256": "88447a91c2250d072c8f05b70ae03a3179d88ccaa67ef60635cc360b38a8c3c5",
-              "size_bytes": 196418,
-              "snapshot": "catalog/snapshots/88447a91c2250d072c8f05b70ae03a3179d88ccaa67ef60635cc360b38a8c3c5.gz"
-            }
-          },
-          "revision_id": "3442a55b79077787856c889702e586179022acfd6358452f1abd54c702e1cc13"
-        }
-      ],
-      "session_id": "c9c42000-e578-4c04-bea4-235770ba1140",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave35/manifest.json",
-        "sha256": "88447a91c2250d072c8f05b70ae03a3179d88ccaa67ef60635cc360b38a8c3c5",
-        "size_bytes": 196418,
-        "snapshot": "catalog/snapshots/88447a91c2250d072c8f05b70ae03a3179d88ccaa67ef60635cc360b38a8c3c5.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 35: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -6317,54 +5309,6 @@
     },
     {
       "current_manifest_context": {
-        "created_at": "2026-12-13T13:00:58+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "d528cc4d-3093-47e9-b5c6-6c14771a9e95",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 72: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "1528af6ade786c9f51110c4e73e4699f2f6ebe11744754aa3f4c0515a7a4fc61",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T12:00:58.864545Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave72/findings.md",
-              "sha256": "51320d6ac83e3b7849c9c2a795bad35f14d1075079ee1a9ba356bb0cad53df90",
-              "size_bytes": 4351,
-              "snapshot": "catalog/snapshots/51320d6ac83e3b7849c9c2a795bad35f14d1075079ee1a9ba356bb0cad53df90.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave72/manifest.json",
-              "sha256": "6d16cf9252f41e2078dc3ea63b61e315814051ecfe505a9f519c87e915e9dfb1",
-              "size_bytes": 112868,
-              "snapshot": "catalog/snapshots/6d16cf9252f41e2078dc3ea63b61e315814051ecfe505a9f519c87e915e9dfb1.gz"
-            }
-          },
-          "revision_id": "1528af6ade786c9f51110c4e73e4699f2f6ebe11744754aa3f4c0515a7a4fc61"
-        }
-      ],
-      "session_id": "d528cc4d-3093-47e9-b5c6-6c14771a9e95",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave72/manifest.json",
-        "sha256": "6d16cf9252f41e2078dc3ea63b61e315814051ecfe505a9f519c87e915e9dfb1",
-        "size_bytes": 112868,
-        "snapshot": "catalog/snapshots/6d16cf9252f41e2078dc3ea63b61e315814051ecfe505a9f519c87e915e9dfb1.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 72: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
         "created_at": "2026-12-13T14:48:01+01:00",
         "providers": [],
         "query_plan": [],
@@ -6698,54 +5642,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 59: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T12:52:54+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "e6207102-c836-4f48-8079-60af817970a8",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 62: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "0859cada3118bae0addcc8895e18cdf7dd64e265d6edd1ad546c20831c6934a2",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T11:52:55.383842Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave62/findings.md",
-              "sha256": "8397b7e41ddd01a3488eceab90e8a51cafd0d1994b4ce1e79792a06cf937cf68",
-              "size_bytes": 5844,
-              "snapshot": "catalog/snapshots/8397b7e41ddd01a3488eceab90e8a51cafd0d1994b4ce1e79792a06cf937cf68.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave62/manifest.json",
-              "sha256": "f99ec88aedf9df35683745e9d672ed35a5a219e64e14442b8aa5bd3d74992ea0",
-              "size_bytes": 218386,
-              "snapshot": "catalog/snapshots/f99ec88aedf9df35683745e9d672ed35a5a219e64e14442b8aa5bd3d74992ea0.gz"
-            }
-          },
-          "revision_id": "0859cada3118bae0addcc8895e18cdf7dd64e265d6edd1ad546c20831c6934a2"
-        }
-      ],
-      "session_id": "e6207102-c836-4f48-8079-60af817970a8",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave62/manifest.json",
-        "sha256": "f99ec88aedf9df35683745e9d672ed35a5a219e64e14442b8aa5bd3d74992ea0",
-        "size_bytes": 218386,
-        "snapshot": "catalog/snapshots/f99ec88aedf9df35683745e9d672ed35a5a219e64e14442b8aa5bd3d74992ea0.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 62: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -7100,54 +5996,6 @@
       },
       "storage_mode": "unified",
       "topic": "Evidence completion wave 100: reassessment of existing sources"
-    },
-    {
-      "current_manifest_context": {
-        "created_at": "2026-12-13T13:00:22+01:00",
-        "providers": [],
-        "query_plan": [],
-        "schema_version": "1.0.0",
-        "session_id": "efd04aa3-5a67-4fd2-8721-ddb3be01802c",
-        "settings": {
-          "selection": "Existing registered works. No new discovery requests."
-        },
-        "status": "complete",
-        "topic": "Evidence completion wave 71: reassessment of existing sources",
-        "total_results": 3,
-        "totals": {
-          "unique_publications": 3
-        }
-      },
-      "current_revision": "b3da29616055f39a796b2006db429f24d3fe66a5cfc9602eb3272a9ff7b76981",
-      "revisions": [
-        {
-          "imported_at": "2026-12-13T12:00:22.904120Z",
-          "inputs": {
-            "findings.md": {
-              "path": "manifests/20261213-evidence-completion-wave71/findings.md",
-              "sha256": "7b20045b85a377fbecc6ec11135f97530de51e3be232f95ace5c437eb2e57e65",
-              "size_bytes": 5439,
-              "snapshot": "catalog/snapshots/7b20045b85a377fbecc6ec11135f97530de51e3be232f95ace5c437eb2e57e65.gz"
-            },
-            "manifest.json": {
-              "path": "manifests/20261213-evidence-completion-wave71/manifest.json",
-              "sha256": "64e38555559f11e09fd439e9970c6399fa8fbf6057e1198a74e96e799b916885",
-              "size_bytes": 150847,
-              "snapshot": "catalog/snapshots/64e38555559f11e09fd439e9970c6399fa8fbf6057e1198a74e96e799b916885.gz"
-            }
-          },
-          "revision_id": "b3da29616055f39a796b2006db429f24d3fe66a5cfc9602eb3272a9ff7b76981"
-        }
-      ],
-      "session_id": "efd04aa3-5a67-4fd2-8721-ddb3be01802c",
-      "source_snapshot": {
-        "path": "manifests/20261213-evidence-completion-wave71/manifest.json",
-        "sha256": "64e38555559f11e09fd439e9970c6399fa8fbf6057e1198a74e96e799b916885",
-        "size_bytes": 150847,
-        "snapshot": "catalog/snapshots/64e38555559f11e09fd439e9970c6399fa8fbf6057e1198a74e96e799b916885.gz"
-      },
-      "storage_mode": "unified",
-      "topic": "Evidence completion wave 71: reassessment of existing sources"
     },
     {
       "current_manifest_context": {
@@ -7534,7 +6382,7 @@
       "topic": "Evidence completion wave 14: reassessment of existing sources"
     }
   ],
-  "total": 141,
-  "updated_at": "2026-12-13T14:35:58.469267Z",
+  "total": 117,
+  "updated_at": "2026-12-13T21:14:44.355780Z",
   "warnings": []
 }

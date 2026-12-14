@@ -34,9 +34,19 @@ diagnosis and waived the quantitative pre-delivery baseline](../decision-log.md#
 on 2026-12-06. Protocol 1.0.0 remains unchanged for any selected quantitative study;
 batched answer sections do not become separate eligible observations. No consumer
 visibility rates or public result summary are produced. The 64 corpus indicators
-retain their definitions, source checks and units. A future study needs prospective
+were outside the scope of the waiver. A future study needs prospective
 conditions and actual records; it cannot retrospectively measure the waived
 pre-change state or claim a matched improvement from this diagnosis.
+
+## Scope of current research counts
+
+Code Evidence reading statuses preserve the completed scope of the registered
+editions. Observation and comparison counts describe the active records.
+Academic Research counts cover retained publication identities and the material
+indexed from the current review. Public selections have their own counts.
+The [closed campaign](../../../experts/research/README.md#follow-an-open-research-question)
+records its historical discoveries and reassessments separately. Use the
+definition version and source scope before comparing snapshots.
 
 ## Questions about the numbers
 

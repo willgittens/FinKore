@@ -2,7 +2,7 @@
 
 This is a non-normative research index. Source statements, reviewer inferences, contract scope, and editorial readiness remain separate. No rule is accepted or changed here. Academic sources were not reopened by this indexing stage.
 
-Baseline: FinKore Core 2.1.0; repository revision `f9dabcab3654caa3589db0de94f1b57ac504aad5`. 320 considerations; 63 explicitly linked targets; 23 eligible for editorial review. Status counts: not_recommended: 61, pending_curation: 5, pending_evidence: 231, reviewed: 23.
+Baseline: FinKore Core 2.1.0; repository revision `f9dabcab3654caa3589db0de94f1b57ac504aad5`. 241 considerations; 63 explicitly linked targets; 23 eligible for editorial review. Status counts: not_recommended: 49, pending_curation: 5, pending_evidence: 164, reviewed: 23.
 
 All original findings remain `pending_validation`. A reviewed mapping is a bounded comparison with current text, not specialist sign-off or evidence that FinKore historically adopted a paper's argument. `learn_eligible` permits editorial consideration only.
 
@@ -38,7 +38,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 | [MAP-0018](#map-0018) / [REV-0018](allFindings.md#rev-0018) | Observed input still needs the applicable business validation | reviewed | evidence_ready |
 | [MAP-0019](#map-0019) / [REV-0019](allFindings.md#rev-0019) | Successful import does not authenticate a complete historical record | reviewed | evidence_ready |
 | [MAP-0020](#map-0020) / [REV-0020](allFindings.md#rev-0020) | Historical reconstruction and recalculation under a new policy differ | reviewed | evidence_ready |
-| [MAP-0021](#map-0021) / [REV-0021](allFindings.md#rev-0021) | A supplied prediction is not independently established financial truth | pending_evidence | needs_more_evidence |
 | [MAP-0022](#map-0022) / [REV-0022](allFindings.md#rev-0022) | Counting controls does not establish independent assurance | reviewed | evidence_ready |
 | [MAP-0023](#map-0023) / [REV-0023](allFindings.md#rev-0023) | A missing response does not establish financial failure | pending_evidence | needs_more_evidence |
 | [MAP-0024](#map-0024) / [REV-0024](allFindings.md#rev-0024) | Locally valid states do not imply a global serial order | reviewed | evidence_ready |
@@ -84,22 +83,17 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 | [MAP-0065](#map-0065) / [REV-0065](allFindings.md#rev-0065) | A replicated commit decision and a later explicit status write establish different observations | pending_evidence | needs_more_evidence |
 | [MAP-0066](#map-0066) / [REV-0066](allFindings.md#rev-0066) | One-time application of redo records leaves the coordinator outcome and client retries separate | pending_evidence | needs_more_evidence |
 | [MAP-0067](#map-0067) / [REV-0067](allFindings.md#rev-0067) | The Fabric benchmark counts proposal mismatches and validation conflicts as separate abort causes | pending_evidence | needs_more_evidence |
-| [MAP-0068](#map-0068) / [REV-0068](allFindings.md#rev-0068) | The adaptive benchmark reports residual conflicts alongside latency and throughput | pending_evidence | needs_more_evidence |
 | [MAP-0069](#map-0069) / [REV-0069](allFindings.md#rev-0069) | The quantified latency result concerns the router cited by the barrier paper | pending_evidence | needs_more_evidence |
 | [MAP-0070](#map-0070) / [REV-0070](allFindings.md#rev-0070) | A single decision value cannot by itself test agreement among validators | pending_evidence | needs_more_evidence |
 | [MAP-0071](#map-0071) / [REV-0071](allFindings.md#rev-0071) | A swap model's redemption-order check does not establish eventual exchange for both parties | pending_evidence | needs_more_evidence |
 | [MAP-0072](#map-0072) / [REV-0072](allFindings.md#rev-0072) | Shorter service time can coexist with longer waits for workflow authorization | pending_evidence | needs_more_evidence |
 | [MAP-0073](#map-0073) / [REV-0073](allFindings.md#rev-0073) | The published high-load progress query observes allocation for a subset of requests | pending_evidence | needs_more_evidence |
-| [MAP-0074](#map-0074) / [REV-0074](allFindings.md#rev-0074) | AdaptiV treats convergence monitoring as a distinct source of workflow evidence | pending_evidence | needs_more_evidence |
-| [MAP-0075](#map-0075) / [REV-0075](allFindings.md#rev-0075) | A reverified safety repair leaves the intended execution order to be assessed separately | pending_evidence | needs_more_evidence |
 | [MAP-0076](#map-0076) / [REV-0076](allFindings.md#rev-0076) | Laboratory results need a separate link to the delivered executable and operating configuration | pending_evidence | needs_more_evidence |
 | [MAP-0077](#map-0077) / [REV-0077](allFindings.md#rev-0077) | One recorded transaction can contribute to several financial statements | pending_evidence | needs_more_evidence |
 | [MAP-0078](#map-0078) / [REV-0078](allFindings.md#rev-0078) | The published bookkeeping test rate counts DAO result rows | pending_evidence | needs_more_evidence |
-| [MAP-0079](#map-0079) / [REV-0079](allFindings.md#rev-0079) | Report generation and reconciliation receive different expert questionnaire scores | pending_evidence | needs_more_evidence |
 | [MAP-0080](#map-0080) / [REV-0080](allFindings.md#rev-0080) | A recorded journal entry and its XBRL reporting fact require separate checks | pending_evidence | needs_more_evidence |
 | [MAP-0081](#map-0081) / [REV-0081](allFindings.md#rev-0081) | Workflow data can support cost-centre attribution while report exchange preserves a different observation | pending_evidence | needs_more_evidence |
 | [MAP-0082](#map-0082) / [REV-0082](allFindings.md#rev-0082) | The published invoice mapping changes a currency label while preserving the amount | pending_evidence | needs_more_evidence |
-| [MAP-0083](#map-0083) / [REV-0083](allFindings.md#rev-0083) | The proposed multi-bank dashboard refreshes source data on a schedule | pending_evidence | needs_more_evidence |
 | [MAP-0084](#map-0084) / [REV-0084](allFindings.md#rev-0084) | The reported payment error rate lacks a defined transaction-level event | pending_evidence | needs_more_evidence |
 | [MAP-0085](#map-0085) / [REV-0085](allFindings.md#rev-0085) | An API payload can retain its shape while the vocabulary for interpreting it changes | pending_evidence | needs_more_evidence |
 | [MAP-0086](#map-0086) / [REV-0086](allFindings.md#rev-0086) | The reported effectiveness of a control applies at its modeled task locations | pending_evidence | needs_more_evidence |
@@ -107,33 +101,26 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 | [MAP-0088](#map-0088) / [REV-0088](allFindings.md#rev-0088) | Control owners' shared risk assessment and auditors' control tests have distinct evidence | pending_evidence | needs_more_evidence |
 | [MAP-0089](#map-0089) / [REV-0089](allFindings.md#rev-0089) | A qualitative audit case can compare reported figures without establishing project-wide data correctness | pending_evidence | needs_more_evidence |
 | [MAP-0090](#map-0090) / [REV-0090](allFindings.md#rev-0090) | HARBOR distinguishes current committed replica state from full participation in pending writes | pending_evidence | needs_more_evidence |
-| [MAP-0091](#map-0091) / [REV-0091](allFindings.md#rev-0091) | The document workflow test measures access to one selected directive | pending_evidence | needs_more_evidence |
 | [MAP-0092](#map-0092) / [REV-0092](allFindings.md#rev-0092) | VeriPlan checks constraints selected by the user from a translated rule set | pending_evidence | needs_more_evidence |
 | [MAP-0093](#map-0093) / [REV-0093](allFindings.md#rev-0093) | The stated tail bound fails for the four-stage verification model | not_recommended | not_recommended |
 | [MAP-0094](#map-0094) / [REV-0094](allFindings.md#rev-0094) | AutoProof discharged 22 of 38 generated enrolment obligations in the reported case | pending_evidence | needs_more_evidence |
 | [MAP-0095](#map-0095) / [REV-0095](allFindings.md#rev-0095) | A reported model-checking bound depends on the modeled environment and on numerical precision | pending_evidence | needs_more_evidence |
 | [MAP-0096](#map-0096) / [REV-0096](allFindings.md#rev-0096) | Forecast risk metrics and recorded model decisions provide different evidence | pending_evidence | needs_more_evidence |
 | [MAP-0097](#map-0097) / [REV-0097](allFindings.md#rev-0097) | Sevillana's accounting-system transition had early data defects alongside reported treasury improvements | pending_evidence | needs_more_evidence |
-| [MAP-0098](#map-0098) / [REV-0098](allFindings.md#rev-0098) | Expenditure-control scores summarize respondent agreement about control outcomes | pending_evidence | needs_more_evidence |
 | [MAP-0099](#map-0099) / [REV-0099](allFindings.md#rev-0099) | The case reports unclear authority limits and gives no traced approval case | pending_evidence | needs_more_evidence |
 | [MAP-0100](#map-0100) / [REV-0100](allFindings.md#rev-0100) | Approval workflow visibility and transaction correctness require different observations | pending_evidence | needs_more_evidence |
-| [MAP-0101](#map-0101) / [REV-0101](allFindings.md#rev-0101) | A scoping review of accounting systems synthesizes several kinds of reporting evidence | pending_evidence | needs_more_evidence |
 | [MAP-0102](#map-0102) / [REV-0102](allFindings.md#rev-0102) | The publisher retracted the university financial accounting study | not_recommended | not_recommended |
-| [MAP-0103](#map-0103) / [REV-0103](allFindings.md#rev-0103) | The Kisii study defines internal control through a questionnaire aggregate | pending_evidence | needs_more_evidence |
-| [MAP-0104](#map-0104) / [REV-0104](allFindings.md#rev-0104) | The postal survey measures employee ratings of system features | pending_evidence | needs_more_evidence |
 | [MAP-0105](#map-0105) / [REV-0105](allFindings.md#rev-0105) | District audit opinions provide context for a respondent-level regression | pending_evidence | needs_more_evidence |
 | [MAP-0106](#map-0106) / [REV-0106](allFindings.md#rev-0106) | A distributed log can leave an order-dependent verdict unresolved | pending_evidence | needs_more_evidence |
 | [MAP-0107](#map-0107) / [REV-0107](allFindings.md#rev-0107) | A trace reduction preserves behavior up to the stated action dependencies | pending_evidence | needs_more_evidence |
 | [MAP-0108](#map-0108) / [REV-0108](allFindings.md#rev-0108) | NIST's historical monitoring guide separates control test transactions from live accounting effects | pending_evidence | needs_more_evidence |
 | [MAP-0109](#map-0109) / [REV-0109](allFindings.md#rev-0109) | Auditors reported rejecting some government accounting records they could not corroborate | pending_evidence | needs_more_evidence |
-| [MAP-0110](#map-0110) / [REV-0110](allFindings.md#rev-0110) | Municipal decision-makers linked perceived control importance with perceived usefulness of financial information | pending_evidence | needs_more_evidence |
 | [MAP-0111](#map-0111) / [REV-0111](allFindings.md#rev-0111) | The transaction simulation measures useful progress separately from steps of aborted attempts | pending_evidence | needs_more_evidence |
 | [MAP-0112](#map-0112) / [REV-0112](allFindings.md#rev-0112) | Claiming a case grouped its manual work while automatic progress remained less visible | pending_evidence | needs_more_evidence |
 | [MAP-0113](#map-0113) / [REV-0113](allFindings.md#rev-0113) | Single-case workflow soundness leaves cross-case identity as a separate condition | pending_evidence | needs_more_evidence |
 | [MAP-0114](#map-0114) / [REV-0114](allFindings.md#rev-0114) | The chapter treats event-log construction as part of the external auditor's evidence review | pending_evidence | needs_more_evidence |
 | [MAP-0115](#map-0115) / [REV-0115](allFindings.md#rev-0115) | Bakker et al. report indirect path products under a moderation title | pending_evidence | needs_more_evidence |
 | [MAP-0116](#map-0116) / [REV-0116](allFindings.md#rev-0116) | The published internal-control t statistic does not support its reported p-value | not_recommended | not_recommended |
-| [MAP-0117](#map-0117) / [REV-0117](allFindings.md#rev-0117) | The public health center study models perceived financial statement quality | pending_evidence | needs_more_evidence |
 | [MAP-0118](#map-0118) / [REV-0118](allFindings.md#rev-0118) | Nextflow prototype checks validity at task boundaries and leaves global monitoring outside those checks | pending_evidence | needs_more_evidence |
 | [MAP-0119](#map-0119) / [REV-0119](allFindings.md#rev-0119) | Published workflow examples can contain substitutes for original inputs | pending_evidence | needs_more_evidence |
 | [MAP-0120](#map-0120) / [REV-0120](allFindings.md#rev-0120) | The P2P payment study's review counts do not reconcile to its stated corpus | pending_evidence | needs_more_evidence |
@@ -142,43 +129,27 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 | [MAP-0123](#map-0123) / [REV-0123](allFindings.md#rev-0123) | The reported exception-rate reduction compares generated review periods | pending_evidence | needs_more_evidence |
 | [MAP-0124](#map-0124) / [REV-0124](allFindings.md#rev-0124) | The reference-data function inventory leaves control authority and financial correctness unverified | pending_evidence | needs_more_evidence |
 | [MAP-0125](#map-0125) / [REV-0125](allFindings.md#rev-0125) | The reimbursement example counts 117 process variants and 17 conventional role models | pending_evidence | needs_more_evidence |
-| [MAP-0126](#map-0126) / [REV-0126](allFindings.md#rev-0126) | The thesis classifies field evidence by issuing authority and source type | pending_evidence | needs_more_evidence |
 | [MAP-0127](#map-0127) / [REV-0127](allFindings.md#rev-0127) | Aggregate audit-opinion trends do not identify a direct effect of controls | not_recommended | not_recommended |
 | [MAP-0128](#map-0128) / [REV-0128](allFindings.md#rev-0128) | The audit-trail prototype specifies separate report and log checks on synthetic inputs | pending_evidence | needs_more_evidence |
-| [MAP-0129](#map-0129) / [REV-0129](allFindings.md#rev-0129) | The reliability model derives system estimates from component reliability and interaction frequencies | pending_evidence | needs_more_evidence |
 | [MAP-0130](#map-0130) / [REV-0130](allFindings.md#rev-0130) | The reliability example's loss estimate is conditional on modeled scenarios | pending_evidence | needs_more_evidence |
-| [MAP-0131](#map-0131) / [REV-0131](allFindings.md#rev-0131) | SFRAT reports fit to observed failures and separately evaluates prediction error | pending_evidence | needs_more_evidence |
 | [MAP-0132](#map-0132) / [REV-0132](allFindings.md#rev-0132) | The proposed transaction proof example hides counterparties and amounts from the verifier | pending_evidence | needs_more_evidence |
-| [MAP-0133](#map-0133) / [REV-0133](allFindings.md#rev-0133) | Staff competency had two detected interactions with perceived reporting quality in a provincial survey | pending_evidence | needs_more_evidence |
-| [MAP-0134](#map-0134) / [REV-0134](allFindings.md#rev-0134) | The eight-article country count conflicts with the review's own table | not_recommended | not_recommended |
-| [MAP-0135](#map-0135) / [REV-0135](allFindings.md#rev-0135) | The accounting systems research clusters cover 109 of 144 selected publications | pending_evidence | needs_more_evidence |
 | [MAP-0136](#map-0136) / [REV-0136](allFindings.md#rev-0136) | The Coq workflow excludes two Solidity source constructs from its formal coverage | pending_evidence | needs_more_evidence |
 | [MAP-0137](#map-0137) / [REV-0137](allFindings.md#rev-0137) | The reported persistence guarantee assumes a consistent relay-chain state | pending_evidence | needs_more_evidence |
 | [MAP-0138](#map-0138) / [REV-0138](allFindings.md#rev-0138) | Fixed-length checks cover a bounded approximation of smart-contract progress | pending_evidence | needs_more_evidence |
-| [MAP-0139](#map-0139) / [REV-0139](allFindings.md#rev-0139) | The Oracle SOA integration table labels error recovery without reporting a recovery observation | pending_evidence | needs_more_evidence |
 | [MAP-0140](#map-0140) / [REV-0140](allFindings.md#rev-0140) | Shared transaction authentication alone does not establish accounting validity | not_recommended | not_recommended |
 | [MAP-0141](#map-0141) / [REV-0141](allFindings.md#rev-0141) | The ERP case reports operational outcomes and describes approval controls separately | pending_evidence | needs_more_evidence |
 | [MAP-0142](#map-0142) / [REV-0142](allFindings.md#rev-0142) | The survey model retained one of two information-quality factors | pending_evidence | needs_more_evidence |
 | [MAP-0143](#map-0143) / [REV-0143](allFindings.md#rev-0143) | The report-quality regression and its prose give conflicting accounts of the regional system association | pending_evidence | needs_more_evidence |
-| [MAP-0144](#map-0144) / [REV-0144](allFindings.md#rev-0144) | The financial-performance measure uses agreement with statements about indicators | pending_evidence | needs_more_evidence |
-| [MAP-0145](#map-0145) / [REV-0145](allFindings.md#rev-0145) | County internal-control regression uses manager questionnaire data | pending_evidence | needs_more_evidence |
 | [MAP-0146](#map-0146) / [REV-0146](allFindings.md#rev-0146) | The workflow experiment measures improvement by lower structural coupling | pending_evidence | needs_more_evidence |
 | [MAP-0147](#map-0147) / [REV-0147](allFindings.md#rev-0147) | Nalar recovery preserves serving while exposing component-level failures | pending_evidence | needs_more_evidence |
-| [MAP-0148](#map-0148) / [REV-0148](allFindings.md#rev-0148) | A historical governance review reported limited integration across five focus areas | pending_evidence | needs_more_evidence |
-| [MAP-0149](#map-0149) / [REV-0149](allFindings.md#rev-0149) | The proposed research framework examines power in accounting-system design | pending_evidence | needs_more_evidence |
-| [MAP-0150](#map-0150) / [REV-0150](allFindings.md#rev-0150) | The retrospective counts main articles separately from by-author records | pending_evidence | needs_more_evidence |
 | [MAP-0151](#map-0151) / [REV-0151](allFindings.md#rev-0151) | Reported violation-detection percentages use a different denominator from the SME count | pending_evidence | needs_more_evidence |
-| [MAP-0152](#map-0152) / [REV-0152](allFindings.md#rev-0152) | The reported reduction in bookkeeping errors comes from informant accounts | pending_evidence | needs_more_evidence |
 | [MAP-0153](#map-0153) / [REV-0153](allFindings.md#rev-0153) | The DVS study associates a calendar-period indicator with the readability of statement notes | pending_evidence | needs_more_evidence |
 | [MAP-0154](#map-0154) / [REV-0154](allFindings.md#rev-0154) | A transação local do outbox persiste o lançamento e o registro de saída | pending_evidence | needs_more_evidence |
 | [MAP-0155](#map-0155) / [REV-0155](allFindings.md#rev-0155) | Uma confirmação explícita pode expor estado antes do fim do grupo de transações | pending_evidence | needs_more_evidence |
 | [MAP-0156](#map-0156) / [REV-0156](allFindings.md#rev-0156) | A consistência transacional do Plurix abrange o histórico de operações no heap compartilhado | pending_evidence | needs_more_evidence |
 | [MAP-0157](#map-0157) / [REV-0157](allFindings.md#rev-0157) | A consolidação descrita depende de identificadores externos e da hierarquia societária | pending_evidence | needs_more_evidence |
-| [MAP-0158](#map-0158) / [REV-0158](allFindings.md#rev-0158) | O orçamento do projeto é um parâmetro da simulação de admissão | pending_evidence | needs_more_evidence |
-| [MAP-0159](#map-0159) / [REV-0159](allFindings.md#rev-0159) | A latência de processamento reportada varia entre as comparações | pending_evidence | needs_more_evidence |
 | [MAP-0160](#map-0160) / [REV-0160](allFindings.md#rev-0160) | A proposta grava mudanças de configuração depois da aprovação | pending_evidence | needs_more_evidence |
 | [MAP-0161](#map-0161) / [REV-0161](allFindings.md#rev-0161) | A preparação do balancete no protótipo pode completar lançamentos pendentes | pending_evidence | needs_more_evidence |
-| [MAP-0162](#map-0162) / [REV-0162](allFindings.md#rev-0162) | A avaliação do treinamento mede respostas dos participantes ao programa | pending_evidence | needs_more_evidence |
 | [MAP-0163](#map-0163) / [REV-0163](allFindings.md#rev-0163) | Grupos de transações separam visibilidade interna de publicação ao grupo pai | pending_evidence | needs_more_evidence |
 | [MAP-0164](#map-0164) / [REV-0164](allFindings.md#rev-0164) | NMSI admite write skew embora exclua escritas conflitantes independentes | pending_evidence | needs_more_evidence |
 | [MAP-0165](#map-0165) / [REV-0165](allFindings.md#rev-0165) | O experimento de isolamento adaptativo usa contadores e registradores em caminhos distintos | pending_evidence | needs_more_evidence |
@@ -196,76 +167,50 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 | [MAP-0177](#map-0177) / [REV-0177](allFindings.md#rev-0177) | O broker do estudo pode rejeitar uma combinação de precisão e prazo | pending_evidence | needs_more_evidence |
 | [MAP-0178](#map-0178) / [REV-0178](allFindings.md#rev-0178) | Nas empresas de gestão contratada, o back office reportava exposição à direção e à mesa | pending_evidence | needs_more_evidence |
 | [MAP-0179](#map-0179) / [REV-0179](allFindings.md#rev-0179) | Cenários simulados descritos não sustentam garantia de 100% de atomicidade | not_recommended | not_recommended |
-| [MAP-0180](#map-0180) / [REV-0180](allFindings.md#rev-0180) | A medida reportada de classificação de anomalias não demonstra serialização de transações bancárias | not_recommended | not_recommended |
 | [MAP-0181](#map-0181) / [REV-0181](allFindings.md#rev-0181) | A Tabela 6 não confirma validade discriminante completa pelo critério anunciado | not_recommended | not_recommended |
-| [MAP-0182](#map-0182) / [REV-0182](allFindings.md#rev-0182) | O caso paroquial mede relatos de auditoria por função do respondente | pending_evidence | needs_more_evidence |
-| [MAP-0183](#map-0183) / [REV-0183](allFindings.md#rev-0183) | A eficácia de monitoramento percebida incorpora respostas sobre exatidão | pending_evidence | needs_more_evidence |
 | [MAP-0184](#map-0184) / [REV-0184](allFindings.md#rev-0184) | A comparação de custo usa a razão operacional da empresa | pending_evidence | needs_more_evidence |
-| [MAP-0185](#map-0185) / [REV-0185](allFindings.md#rev-0185) | A comparação antes e depois classifica o risco sem informar contagens | pending_evidence | needs_more_evidence |
-| [MAP-0186](#map-0186) / [REV-0186](allFindings.md#rev-0186) | A revisão distingue previsão de séries de estratégias com um componente preditivo | pending_evidence | needs_more_evidence |
 | [MAP-0187](#map-0187) / [REV-0187](allFindings.md#rev-0187) | A gravação em múltiplos nós deixa em aberto o estado das demais réplicas | not_recommended | not_recommended |
 | [MAP-0188](#map-0188) / [REV-0188](allFindings.md#rev-0188) | A taxa de sucesso do resumo não é sustentada pelas contagens de teste publicadas | not_recommended | not_recommended |
 | [MAP-0189](#map-0189) / [REV-0189](allFindings.md#rev-0189) | A atomicidade do lote depende do limite comum entre a escrita e o checkpoint | pending_evidence | needs_more_evidence |
 | [MAP-0190](#map-0190) / [REV-0190](allFindings.md#rev-0190) | A associação das atividades de controle muda de sinal na regressão reportada | pending_evidence | needs_more_evidence |
 | [MAP-0191](#map-0191) / [REV-0191](allFindings.md#rev-0191) | A referência indicada não permite verificar a redução de falsos positivos atribuída a JPMorgan | not_recommended | not_recommended |
-| [MAP-0192](#map-0192) / [REV-0192](allFindings.md#rev-0192) | Uma referência empírica da revisão mede o spread de mercado como proxy de informação | not_recommended | not_recommended |
 | [MAP-0193](#map-0193) / [REV-0193](allFindings.md#rev-0193) | A integração operacional do ERP deixa em aberto necessidades de controle gerencial | pending_evidence | needs_more_evidence |
-| [MAP-0194](#map-0194) / [REV-0194](allFindings.md#rev-0194) | Uma relação inferida de rastros eletrônicos depende da relação que se decidiu modelar | pending_evidence | needs_more_evidence |
 | [MAP-0195](#map-0195) / [REV-0195](allFindings.md#rev-0195) | A verificação de épocas opera sobre tempo discreto do modelo | pending_evidence | needs_more_evidence |
 | [MAP-0196](#map-0196) / [REV-0196](allFindings.md#rev-0196) | Vivacidade plausível afirma a existência de uma continuação, não o progresso de toda execução | pending_evidence | needs_more_evidence |
-| [MAP-0197](#map-0197) / [REV-0197](allFindings.md#rev-0197) | A unidade observada no modelo de confiabilidade é um histórico de falhas de software | pending_evidence | needs_more_evidence |
 | [MAP-0198](#map-0198) / [REV-0198](allFindings.md#rev-0198) | A referência de consenso não mede a liquidação transfronteiriça afirmada na revisão | not_recommended | not_recommended |
-| [MAP-0199](#map-0199) / [REV-0199](allFindings.md#rev-0199) | A comparação de consistência de memória muda de resultado conforme a carga | pending_evidence | needs_more_evidence |
 | [MAP-0200](#map-0200) / [REV-0200](allFindings.md#rev-0200) | A latência de 4× no exemplo FaaSSI depende da variante e da carga | pending_evidence | needs_more_evidence |
 | [MAP-0201](#map-0201) / [REV-0201](allFindings.md#rev-0201) | A referência associada ao ganho operacional em faturas estuda erros escolares | not_recommended | not_recommended |
-| [MAP-0202](#map-0202) / [REV-0202](allFindings.md#rev-0202) | A revisão reúne medidas diretas e desfechos indiretos sob confiabilidade contábil | pending_evidence | needs_more_evidence |
 | [MAP-0203](#map-0203) / [REV-0203](allFindings.md#rev-0203) | A regressão de questionário não resolve a alegação geral de moderação pela política governamental | not_recommended | not_recommended |
 | [MAP-0204](#map-0204) / [REV-0204](allFindings.md#rev-0204) | A edição datada de 2022 inclui estudos de 2023 e 2024 em sua meta-análise | not_recommended | not_recommended |
-| [MAP-0205](#map-0205) / [REV-0205](allFindings.md#rev-0205) | A ordenação de valores usa um projeto específico e gera protótipos exploratórios | pending_evidence | needs_more_evidence |
 | [MAP-0206](#map-0206) / [REV-0206](allFindings.md#rev-0206) | Fortalecer a consistência em execução depende do estado já acessado | pending_evidence | needs_more_evidence |
 | [MAP-0207](#map-0207) / [REV-0207](allFindings.md#rev-0207) | Cobertura de 88% na refatoração não estabeleceu equivalência funcional | pending_evidence | needs_more_evidence |
-| [MAP-0208](#map-0208) / [REV-0208](allFindings.md#rev-0208) | A associação de informação e comunicação perde significância no modelo conjunto | pending_evidence | needs_more_evidence |
-| [MAP-0209](#map-0209) / [REV-0209](allFindings.md#rev-0209) | O período declarado da busca ultrapassa a data de aceitação impressa | pending_evidence | needs_more_evidence |
 | [MAP-0210](#map-0210) / [REV-0210](allFindings.md#rev-0210) | As métricas publicadas não se reconciliam com uma única matriz binária por método na mesma amostra | not_recommended | not_recommended |
 | [MAP-0211](#map-0211) / [REV-0211](allFindings.md#rev-0211) | A captura de parcelas e depósitos no caso Mekaar precede a verificação no back-office | pending_evidence | needs_more_evidence |
-| [MAP-0212](#map-0212) / [REV-0212](allFindings.md#rev-0212) | Entrevistados descrevem eficiência do projeto com dois critérios de comparação | pending_evidence | needs_more_evidence |
 | [MAP-0213](#map-0213) / [REV-0213](allFindings.md#rev-0213) | A previsão de defeitos em TV2005 depende da deduplicação das falhas observadas | pending_evidence | needs_more_evidence |
-| [MAP-0214](#map-0214) / [REV-0214](allFindings.md#rev-0214) | Relatos de postura de segurança usam níveis de agregação conforme a audiência | pending_evidence | needs_more_evidence |
-| [MAP-0215](#map-0215) / [REV-0215](allFindings.md#rev-0215) | Desempenho financeiro no levantamento camaronês é um construto de questionário | pending_evidence | needs_more_evidence |
 | [MAP-0216](#map-0216) / [REV-0216](allFindings.md#rev-0216) | Um fluxo de dados financeiros pode atravessar regimes setoriais e gerais | pending_evidence | needs_more_evidence |
 | [MAP-0217](#map-0217) / [REV-0217](allFindings.md#rev-0217) | A concordância com o classificador não mede se a categoria financeira foi estabelecida de forma independente | pending_evidence | needs_more_evidence |
-| [MAP-0218](#map-0218) / [REV-0218](allFindings.md#rev-0218) | A predição em Petri nets parametriza falhas com horas de revisão e teste do protótipo | pending_evidence | needs_more_evidence |
-| [MAP-0219](#map-0219) / [REV-0219](allFindings.md#rev-0219) | A janela de busca da revisão excede o ano de aceite impresso | pending_evidence | needs_more_evidence |
-| [MAP-0220](#map-0220) / [REV-0220](allFindings.md#rev-0220) | A regressão de tempestividade usa questionários à gestão de cooperativas que já publicam relatórios | pending_evidence | needs_more_evidence |
 | [MAP-0221](#map-0221) / [REV-0221](allFindings.md#rev-0221) | Conferência periódica de vendas é descrita sem verificação populacional da completude | pending_evidence | needs_more_evidence |
 | [MAP-0222](#map-0222) / [REV-0222](allFindings.md#rev-0222) | A revisão apresenta como pontos percentuais um ganho que o estudo citado expressa em percentual | not_recommended | not_recommended |
 | [MAP-0223](#map-0223) / [REV-0223](allFindings.md#rev-0223) | Rótulos operacionais e atrasados delimitam a validação de detecção de fraude | pending_evidence | needs_more_evidence |
 | [MAP-0224](#map-0224) / [REV-0224](allFindings.md#rev-0224) | O índice de adoção bancária combina oferta digital e participação de transações por banco-ano | pending_evidence | needs_more_evidence |
 | [MAP-0225](#map-0225) / [REV-0225](allFindings.md#rev-0225) | A prova de integridade do arquivo T-ETL começa no compromisso de ingestão | pending_evidence | needs_more_evidence |
-| [MAP-0226](#map-0226) / [REV-0226](allFindings.md#rev-0226) | A fidelidade ao evento econômico é inferida pelos autores a partir de entrevista sobre integridade | pending_evidence | needs_more_evidence |
 | [MAP-0227](#map-0227) / [REV-0227](allFindings.md#rev-0227) | A tabela não sustenta a vantagem de latência relatada acima de 10.000 TPS | not_recommended | not_recommended |
 | [MAP-0228](#map-0228) / [REV-0228](allFindings.md#rev-0228) | A regressão de prontidão financeira não se reconstitui a partir da correlação e do modelo descritos | not_recommended | not_recommended |
-| [MAP-0229](#map-0229) / [REV-0229](allFindings.md#rev-0229) | A vazão da fusão colunar depende de as estruturas auxiliares caberem no cache | pending_evidence | needs_more_evidence |
 | [MAP-0230](#map-0230) / [REV-0230](allFindings.md#rev-0230) | FinBERT separa desempenho de classificação, previsibilidade diária e retorno simulado | pending_evidence | needs_more_evidence |
-| [MAP-0231](#map-0231) / [REV-0231](allFindings.md#rev-0231) | O caso Vanguard afirma aumento de NPS e retenção sem dados que permitam verificar o aumento | not_recommended | not_recommended |
 | [MAP-0232](#map-0232) / [REV-0232](allFindings.md#rev-0232) | Seleção por sobrevivência e uso prévio limita a inferência sobre adoção de software financeiro | not_recommended | not_recommended |
 | [MAP-0233](#map-0233) / [REV-0233](allFindings.md#rev-0233) | Os votos por hipótese usam os cinquenta estudos, inclusive fora do subconjunto temático | pending_evidence | needs_more_evidence |
 | [MAP-0234](#map-0234) / [REV-0234](allFindings.md#rev-0234) | A tabela de caminhos não sustenta a mediação completa descrita no resumo | not_recommended | not_recommended |
 | [MAP-0235](#map-0235) / [REV-0235](allFindings.md#rev-0235) | A média de latência publicada diverge das dez medições da própria tabela | not_recommended | not_recommended |
-| [MAP-0236](#map-0236) / [REV-0236](allFindings.md#rev-0236) | O recibo do modelo de reporte identifica o registro do hash e dos metadados | pending_evidence | needs_more_evidence |
 | [MAP-0237](#map-0237) / [REV-0237](allFindings.md#rev-0237) | Questionários, companhias e observações financeiras têm denominadores distintos | not_recommended | not_recommended |
 | [MAP-0238](#map-0238) / [REV-0238](allFindings.md#rev-0238) | A variante CRUD mais rápida foi ensaiada sob hipótese distinta de segurança de threads | pending_evidence | needs_more_evidence |
 | [MAP-0239](#map-0239) / [REV-0239](allFindings.md#rev-0239) | A concordância de modelos no fechamento diário não se estende ao exemplo intradiário | pending_evidence | needs_more_evidence |
 | [MAP-0240](#map-0240) / [REV-0240](allFindings.md#rev-0240) | A prova de conceito QRBee confirma o fluxo sem integrar transações reais de cartão | not_recommended | not_recommended |
-| [MAP-0241](#map-0241) / [REV-0241](allFindings.md#rev-0241) | A análise bibliográfica de controle interno reconhece risco residual | pending_evidence | needs_more_evidence |
 | [MAP-0242](#map-0242) / [REV-0242](allFindings.md#rev-0242) | A regressão não sustenta a melhora percentual atribuída à qualidade dos dados | not_recommended | not_recommended |
-| [MAP-0243](#map-0243) / [REV-0243](allFindings.md#rev-0243) | A comparação de DDBI e 2PC reporta métricas de sistema em cenário simulado | pending_evidence | needs_more_evidence |
 | [MAP-0244](#map-0244) / [REV-0244](allFindings.md#rev-0244) | A proposta de cache distingue regras, perfis e pontuações pela necessidade de atualização | pending_evidence | needs_more_evidence |
 | [MAP-0245](#map-0245) / [REV-0245](allFindings.md#rev-0245) | A seleção descrita no método não sustenta a contagem de 127 estudos de integridade financeira | not_recommended | not_recommended |
 | [MAP-0246](#map-0246) / [REV-0246](allFindings.md#rev-0246) | A empresa do exemplo manteve o ERP adquirido e adaptou o BI à partilha local de receita | pending_evidence | needs_more_evidence |
 | [MAP-0247](#map-0247) / [REV-0247](allFindings.md#rev-0247) | O diagrama ativo-ativo não verifica continuidade sob falhas severas | not_recommended | not_recommended |
 | [MAP-0248](#map-0248) / [REV-0248](allFindings.md#rev-0248) | Uma mudança material na plataforma encerra a validade dos perfis dependentes na proposta | pending_evidence | needs_more_evidence |
-| [MAP-0249](#map-0249) / [REV-0249](allFindings.md#rev-0249) | A publicação do avaliador não permite reproduzir as métricas do modelo treinado sem seus pesos | pending_evidence | needs_more_evidence |
 | [MAP-0250](#map-0250) / [REV-0250](allFindings.md#rev-0250) | A ordem de livros e registros e de documentos e formulários não se reproduz pelos números publicados | not_recommended | not_recommended |
 | [MAP-0251](#map-0251) / [REV-0251](allFindings.md#rev-0251) | O mesmo par de percentuais é atribuído à acurácia e à disponibilidade de relatórios | not_recommended | not_recommended |
 | [MAP-0252](#map-0252) / [REV-0252](allFindings.md#rev-0252) | A reconciliação automática descrita no artigo depende da edição do Tally ERP 9 | pending_evidence | needs_more_evidence |
@@ -274,18 +219,10 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 | [MAP-0255](#map-0255) / [REV-0255](allFindings.md#rev-0255) | A localização dos dados na proposta inclui armazenamento e trânsito, com terceirização em aberto | pending_evidence | needs_more_evidence |
 | [MAP-0256](#map-0256) / [REV-0256](allFindings.md#rev-0256) | A justificativa do probit descreve desfecho diferente da variável definida para o modelo | not_recommended | not_recommended |
 | [MAP-0257](#map-0257) / [REV-0257](allFindings.md#rev-0257) | A comparação de erro entre rede convolucional e floresta mistura arquitetura e janela de observação | not_recommended | not_recommended |
-| [MAP-0258](#map-0258) / [REV-0258](allFindings.md#rev-0258) | A reengenharia de cobrança foi apresentada como simulação sobre integração de aplicativos existentes | pending_evidence | needs_more_evidence |
 | [MAP-0259](#map-0259) / [REV-0259](allFindings.md#rev-0259) | O artigo publica duas comparações de acurácia sem identificar populações distintas | not_recommended | not_recommended |
-| [MAP-0260](#map-0260) / [REV-0260](allFindings.md#rev-0260) | O desfecho observado é a resposta de 58 funcionários seniores a um questionário | pending_evidence | needs_more_evidence |
-| [MAP-0261](#map-0261) / [REV-0261](allFindings.md#rev-0261) | Associações bivariadas de segurança não persistem todas no ajuste do mesmo questionário | pending_evidence | needs_more_evidence |
 | [MAP-0262](#map-0262) / [REV-0262](allFindings.md#rev-0262) | A revisão distingue no Chiron dependência de todos os dados e início por blocos | pending_evidence | needs_more_evidence |
 | [MAP-0263](#map-0263) / [REV-0263](allFindings.md#rev-0263) | A prova de consultas de um banco em memória não cobre as propriedades ACID | pending_evidence | needs_more_evidence |
-| [MAP-0264](#map-0264) / [REV-0264](allFindings.md#rev-0264) | A tabela de estudos incluídos não sustenta a cobertura geográfica enunciada pela revisão | not_recommended | not_recommended |
 | [MAP-0265](#map-0265) / [REV-0265](allFindings.md#rev-0265) | A verificação final de reembolso pode alterar o valor após as aprovações anteriores | pending_evidence | needs_more_evidence |
-| [MAP-0266](#map-0266) / [REV-0266](allFindings.md#rev-0266) | A confiabilidade organizacional estudada usa patentes como medida de intensidade de inovação | pending_evidence | needs_more_evidence |
-| [MAP-0267](#map-0267) / [REV-0267](allFindings.md#rev-0267) | A passagem comparativa deixa sem identificação o estudo dos ganhos numéricos alegados | not_recommended | not_recommended |
-| [MAP-0268](#map-0268) / [REV-0268](allFindings.md#rev-0268) | A regressão de 110 supermercados usa desempenho financeiro autorrelatado | pending_evidence | needs_more_evidence |
-| [MAP-0269](#map-0269) / [REV-0269](allFindings.md#rev-0269) | A validação mede classes de risco de crédito em clientes, sem observar erros de escrituração | pending_evidence | needs_more_evidence |
 | [MAP-0270](#map-0270) / [REV-0270](allFindings.md#rev-0270) | O protótipo da clínica descreve atribuição de exclusões e aprovação de relatórios no projeto | pending_evidence | needs_more_evidence |
 | [MAP-0271](#map-0271) / [REV-0271](allFindings.md#rev-0271) | Uma proposta de acionistas pode promover divulgação sem padronizar o reporte entre emissores | pending_evidence | needs_more_evidence |
 | [MAP-0272](#map-0272) / [REV-0272](allFindings.md#rev-0272) | As porcentagens do estudo UPPAAL são razões contra limites assumidos | pending_evidence | needs_more_evidence |
@@ -296,48 +233,32 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 | [MAP-0277](#map-0277) / [REV-0277](allFindings.md#rev-0277) | As somas de quadrados não sustentam o R² ajustado publicado para Nairobi City County | not_recommended | not_recommended |
 | [MAP-0278](#map-0278) / [REV-0278](allFindings.md#rev-0278) | A arquitetura discutida atribui pontuação, conformidade e autorização a funções distintas | pending_evidence | needs_more_evidence |
 | [MAP-0279](#map-0279) / [REV-0279](allFindings.md#rev-0279) | A predição de falhas de API usa rótulos produzidos pelas próprias variáveis sintéticas | not_recommended | not_recommended |
-| [MAP-0280](#map-0280) / [REV-0280](allFindings.md#rev-0280) | A atribuição de benchmarks não fundamenta a validação conjunta dos quatro padrões | not_recommended | not_recommended |
 | [MAP-0281](#map-0281) / [REV-0281](allFindings.md#rev-0281) | A propriedade de alcance existencial não sustenta um prazo máximo universal | not_recommended | not_recommended |
-| [MAP-0282](#map-0282) / [REV-0282](allFindings.md#rev-0282) | A revisão apresenta 84% de acurácia como melhoria sem comparador identificado | not_recommended | not_recommended |
 | [MAP-0283](#map-0283) / [REV-0283](allFindings.md#rev-0283) | A codificação distingue risco potencial de acesso de problema de integridade relatado | pending_evidence | needs_more_evidence |
 | [MAP-0284](#map-0284) / [REV-0284](allFindings.md#rev-0284) | A fonte citada para práticas de firmas de auditoria examinou um modelo de auditoria de software | not_recommended | not_recommended |
 | [MAP-0285](#map-0285) / [REV-0285](allFindings.md#rev-0285) | A repetição de um cálculo puro deixa em aberto os efeitos de uma operação persistente | pending_evidence | needs_more_evidence |
-| [MAP-0286](#map-0286) / [REV-0286](allFindings.md#rev-0286) | Detectar lacunas em código e gerar documentação são desfechos distintos | pending_evidence | needs_more_evidence |
 | [MAP-0287](#map-0287) / [REV-0287](allFindings.md#rev-0287) | A métrica de detecção em PaySim tem fonte distinta da finalidade medida na cadeia | pending_evidence | needs_more_evidence |
-| [MAP-0288](#map-0288) / [REV-0288](allFindings.md#rev-0288) | A comparação de sucesso de implantações carece de base rastreável na referência indicada | not_recommended | not_recommended |
 | [MAP-0289](#map-0289) / [REV-0289](allFindings.md#rev-0289) | O exemplo de transferência marca Pass com resultado esperado em linguagem aberta | pending_evidence | needs_more_evidence |
-| [MAP-0290](#map-0290) / [REV-0290](allFindings.md#rev-0290) | Melhoria no escore de imagens veio com perda de velocidade no conjunto de teste | pending_evidence | needs_more_evidence |
-| [MAP-0291](#map-0291) / [REV-0291](allFindings.md#rev-0291) | A correlação reportada relaciona percepções de controle e sistemas eletrônicos | pending_evidence | needs_more_evidence |
 | [MAP-0292](#map-0292) / [REV-0292](allFindings.md#rev-0292) | O exemplo de invariante contábil do capítulo exclui falhas de comunicação | pending_evidence | needs_more_evidence |
-| [MAP-0293](#map-0293) / [REV-0293](allFindings.md#rev-0293) | A janela anunciada não identifica quais trabalhos sustentam a síntese da revisão | pending_evidence | needs_more_evidence |
-| [MAP-0294](#map-0294) / [REV-0294](allFindings.md#rev-0294) | Os 65% de variação explicada referem-se ao escore do questionário de efetividade | pending_evidence | needs_more_evidence |
 | [MAP-0295](#map-0295) / [REV-0295](allFindings.md#rev-0295) | A média de defeitos tem sinal positivo no escore de avaliação da biblioteca de testes | pending_evidence | needs_more_evidence |
-| [MAP-0296](#map-0296) / [REV-0296](allFindings.md#rev-0296) | O exemplo Monte Carlo amostra palavras e relata a classificação de um documento | pending_evidence | needs_more_evidence |
 | [MAP-0297](#map-0297) / [REV-0297](allFindings.md#rev-0297) | Dois recortes temporais aparecem no método da revisão de fintech | not_recommended | not_recommended |
 | [MAP-0298](#map-0298) / [REV-0298](allFindings.md#rev-0298) | A revisão distingue interoperabilidade de mensagens, liquidação e conciliação | pending_evidence | needs_more_evidence |
 | [MAP-0299](#map-0299) / [REV-0299](allFindings.md#rev-0299) | A correspondência de compra gera comprovante antes da certificação da liberação | pending_evidence | needs_more_evidence |
-| [MAP-0300](#map-0300) / [REV-0300](allFindings.md#rev-0300) | A acurácia de integração de 98,9% corresponde a um campo de identificador | pending_evidence | needs_more_evidence |
+| [MAP-0300](#map-0300) / [REV-0300](allFindings.md#rev-0300) | A atribuição da acurácia de 98,9% a um campo de identificador requer confirmação | pending_evidence | needs_more_evidence |
 | [MAP-0301](#map-0301) / [REV-0301](allFindings.md#rev-0301) | A tabela didática distingue verificabilidade, completude e autorização | pending_evidence | needs_more_evidence |
 | [MAP-0302](#map-0302) / [REV-0302](allFindings.md#rev-0302) | O teste de percepção compara a média das respostas ao ponto neutro da escala | not_recommended | not_recommended |
-| [MAP-0303](#map-0303) / [REV-0303](allFindings.md#rev-0303) | A série de produtividade e qualidade não identifica os denominadores anuais | not_recommended | not_recommended |
 | [MAP-0304](#map-0304) / [REV-0304](allFindings.md#rev-0304) | O mesmo identificador de uma linha de orçamento persiste mesmo quando seus fatos são editados | pending_evidence | needs_more_evidence |
-| [MAP-0305](#map-0305) / [REV-0305](allFindings.md#rev-0305) | A referência consultada não corrobora a estimativa específica de valor por milissegundo | not_recommended | not_recommended |
 | [MAP-0306](#map-0306) / [REV-0306](allFindings.md#rev-0306) | O texto descreve 85% de melhora, enquanto a tabela mostra uma taxa final de 85% | not_recommended | not_recommended |
 | [MAP-0307](#map-0307) / [REV-0307](allFindings.md#rev-0307) | A rapidez do pagamento no varejo pode coexistir com liquidação entre prestadores em lote | not_recommended | not_recommended |
 | [MAP-0308](#map-0308) / [REV-0308](allFindings.md#rev-0308) | A cobertura de 100% citada tem como unidade os arquivos de dados do período | pending_evidence | needs_more_evidence |
 | [MAP-0309](#map-0309) / [REV-0309](allFindings.md#rev-0309) | O desfecho de confiabilidade dos relatórios é um índice de conservadorismo | pending_evidence | needs_more_evidence |
 | [MAP-0310](#map-0310) / [REV-0310](allFindings.md#rev-0310) | O desenho de vendas à vista usa a fatura paga como entrada de relatórios contábeis | pending_evidence | needs_more_evidence |
-| [MAP-0311](#map-0311) / [REV-0311](allFindings.md#rev-0311) | A estatística de facilitação de transações difere entre a tabela e o texto | not_recommended | not_recommended |
 | [MAP-0312](#map-0312) / [REV-0312](allFindings.md#rev-0312) | A função objetivo da busca mede a cobertura selecionada para geração de testes | pending_evidence | needs_more_evidence |
 | [MAP-0313](#map-0313) / [REV-0313](allFindings.md#rev-0313) | Gerar um monitor a partir de um teste financeiro exige explicitar a classe de entradas | pending_evidence | needs_more_evidence |
-| [MAP-0314](#map-0314) / [REV-0314](allFindings.md#rev-0314) | O exemplo JKHL Bank ilustra uma implantação em instituição fictícia | pending_evidence | needs_more_evidence |
-| [MAP-0315](#map-0315) / [REV-0315](allFindings.md#rev-0315) | A faixa de produtividade divulgada não vem acompanhada de cálculo dos custos de revisão | pending_evidence | needs_more_evidence |
 | [MAP-0316](#map-0316) / [REV-0316](allFindings.md#rev-0316) | Redução de escalonamentos não determina a acurácia de detecção de risco | pending_evidence | needs_more_evidence |
 | [MAP-0317](#map-0317) / [REV-0317](allFindings.md#rev-0317) | O estudo citado não sustenta a concordância entre revisores atribuída à adoção de blockchain | not_recommended | not_recommended |
-| [MAP-0318](#map-0318) / [REV-0318](allFindings.md#rev-0318) | A presença de um tópico em programas e sua parcela de aulas podem variar em direções opostas | pending_evidence | needs_more_evidence |
 | [MAP-0319](#map-0319) / [REV-0319](allFindings.md#rev-0319) | Em traços com um único valor, participantes substituíram uma variável por constante | pending_evidence | needs_more_evidence |
 | [MAP-0320](#map-0320) / [REV-0320](allFindings.md#rev-0320) | A semântica com ciclo implícito preserva a sequência e abstrai a duração | pending_evidence | needs_more_evidence |
-| [MAP-0321](#map-0321) / [REV-0321](allFindings.md#rev-0321) | A recomendação de avaliação defensiva combinada vem sem medição própria de eficácia | pending_evidence | needs_more_evidence |
 
 <a id="map-0001"></a>
 ### MAP-0001 — Exact monetary meaning does not require a universal currency-wide calculation scale
@@ -734,21 +655,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
   Published coverage: `COVERED`; 1 manifest-listed vectors. Canonical Agentic operations: `finkore.workflow.transition`.
   Case references (first 1; full list in JSON): [workflow.transition.bound-older-version-001](../../conformance/workflow/versioning.json).
 - [CORE-005.3](../../docs/coreDoc/core-doc.md#core-0053-evaluation-follows-declared-facts-and-context) — `application_policy` / `limits_claim`. Declared context is foundation-level context for reproducibility. Retaining and replaying every financial calculation version is a broader application policy, not an obligation introduced by this link.
-
-<a id="map-0021"></a>
-### MAP-0021 — A supplied prediction is not independently established financial truth
-
-- Review: [REV-0021](allFindings.md#rev-0021); origins: `60ae7dd3-c56f-4aa7-a6ac-23796248a017/FND-0021`.
-- Evidence: [EVD-0021](allFindings.md#evd-0021). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `unverified`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** A classifier influencing a financial control is a reviewer scenario. The paper is not evidence that every financial classifier is exploitable or that an actual fraud control was bypassed. Explainability and robustness are different properties.
-
-**Learn angle.** `needs_more_evidence`. Do not publish conference-specific attribution until deposit and proceedings versions are compared.
-
-
-**Uncurated references mentioned by the review:** `APPROVAL-CONDITION-006`, `CORE-005.3`, `WORKFLOW-GUARD-004`. These are navigation candidates, not approved evidence links.
 
 <a id="map-0022"></a>
 ### MAP-0022 — Counting controls does not establish independent assurance
@@ -1357,7 +1263,7 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
 - Contract scope: `application_policy`.
 
-**Conditions and limits.** The findings are based on the separately identified author manuscript and a small scientific demonstration. Matching digests establish neither financial rule coverage nor the authenticity of unobserved evidence.
+**Conditions and limits.** The historical notebook records the journal abstract and selected sections of the author manuscript separately. The scientific demonstration does not verify a financial rule.
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -1483,19 +1389,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0068"></a>
-### MAP-0068 — The adaptive benchmark reports residual conflicts alongside latency and throughput
-
-- Review: [REV-0068](allFindings.md#rev-0068); origins: `40ad861d-8b07-427b-8085-b39f0fc4a5e7/FND-0002`.
-- Evidence: [EVD-0071](allFindings.md#evd-0071). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Do matched workload runs expose the client-visible histories and detection denominators behind the reported conflict and performance figures?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0069"></a>
 ### MAP-0069 — The quantified latency result concerns the router cited by the barrier paper
 
@@ -1513,7 +1406,7 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 ### MAP-0070 — A single decision value cannot by itself test agreement among validators
 
 - Review: [REV-0070](allFindings.md#rev-0070); origins: `40ad861d-8b07-427b-8085-b39f0fc4a5e7/FND-0004`.
-- Evidence: [EVD-0073](allFindings.md#evd-0073). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
+- Evidence: [EVD-0073](allFindings.md#evd-0073), [EVD-0078](allFindings.md#evd-0078). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
 - Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
 - Contract scope: `deferred_scope`.
 
@@ -1561,32 +1454,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0074"></a>
-### MAP-0074 — AdaptiV treats convergence monitoring as a distinct source of workflow evidence
-
-- Review: [REV-0074](allFindings.md#rev-0074); origins: `0f077a2d-faae-44c4-8585-4ca30cbf4104/FND-0003`.
-- Evidence: [EVD-0077](allFindings.md#evd-0077). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** After a convergence monitor intervenes, which observations establish the final outcome and show that the interactions and stored effects still meet the workflow's policy?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0075"></a>
-### MAP-0075 — A reverified safety repair leaves the intended execution order to be assessed separately
-
-- Review: [REV-0075](allFindings.md#rev-0075); origins: `0f077a2d-faae-44c4-8585-4ca30cbf4104/FND-0004`.
-- Evidence: [EVD-0078](allFindings.md#evd-0078). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which exact ordering or outcome property was checked, and which remaining functional or dependency assumptions must be validated before relying on the repair?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0076"></a>
 ### MAP-0076 — Laboratory results need a separate link to the delivered executable and operating configuration
 
@@ -1622,19 +1489,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `outside_scope`.
 
 **Conditions and limits.** Which exact ledger and report values follow a successful or failed operation on the order data?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0079"></a>
-### MAP-0079 — Report generation and reconciliation receive different expert questionnaire scores
-
-- Review: [REV-0079](allFindings.md#rev-0079); origins: `60adfcba-4e70-440a-8e29-83a0bb16c593/FND-0003`.
-- Evidence: [EVD-0082](allFindings.md#evd-0082). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Which underlying transactions and independently expected entries or statement balances were reconciled to the generated outputs?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -1680,19 +1534,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 - [CORE-001.1](../../docs/coreDoc/core-doc.md#core-0011-amount-and-currency-are-inseparable) — `application_policy` / `illustrates_risk`. The source record and the emitted pair in the published illustration attach different currencies to the same amount. This illustrates the risk of checking the amount without the unit. It establishes an illustration discrepancy only.
-
-<a id="map-0083"></a>
-### MAP-0083 — The proposed multi-bank dashboard refreshes source data on a schedule
-
-- Review: [REV-0083](allFindings.md#rev-0083); origins: `bb5ab0dc-504f-49fe-a4e9-956aab3b9ff1/FND-0002`.
-- Evidence: [EVD-0086](allFindings.md#evd-0086). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** What sources and observation times underpin each displayed balance, and what is shown after a refresh fails for one source?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
 
 <a id="map-0084"></a>
 ### MAP-0084 — The reported payment error rate lacks a defined transaction-level event
@@ -1784,23 +1625,10 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 
 - Review: [REV-0090](allFindings.md#rev-0090); origins: `1a4fbb67-fe53-4be0-8ccd-36c1bccd2270/FND-0001`.
 - Evidence: [EVD-0093](allFindings.md#evd-0093). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `The source describes a specific tuple and coordinator protocol with a surviving recovery source and bounded workload measurements. It supplies a recovery milestone example, with financial event completeness and external settlement unobserved.`. Interpretation: `reviewer_inference`.
+- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
 - Contract scope: `application_policy`.
 
 **Conditions and limits.** Which observation distinguishes committed data that is usable for reads from the point at which a recovering worker is fully online for the protocol?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0091"></a>
-### MAP-0091 — The document workflow test measures access to one selected directive
-
-- Review: [REV-0091](allFindings.md#rev-0091); origins: `1a4fbb67-fe53-4be0-8ccd-36c1bccd2270/FND-0002`.
-- Evidence: [EVD-0094](allFindings.md#evd-0094). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Can a reviewer recover document versions and approval history across the relevant period, including required records with zero recorded visits?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -1883,19 +1711,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0098"></a>
-### MAP-0098 — Expenditure-control scores summarize respondent agreement about control outcomes
-
-- Review: [REV-0098](allFindings.md#rev-0098); origins: `4c8d46a1-938f-4b3a-80be-96e0a0f18971/FND-0002`.
-- Evidence: [EVD-0101](allFindings.md#evd-0101). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Do firms that rate early detection highly have independently verified records showing which exceptions were detected, when they were detected and which exceptions were missed?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0099"></a>
 ### MAP-0099 — The case reports unclear authority limits and gives no traced approval case
 
@@ -1922,19 +1737,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0101"></a>
-### MAP-0101 — A scoping review of accounting systems synthesizes several kinds of reporting evidence
-
-- Review: [REV-0101](allFindings.md#rev-0101); origins: `4c8d46a1-938f-4b3a-80be-96e0a0f18971/FND-0005`.
-- Evidence: [EVD-0104](allFindings.md#evd-0104). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which reviewed sources actually inspect individual financial observations, and what population and authoritative comparison are used to establish any reported discrepancy?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0102"></a>
 ### MAP-0102 — The publisher retracted the university financial accounting study
 
@@ -1946,32 +1748,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Conditions and limits.** An independent study with identified accounting outcomes would need its own evidence record. The notice identifies no finding about the author’s awareness or participation.
 
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0103"></a>
-### MAP-0103 — The Kisii study defines internal control through a questionnaire aggregate
-
-- Review: [REV-0103](allFindings.md#rev-0103); origins: `633b571e-51c8-4610-876b-6f9e7ca8f1dc/FND-0002`.
-- Evidence: [EVD-0106](allFindings.md#evd-0106). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** What did the study measure as internal control, and which populations can be identified from its reported counts?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0104"></a>
-### MAP-0104 — The postal survey measures employee ratings of system features
-
-- Review: [REV-0104](allFindings.md#rev-0104); origins: `633b571e-51c8-4610-876b-6f9e7ca8f1dc/FND-0003`.
-- Evidence: [EVD-0107](allFindings.md#evd-0107). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Do employee ratings of integration correspond to verified agreement across the original event, ledger and report for the same records?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
 <a id="map-0105"></a>
@@ -2036,19 +1812,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `outside_scope`.
 
 **Conditions and limits.** Which independent input or process records corroborate the audited outputs, and which expected records fall outside that comparison?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0110"></a>
-### MAP-0110 — Municipal decision-makers linked perceived control importance with perceived usefulness of financial information
-
-- Review: [REV-0110](allFindings.md#rev-0110); origins: `4b519e4e-c326-45af-934f-43175216ee48/FND-0003`.
-- Evidence: [EVD-0113](allFindings.md#evd-0113). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which report fields and source records would an independent reviewer compare to distinguish stated confidence in a control from observed effectiveness for a specific report?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -2130,19 +1893,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Conditions and limits.** Which degrees of freedom, test sidedness and raw coefficient output account for the relationship between the reported t statistic and p-value?
 
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0117"></a>
-### MAP-0117 — The public health center study models perceived financial statement quality
-
-- Review: [REV-0117](allFindings.md#rev-0117); origins: `37369337-aada-4ad2-ba4c-cedb41c3130a/FND-0003`.
-- Evidence: [EVD-0120](allFindings.md#evd-0120). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which independently reviewed financial documents or transactions would corroborate a staff assessment of statement reliability, and how would disagreement be recorded?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
 <a id="map-0118"></a>
@@ -2250,19 +2000,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0126"></a>
-### MAP-0126 — The thesis classifies field evidence by issuing authority and source type
-
-- Review: [REV-0126](allFindings.md#rev-0126); origins: `60acb552-f281-4357-a283-80f2ab37f634/FND-0002`.
-- Evidence: [EVD-0129](allFindings.md#evd-0129). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which issuing authority supplied each control document, and which report checks would establish that a recorded control actually operated?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0127"></a>
 ### MAP-0127 — Aggregate audit-opinion trends do not identify a direct effect of controls
 
@@ -2289,19 +2026,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0129"></a>
-### MAP-0129 — The reliability model derives system estimates from component reliability and interaction frequencies
-
-- Review: [REV-0129](allFindings.md#rev-0129); origins: `96a65d07-c6a5-40f6-9604-a94416159691/FND-0001`.
-- Evidence: [EVD-0132](allFindings.md#evd-0132). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which observations are inputs to the system estimate, and which financial outcomes were outside the published excerpt's demonstrated scope?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0130"></a>
 ### MAP-0130 — The reliability example's loss estimate is conditional on modeled scenarios
 
@@ -2315,19 +2039,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0131"></a>
-### MAP-0131 — SFRAT reports fit to observed failures and separately evaluates prediction error
-
-- Review: [REV-0131](allFindings.md#rev-0131); origins: `96a65d07-c6a5-40f6-9604-a94416159691/FND-0003`.
-- Evidence: [EVD-0134](allFindings.md#evd-0134). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which observations are withheld for predictive evaluation, and which accounting obligations still require explicit expected outcomes?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0132"></a>
 ### MAP-0132 — The proposed transaction proof example hides counterparties and amounts from the verifier
 
@@ -2337,45 +2048,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `application_policy`.
 
 **Conditions and limits.** What information can the verifier check by proof in the example, and which details does the example withhold?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0133"></a>
-### MAP-0133 — Staff competency had two detected interactions with perceived reporting quality in a provincial survey
-
-- Review: [REV-0133](allFindings.md#rev-0133); origins: `c9c42000-e578-4c04-bea4-235770ba1140/FND-0001`.
-- Evidence: [EVD-0136](allFindings.md#evd-0136). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which competence interactions were detected with survey-based report quality, and what was the observed unit?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0134"></a>
-### MAP-0134 — The eight-article country count conflicts with the review's own table
-
-- Review: [REV-0134](allFindings.md#rev-0134); origins: `c9c42000-e578-4c04-bea4-235770ba1140/FND-0002`.
-- Evidence: [EVD-0137](allFindings.md#evd-0137). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Does Table 2 support the country publication count reported in the article's narrative?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0135"></a>
-### MAP-0135 — The accounting systems research clusters cover 109 of 144 selected publications
-
-- Review: [REV-0135](allFindings.md#rev-0135); origins: `c9c42000-e578-4c04-bea4-235770ba1140/FND-0003`.
-- Evidence: [EVD-0138](allFindings.md#evd-0138). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which primary studies from the internal-control cluster measure actual financial outcomes, and what denominator applies to each result?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -2415,19 +2087,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `application_policy`.
 
 **Conditions and limits.** What trace length, environment assumptions and state mapping were used, and which progress claims extend beyond that formal scope?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0139"></a>
-### MAP-0139 — The Oracle SOA integration table labels error recovery without reporting a recovery observation
-
-- Review: [REV-0139](allFindings.md#rev-0139); origins: `39fbeaa7-221f-4ba1-9539-e5671ebe3b5b/FND-0001`.
-- Evidence: [EVD-0142](allFindings.md#evd-0142). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** What evidence does the published comparison give about recovery and consistency of the proposed integration?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -2484,32 +2143,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0144"></a>
-### MAP-0144 — The financial-performance measure uses agreement with statements about indicators
-
-- Review: [REV-0144](allFindings.md#rev-0144); origins: `e1000843-860b-4add-9edd-8342fee1b15d/FND-0002`.
-- Evidence: [EVD-0147](allFindings.md#evd-0147). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Did the study obtain numerical financial outcomes or ask respondents about their relevance?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0145"></a>
-### MAP-0145 — County internal-control regression uses manager questionnaire data
-
-- Review: [REV-0145](allFindings.md#rev-0145); origins: `e1000843-860b-4add-9edd-8342fee1b15d/FND-0003`.
-- Evidence: [EVD-0148](allFindings.md#evd-0148). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which audited records and periods would establish the financial outcome independently of managers’ questionnaire responses?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0146"></a>
 ### MAP-0146 — The workflow experiment measures improvement by lower structural coupling
 
@@ -2536,45 +2169,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0148"></a>
-### MAP-0148 — A historical governance review reported limited integration across five focus areas
-
-- Review: [REV-0148](allFindings.md#rev-0148); origins: `928919ff-a80d-4348-978f-d8a2aeab9885/FND-0001`.
-- Evidence: [EVD-0151](allFindings.md#evd-0151). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** How did the review distinguish papers connecting multiple focus areas from papers addressing IT governance at an organizational level, and does an independently defined modern corpus produce the same pattern?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0149"></a>
-### MAP-0149 — The proposed research framework examines power in accounting-system design
-
-- Review: [REV-0149](allFindings.md#rev-0149); origins: `928919ff-a80d-4348-978f-d8a2aeab9885/FND-0002`.
-- Evidence: [EVD-0152](allFindings.md#evd-0152). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** What additional consideration does the proposed dialogic research method bring to accounting-information design?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0150"></a>
-### MAP-0150 — The retrospective counts main articles separately from by-author records
-
-- Review: [REV-0150](allFindings.md#rev-0150); origins: `928919ff-a80d-4348-978f-d8a2aeab9885/FND-0003`.
-- Evidence: [EVD-0153](allFindings.md#evd-0153). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `application_policy`.
-
-**Conditions and limits.** Which publication- and observation-level units would preserve the distinction between presence in the accounting literature and evidence of an operating control?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0151"></a>
 ### MAP-0151 — Reported violation-detection percentages use a different denominator from the SME count
 
@@ -2584,19 +2178,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `application_policy`.
 
 **Conditions and limits.** How many labelled violations and compliant transactions were evaluated, how were labels independently adjudicated, and how were alerts counted across both methods?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0152"></a>
-### MAP-0152 — The reported reduction in bookkeeping errors comes from informant accounts
-
-- Review: [REV-0152](allFindings.md#rev-0152); origins: `8cc5b338-6124-4d01-852b-e721ffba0d1d/FND-0002`.
-- Evidence: [EVD-0155](allFindings.md#evd-0155). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** What evidence supports the article's statement that recording errors can decrease after financial software adoption?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -2668,32 +2249,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 
 - [CORE-005.1](../../docs/coreDoc/core-doc.md#core-0051-continuing-financial-subjects-retain-stable-identity) — `application_policy` / `illustrates_risk`. O exemplo de consolidação admite que um identificador recebido pode mudar com a propriedade. Isso ilustra a importância de verificar continuidade quando entidades que persistem recebem chaves externas diferentes. A fonte não estabelece que o novo identificador deva substituir a identidade estável e não documenta um fechamento reexecutado.
 
-<a id="map-0158"></a>
-### MAP-0158 — O orçamento do projeto é um parâmetro da simulação de admissão
-
-- Review: [REV-0158](allFindings.md#rev-0158); origins: `0ae2c6db-9aa4-4e6e-babc-21180ba24161/FND-0002`.
-- Evidence: [EVD-0161](allFindings.md#evd-0161). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Qual população e orçamento sustentam o resultado relatado para a aquisição de capacidade?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0159"></a>
-### MAP-0159 — A latência de processamento reportada varia entre as comparações
-
-- Review: [REV-0159](allFindings.md#rev-0159); origins: `43333beb-0d0a-47ed-8c59-6b687d1f1854/FND-0001`.
-- Evidence: [EVD-0162](allFindings.md#evd-0162). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais eventos marcam início e fim de cada comparação, e qual o intervalo para tornar verificáveis a âncora, seu vínculo e o registro de origem?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0160"></a>
 ### MAP-0160 — A proposta grava mudanças de configuração depois da aprovação
 
@@ -2716,19 +2271,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `unverified`.
 
 **Conditions and limits.** O que permanece registrado no ledger e na tabela de balancete se a geração é interrompida depois de completar uma postagem pendente?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0162"></a>
-### MAP-0162 — A avaliação do treinamento mede respostas dos participantes ao programa
-
-- Review: [REV-0162](allFindings.md#rev-0162); origins: `ee44d5d3-749c-4a17-b846-6e1824dd4952/FND-0002`.
-- Evidence: [EVD-0165](allFindings.md#evd-0165). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais exercícios, respostas e critérios permitem verificar se o participante registrou corretamente os fatos no software?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -2955,19 +2497,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0180"></a>
-### MAP-0180 — A medida reportada de classificação de anomalias não demonstra serialização de transações bancárias
-
-- Review: [REV-0180](allFindings.md#rev-0180); origins: `b83265c1-9608-4fe2-84ac-521fe6e4a386/FND-0002`.
-- Evidence: [EVD-0183](allFindings.md#evd-0183). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** As medidas relatadas permitem sustentar uma garantia de correção para sequências concorrentes de lançamentos?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0181"></a>
 ### MAP-0181 — A Tabela 6 não confirma validade discriminante completa pelo critério anunciado
 
@@ -2981,32 +2510,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0182"></a>
-### MAP-0182 — O caso paroquial mede relatos de auditoria por função do respondente
-
-- Review: [REV-0182](allFindings.md#rev-0182); origins: `e5594162-a405-439e-b095-4ab11a95e8db/FND-0002`.
-- Evidence: [EVD-0185](allFindings.md#evd-0185). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** O desfecho empregado pelo estudo foi o exame das contas ou o relato sobre a presença de auditoria?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0183"></a>
-### MAP-0183 — A eficácia de monitoramento percebida incorpora respostas sobre exatidão
-
-- Review: [REV-0183](allFindings.md#rev-0183); origins: `e2241833-6892-4d18-b257-84bfe10e655e/FND-0001`.
-- Evidence: [EVD-0186](allFindings.md#evd-0186). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Um estudo que inclua acurácia contra um registro de referência e capacidade de detecção observada reproduz a associação do fator percebido?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0184"></a>
 ### MAP-0184 — A comparação de custo usa a razão operacional da empresa
 
@@ -3016,32 +2519,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `outside_scope`.
 
 **Conditions and limits.** A razão operacional reportada mede o sistema contábil ou o desempenho mais amplo das operadoras?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0185"></a>
-### MAP-0185 — A comparação antes e depois classifica o risco sem informar contagens
-
-- Review: [REV-0185](allFindings.md#rev-0185); origins: `ba16a87a-bd52-4b75-8fd4-fd8daec0d4e8/FND-0001`.
-- Evidence: [EVD-0188](allFindings.md#evd-0188). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais casos de erro financeiro, dados ausentes e diferenças de saldo foram examinados antes e depois, e em quantas operações?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0186"></a>
-### MAP-0186 — A revisão distingue previsão de séries de estratégias com um componente preditivo
-
-- Review: [REV-0186](allFindings.md#rev-0186); origins: `e6207102-c836-4f48-8079-60af817970a8/FND-0001`.
-- Evidence: [EVD-0189](allFindings.md#evd-0189). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Como uma síntese que reúna os dois levantamentos identifica estudos que compartilham um componente preditivo e evita contagem duplicada?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -3112,19 +2589,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0192"></a>
-### MAP-0192 — Uma referência empírica da revisão mede o spread de mercado como proxy de informação
-
-- Review: [REV-0192](allFindings.md#rev-0192); origins: `4c8149ab-2d1d-4f50-b040-99d9b495aaf3/FND-0003`.
-- Evidence: [EVD-0195](allFindings.md#evd-0195). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual desfecho operacionalizou a referência chamada para sustentar a confiabilidade do reporte?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0193"></a>
 ### MAP-0193 — A integração operacional do ERP deixa em aberto necessidades de controle gerencial
 
@@ -3134,19 +2598,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `unverified`.
 
 **Conditions and limits.** Quais restrições do registro operacional permanecem ao extrair dados para medidas gerenciais que variam por organização ou período?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0194"></a>
-### MAP-0194 — Uma relação inferida de rastros eletrônicos depende da relação que se decidiu modelar
-
-- Review: [REV-0194](allFindings.md#rev-0194); origins: `8c949e50-c7f8-494d-939a-c1aaeb5a8b5a/FND-0002`.
-- Evidence: [EVD-0197](allFindings.md#evd-0197). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual relação o modelo representa e de onde vem a evidência utilizada para exemplificá-la?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -3177,19 +2628,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0197"></a>
-### MAP-0197 — A unidade observada no modelo de confiabilidade é um histórico de falhas de software
-
-- Review: [REV-0197](allFindings.md#rev-0197); origins: `a96085e3-c39c-4e00-b748-71dfd425d349/FND-0003`.
-- Evidence: [EVD-0200](allFindings.md#evd-0200). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que observações sustentam a comparação entre modelos de confiabilidade?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0198"></a>
 ### MAP-0198 — A referência de consenso não mede a liquidação transfronteiriça afirmada na revisão
 
@@ -3201,19 +2639,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Conditions and limits.** A citação indicada sustenta a redução operacional de latência de pagamentos transfronteiriços?
 
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0199"></a>
-### MAP-0199 — A comparação de consistência de memória muda de resultado conforme a carga
-
-- Review: [REV-0199](allFindings.md#rev-0199); origins: `61196eca-6937-43d3-bcca-6e79ddf250bb/FND-0001`.
-- Evidence: [EVD-0202](allFindings.md#evd-0202). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Um benchmark que mantenha a plataforma e altere só a política de consistência conserva o resultado para cargas com intensidades de comunicação diferentes?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
 <a id="map-0200"></a>
@@ -3242,19 +2667,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0202"></a>
-### MAP-0202 — A revisão reúne medidas diretas e desfechos indiretos sob confiabilidade contábil
-
-- Review: [REV-0202](allFindings.md#rev-0202); origins: `c0f49cad-b44f-48dd-9636-a31d8b1589dd/FND-0001`.
-- Evidence: [EVD-0205](allFindings.md#evd-0205). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais artigos da síntese medem acurácia ou completude da operação e quais tratam de resultados indiretos, como desempenho de funcionários?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0203"></a>
 ### MAP-0203 — A regressão de questionário não resolve a alegação geral de moderação pela política governamental
 
@@ -3281,19 +2693,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0205"></a>
-### MAP-0205 — A ordenação de valores usa um projeto específico e gera protótipos exploratórios
-
-- Review: [REV-0205](allFindings.md#rev-0205); origins: `efd04aa3-5a67-4fd2-8721-ddb3be01802c/FND-0001`.
-- Evidence: [EVD-0208](allFindings.md#evd-0208). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Um mesmo profissional mantém as prioridades declaradas quando muda o projeto e quando explica os motivos em entrevista?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0206"></a>
 ### MAP-0206 — Fortalecer a consistência em execução depende do estado já acessado
 
@@ -3316,32 +2715,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `outside_scope`.
 
 **Conditions and limits.** Que observação adicional separa a cobertura de uma suíte da preservação do efeito do programa após refatoração?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0208"></a>
-### MAP-0208 — A associação de informação e comunicação perde significância no modelo conjunto
-
-- Review: [REV-0208](allFindings.md#rev-0208); origins: `1bd147af-d710-490b-a8db-5c6c9af0fceb/FND-0001`.
-- Evidence: [EVD-0211](allFindings.md#evd-0211). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Quais dimensões conservam a associação quando as demais entram no mesmo modelo?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0209"></a>
-### MAP-0209 — O período declarado da busca ultrapassa a data de aceitação impressa
-
-- Review: [REV-0209](allFindings.md#rev-0209); origins: `ee4ccc71-7c89-4d1e-aa18-a33a232dff0c/FND-0001`.
-- Evidence: [EVD-0212](allFindings.md#evd-0212). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual versão realizou a seleção e em que data terminou a busca que deu origem aos 148 estudos descritos?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -3372,19 +2745,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0212"></a>
-### MAP-0212 — Entrevistados descrevem eficiência do projeto com dois critérios de comparação
-
-- Review: [REV-0212](allFindings.md#rev-0212); origins: `e855b973-77e9-45b2-82cd-ca9e568708dc/FND-0001`.
-- Evidence: [EVD-0215](allFindings.md#evd-0215). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Um estudo de resultado de software preserva tanto as metas vigentes e suas revisões quanto o escopo efetivamente entregue e os recursos consumidos?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0213"></a>
 ### MAP-0213 — A previsão de defeitos em TV2005 depende da deduplicação das falhas observadas
 
@@ -3394,32 +2754,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `outside_scope`.
 
 **Conditions and limits.** A estimativa representa ocorrências esperadas, causas distintas ou todos os defeitos de uma implementação?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0214"></a>
-### MAP-0214 — Relatos de postura de segurança usam níveis de agregação conforme a audiência
-
-- Review: [REV-0214](allFindings.md#rev-0214); origins: `e855b973-77e9-45b2-82cd-ca9e568708dc/FND-0003`.
-- Evidence: [EVD-0217](allFindings.md#evd-0217). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Como os participantes descrevem a granularidade dos relatórios de controle e o que foi observado diretamente?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0215"></a>
-### MAP-0215 — Desempenho financeiro no levantamento camaronês é um construto de questionário
-
-- Review: [REV-0215](allFindings.md#rev-0215); origins: `e63f11c4-fc5d-4dca-ae59-b3c920640ac3/FND-0001`.
-- Evidence: [EVD-0218](allFindings.md#evd-0218). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Como distinguir, em avaliações de adoção, o desfecho relatado pelo gestor de um resultado apurado independentemente?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -3441,7 +2775,7 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 ### MAP-0217 — A concordância com o classificador não mede se a categoria financeira foi estabelecida de forma independente
 
 - Review: [REV-0217](allFindings.md#rev-0217); origins: `e63f11c4-fc5d-4dca-ae59-b3c920640ac3/FND-0003`.
-- Evidence: [EVD-0220](allFindings.md#evd-0220). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
+- Evidence: [EVD-0021](allFindings.md#evd-0021), [EVD-0220](allFindings.md#evd-0220). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
 - Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
 - Contract scope: `application_policy`.
 
@@ -3450,45 +2784,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 - [CORE-005.3](../../docs/coreDoc/core-doc.md#core-0053-evaluation-follows-declared-facts-and-context) — `application_policy` / `illustrates_risk`. A comparação de modelos usa rótulos preditos, com origem declarada na publicação. Ela ilustra por que a origem de um valor externo precisa acompanhar sua apresentação como insumo para uma decisão financeira. O estudo não avalia as condições de aprovação ou guardas do FinKore.
-
-<a id="map-0218"></a>
-### MAP-0218 — A predição em Petri nets parametriza falhas com horas de revisão e teste do protótipo
-
-- Review: [REV-0218](allFindings.md#rev-0218); origins: `46ad6eba-8c1c-45c0-b804-a29666d1c16c/FND-0001`.
-- Evidence: [EVD-0221](allFindings.md#evd-0221). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual denominador liga os defeitos observados à estimativa de confiabilidade do modelo?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0219"></a>
-### MAP-0219 — A janela de busca da revisão excede o ano de aceite impresso
-
-- Review: [REV-0219](allFindings.md#rev-0219); origins: `99699366-ab30-4110-b515-f22d35e96c7e/FND-0001`.
-- Evidence: [EVD-0222](allFindings.md#evd-0222). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Existe versão datada, correção ou histórico editorial que confirme a janela da busca e a composição do conjunto de estudos?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0220"></a>
-### MAP-0220 — A regressão de tempestividade usa questionários à gestão de cooperativas que já publicam relatórios
-
-- Review: [REV-0220](allFindings.md#rev-0220); origins: `6b586452-8501-4027-831a-0bceeb6658a4/FND-0001`.
-- Evidence: [EVD-0223](allFindings.md#evd-0223). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais eventos e dados independentes permitiriam verificar a tempestividade do envio diante dos limites daquele questionário?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
 
 <a id="map-0221"></a>
 ### MAP-0221 — Conferência periódica de vendas é descrita sem verificação populacional da completude
@@ -3556,19 +2851,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 
 - [CORE-003.2](../../docs/coreDoc/core-doc.md#core-0032-committed-history-is-not-destructively-rewritten) — `application_policy` / `illustrates_risk`. A proposta de arquivo exemplifica como verificar conservação desde um compromisso de entrada. Ela distingue a conservação de uma versão da comprovação de que todos os eventos foram inicialmente incluídos ou ordenados, e não testa a obrigação do Core sobre eventos comprometidos.
 
-<a id="map-0226"></a>
-### MAP-0226 — A fidelidade ao evento econômico é inferida pelos autores a partir de entrevista sobre integridade
-
-- Review: [REV-0226](allFindings.md#rev-0226); origins: `cd8de429-77cb-4dc9-b801-b66adb5ecf1f/FND-0001`.
-- Evidence: [EVD-0229](allFindings.md#evd-0229). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que observação independente comprovaria que os dados registrados representam os eventos e que o conjunto inclui os eventos omitidos na entrada?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0227"></a>
 ### MAP-0227 — A tabela não sustenta a vantagem de latência relatada acima de 10.000 TPS
 
@@ -3595,19 +2877,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0229"></a>
-### MAP-0229 — A vazão da fusão colunar depende de as estruturas auxiliares caberem no cache
-
-- Review: [REV-0229](allFindings.md#rev-0229); origins: `f89b275d-c12f-4921-88ef-5494fca9beb5/FND-0001`.
-- Evidence: [EVD-0232](allFindings.md#evd-0232). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Quais condições determinam a interpretação de uma taxa de atualização de armazenamento?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0230"></a>
 ### MAP-0230 — FinBERT separa desempenho de classificação, previsibilidade diária e retorno simulado
 
@@ -3619,19 +2888,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Conditions and limits.** Um resultado positivo em uma simulação histórica estabelece previsibilidade diária ou desempenho prospectivo?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0231"></a>
-### MAP-0231 — O caso Vanguard afirma aumento de NPS e retenção sem dados que permitam verificar o aumento
-
-- Review: [REV-0231](allFindings.md#rev-0231); origins: `11bc1180-0fca-4403-b33f-9dd8d64df760/FND-0001`.
-- Evidence: [EVD-0234](allFindings.md#evd-0234). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Que evidência acompanha os efeitos de personalização e desenvolvimento Agile atribuídos a um caso financeiro?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
 <a id="map-0232"></a>
@@ -3686,19 +2942,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0236"></a>
-### MAP-0236 — O recibo do modelo de reporte identifica o registro do hash e dos metadados
-
-- Review: [REV-0236](allFindings.md#rev-0236); origins: `6da2e7b1-6a4b-4e17-9950-8a07d532664c/FND-0001`.
-- Evidence: [EVD-0239](allFindings.md#evd-0239). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que evidência adicional cobre a integridade de origem e a completude de lançamentos que o recibo de registro não mede?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0237"></a>
 ### MAP-0237 — Questionários, companhias e observações financeiras têm denominadores distintos
 
@@ -3751,19 +2994,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0241"></a>
-### MAP-0241 — A análise bibliográfica de controle interno reconhece risco residual
-
-- Review: [REV-0241](allFindings.md#rev-0241); origins: `103a0f7f-9d58-4fc0-a2b1-33855c76af92/FND-0001`.
-- Evidence: [EVD-0244](allFindings.md#evd-0244). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais riscos, condições de execução e dados observáveis uma avaliação teria de registrar para estimar a cobertura efetiva de um controle?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0242"></a>
 ### MAP-0242 — A regressão não sustenta a melhora percentual atribuída à qualidade dos dados
 
@@ -3775,19 +3005,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Conditions and limits.** A melhoria percentual de qualidade da informação é sustentada pelo coeficiente, pela unidade e pelas observações publicados?
 
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0243"></a>
-### MAP-0243 — A comparação de DDBI e 2PC reporta métricas de sistema em cenário simulado
-
-- Review: [REV-0243](allFindings.md#rev-0243); origins: `74b14374-ea50-4db1-bc3e-5e49e111a455/FND-0001`.
-- Evidence: [EVD-0246](allFindings.md#evd-0246). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que estados e regras em cada mecanismo precisariam ser equivalentes para tornar comparáveis latência, vazão e bloqueio?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
 <a id="map-0244"></a>
@@ -3856,19 +3073,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 - [CORE-004.3](../../docs/coreDoc/core-doc.md#core-0043-decisions-remain-tied-to-their-facts-and-history) — `application_policy` / `illustrates_risk`. O perfil de implantação proposto perde vigência com mudança material nas condições declaradas. Isso ilustra o risco de usar uma avaliação antiga depois de mudar sua base de evidência. Perfis são objetos da proposta; o estudo não testa decisões de aprovação conforme o Core.
-
-<a id="map-0249"></a>
-### MAP-0249 — A publicação do avaliador não permite reproduzir as métricas do modelo treinado sem seus pesos
-
-- Review: [REV-0249](allFindings.md#rev-0249); origins: `cab57e0b-a182-414b-b7f8-05d4890c73b6/FND-0002`.
-- Evidence: [EVD-0252](allFindings.md#evd-0252). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais artefatos são necessários para reproduzir o valor do escore publicado, além da lógica que define o escore?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
 
 <a id="map-0250"></a>
 ### MAP-0250 — A ordem de livros e registros e de documentos e formulários não se reproduz pelos números publicados
@@ -3974,19 +3178,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0258"></a>
-### MAP-0258 — A reengenharia de cobrança foi apresentada como simulação sobre integração de aplicativos existentes
-
-- Review: [REV-0258](allFindings.md#rev-0258); origins: `97bbc80a-5322-492e-989d-21af51a5c1f6/FND-0001`.
-- Evidence: [EVD-0261](allFindings.md#evd-0261). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que parte do processo de cobrança foi descrita e que resultados financeiros foram efetivamente observados?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0259"></a>
 ### MAP-0259 — O artigo publica duas comparações de acurácia sem identificar populações distintas
 
@@ -3998,32 +3189,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Conditions and limits.** Que população e qual comparador sustentam os efeitos de detecção de anomalias reportados?
 
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0260"></a>
-### MAP-0260 — O desfecho observado é a resposta de 58 funcionários seniores a um questionário
-
-- Review: [REV-0260](allFindings.md#rev-0260); origins: `1eb357ec-8640-4f65-b97f-2c6ee0a9a679/FND-0001`.
-- Evidence: [EVD-0263](allFindings.md#evd-0263). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais desfechos verificáveis poderiam confirmar se a percepção relatada correspondeu à mudança operacional?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0261"></a>
-### MAP-0261 — Associações bivariadas de segurança não persistem todas no ajuste do mesmo questionário
-
-- Review: [REV-0261](allFindings.md#rev-0261); origins: `1eb357ec-8640-4f65-b97f-2c6ee0a9a679/FND-0002`.
-- Evidence: [EVD-0264](allFindings.md#evd-0264). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais associações permanecem depois de ajustar conjuntamente os fatores do questionário?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
 <a id="map-0262"></a>
@@ -4052,19 +3217,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0264"></a>
-### MAP-0264 — A tabela de estudos incluídos não sustenta a cobertura geográfica enunciada pela revisão
-
-- Review: [REV-0264](allFindings.md#rev-0264); origins: `b090d9d6-8ea4-49da-beb1-b77723b5c59b/FND-0001`.
-- Evidence: [EVD-0267](allFindings.md#evd-0267). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** Quais locais de implantação estão documentados para sustentar a cobertura geográfica da conclusão?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0265"></a>
 ### MAP-0265 — A verificação final de reembolso pode alterar o valor após as aprovações anteriores
 
@@ -4080,58 +3232,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - [APPROVAL-VALIDITY-003](../../spec/approvals/validity.md) — `application_policy` / `illustrates_risk`. O fluxo permite alterar o valor após aprovações anteriores. Quando o valor é um fato relevante declarado, a avaliação de validade do Core exige correspondência com os fatos atuais. A fonte não especifica se o valor era fato relevante nem como seu sistema trata as decisões anteriores.
   Published coverage: `COVERED`; 53 manifest-listed vectors. Canonical Agentic operations: none linked by the registry.
   Case references (first 3; full list in JSON): [approval.boundary097.decision-current-null-001](../../conformance/approvals/evidence-regressions.json), [approval.boundary097.decision-equality-array-order-001](../../conformance/approvals/evidence-regressions.json), [approval.boundary097.decision-equality-missing-null-001](../../conformance/approvals/evidence-regressions.json).
-
-<a id="map-0266"></a>
-### MAP-0266 — A confiabilidade organizacional estudada usa patentes como medida de intensidade de inovação
-
-- Review: [REV-0266](allFindings.md#rev-0266); origins: `9f764e70-43df-4bf8-b4ee-be3f1856ca6b/FND-0001`.
-- Evidence: [EVD-0269](allFindings.md#evd-0269). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual desfecho de confiabilidade de operação precisaria ser medido em um estudo para informar integridade de transações?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0267"></a>
-### MAP-0267 — A passagem comparativa deixa sem identificação o estudo dos ganhos numéricos alegados
-
-- Review: [REV-0267](allFindings.md#rev-0267); origins: `5f1acce4-f2da-4d54-ae11-26d3d74c4f9f/FND-0001`.
-- Evidence: [EVD-0270](allFindings.md#evd-0270). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual estudo, unidade e referência independente de fraude sustentariam atribuição dos benefícios numéricos?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0268"></a>
-### MAP-0268 — A regressão de 110 supermercados usa desempenho financeiro autorrelatado
-
-- Review: [REV-0268](allFindings.md#rev-0268); origins: `5f1acce4-f2da-4d54-ae11-26d3d74c4f9f/FND-0002`.
-- Evidence: [EVD-0271](allFindings.md#evd-0271). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** O desfecho da regressão é medido por questionário ou por indicadores contábeis verificados?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0269"></a>
-### MAP-0269 — A validação mede classes de risco de crédito em clientes, sem observar erros de escrituração
-
-- Review: [REV-0269](allFindings.md#rev-0269); origins: `5f1acce4-f2da-4d54-ae11-26d3d74c4f9f/FND-0003`.
-- Evidence: [EVD-0272](allFindings.md#evd-0272). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que fato é usado como desfecho do ensaio de validação, e qual tipo de erro financeiro fica fora dele?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
 
 <a id="map-0270"></a>
 ### MAP-0270 — O protótipo da clínica descreve atribuição de exclusões e aprovação de relatórios no projeto
@@ -4264,19 +3364,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0280"></a>
-### MAP-0280 — A atribuição de benchmarks não fundamenta a validação conjunta dos quatro padrões
-
-- Review: [REV-0280](allFindings.md#rev-0280); origins: `9dfa4c0a-701d-4c85-a1a5-132c24503ce9/FND-0003`.
-- Evidence: [EVD-0283](allFindings.md#evd-0283). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual fonte fornece evidência de latência e duplicatas para uma implantação dos quatro padrões em conjunto?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0281"></a>
 ### MAP-0281 — A propriedade de alcance existencial não sustenta um prazo máximo universal
 
@@ -4286,19 +3373,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `unverified`.
 
 **Conditions and limits.** Como fazer o quantificador e as condições da propriedade corresponderem ao prazo de uma obrigação na especificação?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
-<a id="map-0282"></a>
-### MAP-0282 — A revisão apresenta 84% de acurácia como melhoria sem comparador identificado
-
-- Review: [REV-0282](allFindings.md#rev-0282); origins: `8d55a868-60de-4d73-a90f-87f1fc231bc3/FND-0002`.
-- Evidence: [EVD-0285](allFindings.md#evd-0285). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** No artigo, o valor de 84% demonstra melhoria sobre o método convencional?
 
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
@@ -4342,19 +3416,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0286"></a>
-### MAP-0286 — Detectar lacunas em código e gerar documentação são desfechos distintos
-
-- Review: [REV-0286](allFindings.md#rev-0286); origins: `2777358e-464a-4d9d-afb3-208d45df944d/FND-0002`.
-- Evidence: [EVD-0289](allFindings.md#evd-0289). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que resultados foram contados na avaliação de conformidade, e que vínculo há com a verificação do requisito financeiro?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0287"></a>
 ### MAP-0287 — A métrica de detecção em PaySim tem fonte distinta da finalidade medida na cadeia
 
@@ -4368,19 +3429,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0288"></a>
-### MAP-0288 — A comparação de sucesso de implantações carece de base rastreável na referência indicada
-
-- Review: [REV-0288](allFindings.md#rev-0288); origins: `ae1c4e51-95ba-4f15-b521-50cf3be71f86/FND-0002`.
-- Evidence: [EVD-0291](allFindings.md#evd-0291). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** A comparação 99,98% e 86,4% pode ser verificada pelo método do artigo ou pela referência que ele indica?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0289"></a>
 ### MAP-0289 — O exemplo de transferência marca Pass com resultado esperado em linguagem aberta
 
@@ -4390,32 +3438,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `unverified`.
 
 **Conditions and limits.** Quais diferenças exatas de estado e quais registros identificariam uma transferência corretamente observada no caso?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0290"></a>
-### MAP-0290 — Melhoria no escore de imagens veio com perda de velocidade no conjunto de teste
-
-- Review: [REV-0290](allFindings.md#rev-0290); origins: `3656d0c0-614a-48db-ad60-64689174e308/FND-0002`.
-- Evidence: [EVD-0293](allFindings.md#evd-0293). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que relação foi medida entre qualidade de extração e desempenho da etapa de imagem?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0291"></a>
-### MAP-0291 — A correlação reportada relaciona percepções de controle e sistemas eletrônicos
-
-- Review: [REV-0291](allFindings.md#rev-0291); origins: `d3efca01-3f57-4836-86ab-e042f700d14c/FND-0001`.
-- Evidence: [EVD-0294](allFindings.md#evd-0294). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Como ligar os eixos de percepção a eventos e falhas observados independentemente no sistema contábil?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -4433,32 +3455,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0293"></a>
-### MAP-0293 — A janela anunciada não identifica quais trabalhos sustentam a síntese da revisão
-
-- Review: [REV-0293](allFindings.md#rev-0293); origins: `d3efca01-3f57-4836-86ab-e042f700d14c/FND-0003`.
-- Evidence: [EVD-0296](allFindings.md#evd-0296). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que conjuntos de referências pertencem ao corpus cuja cobertura está declarada?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0294"></a>
-### MAP-0294 — Os 65% de variação explicada referem-se ao escore do questionário de efetividade
-
-- Review: [REV-0294](allFindings.md#rev-0294); origins: `09d80e23-48a9-4ce4-9249-2e4a863f205f/FND-0001`.
-- Evidence: [EVD-0297](allFindings.md#evd-0297). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual desfecho final e qual denominador estão por trás dos 65% divulgados?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0295"></a>
 ### MAP-0295 — A média de defeitos tem sinal positivo no escore de avaliação da biblioteca de testes
 
@@ -4468,19 +3464,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `unverified`.
 
 **Conditions and limits.** Como distinguir, entre os indicadores, capacidade de detectar defeitos e qualidade financeira dos comportamentos de fato testados?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0296"></a>
-### MAP-0296 — O exemplo Monte Carlo amostra palavras e relata a classificação de um documento
-
-- Review: [REV-0296](allFindings.md#rev-0296); origins: `f47fc2af-d3ce-4761-bb09-f20cca66928d/FND-0002`.
-- Evidence: [EVD-0299](allFindings.md#evd-0299). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** No exemplo, 77% mede confiabilidade observada ou fração de palavras fornecida à classificação?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -4526,14 +3509,14 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - [CORE-004.1](../../docs/coreDoc/core-doc.md#core-0041-approval-requirements-state-subject-eligibility-and-outcome) — `application_policy` / `illustrates_risk`. A proposta distingue a preparação de um comprovante após a conferência documental da certificação posterior por quem libera recursos. Ilustra por que a verificação de documentos não identifica, por si só, o decisor elegível ou o resultado de uma aprovação. A arquitetura não é requisito do Core.
 
 <a id="map-0300"></a>
-### MAP-0300 — A acurácia de integração de 98,9% corresponde a um campo de identificador
+### MAP-0300 — A atribuição da acurácia de 98,9% a um campo de identificador requer confirmação
 
 - Review: [REV-0300](allFindings.md#rev-0300); origins: `eaa8cf5b-8c5f-419a-841e-07e8316eb3de/FND-0002`.
 - Evidence: [EVD-0303](allFindings.md#evd-0303). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
 - Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
 - Contract scope: `unverified`.
 
-**Conditions and limits.** Qual campo e qual etapa correspondem aos 98,9% descritos no resumo?
+**Conditions and limits.** O índice editorial confirma a taxa de integração. A auditoria posterior não reabriu o local que atribuiria esse número ao campo de projeto orçamentário.
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -4564,19 +3547,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0303"></a>
-### MAP-0303 — A série de produtividade e qualidade não identifica os denominadores anuais
-
-- Review: [REV-0303](allFindings.md#rev-0303); origins: `bb054a54-37f6-4a61-b815-5be3c946273e/FND-0001`.
-- Evidence: [EVD-0306](allFindings.md#evd-0306). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `outside_scope`.
-
-**Conditions and limits.** As taxas anuais permitem verificar ganhos observados de produtividade e qualidade de software com um denominador comparável?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0304"></a>
 ### MAP-0304 — O mesmo identificador de uma linha de orçamento persiste mesmo quando seus fatos são editados
 
@@ -4591,24 +3561,11 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 
 - [CORE-005.1](../../docs/coreDoc/core-doc.md#core-0051-continuing-financial-subjects-retain-stable-identity) — `application_policy` / `illustrates_risk`. A edição do registro de orçamento conserva o identificador da linha enquanto os fatos nela registrados podem mudar. Isso ilustra identidade estável sob edição no exemplo. A demonstração não cobre unicidade no escopo, reutilização após exclusão nem a continuidade de um sujeito financeiro em todo o ciclo de vida.
 
-<a id="map-0305"></a>
-### MAP-0305 — A referência consultada não corrobora a estimativa específica de valor por milissegundo
-
-- Review: [REV-0305](allFindings.md#rev-0305); origins: `4291651e-6194-4a16-ba37-efe07e50bfa5/FND-0001`.
-- Evidence: [EVD-0308](allFindings.md#evd-0308). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual observação ou cálculo datado sustenta a combinação daquele intervalo e valor anual?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0306"></a>
 ### MAP-0306 — O texto descreve 85% de melhora, enquanto a tabela mostra uma taxa final de 85%
 
 - Review: [REV-0306](allFindings.md#rev-0306); origins: `4291651e-6194-4a16-ba37-efe07e50bfa5/FND-0002`.
-- Evidence: [EVD-0309](allFindings.md#evd-0309). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
+- Evidence: [EVD-0285](allFindings.md#evd-0285), [EVD-0297](allFindings.md#evd-0297), [EVD-0309](allFindings.md#evd-0309). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
 - Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
 - Contract scope: `unverified`.
 
@@ -4669,19 +3626,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0311"></a>
-### MAP-0311 — A estatística de facilitação de transações difere entre a tabela e o texto
-
-- Review: [REV-0311](allFindings.md#rev-0311); origins: `fe6d6785-be92-4946-9c66-b26b873e9b96/FND-0003`.
-- Evidence: [EVD-0314](allFindings.md#evd-0314). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `not_recommended`. Source assessment: `not_supported`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Qual estatística publicada corresponde ao teste de facilitação de transações?
-
-**Learn angle.** `not_recommended`.. This source does not support the stated claim.
-
-
 <a id="map-0312"></a>
 ### MAP-0312 — A função objetivo da busca mede a cobertura selecionada para geração de testes
 
@@ -4704,32 +3648,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 - Contract scope: `unverified`.
 
 **Conditions and limits.** Que informação precisa acompanhar um caso de teste para publicar a intenção de generalização no monitor?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0314"></a>
-### MAP-0314 — O exemplo JKHL Bank ilustra uma implantação em instituição fictícia
-
-- Review: [REV-0314](allFindings.md#rev-0314); origins: `3e06f463-863e-443f-b3c9-94052800a3a7/FND-0001`.
-- Evidence: [EVD-0317](allFindings.md#evd-0317). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Quais medidas de uma implantação real permitiriam validar os benefícios ilustrados no cenário?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
-<a id="map-0315"></a>
-### MAP-0315 — A faixa de produtividade divulgada não vem acompanhada de cálculo dos custos de revisão
-
-- Review: [REV-0315](allFindings.md#rev-0315); origins: `3e06f463-863e-443f-b3c9-94052800a3a7/FND-0002`.
-- Evidence: [EVD-0318](allFindings.md#evd-0318). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que custos precisam ser observados para interpretar um ganho de produtividade como retorno ao longo do ciclo de vida?
 
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
@@ -4760,19 +3678,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `not_recommended`.. This source does not support the stated claim.
 
 
-<a id="map-0318"></a>
-### MAP-0318 — A presença de um tópico em programas e sua parcela de aulas podem variar em direções opostas
-
-- Review: [REV-0318](allFindings.md#rev-0318); origins: `836c4b90-2f15-49dd-812f-d9537f1d61c5/FND-0001`.
-- Evidence: [EVD-0321](allFindings.md#evd-0321). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Um tópico aparecer em menos programas implica menor tempo total dedicado a ele?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 <a id="map-0319"></a>
 ### MAP-0319 — Em traços com um único valor, participantes substituíram uma variável por constante
 
@@ -4799,19 +3704,6 @@ All original findings remain `pending_validation`. A reviewed mapping is a bound
 **Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
 
 
-<a id="map-0321"></a>
-### MAP-0321 — A recomendação de avaliação defensiva combinada vem sem medição própria de eficácia
-
-- Review: [REV-0321](allFindings.md#rev-0321); origins: `1e5f8a66-9f0d-4272-a212-13859cd21e19/FND-0001`.
-- Evidence: [EVD-0324](allFindings.md#evd-0324). Author attribution, exact quotations, primary URLs and page/section locators remain in those entries.
-- Mapping status: `pending_evidence`. Source assessment: `supported_with_limits`. Interpretation: `reviewer_inference`.
-- Contract scope: `unverified`.
-
-**Conditions and limits.** Que evidência própria acompanha a recomendação sobre a cobertura dos controles de avaliação?
-
-**Learn angle.** `needs_more_evidence`.. Source-specific limits and an unresolved transfer question are retained in the consideration.
-
-
 ## By requirement
 
 Only explicitly curated bindings appear below. A missing research link does not establish a specification or conformance gap.
@@ -4823,7 +3715,7 @@ Only explicitly curated bindings appear below. A missing research link does not 
 | [APPROVAL-CHAIN-010](../../spec/approvals/chains.md) | MUST, MUST NOT | none | [MAP-0044](#map-0044) | COVERED |
 | [APPROVAL-CONDITION-003](../../spec/approvals/conditions.md) | SHOULD | [MAP-0014](#map-0014) | none | NOT DIRECTLY TESTABLE |
 | [APPROVAL-CONDITION-005](../../spec/approvals/conditions.md) | MUST | [MAP-0014](#map-0014) | none | COVERED |
-| [APPROVAL-CONDITION-006](../../spec/approvals/conditions.md) | MUST, MUST NOT | none | [MAP-0021](#map-0021), [MAP-0026](#map-0026) | COVERED |
+| [APPROVAL-CONDITION-006](../../spec/approvals/conditions.md) | MUST, MUST NOT | none | [MAP-0026](#map-0026) | COVERED |
 | [APPROVAL-CONDITION-007](../../spec/approvals/conditions.md) | MUST, MUST NOT | none | [MAP-0026](#map-0026) | COVERED |
 | [APPROVAL-DECISION-002](../../spec/approvals/decisions.md) | MUST | [MAP-0017](#map-0017) | none | PARTIAL |
 | [APPROVAL-DECISION-003](../../spec/approvals/decisions.md) | MAY, MUST NOT | [MAP-0017](#map-0017) | none | COVERED |
@@ -4863,7 +3755,7 @@ Only explicitly curated bindings appear below. A missing research link does not 
 | [CORE-004.4](../../docs/coreDoc/core-doc.md#core-0044-chain-status-follows-declared-requirements-and-decisions) | SHALL | none | [MAP-0044](#map-0044) | not applicable to foundation rule |
 | [CORE-005.1](../../docs/coreDoc/core-doc.md#core-0051-continuing-financial-subjects-retain-stable-identity) | SHALL, SHALL NOT | [MAP-0006](#map-0006), [MAP-0019](#map-0019), [MAP-0113](#map-0113), [MAP-0157](#map-0157), [MAP-0304](#map-0304) | none | not applicable to foundation rule |
 | [CORE-005.2](../../docs/coreDoc/core-doc.md#core-0052-materially-distinct-conditions-remain-distinguishable) | SHALL | [MAP-0049](#map-0049), [MAP-0108](#map-0108), [MAP-0122](#map-0122), [MAP-0174](#map-0174) | [MAP-0023](#map-0023), [MAP-0026](#map-0026), [MAP-0030](#map-0030), [MAP-0031](#map-0031), [MAP-0037](#map-0037) | not applicable to foundation rule |
-| [CORE-005.3](../../docs/coreDoc/core-doc.md#core-0053-evaluation-follows-declared-facts-and-context) | SHALL | [MAP-0010](#map-0010), [MAP-0014](#map-0014), [MAP-0020](#map-0020), [MAP-0035](#map-0035), [MAP-0045](#map-0045), [MAP-0085](#map-0085), [MAP-0217](#map-0217), [MAP-0244](#map-0244) | [MAP-0021](#map-0021), [MAP-0025](#map-0025), [MAP-0033](#map-0033) | not applicable to foundation rule |
+| [CORE-005.3](../../docs/coreDoc/core-doc.md#core-0053-evaluation-follows-declared-facts-and-context) | SHALL | [MAP-0010](#map-0010), [MAP-0014](#map-0014), [MAP-0020](#map-0020), [MAP-0035](#map-0035), [MAP-0045](#map-0045), [MAP-0085](#map-0085), [MAP-0217](#map-0217), [MAP-0244](#map-0244) | [MAP-0025](#map-0025), [MAP-0033](#map-0033) | not applicable to foundation rule |
 | [ENTITY-AUDIT-001](../../spec/entities/README.md) | MUST | [MAP-0036](#map-0036) | none | NOT DIRECTLY TESTABLE |
 | [ENTITY-AUDIT-002](../../spec/entities/README.md) | MUST | [MAP-0036](#map-0036) | none | NOT DIRECTLY TESTABLE |
 | [ENTITY-ERROR-001](../../spec/entities/errors.md) | MUST | none | [MAP-0016](#map-0016) | COVERED |
@@ -4908,7 +3800,7 @@ Only explicitly curated bindings appear below. A missing research link does not 
 | [WORKFLOW-CONFLICT-008](../../spec/workflow/conflicts.md) | MUST NOT | [MAP-0002](#map-0002), [MAP-0024](#map-0024), [MAP-0031](#map-0031), [MAP-0032](#map-0032), [MAP-0035](#map-0035), [MAP-0039](#map-0039) | [MAP-0023](#map-0023), [MAP-0065](#map-0065) | NOT DIRECTLY TESTABLE |
 | [WORKFLOW-GUARD-001](../../spec/workflow/guards.md) | MUST | [MAP-0033](#map-0033) | [MAP-0010](#map-0010) | COVERED |
 | [WORKFLOW-GUARD-002](../../spec/workflow/guards.md) | MUST | [MAP-0033](#map-0033) | none | COVERED |
-| [WORKFLOW-GUARD-004](../../spec/workflow/guards.md) | MUST | [MAP-0010](#map-0010), [MAP-0014](#map-0014), [MAP-0035](#map-0035) | [MAP-0021](#map-0021) | PARTIAL |
+| [WORKFLOW-GUARD-004](../../spec/workflow/guards.md) | MUST | [MAP-0010](#map-0010), [MAP-0014](#map-0014), [MAP-0035](#map-0035) | none | PARTIAL |
 | [WORKFLOW-IMPORT-005](../../spec/workflow/import.md) | MUST, MUST NOT | [MAP-0019](#map-0019) | none | COVERED |
 | [WORKFLOW-TERMINAL-001](../../spec/workflow/terminal-states.md) | MUST | [MAP-0032](#map-0032) | none | COVERED |
 | [WORKFLOW-TRANSITION-004](../../spec/workflow/transitions.md) | MUST | [MAP-0032](#map-0032), [MAP-0033](#map-0033) | [MAP-0028](#map-0028), [MAP-0038](#map-0038) | COVERED |
@@ -4939,33 +3831,25 @@ These relationships compare claims and conditions; they do not establish indepen
 - [MAP-0023](#map-0023) ↔ [MAP-0039](#map-0039): `contrasts_conditions`. A lost response after a possible commit differs from a received response whose effect can later be discarded. The timeout source remains limited. Peer status: `reviewed`.
 - [MAP-0005](#map-0005) ↔ [MAP-0009](#map-0009): `contrasts_conditions`. Positive and non-significant organizational results use different populations and constructs. They are not direct replications or a demonstrated contradiction. Peer status: `reviewed`.
 - [MAP-0008](#map-0008) ↔ [MAP-0029](#map-0029): `complements`. Redaction preserving event evidence differs from proving financial validity of the preserved content. Both source/edition assessments remain limited. Peer status: `not_recommended`.
-- [MAP-0029](#map-0029) ↔ [MAP-0036](#map-0036): `complements`. Integrity of present records and coverage of omitted occurrences are distinct questions; conceptual security recommendations do not establish either empirically. Peer status: `reviewed`.
 - [MAP-0010](#map-0010) ↔ [MAP-0035](#map-0035): `complements`. Synchronization/freshness and snapshot coherence are distinct properties with application-specific conditions. Peer status: `reviewed`.
-- [MAP-0014](#map-0014) ↔ [MAP-0021](#map-0021): `contrasts_conditions`. A changed model estimate and manipulated classifier input change the fact basis in different ways; neither source demonstrates a general FinKore violation. Peer status: `pending_evidence`.
 - [MAP-0024](#map-0024) ↔ [MAP-0038](#map-0038): `complements`. Local object validity and rule-program composition illustrate different local/global boundaries, not interchangeable formal results. Peer status: `pending_evidence`.
 - [MAP-0016](#map-0016) ↔ [MAP-0039](#map-0039): `complements`. Compensation after an effect and conflict resolution after a client response require distinct observation and finality assumptions. Peer status: `reviewed`.
 - [MAP-0019](#map-0019) ↔ [MAP-0026](#map-0026): `complements`. Validation of supplied import history and preserving missing-versus-imputed facts concern separate limits of supplied observations. Peer status: `pending_evidence`.
 - [MAP-0025](#map-0025) ↔ [MAP-0033](#map-0033): `complements`. Finite test scope and faithful translation of the intended property are separate limits of verification evidence. Peer status: `reviewed`.
 - [MAP-0114](#map-0114) ↔ [MAP-0109](#map-0109): `complements`. The chapter explains how an auditor can inspect event-log extraction and determine the scope of covered records. The GABS interview study illustrates a different evidence limit after extraction, when some auditors could not corroborate recorded inputs. Both conditions matter when interpreting a control result derived from system records. Peer status: `pending_evidence`.
-- [MAP-0133](#map-0133) ↔ [MAP-0115](#map-0115): `contrasts_conditions`. The South Sulawesi model explicitly estimates product interactions. The North Central Timor model reports indirect path products under a moderation title. The different estimands illustrate why similar labels cannot support the same inference. Both studies use survey measures. Peer status: `pending_evidence`.
 - [MAP-0140](#map-0140) ↔ [MAP-0132](#map-0132): `qualifies`. The descriptive accounting discussion separates transaction authentication from recognition and calculation checks. Those are different properties from the confidentiality mechanism illustrated by the earlier transaction-proof proposal. A verifier's scope depends on the actual predicate and on the evidence available for accounting assertions. Peer status: `pending_evidence`.
 - [MAP-0154](#map-0154) ↔ [MAP-0002](#map-0002): `complements`. A análise anterior trata da identidade do comando e dos limites do efeito sujeito a repetição. O padrão de outbox acrescenta a fronteira de persistência do registro de saída e a entrega posterior, cuja repetição exige verificar o efeito do consumidor separadamente. Peer status: `reviewed`.
 - [MAP-0172](#map-0172) ↔ [MAP-0132](#map-0132): `qualifies`. O artigo de Wang e Kogan descreve um protótipo e um exemplo de visibilidade limitada. A referência indicada pela revisão posterior descreve regressões hospitalares e não documenta replicação independente daquele protótipo. Peer status: `pending_evidence`.
 - [MAP-0176](#map-0176) ↔ [MAP-0138](#map-0138): `complements`. A revisão descreve a cobertura temporal limitada de certas verificações. A prova de término do estudo veicular ilustra outra condição: no modelo, parar por vencimento conta como término. As condições de modelagem e o significado do estado final precisam acompanhar a alegação de progresso. Peer status: `pending_evidence`.
 - [MAP-0189](#map-0189) ↔ [MAP-0090](#map-0090): `complements`. A análise de lote liga progresso e dados de negócio ao mesmo commit em uma topologia. A demonstração HARBOR distingue o checkpoint histórico da aptidão para atender leituras e da participação em escritas pendentes. Juntas, explicitam por que o que o checkpoint representa precisa acompanhar a alegação de recuperação. Peer status: `pending_evidence`.
-- [MAP-0217](#map-0217) ↔ [MAP-0021](#map-0021): `complements`. A consideração anterior discute a confiança em fatos preditos. A análise adicional da mesma publicação identifica concretamente os rótulos do classificador-alvo como referência para avaliar os substitutos, com resultado diferente de verificação financeira independente. Peer status: `pending_evidence`.
-- [MAP-0225](#map-0225) ↔ [MAP-0226](#map-0226): `qualifies`. A entrevista informa sobre acesso e alteração após a inserção e os autores inferem fidelidade ao evento. O exemplo de arquivo explicita que a checagem de conservação começa no compromisso de ingestão. Os dois recortes deixam a correspondência com o fato econômico de origem dependente de evidência separada. Peer status: `pending_evidence`.
-- [MAP-0236](#map-0236) ↔ [MAP-0225](#map-0225): `complements`. A proposta de reporte explicita o que o identificador retornado confirma no ingresso. O exemplo de arquivo explicita qual referência a checagem posterior usa. Em ambos, a completude e a origem do dado financeiro exigem evidência distinta. Peer status: `pending_evidence`.
 - [MAP-0240](#map-0240) ↔ [MAP-0154](#map-0154): `complements`. O desenho de outbox separa gravação local de aplicação no consumidor. O teste QRBee mostra uma confirmação no fluxo de demonstração e o artigo registra que transações reais de cartão ficam fora do teste. As fronteiras permitem delimitar o significado da confirmação. Peer status: `pending_evidence`.
 - [MAP-0244](#map-0244) ↔ [MAP-0217](#map-0217): `complements`. A avaliação de modelos substitutos identifica quem forneceu o rótulo. O desenho de cache identifica quando uma categoria de informação pode precisar de atualização. Origem e atualidade são condições diferentes da evidência de entrada. Peer status: `pending_evidence`.
 - [MAP-0247](#map-0247) ↔ [MAP-0240](#map-0240): `complements`. A arquitetura em nuvem desenha o encaminhamento ativo-ativo, com recuperação financeira sem medida. O QRBee demonstra um fluxo local e explicita a ausência do intermediário necessário para testar transações reais. Juntos delimitam o valor de observar a rota sem observar o efeito financeiro completo. Peer status: `not_recommended`.
 - [MAP-0265](#map-0265) ↔ [MAP-0248](#map-0248): `complements`. A descrição de reembolso expõe a alteração do valor depois das decisões. A proposta de perfis de implantação exemplifica o vencimento de uma avaliação quando muda sua base material. Cada uma preserva o sentido de uma decisão anterior dentro das condições registradas. Peer status: `pending_evidence`.
 - [MAP-0270](#map-0270) ↔ [MAP-0225](#map-0225): `complements`. Os campos projetados para identificar quem registrou e excluiu dados descrevem atribuição. O compromisso do arquivo descreve conservação a partir de uma versão de entrada. Os usos não demonstram por si sós um histórico completo e ordenado. Peer status: `pending_evidence`.
 - [MAP-0281](#map-0281) ↔ [MAP-0196](#map-0196): `complements`. A análise de consenso delimita vivacidade plausível como existência de continuação admissível. A bilheteria exibe um teste existencial para uma alegação de prazo máximo. A evidência dos dois objetos expõe como quantificadores diferentes mudam o alcance da conclusão. Peer status: `pending_evidence`.
-- [MAP-0280](#map-0280) ↔ [MAP-0031](#map-0031): `complements`. A leitura anterior do resumo registra a fronteira entre garantia de entrega e efeito da aplicação. A leitura do artigo localiza a fonte atribuída aos benchmarks e os limites de medição conjunta. São duas observações distintas sobre a mesma publicação. Peer status: `reviewed`.
 - [MAP-0285](#map-0285) ↔ [MAP-0154](#map-0154): `complements`. A repetição de um cálculo puro trata do valor reproduzido sob nova tentativa. No outbox, a gravação local e a ação posterior do consumidor exigem observações específicas. A igualdade da saída não mede se ocorreu um segundo efeito persistente. Peer status: `pending_evidence`.
 - [MAP-0289](#map-0289) ↔ [MAP-0240](#map-0240): `complements`. A tabela de transferência registra o êxito com pós-condições abertas. O protótipo QRBee registra o fluxo verificável e declara ausente o gateway de cartões. Ambos exemplificam como delimitar o que foi observado antes de afirmar um efeito financeiro. Peer status: `not_recommended`.
-- [MAP-0298](#map-0298) ↔ [MAP-0280](#map-0280): `complements`. A revisão de interoperabilidade enumera compatibilidade de mensagens, alinhamento de liquidação e conciliação. A verificação de benchmarks mostra que os números citados precisam indicar quais etapas e arranjos foram medidos. Peer status: `not_recommended`.
 - [MAP-0307](#map-0307) ↔ [MAP-0298](#map-0298): `complements`. A revisão de interoperabilidade enumera dimensões de liquidação. O relato do BIS mostra um arranjo com crédito rápido ao recebedor e liquidação posterior entre prestadores, delimitando os dois eventos por atores e tempos distintos. Peer status: `pending_evidence`.
 - [MAP-0313](#map-0313) ↔ [MAP-0289](#map-0289): `complements`. O artigo sobre geração de monitores pede que o engenheiro declare o conjunto de entradas que o teste pretende representar. O exemplo de transferência exibe um êxito com saldos esperados em aberto. Juntos identificam limites de generalização no lado da entrada e no lado da observação. Peer status: `pending_evidence`.
 

@@ -254,36 +254,6 @@
       ]
     },
     {
-      "id": "CE-FINDING-0128",
-      "title": "Editing expense participants rewrites allocation context and requires callback guards",
-      "library_id": "CE-REPO-0005",
-      "edition_id": "CE-EDITION-0005",
-      "collected_on": "2026-11-21",
-      "relationship": "proposes",
-      "qualification": "candidate",
-      "functions": [
-        {
-          "id": "CE-REPO-0005:CE-EDITION-0005:fn062",
-          "path": "examples/expense-splitter/src/App.tsx",
-          "name": "examples/expense-splitter/src/App.tsx::App@115",
-          "start_line": 115,
-          "end_line": 291
-        },
-        {
-          "id": "CE-REPO-0005:CE-EDITION-0005:fn085",
-          "path": "examples/expense-splitter/src/components/add-expense.tsx",
-          "name": "examples/expense-splitter/src/components/add-expense.tsx::AddExpense@12",
-          "start_line": 12,
-          "end_line": 301
-        }
-      ],
-      "explanation": [
-        "The expense demo deletes payer expenses, redistributes remaining participant ratios and checks percentage/selection constraints in button disabling rather than repeating them in the submit callback.",
-        "The App callback rewrites local expense state; onSubmit checks description and positive parsed amount but not the selected-person count or percentage sum. This is an illustrative application boundary, not a committed journal, backend guard or Core Audit history.",
-        "Invoke the submit callback with an invalid retained selection/percentage state, or remove a participant; ordinary disabled-button UI flow may prevent some such requests. Removing a payer discards those local expense records; an invoked callback can build shares without checking100 percent. No normal-user DOM bypass or durable financial-history rewrite was executed. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
       "id": "CE-FINDING-0141",
       "title": "Descriptor fallback catches the wrong Decimal parse exception",
       "library_id": "CE-REPO-0040",
@@ -985,71 +955,6 @@
         "gocanto aggregate singleton paths return the supplied pointer without validating it, including a nil singleton; multi-input extrema return an existing winner and Avg truncates an integer-minor sum.",
         "The early len1 branches precede any per-Money validation and return no error. Core defines neither aggregate admission/identity nor average rounding, so these are distinct application policies rather than an automatically invalid canonical operation.",
         "The aggregator/manager must be valid; use a singleton nil input or later mutate a returned source pointer through a supported decoder. Sum(nil) can take the success-shaped nil,nil branch. A returned source alias can later change under receiver decoding, but aggregate execution itself need not have changed the source. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0315",
-      "title": "JSR354 API: default callbacks trust type and effects instead of enforcing interface promises",
-      "library_id": "CE-REPO-0109",
-      "edition_id": "CE-EDITION-0109",
-      "collected_on": "2026-11-21",
-      "relationship": "corroborates",
-      "qualification": "partial_support",
-      "functions": [
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn105",
-          "path": "src/main/java/javax/money/MonetaryAmount.java",
-          "name": "javax.money.MonetaryAmount.query",
-          "start_line": 127,
-          "end_line": 129
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn106",
-          "path": "src/main/java/javax/money/MonetaryAmount.java",
-          "name": "javax.money.MonetaryAmount.with",
-          "start_line": 174,
-          "end_line": 176
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn312",
-          "path": "src/main/java/javax/money/spi/Bootstrap.java",
-          "name": "javax.money.spi.Bootstrap.init",
-          "start_line": 68,
-          "end_line": 84
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn317",
-          "path": "src/main/java/javax/money/spi/Bootstrap.java",
-          "name": "javax.money.spi.Bootstrap.getService",
-          "start_line": 120,
-          "end_line": 126
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn346",
-          "path": "src/main/java/javax/money/spi/MonetaryFormatsSingletonSpi.java",
-          "name": "javax.money.spi.MonetaryFormatsSingletonSpi.getAmountFormat",
-          "start_line": 76,
-          "end_line": 82
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn349",
-          "path": "src/main/java/javax/money/spi/MonetaryFormatsSingletonSpi.java",
-          "name": "javax.money.spi.MonetaryFormatsSingletonSpi.getAmountFormat",
-          "start_line": 116,
-          "end_line": 118
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn350",
-          "path": "src/main/java/javax/money/spi/MonetaryFormatsSingletonSpi.java",
-          "name": "javax.money.spi.MonetaryFormatsSingletonSpi.getAmountFormat",
-          "start_line": 129,
-          "end_line": 131
-        }
-      ],
-      "explanation": [
-        "Default callbacks delegate type/effect obligations, while service and formatter selection follows provider collection order.",
-        "query/with call the supplied callbacks directly without verifying returned type or preventing external effects. Bootstrap.init replaces the service provider under a lock and getService chooses the first result; format selection chooses the first available format. These are observable extension policies, but arbitrary callback misbehavior is not evidence that native arithmetic mutates Money.",
-        "Supply a callback with unexpected return/effects, explicitly replace Bootstrap, or supply multiple ordered service/format results. Compliant immutable implementations and identity callbacks remain possible; no automatic Core FinancialEntity/Workflow mapping follows. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
       ]
     },
     {

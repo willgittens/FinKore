@@ -613,50 +613,6 @@
       ]
     },
     {
-      "id": "CE-FINDING-0214",
-      "title": "Formatting arity selects different dynamic configuration roots",
-      "library_id": "CE-REPO-0024",
-      "edition_id": "CE-EDITION-0024",
-      "collected_on": "2026-11-21",
-      "relationship": "proposes",
-      "qualification": "candidate",
-      "functions": [
-        {
-          "id": "CE-REPO-0024:CE-EDITION-0024:fn087",
-          "path": "src/clojure/clojurewerkz/money/format.clj",
-          "name": "clojurewerkz.money.format/format[arity1]",
-          "start_line": 99,
-          "end_line": 100
-        },
-        {
-          "id": "CE-REPO-0024:CE-EDITION-0024:fn088",
-          "path": "src/clojure/clojurewerkz/money/format.clj",
-          "name": "clojurewerkz.money.format/format[arity2]",
-          "start_line": 101,
-          "end_line": 103
-        },
-        {
-          "id": "CE-REPO-0024:CE-EDITION-0024:fn089",
-          "path": "src/clojure/clojurewerkz/money/format.clj",
-          "name": "clojurewerkz.money.format/format[arity3]",
-          "start_line": 104,
-          "end_line": 106
-        },
-        {
-          "id": "CE-REPO-0024:CE-EDITION-0024:fn084",
-          "path": "src/clojure/clojurewerkz/money/format.clj",
-          "name": "clojurewerkz.money.format/to-formatter[arity1]",
-          "start_line": 69,
-          "end_line": 70
-        }
-      ],
-      "explanation": [
-        "ClojureWerkz formatting arities consult different dynamic configuration roots: the one-argument call uses a formatter snapshot, the locale arity rebuilds from a builder, and the explicit-formatter arity applies withLocale.",
-        "The default formatter and builder are initialized separately, and rebindings do not automatically synchronize them. Locale display and dynamic builder ownership are outside Core portable Money serialization; no stable JDK symbol string is guaranteed.",
-        "Rebind or mutate one dynamic formatting root or rely on the default locale captured during formatter construction. Changing *default-builder* need not change the one-argument formatter snapshot; changing *default-formatter* need not alter the locale overload. The source does not mutate a Money amount here. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
       "id": "CE-FINDING-0222",
       "title": "Global caches and macros affect wrapper policy and result metadata",
       "library_id": "CE-REPO-0019",
@@ -1266,99 +1222,6 @@
       }
     },
     {
-      "id": "CE-FINDING-0311",
-      "title": "JSR354 API: shallow context copies retain mutable policy containers",
-      "library_id": "CE-REPO-0109",
-      "edition_id": "CE-EDITION-0109",
-      "collected_on": "2026-11-21",
-      "relationship": "corroborates",
-      "qualification": "partial_support",
-      "functions": [
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn001",
-          "path": "src/main/java/javax/money/AbstractContext.java",
-          "name": "javax.money.AbstractContext.AbstractContext",
-          "start_line": 53,
-          "end_line": 55
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn004",
-          "path": "src/main/java/javax/money/AbstractContext.java",
-          "name": "javax.money.AbstractContext.get",
-          "start_line": 87,
-          "end_line": 93
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn005",
-          "path": "src/main/java/javax/money/AbstractContext.java",
-          "name": "javax.money.AbstractContext.get",
-          "start_line": 101,
-          "end_line": 103
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn014",
-          "path": "src/main/java/javax/money/AbstractContext.java",
-          "name": "javax.money.AbstractContext.hashCode",
-          "start_line": 192,
-          "end_line": 194
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn015",
-          "path": "src/main/java/javax/money/AbstractContext.java",
-          "name": "javax.money.AbstractContext.equals",
-          "start_line": 202,
-          "end_line": 211
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn035",
-          "path": "src/main/java/javax/money/AbstractQueryBuilder.java",
-          "name": "javax.money.AbstractQueryBuilder.setProviderNames",
-          "start_line": 50,
-          "end_line": 52
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn036",
-          "path": "src/main/java/javax/money/AbstractQueryBuilder.java",
-          "name": "javax.money.AbstractQueryBuilder.setProviderNames",
-          "start_line": 61,
-          "end_line": 64
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn032",
-          "path": "src/main/java/javax/money/AbstractQuery.java",
-          "name": "javax.money.AbstractQuery.getProviderNames",
-          "start_line": 65,
-          "end_line": 72
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn200",
-          "path": "src/main/java/javax/money/convert/ConversionQueryBuilder.java",
-          "name": "javax.money.convert.ConversionQueryBuilder.setRateTypes",
-          "start_line": 46,
-          "end_line": 48
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn201",
-          "path": "src/main/java/javax/money/convert/ConversionQueryBuilder.java",
-          "name": "javax.money.convert.ConversionQueryBuilder.setRateTypes",
-          "start_line": 57,
-          "end_line": 59
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn195",
-          "path": "src/main/java/javax/money/convert/ConversionQuery.java",
-          "name": "javax.money.convert.ConversionQuery.getRateTypes",
-          "start_line": 68,
-          "end_line": 74
-        }
-      ],
-      "explanation": [
-        "Context construction copies the map but can retain mutable nested provider lists and rate-type sets.",
-        "AbstractContext.putAll is shallow; typed get returns the stored value. List setProviderNames and set-based setRateTypes retain containers, while provider getters return those values; varargs rate types explicitly copy to a new HashSet. Equality/hashCode read map contents and may consequently change after caller container mutation. These metadata objects are not automatically Core Money or FinancialEntity values.",
-        "Build a context/query using one of the alias-retaining overloads, then mutate the retained caller collection or raw returned collection. Top-level map membership is copied, empty defaults are immutable, and rate-type varargs copy. No amount/currency mutation or concurrent execution follows merely from aliasing. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
       "id": "CE-FINDING-0312",
       "title": "JSR354 API: setAmount factory template is sequential and non-atomic",
       "library_id": "CE-REPO-0109",
@@ -1717,57 +1580,6 @@
         "Holiday fact aliases can stale caches, and initcache! publishes changed bounds before rebuilt arrays.",
         "GenericHolidayCalendar retains the Set; composite holiday checks traverse retained calendar references. needs_cache_update skips identical initialized bounds without fact versions. initcache! changes dtmin/dtmax before constructing arrays and does not replace hc; construction failure can leave new bounds with old arrays. Global initcache builds before replacing one dictionary entry but uses active calendar lookup; batch publication is sequential. Calendar caching has no own Core contract.",
         "Mutate retained holiday facts then request identical bounds, or trigger rebuild failure after initcache! writes new bounds. No actual failed allocation, corrupt index or race was executed. Stable facts and successful fresh construction can behave normally. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0372",
-      "title": "Chart helpers alter warning context for subsequent financial calls",
-      "library_id": "CE-REPO-0099",
-      "edition_id": "CE-EDITION-0099",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "suspected_defect",
-      "functions": [
-        {
-          "id": "CE-REPO-0099:CE-EDITION-0099:fn07",
-          "path": "R/candlestickChart.R",
-          "name": "FinCal::candlestickChart",
-          "start_line": 15,
-          "end_line": 42
-        },
-        {
-          "id": "CE-REPO-0099:CE-EDITION-0099:fn39",
-          "path": "R/lineChart.R",
-          "name": "FinCal::lineChart",
-          "start_line": 14,
-          "end_line": 33
-        },
-        {
-          "id": "CE-REPO-0099:CE-EDITION-0099:fn40",
-          "path": "R/lineChartMult.R",
-          "name": "FinCal::lineChartMult",
-          "start_line": 18,
-          "end_line": 44
-        },
-        {
-          "id": "CE-REPO-0099:CE-EDITION-0099:fn60",
-          "path": "R/volumeChart.R",
-          "name": "FinCal::volumeChart",
-          "start_line": 15,
-          "end_line": 21
-        },
-        {
-          "id": "CE-REPO-0099:CE-EDITION-0099:fn62",
-          "path": "R/wpr.R",
-          "name": "FinCal::wpr",
-          "start_line": 8,
-          "end_line": 15
-        }
-      ],
-      "explanation": [
-        "Chart wrappers set global R warning policy and leave it changed for subsequent financial calls.",
-        "All four wrappers call options(warn=-1) without restoring the prior value on success or failure. wpr calls warning for weights not summing to one before computing the return. In the same R session the chart call can therefore suppress that later diagnostic. This is an ambient diagnostic side effect, not evidence that the computed Money value changed.",
-        "Call a chart wrapper in an R session then invoke a warning-producing financial helper without resetting options. No R session was executed; error conditions and numerical return are not transformed merely because warnings are suppressed. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
       ]
     },
     {
