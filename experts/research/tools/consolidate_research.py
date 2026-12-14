@@ -26,9 +26,11 @@ ROOT = Path(__file__).resolve().parents[1]
 VIEWS = ("allPublications.json", "allSeen.json", "allSessions.json", "allFindings.json")
 EXTENTS = {"inaccessible": 0, "metadata_only": 1, "abstract_only": 2,
            "partial_text": 3, "full_text_reviewed": 4}
+ASSESSMENTS = {"supported", "supported_with_limits", "not_supported"}
 FIELDS = ("title", "abstract", "doi", "publication_year", "publication_date", "authors",
           "institutions", "publication_types", "venue", "language", "keywords",
           "landing_page_url", "license", "citation_count", "pdf_url", "open_access", "download")
+OPEN_QUESTIONS = r"(Open research questions)$"
 
 
 def digest(data):
@@ -217,13 +219,6 @@ def collect_inputs(root, state, snapshots):
             session["revisions"].append({"revision_id": revision_id, "imported_at": state["updated_at"], "inputs": inputs})
             session["current_revision"] = revision_id
             changed = True
-    report = root / "allFindings.md"
-    current = snapshots.capture(report) if report.exists() else state.get("current_review")
-    if current != state.get("current_review"):
-        changed = True
-        state["current_review"] = current
-        if current and current not in state["review_revisions"]:
-            state["review_revisions"].append(current)
     return changed
 
 
@@ -239,7 +234,7 @@ def input_inventory(root):
 
 
 def unify_report_links(root, state, snapshots):
-    """Retarget session links only; preserve the old report as an immutable revision."""
+    """Retarget session links to their exact imported source snapshots."""
     report = root / "allFindings.md"
     if not report.exists():
         return False
@@ -273,12 +268,7 @@ def unify_report_links(root, state, snapshots):
         updated = updated.replace("## Scope and coverage\n", note + "## Scope and coverage\n", 1)
     if report.read_bytes() != original:
         raise ValueError("Review changed while its links were being unified; rerun")
-    # collect_inputs already captured the original; only link destinations and the storage note change.
     atomic_write(report, updated.encode("utf-8"))
-    reference = snapshots.capture(report)
-    state["current_review"] = reference
-    if reference not in state["review_revisions"]:
-        state["review_revisions"].append(reference)
     return True
 
 
@@ -325,10 +315,11 @@ class Identities:
         return winner, inconsistent
 
 
-def build_views(root, state, snapshots):
+def build_views(root, state, snapshots, review_text):
     identity = Identities(state)
     occurrences, readings, findings, reviews, evidence, downloads = [], [], [], [], [], []
     warnings, sessions = [], []
+    candidate_ids = None
     for sid, session in state["sessions"].items():
         current = next(r for r in session["revisions"] if r["revision_id"] == session["current_revision"])
         latest = snapshots.json(current["inputs"]["manifest.json"])
@@ -404,25 +395,27 @@ def build_views(root, state, snapshots):
                                       "local_file": pdf_path,
                                       "is_current": current["inputs"].get("downloads.json", {}).get("sha256") == downloaded["sha256"]})
                 seen_download.add(downloaded["sha256"])
-    origin_works = defaultdict(set)
     origin_records = defaultdict(list)
     for finding in findings:
-        origin_works[finding["origin_id"]].update(finding["work_ids"])
         origin_records[finding["origin_id"]].append(finding)
-    for source in state["review_revisions"]:
-        text = snapshots.read(source).decode("utf-8")
-        is_current = source == state.get("current_review")
+    if review_text is not None:
+        source = state["current_review"]
+        questions = list(sections(review_text, OPEN_QUESTIONS))
+        if len(questions) > 1:
+            raise ValueError("Multiple Open research questions sections in the current review")
+        if questions:
+            candidate_ids = {identity.resolve(wid) for wid in re.findall(r"`(work:[^`]+)`", questions[0]["text"])}
         expected_inputs = {}
-        for session_section in sections(text, r"Session `([^`]+)`"):
+        for session_section in sections(review_text, r"Session `([^`]+)`"):
             expected_inputs[session_section["label"]] = dict(re.findall(r"`(manifest\.json|findings\.md)`:\s*`([0-9a-f]{64})`", session_section["text"]))
-        for section in sections(text, r"(REV-\d+|EVD-\d+)\b"):
+        for section in sections(review_text, r"(REV-\d+|EVD-\d+)\b"):
             body = section["text"]
             origin_lines = "\n".join(line for line in body.splitlines() if re.match(r"- \*\*(?:Origins?|Merged origin):\*\*", line))
             origins = sorted(set(re.findall(r"`([^`\s]+/FND-\d+)`", origin_lines)))
             if not origins:
                 warnings.append("Review origin format not recognized: " + section["label"])
             for origin in origins:
-                if origin not in origin_works:
+                if origin not in origin_records:
                     warnings.append(f"Review origin not resolved: {section['label']} -> {origin}")
             associated, compatibility = set(), []
             for origin in origins:
@@ -441,21 +434,23 @@ def build_views(root, state, snapshots):
             input_check = "changed" if "changed" in compatibility else ("current" if compatibility and set(compatibility) == {"current"} else "unverified")
             item = {"id": section["label"], "origins": origins,
                     "work_ids": sorted(associated), "input_compatibility": input_check,
-                    "source": reference_location(source, section), "is_current": is_current, "notes": body}
+                    "source": reference_location(source, section), "is_current": True, "notes": body}
             if item["id"].startswith("REV-"):
                 for name, label in (("assessment", "Evidence assessment"), ("progress", "Progress"), ("readiness", "Learn reuse")):
                     value = re.search(r"\*\*" + label + r":\*\*\s*`([^`]+)`", body)
                     item[name] = value[1] if value else None
                     if value is None:
                         warnings.append(f"Review field not recognized: {section['label']}/{name}")
+                if item["assessment"] is not None and item["assessment"] not in ASSESSMENTS:
+                    raise ValueError(f"Unknown evidence assessment for {item['id']}; put explanation in the review body")
                 item["evidence_ids"] = sorted(set(re.findall(r"\[?(EVD-\d+)\]?", body)))
                 reviews.append(item)
             else:
                 quote = "\n".join(line[2:] for line in body.splitlines() if line.startswith("> "))
                 item["exact_quote"] = quote or None
                 evidence.append(item)
-        if not any(r["source"]["sha256"] == source["sha256"] for r in reviews):
-            warnings.append("Review format not recognized; full report preserved in snapshot: " + source["sha256"])
+        if not reviews:
+            warnings.append("Review format not recognized: " + source["path"])
     works = {}
     for wid, definition in state["identities"].items():
         works[wid] = {"work_id": wid, "identifiers": definition["aliases"], "metadata": {f: None for f in FIELDS},
@@ -464,7 +459,7 @@ def build_views(root, state, snapshots):
     for item in occurrences:
         item["work_id"] = identity.resolve(item["work_id"])
         work = works[item["work_id"]]
-        work["occurrences"].append(item)
+        work["occurrences"].append({k: v for k, v in item.items() if k != "metadata"})
         if item["identity_conflicts"]:
             work["identity_conflicts"].append(item["identity_conflicts"])
         for field in FIELDS:
@@ -483,6 +478,15 @@ def build_views(root, state, snapshots):
         works[identity.resolve(item.pop("work_id"))]["download_history"].append(item)
     for item in findings + reviews + evidence:
         item["work_ids"] = sorted({identity.resolve(w) for w in item["work_ids"]})
+    redirects = state["redirects"]
+    if candidate_ids is not None:
+        if unknown := candidate_ids - works.keys():
+            raise ValueError("Unknown work under Open research questions: " + ", ".join(sorted(unknown)))
+        active = candidate_ids | {wid for item in reviews + evidence for wid in item["work_ids"]}
+        works = {wid: work for wid, work in works.items() if wid in active}
+        redirects = {wid: identity.resolve(wid) for wid in redirects if identity.resolve(wid) in active}
+        # A historical row is useful only as a whole; never rewrite its source set.
+        findings = [item for item in findings if active.issuperset(item["work_ids"])]
     for item in findings:
         for wid in item["work_ids"]:
             if item["origin_id"] not in works[wid]["finding_origins"]:
@@ -503,16 +507,16 @@ def build_views(root, state, snapshots):
     for wid, work in works.items():
         reading = work["reading_history"]
         best = max((r["reading_extent"] for r in reading), key=lambda x: EXTENTS.get(x, -1), default=None)
-        current_reviews = [r for r in work["review_history"] if r["is_current"]]
         status = {"triage_recorded": bool(reading), "best_reported_reading_extent": best,
                   "source_text_read": EXTENTS.get(best, -1) >= 2,
                   "full_text_reviewed": best == "full_text_reviewed", "review_recorded": bool(work["review_history"]),
                   "scope": "Reported notebook activity; not independently verified source access or normative validation"}
         work["status"] = status
+        work["metadata_variants"] = {field: values for field, values in work["metadata_variants"].items() if len(values) > 1}
         work["metadata_conflicts"] = sorted(f for f, vv in work["metadata_variants"].items() if len([v for v in vv if v["value"] is not None]) > 1)
         if reading or work["review_history"]:
             follow_up = (best != "full_text_reviewed" or bool(work["identity_conflicts"]) or any(r["reading_extent"] not in EXTENTS for r in reading) or
-                         any(r["input_compatibility"] != "current" or r["progress"] in {None, "limited"} or r["readiness"] in {None, "needs_more_evidence"} for r in current_reviews))
+                         any(r["input_compatibility"] != "current" or r["progress"] in {None, "limited"} or r["readiness"] in {None, "needs_more_evidence"} for r in work["review_history"]))
             policy = {"skip_initial_triage_for_same_intent": bool(reading) and best in EXTENTS and not work["identity_conflicts"] and all(r["reading_extent"] in EXTENTS for r in reading),
                       "requires_topic_and_version_check": True, "eligible_for_deeper_reading": best != "full_text_reviewed",
                       "needs_follow_up": follow_up}
@@ -522,11 +526,11 @@ def build_views(root, state, snapshots):
                          "repeat_policy": policy,
                          "identity_conflicts": work["identity_conflicts"], "reading_history": reading,
                          "finding_origins": work["finding_origins"], "review_history": work["review_history"],
-                         "occurrences": [{k: v for k, v in o.items() if k not in {"metadata", "identity_conflicts", "work_id"}} for o in work["occurrences"]]})
+                         "occurrences": [{k: v for k, v in o.items() if k not in {"identity_conflicts", "work_id"}} for o in work["occurrences"]]})
     header = {"schema_version": VERSION, "generation_id": state["generation_id"], "updated_at": state["updated_at"]}
     return {
-        "allPublications.json": {**header, "kind": "publications", "total": len(works), "redirects": state["redirects"], "publications": sorted(works.values(), key=lambda x: x["work_id"])},
-        "allSeen.json": {**header, "kind": "seen", "total": len(seen), "redirects": state["redirects"],
+        "allPublications.json": {**header, "kind": "publications", "total": len(works), "redirects": redirects, "publications": sorted(works.values(), key=lambda x: x["work_id"])},
+        "allSeen.json": {**header, "kind": "seen", "total": len(seen), "redirects": redirects,
                          "counts": {"text_read": sum(w["status"]["source_text_read"] for w in seen),
                                     "full_text_reviewed": sum(w["status"]["full_text_reviewed"] for w in seen),
                                     "attempted_without_text": sum(not w["status"]["source_text_read"] for w in seen),
@@ -534,7 +538,7 @@ def build_views(root, state, snapshots):
         "allSessions.json": {**header, "kind": "sessions", "total": len(sessions), "sessions": sessions, "warnings": sorted(set(warnings))},
         "allFindings.json": {**header, "kind": "findings", "findings": findings, "reviews": reviews, "evidence": evidence,
                              "counts": {"origin_findings": len({f["origin_id"] for f in findings}),
-                                        "current_reviews": sum(r["is_current"] for r in reviews), "current_evidence": sum(e["is_current"] for e in evidence)}}}
+                                        "current_reviews": len(reviews), "current_evidence": len(evidence)}}}
 
 
 def synchronize(root, check=False, unify_links=False):
@@ -557,14 +561,25 @@ def synchronize(root, check=False, unify_links=False):
         if check:
             raise ValueError("Link unification cannot run in read-only mode")
         changed = unify_report_links(root, state, snapshots) or changed
+    report_path = inside(root, root / "allFindings.md")
+    report = report_path.read_bytes() if report_path.exists() else None
+    if report is None and state.get("current_review"):
+        raise ValueError("Missing canonical research review: allFindings.md")
+    reference = {"path": "allFindings.md", "sha256": digest(report), "size_bytes": len(report)} if report is not None else None
+    changed = changed or reference != state.get("current_review") or bool(state["review_revisions"])
+    if reference is not None:
+        state["current_review"] = reference
+    state["review_revisions"] = []
     if changed or migrated or state["generation_id"] is None:
         state["generation_id"] = str(uuid.uuid4())
     else:
         state["updated_at"] = before["updated_at"]
-    views = build_views(root, state, snapshots)
+    views = build_views(root, state, snapshots, report.decode("utf-8") if report is not None else None)
     # Imported source paths never become live dependencies again.
     if input_inventory(root) != initial_inventory:
         raise ValueError("Import inventory changed during consolidation; rerun")
+    if report is not None and report_path.read_bytes() != report:
+        raise ValueError("Source changed during consolidation; rerun: allFindings.md")
     for ref in snapshots.captured.values():
         path = inside(root, root / ref["path"])
         if not path.exists() or digest(path.read_bytes()) != ref["sha256"]:

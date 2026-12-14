@@ -117,7 +117,7 @@
       ],
       "explanation": [
         "XIRR assigns null when its final iterate strings still differ, then uses that null in numeric rounding; under the recorded ECMAScript coercion contract the branch can expose zero instead of a distinct nonconvergence observation.",
-        "The assignment and final multiplication were read together with sumEq. This supports a conditional control-flow finding; it does not show that a particular input actually exhausts the loop.",
+        "The branch checks equality of iterate spellings rounded to five decimal places. That stopping condition does not measure how close the computed net present value is to zero. The observation follows from static control flow and no particular dataset was shown to exhaust the loop.",
         "A supplied mixed-sign, equally sized cash-flow/date input that reaches the exhaustion branch; native ECMAScript numeric coercion. A genuine zero rate and exhaustion mapped through null may become observationally identical. NaN/derivative/date behavior is not certified by the success fixture. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
     },
@@ -209,36 +209,6 @@
         "If the preceding amount calculations complete, the periods expression invokes BigDecimal.pow(-1) without MathContext, an overload whose recorded JDK8 contract rejects negative exponents.",
         "The exact chained call was read. Earlier operations can fail first, so the defensible conclusion is no ordinary success through this expression under that contract, not one universally observed exception path.",
         "Recorded JDK BigDecimal pow(int) contract and a backend that reaches that call after valid preceding monetary operations. The negative exponent is a literal-1 in the rejecting overload; adding a MathContext or reciprocal would be a different operation. No upstream JVM call was executed. No JVM execution. The Java8 BigDecimal pow(int) contract already read during R1-M1 is reused explicitly; backend errors before pow remain possible. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0358",
-      "title": "XIRR convergence failure is rounded into a zero rate",
-      "library_id": "CE-REPO-0103",
-      "edition_id": "CE-EDITION-0103",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "suspected_defect",
-      "functions": [
-        {
-          "id": "CE-REPO-0103:CE-EDITION-0103:fn21",
-          "path": "finance.js",
-          "name": "Finance.prototype.XIRR",
-          "start_line": 205,
-          "end_line": 240
-        },
-        {
-          "id": "CE-REPO-0103:CE-EDITION-0103:fn24",
-          "path": "finance.js",
-          "name": "sumEq",
-          "start_line": 256,
-          "end_line": 266
-        }
-      ],
-      "explanation": [
-        "When XIRR reaches its explicit unequal-iterate exhaustion branch, xirr becomes null and the recorded ECMAScript null-to-number semantics make the following rounding expression zero.",
-        "The source branch is unambiguous once entered. Whether any selected real dataset enters it is unobserved; stopping by toFixed(5) also does not certify an NPV residual.",
-        "Exhaustion with unequal final iterate spellings, standard recorded native numeric coercion, and no earlier exception. The same returned zero can represent a genuine zero rate or the failure branch; no concrete failed-root execution was performed. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
     },
     {
@@ -453,6 +423,103 @@
         "These are different convergence-reporting policies. The source error checks do not establish true integration error or demographic suitability.",
         "Supported mortality model, age interval, positive supplied tolerances/maxevals and the recorded QuadGK dependency contract. A finite reported estimate is not an independent numerical oracle; the infinite curtate search also has an explicit100000 ceiling. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
+    },
+    {
+      "id": "CE-FINDING-0421",
+      "title": "The general XIRR search returns the first successful result",
+      "library_id": "CE-REPO-0042",
+      "edition_id": "CE-EDITION-0042",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0042:CE-EDITION-0042:fn01",
+          "path": "src/core/scheduled/xirr.rs",
+          "name": "pyxirr::core::scheduled::xirr",
+          "start_line": 8,
+          "end_line": 50
+        },
+        {
+          "id": "CE-REPO-0042:CE-EDITION-0042:fn02",
+          "path": "src/core/optimize.rs",
+          "name": "pyxirr::core::optimize::newton_raphson_2",
+          "start_line": 35,
+          "end_line": 60
+        }
+      ],
+      "explanation": [
+        "For the general cashflow case, the solver tries Newton with a supplied or derived estimate, then a bracketed search, then Newton with a sequence of alternative seeds. It exits on a successful finite result. The implementation neither enumerates all roots nor compares them to select the minimum. The two-flow case follows its own analytic path.",
+        "The source tests exercise sampled roots, residuals, failures and day counts. No test establishes lowest-root selection. A README summary suggesting selection of the lowest rate is too broad for the inspected path. Results depend on input dates, guess, tolerances and numerical model. No investment-return policy or execution claim is made."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0428",
+      "title": "Sequential curve bootstrap rechecks instrument prices against the final curve",
+      "library_id": "CE-REPO-0030",
+      "edition_id": "CE-EDITION-0030",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0030:CE-EDITION-0030:fn01",
+          "path": "src/fit.jl",
+          "name": "FinanceModels.fit",
+          "start_line": 518,
+          "end_line": 561
+        },
+        {
+          "id": "CE-REPO-0030:CE-EDITION-0030:fn02",
+          "path": "src/fit.jl",
+          "name": "FinanceModels.__bootstrap_knots",
+          "start_line": 565,
+          "end_line": 594
+        }
+      ],
+      "explanation": [
+        "A sequential bootstrap fits each instrument against a prefix of positive maturities with supported first-order interpolation. The resulting curve is then used to price all original instruments again. A residual above the program's tolerance scaled for that quote rejects the result.",
+        "Source tests in test/bootstrap.jl:9–67 cover retained prefix values, a quote whose cashflow changes price once later knots are added, and widely different scales. This is a calibration consistency policy under a chosen curve construction. It neither proves market correctness nor selects a universal tolerance."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0434",
+      "title": "XNPV uses the first supplied date as its fixed-365 anchor",
+      "library_id": "CE-REPO-0105",
+      "edition_id": "CE-EDITION-0105",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0105:CE-EDITION-0105:fn01",
+          "path": "src/ExcelFinancialFunctions/irr.fs",
+          "name": "Excel.FinancialFunctions.Irr.xnpv",
+          "start_line": 20,
+          "end_line": 23
+        },
+        {
+          "id": "CE-REPO-0105:CE-EDITION-0105:fn02",
+          "path": "src/ExcelFinancialFunctions/irr.fs",
+          "name": "Excel.FinancialFunctions.Irr.calcXnpv and calcXirr",
+          "start_line": 47,
+          "end_line": 56
+        },
+        {
+          "id": "CE-REPO-0105:CE-EDITION-0105:fn03",
+          "path": "src/ExcelFinancialFunctions/common.fs",
+          "name": "Excel.FinancialFunctions.Common.findRoot",
+          "start_line": 114,
+          "end_line": 122
+        }
+      ],
+      "explanation": [
+        "The dated value functions anchor calculations on the first input date with actual elapsed days over 365 and reject a date earlier than that anchor. They do not require a fully sorted suffix. The related XIRR root search uses Newton subject to the guess-sign check before trying bracketed bisection.",
+        "The source tests exercise sampled public values and errors. The contrast is with the earliest-date anchor and configurable date basis in the pinned PyXIRR edition. Exact spreadsheet compatibility, a canonical financial return method and minimum-root selection are outside these observations."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

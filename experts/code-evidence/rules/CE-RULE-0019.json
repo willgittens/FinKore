@@ -6,36 +6,6 @@
   "question": "A delegated strategy and a stored-price getter are distinct mechanisms; naming a strategy does not establish its financial behavior.",
   "evidence": [
     {
-      "id": "CE-FINDING-0032",
-      "title": "A pricing strategy is selected explicitly before delegation",
-      "library_id": "CE-REPO-0052",
-      "edition_id": "CE-EDITION-0052",
-      "collected_on": "2026-11-20",
-      "relationship": "proposes",
-      "qualification": "not_critically_reviewed",
-      "functions": [
-        {
-          "id": "CE-REPO-0052:CE-EDITION-0052:fn03",
-          "path": "Calculator/DelegatingCalculator.php",
-          "name": "Sylius\\Component\\Pricing\\Calculator\\DelegatingCalculator::calculate",
-          "start_line": 38,
-          "end_line": 48
-        },
-        {
-          "id": "CE-REPO-0052:CE-EDITION-0052:fn04",
-          "path": "Calculator/StandardCalculator.php",
-          "name": "Sylius\\Component\\Pricing\\Calculator\\StandardCalculator::calculate",
-          "start_line": 24,
-          "end_line": 27
-        }
-      ],
-      "explanation": [
-        "DelegatingCalculator rejects a subject with null calculator type and otherwise delegates using its named strategy, configuration and supplied context. StandardCalculator simply returns the stored price.",
-        "The sole spec file tests standard stored-price return (1299), not missing strategy or registry failure. No volume-pricing implementation exists among these source files merely because a constant names it. No currency, rounding or discount rule is inferred."
-      ],
-      "context_requirement_ids": []
-    },
-    {
       "id": "CE-FINDING-0370",
       "title": "Bond-equivalent yield embeds integer constant and host-zone policies",
       "library_id": "CE-REPO-0113",
@@ -101,6 +71,73 @@
         "lineChartMult builds Date from the first symbol, then writes each price vector by row position and melts by that Date column. Equal-length series recorded on different dates are therefore paired with the first dates at the data-frame boundary. Plot rendering and market facts remain external.",
         "Two equal-length instrument series with different date sequences. Already aligned inputs avoid the mismatch; unequal lengths may instead trigger R recycling/error. No live chart or market data was rendered. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
       ]
+    },
+    {
+      "id": "CE-FINDING-0416",
+      "title": "An eligible exclusive promotion can suppress fallback without recording a discount",
+      "library_id": "CE-REPO-0054",
+      "edition_id": "CE-EDITION-0054",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0054:CE-EDITION-0054:fn01",
+          "path": "Processor/PromotionProcessor.php",
+          "name": "Sylius\\Component\\Promotion\\Processor\\PromotionProcessor::process",
+          "start_line": 39,
+          "end_line": 60
+        },
+        {
+          "id": "CE-REPO-0054:CE-EDITION-0054:fn02",
+          "path": "Action/PromotionApplicator.php",
+          "name": "Sylius\\Component\\Promotion\\Action\\PromotionApplicator::apply",
+          "start_line": 29,
+          "end_line": 40
+        }
+      ],
+      "explanation": [
+        "The processor reverts recorded promotions and tries the first eligible exclusive promotion in provider order, returning after the attempt. The applicator records a promotion only when some action returns true. If all actions return false, this selection suppresses other promotions while recording none.",
+        "The Processor and Applicator source specs cover exclusive priority and all-actions-false separately. The composed scenario is an inference from the two paths. A merchant may tie exclusivity to eligibility or to an actually applied effect. Provider ordering and persistence were outside the bounded read."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0429",
+      "title": "Cart repricing respects item immutability at its operation boundary",
+      "library_id": "CE-REPO-0051",
+      "edition_id": "CE-EDITION-0051",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0051:CE-EDITION-0051:fn01",
+          "path": "src/Sylius/Component/Core/OrderProcessing/OrderPricesRecalculator.php",
+          "name": "Sylius\\Component\\Core\\OrderProcessing\\OrderPricesRecalculator::process",
+          "start_line": 28,
+          "end_line": 54
+        },
+        {
+          "id": "CE-REPO-0051:CE-EDITION-0051:fn02",
+          "path": "src/Sylius/Component/Order/Model/Order.php",
+          "name": "Sylius\\Component\\Order\\Model\\Order::canBeProcessed",
+          "start_line": 312,
+          "end_line": 315
+        },
+        {
+          "id": "CE-REPO-0051:CE-EDITION-0051:fn03",
+          "path": "src/Sylius/Component/Order/Model/OrderItem.php",
+          "name": "Sylius\\Component\\Order\\Model\\OrderItem::setUnitPrice",
+          "start_line": 103,
+          "end_line": 117
+        }
+      ],
+      "explanation": [
+        "The order processor recalculates both current and original unit price only on processable carts, skipping an item with its immutability flag set. The item setters themselves accept updates without consulting this flag.",
+        "The repricing test source covers valid calculation and nonprocessable orders. The observed setters and state gate demonstrate why the actual mutation boundary matters. This evidence does not establish that every service or persistence path rejects an attempt to mutate a protected field."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

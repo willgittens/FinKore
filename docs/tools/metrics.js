@@ -79,6 +79,10 @@ const CALCULATION_TYPES = Object.fromEntries([
   ["portable_error_code", "direct_count", "available", "spec.portable_errors"],
   ["specification_requirement", "direct_count", "available", "spec.requirements"],
 ].flatMap(([unit, kind, availability, ids]) => ids.split(' ').map(id => [id, { unit, kind, availability }])))
+const RATIO_INPUTS = {
+  'code.scoped_reading_ratio': { numerator: 'code.readings_complete', denominator: 'code.editions' },
+  'conformance.coverage_ratio': { numerator: 'conformance.requirement_coverage.COVERED', denominator: 'spec.requirements' },
+}
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const PUBLIC = new Set(['public_headline', 'public_detailed'])
 const COVERAGE = ['COVERED', 'PARTIAL', 'UNCOVERED', 'NOT DIRECTLY TESTABLE', 'DEFERRED', 'BLOCKING SPEC GAP']
@@ -210,7 +214,9 @@ function researchSources(root, r, requirementIds) {
   const pubs = r.json('experts/research/allPublications.json'), seen = r.json('experts/research/allSeen.json'), findings = r.json('experts/research/allFindings.json')
   for (const [label, doc] of [['state', state], ['publications', pubs], ['seen', seen], ['findings', findings]]) r.validate('experts/research/schemas/catalog.schema.json', doc, `research ${label}`)
   assert(state.generation_id === pubs.generation_id, 'Research state/view generation mismatch')
-  assert(Object.keys(state.identities).length === pubs.total, 'Research identity registry/view mismatch')
+  // The consolidator checks the complete active selection against the current
+  // review. The backing registry also knows identities from archived sessions.
+  assert(pubs.publications.every(work => Object.hasOwn(state.identities, work.work_id)), 'Research identity registry/view mismatch')
   const checked = new Set()
   function checkSnapshots(value) {
     if (!value || typeof value !== 'object') return
@@ -392,6 +398,11 @@ function validateRegistry(root, r) {
     assert(type && ['unit', 'kind', 'availability'].every(k => def[k] === type[k]), `${def.id}: calculation unit, kind or availability mismatch`)
     assert(def.kind !== 'ratio' || def.denominator, `${def.id}: ratio lacks a denominator definition`)
     assert(def.kind === 'ratio' || def.denominator === null, `${def.id}: denominator on a non-ratio metric`)
+    if (def.kind === 'ratio') {
+      const inputs = RATIO_INPUTS[def.selector]
+      assert(inputs && def.denominator.numerator === inputs.numerator && def.denominator.denominator === inputs.denominator,
+        `${def.id}: numerator or denominator selector does not match the calculation`)
+    }
     assert(/^\d+\.\d+\.\d+$/.test(def.version), `${def.id}: invalid definition version`)
     assert(def.id === def.selector, `${def.id}: selector must preserve canonical calculation identity`)
   }

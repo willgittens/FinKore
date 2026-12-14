@@ -308,36 +308,6 @@
       ]
     },
     {
-      "id": "CE-FINDING-0317",
-      "title": "JSR354 API: service cache exposes different mutation behavior on hit and first load",
-      "library_id": "CE-REPO-0109",
-      "edition_id": "CE-EDITION-0109",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "suspected_defect",
-      "functions": [
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn321",
-          "path": "src/main/java/javax/money/spi/DefaultServiceProvider.java",
-          "name": "javax.money.spi.DefaultServiceProvider.getServices",
-          "start_line": 49,
-          "end_line": 57
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn322",
-          "path": "src/main/java/javax/money/spi/DefaultServiceProvider.java",
-          "name": "javax.money.spi.DefaultServiceProvider.loadServices",
-          "start_line": 67,
-          "end_line": 82
-        }
-      ],
-      "explanation": [
-        "The default service cache exposes its mutable cached list on hits, despite returning an unmodifiable view after successful first load.",
-        "getServices returns found directly. loadServices builds and stores a mutable ArrayList, sorting simple class names, then wraps only the returned first-load view. A later caller can modify the hit result and thereby the service selection data; load exceptions return the partial list. This is a local cache/API consistency concern, not a financial amount calculation.",
-        "At least one successful service load followed by cache hit; a caller then modifies the directly returned cached list. First-load unmodifiable view prevents direct mutation through that view only. Runtime classpath contents, races and actual provider selection were not observed. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
       "id": "CE-FINDING-0327",
       "title": "JavaMoney Yahoo binding and asynchronous failure paths limit source availability guarantees",
       "library_id": "CE-REPO-0111",

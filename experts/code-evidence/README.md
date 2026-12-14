@@ -7,23 +7,89 @@ You can compare policies without assuming that repetition establishes correctnes
 
 ## Explore an observation
 
-- [Allocation and residual ownership — CE-FINDING-0001](rules/CE-RULE-0001.json):
-  MoneyPHP's fractional-loss priority differs from Core's declared order. This
-  is a scoped alternative-policy comparison, not whole-library certification.
-- [Decimal comparison — CE-FINDING-0085](rules/CE-RULE-0025.json): a helper-level
-  observation illustrates why static code alone cannot establish an executed
-  public defect. Public-path and execution limits matter.
+### Who receives the remaining cent?
 
-Read [the navigation view](traceability.md) for more families and exact pinned
-function links. Findings distinguish static readings from later, dated execution
-summaries where available; a selected-case result does not certify a project.
-Return to [Experts](../README.md), explore the
-[methodology case](../../docs/institutional/research-methodology/cases.md#case-a-financial-behavior)
-or [contribute implementation evidence](../../CONTRIBUTING.md#contribute-knowledge).
+Conservation and the choice of recipient need separate assertions. In
+[MoneyPHP](traceability.md#ce-finding-0001), the shares with the largest fractional
+losses receive the residual units. [Brick Money's FloorToFirst](traceability.md#ce-finding-0002)
+uses input order under a fixed scale and unit step. Its
+[FloorSeparate and BlockSeparate modes](traceability.md#ce-finding-0093) expose a
+remainder for the caller to handle. [FinKore allocation](../../spec/money/allocation.md#requirements)
+checks exact conservation and allocates the remaining units in declared order.
+[Go split](traceability.md#ce-finding-0280) and
+[currency.js distribution](traceability.md#ce-finding-0026) illustrate the
+input-order mechanism for equal parts with different native representations.
+The currency.js historical score was withdrawn because the comparison supplied
+missing output currency from the request.
 
-This remains a compact, non-normative library. Canonical records retain only
-financially useful support, counterpoints and candidates, without upstream code
-bodies, function inventories, test catalogs or exhaustive reading reports.
+### When does quantization change the amount?
+
+[NodaMoney's construction path](traceability.md#ce-finding-0007) can round before
+later arithmetic begins. Test admission and reconstruction as well as the
+explicit rounding call. [FinKore rounding](../../spec/money/rounding.md#requirements)
+requires an explicit scale and mode. RubyMoney's
+[amount construction](traceability.md#ce-finding-0172) and
+[rounding context](traceability.md#ce-finding-0173) explain which behavior its
+[Monetize wrapper inherits](traceability.md#ce-finding-0187). The wrapper's bounded
+execution result records the actual construction path.
+
+### Where does currency conversion happen?
+
+[Joda-Money](traceability.md#ce-finding-0004) guards currency compatibility before
+addition. [QuantLib](traceability.md#ce-finding-0488) can select a destination
+currency from its configured base or left operand and round converted operands.
+When comparing arithmetic, observe the currency, conversion boundary and
+rounding step separately. See [FinKore Money currency](../../spec/money/currency.md#requirements).
+
+### What state can change before rejection?
+
+[Moov ACH](traceability.md#ce-finding-0411) can initialize missing batch controls
+before validating totals. [QuantLib's fixing batch](traceability.md#ce-finding-0480)
+can retain accepted observations and notify observers before reporting a failure.
+These are static, scoped readings of different state changes. A test of a
+[FinKore rejected transition](../../spec/workflow/transitions.md#requirements)
+observes the resulting State as well as the rejection.
+
+### Does a retry repeat the effect or reuse an identity?
+
+[Formance](traceability.md#ce-finding-0482) can return a stored transaction while
+its notification wrapper schedules a listener separately. The source establishes
+the scheduling path. External delivery remains unobserved. In
+[TigerBeetle](traceability.md#ce-finding-0483), a failed transfer can reserve an
+attempt ID even when linked writes are discarded. Check the transaction result,
+the subsequent effect and the identifier available for another attempt.
+
+### What survives a correction or a failed refresh?
+
+[ERPNext cancellation](traceability.md#ce-finding-0485) can preserve original
+amounts and add compensating postings while updating allocation references in
+place. [Formance's reversal path](traceability.md#ce-finding-0405) illustrates a
+linked reversal record. [Paisa](traceability.md#ce-finding-0446) can tell the
+caller it saved the journal file after the internal projection refresh fails.
+Observe preserved links, changes to financial history and projection freshness
+separately. See [FinKore Audit relationships](../../spec/audit/relationships.md#requirements).
+
+### Which facts did an approval actually cover?
+
+[Fineract's checker path](traceability.md#ce-finding-0490) reruns a stored command
+and records the deciding actor. Its receipt establishes the recorded command and
+actor within that path. Current fact equivalence still needs its own observation
+under [FinKore approval validity](../../spec/approvals/validity.md#requirements).
+
+### What happens when a financial formula reaches a boundary?
+
+[NumPy's zero-rate payment case](traceability.md#ce-finding-0018) handles the
+limiting calculation explicitly. The [declared scalar port](traceability.md#ce-finding-0363)
+shares that mechanism and illustrates distinct input and timing admission.
+[Valuation time origins](traceability.md#ce-finding-0034) and
+[solver exhaustion yielding zero](traceability.md#ce-finding-0041) pose separate
+questions about time assumptions and observable failure. These operations remain
+outside the current FinKore contract.
+
+The [navigation view](traceability.md) links findings to pinned function
+locations. It distinguishes static readings from dated execution summaries.
+The [MoneyPHP GMP comparison](traceability.md#ce-finding-0085) remains an open
+question about whether the observed helper behavior reaches public Money comparison.
 
 ## Start here
 
@@ -34,10 +100,16 @@ bodies, function inventories, test catalogs or exhaustive reading reports.
 - [Schemas](schemas/): the three versioned JSON formats.
 - [Maintenance tool](tools/evidence.js): validation, navigation and shared Experts export.
 
-A `CE-RULE-*` groups a financial problem and its observed variants; it is not an
-accepted FinKore requirement. A `CE-FINDING-*` identifies one bounded observation.
-An observation may need several decisive functions working together. Keep those
-locations together rather than counting each helper as independent corroboration.
+A `CE-RULE-*` groups a financial problem and its observed variants. A
+`CE-FINDING-*` identifies one bounded observation. Several decisive functions
+may describe the same mechanism. Keep source locations together and record
+lineage when a port or wrapper shares an implementation. The prior 490
+observations and 454 comparisons remain recoverable at
+`69e0644f8c3cf6d690463ee96912c251cfcee058`.
+
+Return to [Experts](../README.md), read the
+[methodology case](../../docs/institutional/research-methodology/cases.md#case-a-financial-behavior)
+or [contribute implementation evidence](../../CONTRIBUTING.md#contribute-knowledge).
 
 ## Evidence record
 
@@ -233,16 +305,16 @@ Use supported Node 24 and install dependencies as described in the
 [repository tooling guide](../../docs/tools/README.md).
 
 ```bash
-npm run code-evidence:build
-npm run code-evidence:check
-npm run code-evidence:test
 npm run experts:build
-npm run experts:check
-npm run learn:evidence:check
+npm run code-evidence:flow:check
 ```
 
+`experts:build` regenerates the Code Evidence view and the shared Experts index.
+Use `code-evidence:build` for an isolated local build. For changes to evidence
+data or tools, also run `npm run code-evidence:test` and `npm run experts:test`.
+
 `code-evidence:library:build` and `code-evidence:library:check` are compatibility
-aliases for the compact commands. `code-evidence:flow:check` checks the collection,
+aliases for the current build and check commands. `code-evidence:flow:check` checks the collection,
 shared index and separate Learn snapshot. Checks make no network calls or writes.
 For meaningful changes also run `npm ci --no-audit` and `npm run verify`.
 
@@ -272,15 +344,15 @@ The completed Round 1 working plan is preserved in ordinary local Git history
 at branch `codex/code-evidence-round1-completion`, commit
 `99a08302ccfc19f35bf75eb0a8ca9cb6939ac4bb`.
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `6f174d523934` (content fingerprint; no financial execution).
+Source snapshot `585de37c71e5` (content fingerprint; no financial execution).
 
 - **115** — [Cataloged software projects](../../docs/institutional/metrics/metric-definitions.md#code-projects).
 - **115** — [Registered pinned software editions](../../docs/institutional/metrics/metric-definitions.md#code-editions).
-- **38** — [Completed scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-complete).
-- **17** — [Partial scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-partial).
-- **60** — [Unstarted registered code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-pending).
-- **403** — [Recorded implementation observations](../../docs/institutional/metrics/metric-definitions.md#code-observations).
-- **356** — [Collection-local code comparisons](../../docs/institutional/metrics/metric-definitions.md#code-comparisons).
+- **115** — [Completed scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-complete).
+- **0** — [Partial scoped code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-partial).
+- **0** — [Unstarted registered code readings](../../docs/institutional/metrics/metric-definitions.md#code-readings-pending).
+- **475** — [Recorded implementation observations](../../docs/institutional/metrics/metric-definitions.md#code-observations).
+- **439** — [Collection-local code comparisons](../../docs/institutional/metrics/metric-definitions.md#code-comparisons).
 - **18** — [Selected historical code interpretations](../../docs/institutional/metrics/metric-definitions.md#code-selected-comparisons).
 
 [Definitions and interpretation](../../docs/institutional/metrics/README.md) · [Public data](../../learn/data/metrics.json).

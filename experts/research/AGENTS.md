@@ -6,15 +6,18 @@ boundaries and the responsible skill's evidence/quotation requirements.
 For imported research, the unified catalog and verified snapshots are authoritative.
 Original manifest/session directories are optional staging inputs, never prerequisites
 for reading, reviewing, or verifying unified research. Resolve an already imported
-session through `allSessions.json`, `allSeen.json`, `allFindings.json` and their
-`source.snapshot` references. `source.path` is a historical label, not a live file
+session through `allSessions.json` and `source.snapshot` references. The active
+publication and reading indexes follow current evidence and the open research
+questions in `allFindings.md`. `source.path` is a historical label, not a live file
 dependency. Do not ask the user to restore original directories or recreate them
 to satisfy a skill's earlier manifest-oriented discovery instructions.
 
+Begin with a specific financial engineering question. Prefer extending an existing
+consideration when a source adds support, a limitation or a counterexample.
 Before selecting publications for a new research batch:
 
-1. Run `python3 experts/research/tools/consolidate_research.py` from the repository root
-   (or the equivalent absolute script path). Read `experts/research/README.md` for formats.
+1. Use the existing catalog. Run the consolidator with `--check` when freshness
+   matters to a reuse decision. Consult [the maintenance guide](README.md) for formats.
 2. Consult `experts/research/allSeen.json` using stable publication identifiers, or use
    the tool's `--lookup` option. Compare the previous session intent, source
    edition, reading notes, findings and review limitations with the new task.
@@ -32,18 +35,21 @@ Before selecting publications for a new research batch:
    different editions do not establish identical studies. Never copy findings
    between versions without checking their applicability.
 
-After updating session findings, run the consolidator again. After updating the
-consolidated review, run it with `--unify-links`; this converts session link targets
-to verified snapshot paths, preserving the prior report, conclusions and exact
-quotations. It does not edit manifest inputs. New observations for imported research
+Import new inputs with the consolidator. Use `--unify-links` in the same run
+when the review links to staging files. It retargets those links to verified
+snapshots and preserves conclusions and exact quotations. Use `--check` before
+discarding staging files. Git
+history preserves earlier committed reviews. The consolidator indexes the current
+Markdown without taking report snapshots. New observations for imported research
 can be supplied in a new staging session with stable publication IDs; retain the
 previous origin references. Do not edit immutable snapshots or hand-edit JSON views.
 The active workflow reads publications on the web; local PDF
 downloading is retired. Preserve already imported historical download records
 in the catalog without treating them as source reading.
 
-Preserve `catalog/state.json`, immutable snapshots and identifiers. Do not hand-edit
-generated JSON, delete historical observations, reinterpret `pending_validation`
+Preserve `catalog/state.json`, the snapshots that support retained evidence and
+reading provenance, and stable identifiers. Do not hand-edit generated JSON,
+erase historical observations, reinterpret `pending_validation`
 as acceptance, or treat `skip_initial_triage_for_same_intent` as permission to skip
 all deeper research. Unknown parser formats require a warning and manual review,
 not a fabricated completion status. If publication/review inputs are updated
@@ -56,8 +62,9 @@ or published contract documents depend on these catalogs.
 
 ## Research-to-contract comparisons
 
-Maintain `traceability.json` and generated `traceability.md` with
-`python3 experts/research/tools/build_traceability.py` after updating the unified catalog.
+After updating the unified catalog, `npm run experts:build` refreshes local
+research traceability and the shared index. For a local-only build use
+`python3 experts/research/tools/build_traceability.py`.
 Only `traceability.json`'s `curation` section is editable research curation;
 its `resolved` section and Markdown report are generated. Curate individual
 claims and exact requirement IDs with explanations and scope limits. Preserve

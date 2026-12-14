@@ -40,6 +40,7 @@ Read [README.md](README.md). This collection is non-normative.
   data. Keep the other Experts collections and normative contract isolated.
 - Earlier exhaustive working data belongs in ordinary Git history. Preserve any
   uncommitted material before removing it; do not create a published archive copy.
-- Run code-evidence:build/check/test and experts:build/check/test for data/tool
-  changes, learn:evidence:check when publication inputs change, plus the root
+- Run `npm run experts:build` to refresh both the local and shared views.
+  For data/tool changes, run code-evidence:check/test and experts:check/test.
+  Run learn:evidence:check when publication inputs change, plus the root
   verification required for meaningful changes.

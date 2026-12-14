@@ -49,7 +49,7 @@ scope and institutional participation. The complete rules are in the generated
 | Collection | Canonical records and identities | Important boundary |
 | --- | --- | --- |
 | Code Evidence | `repositories.json` project IDs and pinned edition IDs/commits; `rules/*.json` rule and evidence IDs; local `traceability.json` records and selected sources. | Editions, projects, helper functions, observations, comparisons and publication selections are distinct. `complete` describes the registered reading scope. |
-| Academic Research | `catalog/state.json`, `allPublications.json`, `allSeen.json`, `allFindings.json`, retained snapshots, current review Markdown and local curation. | `work_id` identities, current `origin_id` findings and current `REV` IDs differ from stored review versions. Equal titles are not a safe deduplication key. |
+| Academic Research | `catalog/state.json`, `allPublications.json`, `allSeen.json`, `allFindings.json`, retained snapshots, current review Markdown and local curation. | Retained `work_id` identities, original `origin_id` findings and active `REV` IDs are distinct. Materialized review versions count the records indexed from the current report. |
 | Legacy | Registered interviews and mappings in local `traceability.json`, explicit approval/attribution headers and registered Learn readers. | Only approved registered public interviews; distinct normalized registered names do not prove globally independent people. Unregistered drafts are not scanned. |
 | Reviews | Registered reports and mappings, consecutive numbered answer anchors, registered report readers. | Reports, answers and comparisons do not establish completed engagements, discipline counts or specialist independence. |
 | CoreDoc and specification | Structured CoreDoc sections, requirement clauses from spec Markdown, domains in spec index, consolidated portable error table. | Principles, foundation rules, requirement IDs, documents, domains and error codes remain separate. No keyword-occurrence counting. |
@@ -57,7 +57,7 @@ scope and institutional participation. The complete rules are in the generated
 | Agentic | Validated operation registry/descriptors and unique error references. | Referenced error subset is not the complete specification error catalog. |
 | Implementations/institutional | Validated specification-only architecture; explicit absence of reliable participation/validation registries. | Maintained financial implementations are zero within this repository's declared scope; external implementations and engagement totals are unknown. |
 
-Reading distributions use every registered edition or canonical work, including
+Reading distributions use every registered edition or retained canonical work, including
 pending and inaccessible records. The Code completion ratio is completed editions
 divided by all registered editions. Coverage uses `COVERED` requirements divided
 by all active spec requirement IDs; PARTIAL and NOT DIRECTLY TESTABLE remain
@@ -88,7 +88,7 @@ They retain their responsibilities; this layer does not replace their canonical 
 | Observation | Evidence and disposition |
 | --- | --- |
 | Agentic CLI said “portable errors” for descriptor references. | The complete spec catalog and unique Agentic reference set are different sets. Correct only the CLI label to “unique portable error references”; no codes or validation semantics change. |
-| Stored Research review rows can exceed current considerations. | Historical versions are retained deliberately. Count current stable REV identities separately; no allegation that old stored totals were erroneous. |
+| Historical Research review rows included successive versions. | The working catalog now indexes one current report. Earlier generated counts keep their original definitions and source snapshot. |
 | Shared Code navigation includes local comparisons and selected interpretations. | Preserve the two units; do not add navigation entries to observations or call them independent findings. |
 | Manifest suite count differs from financial domain count. | These are different registered units, not an inconsistency to “repair.” |
 | COVERED rows, vectors and old pass summaries resemble test-success indicators. | Label them traceability, published cases and historical summaries respectively. Do not aggregate historical passes/case applications across suites into a project pass rate. |

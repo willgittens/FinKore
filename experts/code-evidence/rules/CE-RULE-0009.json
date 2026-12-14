@@ -41,6 +41,386 @@
         "Constructing inverse postings is not persisted reversal. Original-event linkage, one-time eligibility, authorization and committed history were not established. Amount pointers are shallow-copied, so deep ownership is not proven."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0405",
+      "title": "Reversal persists inverse postings and a linked log in one store transaction",
+      "library_id": "CE-REPO-0013",
+      "edition_id": "CE-EDITION-0013",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn04",
+          "path": "internal/controller/ledger/controller_default.go",
+          "name": "ledger.DefaultController.RevertTransaction",
+          "start_line": 589,
+          "end_line": 591
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn05",
+          "path": "internal/controller/ledger/controller_default.go",
+          "name": "ledger.DefaultController.revertTransaction",
+          "start_line": 526,
+          "end_line": 586
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn06",
+          "path": "internal/storage/ledger/transactions.go",
+          "name": "ledger.Store.RevertTransaction",
+          "start_line": 184,
+          "end_line": 213
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn07",
+          "path": "internal/controller/ledger/log_process.go",
+          "name": "ledger.logProcessor.runLog",
+          "start_line": 107,
+          "end_line": 134
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn08",
+          "path": "internal/controller/ledger/log_process.go",
+          "name": "ledger.logProcessor.forgeLog",
+          "start_line": 137,
+          "end_line": 182
+        }
+      ],
+      "explanation": [
+        "The ordinary controller marks the original if still unreverted, persists inverse postings and inserts a typed reversal log within a shared transaction. The new entry identifies the original. Callback or log failure and dry-run attempt rollback. The original posting facts are read while its reversal and update timestamps change.",
+        "The reversal can use the original effective date or its reversal time. Force bypasses the controller’s balance check. Source tests in test/e2e/api_transactions_revert_test.go:104–134,276–288,316–341 distinguish rejected, forced, repeated and dry-run requests. Scope is the pinned store path. Crash recovery, rollback failure, external delivery and authorization require further evidence."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0418",
+      "title": "Cart refund starts from the original merchant credit",
+      "library_id": "CE-REPO-0060",
+      "edition_id": "CE-EDITION-0060",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0060:CE-EDITION-0060:fn01",
+          "path": "src/Traits/CartPay.php",
+          "name": "Bavix\\Wallet\\Traits\\CartPay::refundCart",
+          "start_line": 291,
+          "end_line": 374
+        },
+        {
+          "id": "CE-REPO-0060:CE-EDITION-0060:fn02",
+          "path": "src/Services/PrepareService.php",
+          "name": "Bavix\\Wallet\\Services\\PrepareService::transferExtraLazy",
+          "start_line": 106,
+          "end_line": 174
+        },
+        {
+          "id": "CE-REPO-0060:CE-EDITION-0060:fn03",
+          "path": "src/Internal/Service/DatabaseService.php",
+          "name": "Bavix\\Wallet\\Internal\\Service\\DatabaseService::transaction",
+          "start_line": 24,
+          "end_line": 51
+        }
+      ],
+      "explanation": [
+        "The original purchase may add a fee to the payer's debit or deduct it from the merchant's credit. The cart refund passes the original merchant deposit amount into transfer preparation with the original payer's wallet as destination. The refund then proceeds using the current preparation policy.",
+        "TaxTest and MerchantFeeDeductibleTest expect that the fee is excluded from the return in the exercised ordinary cases. The policy does not mechanically negate the original debit. The database helper can join a caller transaction without its own savepoint. No crash behavior, remote settlement or accounting completeness was independently executed."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0422",
+      "title": "Invoice adjustments retain an original line link and cap against prior adjustments",
+      "library_id": "CE-REPO-0057",
+      "edition_id": "CE-EDITION-0057",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0057:CE-EDITION-0057:fn01",
+          "path": "invoice/src/main/java/org/killbill/billing/invoice/api/user/DefaultInvoiceUserApi.java",
+          "name": "DefaultInvoiceUserApi.insertInvoiceItemAdjustment",
+          "start_line": 410,
+          "end_line": 468
+        },
+        {
+          "id": "CE-REPO-0057:CE-EDITION-0057:fn02",
+          "path": "invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+          "name": "InvoiceApiHelper.createAdjustmentItem",
+          "start_line": 188,
+          "end_line": 244
+        },
+        {
+          "id": "CE-REPO-0057:CE-EDITION-0057:fn03",
+          "path": "invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+          "name": "InvoiceDaoHelper.computeItemAdjustmentAmount",
+          "start_line": 112,
+          "end_line": 144
+        }
+      ],
+      "explanation": [
+        "The ordinary public adjustment path resolves the original invoice item and currency, computes the remaining adjustable amount after prior linked adjustments and repairs, and emits a new negative item with the original ID. An omitted amount requests the remaining amount. An exhausted amount adds no new item.",
+        "Source tests in TestDefaultInvoiceUserApi.java:235–254,303–344,458–521,573–605 cover linked items, exhaustion and void cases. Voiding uses a different path that changes invoice status in place and has used-credit and payment conditions. Whole-record immutability and general reversal accounting effects are outside the observed adjustment path."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0423",
+      "title": "Draft refresh and invoice regeneration use different identities",
+      "library_id": "CE-REPO-0059",
+      "edition_id": "CE-EDITION-0059",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0059:CE-EDITION-0059:fn01",
+          "path": "app/services/invoices/refresh_draft_service.rb",
+          "name": "Invoices::RefreshDraftService#call",
+          "start_line": 30,
+          "end_line": 74
+        },
+        {
+          "id": "CE-REPO-0059:CE-EDITION-0059:fn02",
+          "path": "app/services/invoices/void_service.rb",
+          "name": "Invoices::VoidService#call",
+          "start_line": 21,
+          "end_line": 67
+        },
+        {
+          "id": "CE-REPO-0059:CE-EDITION-0059:fn03",
+          "path": "app/services/invoices/regenerate_from_voided_service.rb",
+          "name": "Invoices::RegenerateFromVoidedService#create_regenerated_invoice",
+          "start_line": 297,
+          "end_line": 315
+        },
+        {
+          "id": "CE-REPO-0059:CE-EDITION-0059:fn04",
+          "path": "app/services/invoices/regenerate_from_voided_service.rb",
+          "name": "Invoices::RegenerateFromVoidedService#duplicate_fee",
+          "start_line": 254,
+          "end_line": 277
+        }
+      ],
+      "explanation": [
+        "Draft refresh rebuilds financial children of the same invoice. Voiding a finalized invoice changes its state on the original row. A separate path used for regeneration creates a new invoice linked to the voided invoice ID and can copy or recalculate fee inputs while retaining links to original fees.",
+        "Void service tests cover invalid state, original-state preservation and absence of credit notes after selected failures. Regeneration tests cover changed output and lock failure. The inspected regeneration service lacks an explicit voided-only guard. Original row immutability, exactly-once regeneration and effects across external jobs remain separate questions."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0424",
+      "title": "Posted transaction edit protection is separate from atomic posting",
+      "library_id": "CE-REPO-0063",
+      "edition_id": "CE-EDITION-0063",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "suspected_defect",
+      "functions": [
+        {
+          "id": "CE-REPO-0063:CE-EDITION-0063:fn01",
+          "path": "python_accounting/models/transaction.py",
+          "name": "Transaction.is_posted",
+          "start_line": 183,
+          "end_line": 186
+        },
+        {
+          "id": "CE-REPO-0063:CE-EDITION-0063:fn02",
+          "path": "python_accounting/models/transaction.py",
+          "name": "Transaction.validate",
+          "start_line": 288,
+          "end_line": 347
+        },
+        {
+          "id": "CE-REPO-0063:CE-EDITION-0063:fn03",
+          "path": "python_accounting/models/ledger.py",
+          "name": "Ledger._allocate_amount",
+          "start_line": 86,
+          "end_line": 119
+        },
+        {
+          "id": "CE-REPO-0063:CE-EDITION-0063:fn04",
+          "path": "python_accounting/models/ledger.py",
+          "name": "Ledger._post_simple",
+          "start_line": 176,
+          "end_line": 219
+        }
+      ],
+      "explanation": [
+        "Presence of any ledger rows marks the transaction posted, and normal AccountingSession validation rejects edits and deletion of posted records. The simple posting loop commits once per line-item pair. The compound path commits individual allocations across debit and credit passes.",
+        "Under normal session commit semantics, an earlier committed slice could survive a later write failure and would already satisfy the any-row posted predicate. Source tests in tests/test_transaction.py:146–166,417–438,647–690 cover normal edit or deletion rejection, not injected partial posting failure. This is a static risk under the identified session boundary. It neither establishes an observed inconsistent ledger nor covers every write interface."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0461",
+      "title": "Selected reversal messages require a prior-message reference at the format boundary",
+      "library_id": "CE-REPO-0076",
+      "edition_id": "CE-EDITION-0076",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0076:CE-EDITION-0076:fn01",
+          "path": "fedWireMessage.go",
+          "name": "(*FEDWireMessage).checkPreviousMessageIdentifier",
+          "start_line": 646,
+          "end_line": 658
+        },
+        {
+          "id": "CE-REPO-0076:CE-EDITION-0076:fn02",
+          "path": "fedWireMessage.go",
+          "name": "(*FEDWireMessage).validateBankTransfer",
+          "start_line": 371,
+          "end_line": 386
+        },
+        {
+          "id": "CE-REPO-0076:CE-EDITION-0076:fn03",
+          "path": "reader.go",
+          "name": "(*Reader).parsePreviousMessageIdentifier",
+          "start_line": 493,
+          "end_line": 504
+        },
+        {
+          "id": "CE-REPO-0076:CE-EDITION-0076:fn04",
+          "path": "previousMessageIdentifier.go",
+          "name": "(*PreviousMessageIdentifier).Validate",
+          "start_line": 94,
+          "end_line": 102
+        }
+      ],
+      "explanation": [
+        "The legacy FAIM validator checks for a previous-message reference for reversal and prior-day reversal subtypes on selected bank and customer transfer paths. The raw reader separately parses the reference and checks its tag and character class. The message-level relationship check assesses presence rather than resolving the prior message or verifying corresponding financial effects.",
+        "The test in fedWiremessage_test.go:50–60 expects the required-field error for a missing reversal reference. The reader and business-function paths were traced statically. The pinned README scopes this package to historical FAIM handling, with no present-day ISO 20022, bank acceptance, or settlement claim."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0485",
+      "title": "Invoice cancellation can retain offsetting entries and rewrite allocation links",
+      "library_id": "CE-REPO-0015",
+      "edition_id": "CE-EDITION-0015",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn08",
+          "path": "erpnext/accounts/doctype/sales_invoice/sales_invoice.py",
+          "name": "SalesInvoice.on_cancel",
+          "start_line": 694,
+          "end_line": 729
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn09",
+          "path": "erpnext/accounts/doctype/sales_invoice/sales_invoice.py",
+          "name": "SalesInvoice.make_gl_entries",
+          "start_line": 1884,
+          "end_line": 1923
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn10",
+          "path": "erpnext/controllers/accounts_controller.py",
+          "name": "AccountsController.on_cancel",
+          "start_line": 2291,
+          "end_line": 2318
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn11",
+          "path": "erpnext/accounts/general_ledger.py",
+          "name": "make_reverse_gl_entries",
+          "start_line": 724,
+          "end_line": 840
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn12",
+          "path": "erpnext/accounts/utils.py",
+          "name": "get_payment_ledger_entries",
+          "start_line": 2105,
+          "end_line": 2200
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn13",
+          "path": "erpnext/accounts/utils.py",
+          "name": "create_payment_ledger_entry",
+          "start_line": 2232,
+          "end_line": 2252
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn14",
+          "path": "erpnext/accounts/utils.py",
+          "name": "unlink_ref_doc_from_payment_entries",
+          "start_line": 1030,
+          "end_line": 1034
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn15",
+          "path": "erpnext/accounts/utils.py",
+          "name": "update_accounting_ledgers_after_reference_removal",
+          "start_line": 959,
+          "end_line": 1010
+        }
+      ],
+      "explanation": [
+        "With the immutable-ledger setting enabled, cancelling a sales invoice keeps the original postings active and submits compensating rows under the same originating voucher. General Ledger rows swap debit and credit and Payment Ledger rows negate the amount. The separately configured payment unlink runs during cancellation. It clears matching against-voucher fields on existing General Ledger rows and changes active Payment Ledger references to their own originating voucher. Matching active advance references are marked delinked. The direct updates record modification time and the session user.",
+        "The immutable-ledger case at erpnext/accounts/doctype/payment_ledger_entry/test_payment_ledger_entry.py:471–548 expects twice the active General Ledger and Payment Ledger row counts, equal debit and credit totals, and zero net payment amount by account. The separate unlink cases at lines 382–441 expect no active links to the cancelled invoice after multiple linked payments or journal entries. The combined behavior follows from the static call path. The row assertions cover retained monetary effects and active references. Separate history for the former reference values and the enclosing transaction behavior remain unverified."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0486",
+      "title": "Restoring a cancelled invoice or bill reopens the document without restoring its payments",
+      "library_id": "CE-REPO-0062",
+      "edition_id": "CE-EDITION-0062",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn08",
+          "path": "app/Http/Controllers/Sales/Invoices.php",
+          "name": "Invoices.restoreInvoice",
+          "start_line": 318,
+          "end_line": 327
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn09",
+          "path": "app/Http/Controllers/Purchases/Bills.php",
+          "name": "Bills.restoreBill",
+          "start_line": 281,
+          "end_line": 290
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn01",
+          "path": "app/Jobs/Document/CancelDocument.php",
+          "name": "CancelDocument.handle",
+          "start_line": 21,
+          "end_line": 35
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn10",
+          "path": "app/Jobs/Document/RestoreDocument.php",
+          "name": "App\\Jobs\\Document\\RestoreDocument.handle",
+          "start_line": 19,
+          "end_line": 27
+        },
+        {
+          "id": "CE-REPO-0062:CE-EDITION-0062:fn11",
+          "path": "app/Listeners/Document/RestoreDocument.php",
+          "name": "App\\Listeners\\Document\\RestoreDocument.handle",
+          "start_line": 14,
+          "end_line": 35
+        }
+      ],
+      "explanation": [
+        "The invoice and bill restore routes emit the same restoration event. Its listener dispatches a job that saves draft status on the existing document, then dispatches a restoration summary for that document. The paired cancellation operation removes linked transactions and recurrence; the restore job makes no corresponding writes to restore those records or produce compensating movements.",
+        "The case concerns a previously cancelled document whose non-reconciled payment records were removed. The document can return to draft under its original identifier while those records remain removed. This comparison concerns the pinned application handlers and assumes the restore and history jobs complete. It does not assert an accounting reversal or persistence across failures."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

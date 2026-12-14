@@ -273,6 +273,168 @@
         "The conversion discards clock information as an intentional date-only overload; no clock-preserving or timezone-aware operation follows from it.",
         "DateTime operands and the defined BDay overload, with caller acceptance of a Date result. A timestamp with a nonmidnight time loses that time in the result; no wall-clock or DST behavior was executed. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
+    },
+    {
+      "id": "CE-FINDING-0470",
+      "title": "The boleto due-date factor uses two fixed calendar epochs and rejects a second rollover",
+      "library_id": "CE-REPO-0091",
+      "edition_id": "CE-EDITION-0091",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0091:CE-EDITION-0091:fn01",
+          "path": "src/Boleto.Net/Banco/AbstractBanco.cs",
+          "name": "AbstractBanco.FatorVencimento",
+          "start_line": 473,
+          "end_line": 506
+        },
+        {
+          "id": "CE-REPO-0091:CE-EDITION-0091:fn02",
+          "path": "src/Boleto.Net/Banco/Banco_Itau.cs",
+          "name": "Banco_Itau.FormataCodigoBarra",
+          "start_line": 150,
+          "end_line": 189
+        },
+        {
+          "id": "CE-REPO-0091:CE-EDITION-0091:fn03",
+          "path": "src/Boleto.Net.Testes/FatorVencimentoTeste.cs",
+          "name": "FatorVencimentoTeste.FatorVencimento_22_02_2025",
+          "start_line": 44,
+          "end_line": 52
+        }
+      ],
+      "explanation": [
+        "BoletoNet discards the time of day before selecting the factor epoch. The first epoch counts from 1997-10-07 through 2025-02-21 and rejects earlier dates. The next epoch starts at factor 1000 on 2025-02-22. The active implementation rejects a post-reset factor greater than 9999 rather than repeating the cycle. The Itaú barcode path inserts the selected factor and the formatted amount before computing the overall check digit.",
+        "The pinned tests in src/Boleto.Net.Testes/FatorVencimentoTeste.cs:33–63 assert 9999, 1000 and 1001 on the three reset-adjacent dates. Those assertions do not cover the exception after the second epoch's maximum or timestamp normalization. The interpretation is limited to the inspected factor and Itaú barcode path."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0471",
+      "title": "The boleto factor checks a rolling eligibility window before choosing an epoch",
+      "library_id": "CE-REPO-0092",
+      "edition_id": "CE-EDITION-0092",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn01",
+          "path": "Boleto2.Net/Extensions/DateTimeExtensions.cs",
+          "name": "DateTimeExtensions.FatorVencimento",
+          "start_line": 33,
+          "end_line": 47
+        },
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn02",
+          "path": "Boleto2.Net/Extensions/DateTimeExtensions.cs",
+          "name": "DateTimeExtensions.DateDiff",
+          "start_line": 49,
+          "end_line": 73
+        },
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn03",
+          "path": "Boleto2.Net/Banco/Banco.cs",
+          "name": "Banco.FormataCodigoBarra",
+          "start_line": 40,
+          "end_line": 54
+        },
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn04",
+          "path": "Boleto2.Net.Testes/FatorVencimento.cs",
+          "name": "DateTimeExtensionsTest.GeracaoCorretaDeFatorVencimentoLimite9999",
+          "start_line": 32,
+          "end_line": 42
+        }
+      ],
+      "explanation": [
+        "Boleto2Net checks the supplied due date against a window of 3000 days before through 5500 days after the host's current date, then adjusts the factor base in a loop. The check makes the host date part of whether the same supplied due date can be formatted. The rollover comparison uses the supplied timestamp, while the day subtraction takes TimeSpan.Days. The host date normalization does not normalize the due timestamp.",
+        "The pinned tests in Boleto2.Net.Testes/FatorVencimento.cs:12–42 use a clock-derived start for their iteration and midnight dates at the 2025 rollover. They assert the two adjacent factors but do not freeze the clock or isolate intra-day cutoff behavior. The barcode formatter calls this factor method before writing the amount field."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0473",
+      "title": "A recurring boleto factor does not carry the emitting date epoch",
+      "library_id": "CE-REPO-0093",
+      "edition_id": "CE-EDITION-0093",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0093:CE-EDITION-0093:fn01",
+          "path": "src/Util.php",
+          "name": "Util::fatorVencimento",
+          "start_line": 528,
+          "end_line": 538
+        },
+        {
+          "id": "CE-REPO-0093:CE-EDITION-0093:fn02",
+          "path": "src/Util.php",
+          "name": "Util::fatorVencimentoBack",
+          "start_line": 560,
+          "end_line": 568
+        },
+        {
+          "id": "CE-REPO-0093:CE-EDITION-0093:fn03",
+          "path": "src/Util.php",
+          "name": "Util::IPTE2Variveis",
+          "start_line": 994,
+          "end_line": 1018
+        },
+        {
+          "id": "CE-REPO-0093:CE-EDITION-0093:fn04",
+          "path": "src/Boleto/AbstractBoleto.php",
+          "name": "AbstractBoleto::getCodigoBarras",
+          "start_line": 1803,
+          "end_line": 1823
+        }
+      ],
+      "explanation": [
+        "The laravel-boleto encoder reduces elapsed days modulo 9000 and returns factors in the four-digit cycle for whole-day dates on or after the base. The inverse instead selects an epoch using a factor-only split at 4000. The line parser passes only the four factor characters to that inverse, so dates in different cycles can share the input while the parser returns a single date. The amount and check digit remain separate barcode fields.",
+        "The pinned tests in tests/UtilTest.php:106–111 assert one pre-reset date round trip, and lines 162–169 assert a fixed barcode-to-line example. Those tests were retrieved from the exact Git tree because the archive excludes its test directory. They do not assert round trips across reused factors. The temporal ambiguity follows from the static encoding and decoding paths."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0476",
+      "title": "Boleto serialization rolls the due-date factor into a new cycle",
+      "library_id": "CE-REPO-0090",
+      "edition_id": "CE-EDITION-0090",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0090:CE-EDITION-0090:fn01",
+          "path": "stella-boleto/src/main/java/br/com/caelum/stella/boleto/Datas.java",
+          "name": "br.com.caelum.stella.boleto.Datas#comVencimento(Calendar)",
+          "start_line": 163,
+          "end_line": 181
+        },
+        {
+          "id": "CE-REPO-0090:CE-EDITION-0090:fn02",
+          "path": "stella-boleto/src/main/java/br/com/caelum/stella/boleto/Boleto.java",
+          "name": "br.com.caelum.stella.boleto.Boleto#getFatorVencimento",
+          "start_line": 396,
+          "end_line": 428
+        },
+        {
+          "id": "CE-REPO-0090:CE-EDITION-0090:fn03",
+          "path": "stella-boleto/src/main/java/br/com/caelum/stella/boleto/bancos/CodigoDeBarrasBuilder.java",
+          "name": "br.com.caelum.stella.boleto.bancos.CodigoDeBarrasBuilder(Boleto)",
+          "start_line": 25,
+          "end_line": 33
+        }
+      ],
+      "explanation": [
+        "The Boleto encoder computes elapsed days from its local-calendar base, reduces counts above 9999 by 9000 on each rollover, and inserts the factor into the payment barcode. The due-date setter applies a separate latest-date range of 5500 days from the document date when it was supplied, using the current calendar when it was not.",
+        "The pinned source test at stella-boleto/src/test/java/br/com/caelum/stella/boleto/BoletoTest.java:44–67 expects 9999 on 21 February 2025 and 1000 on 22 February 2025. It checks increments and a separate out-of-range rejection. A reused factor needs cycle context to identify its original due date. Calendar construction and elapsed-millisecond conversion are local runtime choices. The static reading does not establish behavior across host time zones, current network acceptance, or a decoding rule."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

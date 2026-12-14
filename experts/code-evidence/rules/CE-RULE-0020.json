@@ -12,7 +12,7 @@
       "edition_id": "CE-EDITION-0053",
       "collected_on": "2026-11-20",
       "relationship": "proposes",
-      "qualification": "not_critically_reviewed",
+      "qualification": "candidate",
       "functions": [
         {
           "id": "CE-REPO-0053:CE-EDITION-0053:fn04",
@@ -30,8 +30,61 @@
         }
       ],
       "explanation": [
-        "Resolver returns null for no category or no matching repository result; supplied criteria augment or override its category criterion.",
-        "Null is not an exemption, zero rate or proof that tax does not apply. Repository ordering, uniqueness, caller-criteria overrides and historical rate selection require further reading."
+        "The resolver returns null when the subject has no tax category or the repository produces no match. A non-null subject category seeds the query. A caller-supplied string key named category takes precedence when the criteria are merged, after the missing-category branch has already returned.",
+        "The mocked resolver spec covers the default query, no result and absent subject category. Caller overrides and concrete repository ordering are outside the test evidence. A null result by itself establishes neither exemption nor a zero tax rate."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0415",
+      "title": "An explicit resolver veto and exhausted fallback produce the same public absence",
+      "library_id": "CE-REPO-0049",
+      "edition_id": "CE-EDITION-0049",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0049:CE-EDITION-0049:fn01",
+          "path": "src/Resolver/TaxType/ChainTaxTypeResolver.php",
+          "name": "CommerceGuys\\Tax\\Resolver\\TaxType\\ChainTaxTypeResolver::resolve",
+          "start_line": 54,
+          "end_line": 71
+        },
+        {
+          "id": "CE-REPO-0049:CE-EDITION-0049:fn02",
+          "path": "src/Resolver/TaxRate/ChainTaxRateResolver.php",
+          "name": "CommerceGuys\\Tax\\Resolver\\TaxRate\\ChainTaxRateResolver::resolve",
+          "start_line": 55,
+          "end_line": 72
+        }
+      ],
+      "explanation": [
+        "The chained resolvers continue after no result and stop after an explicit no-applicable sentinel. The type chain exposes an empty array and the rate chain a null result both for a sentinel stop and for exhausted fallback.",
+        "Source tests in the ChainTaxRateResolverTest and ChainTaxTypeResolverTest fixtures exercise priority and early stop. Internal distinction controls which resolvers run. A consumer of the return alone cannot infer whether a fallback was vetoed. No statutory tax exemption or entitlement is established."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0426",
+      "title": "Checkout preserves an unknown tax-inclusive total separately from the exclusive amount",
+      "library_id": "CE-REPO-0065",
+      "edition_id": "CE-EDITION-0065",
+      "collected_on": "2026-12-13",
+      "relationship": "corroborates",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0065:CE-EDITION-0065:fn01",
+          "path": "src/oscar/apps/checkout/calculators.py",
+          "name": "OrderTotalCalculator.calculate",
+          "start_line": 16,
+          "end_line": 30
+        }
+      ],
+      "explanation": [
+        "The default checkout calculator returns a usable total excluding tax. If basket or shipping tax remains unknown, it retains an unknown inclusive total instead of reporting the exclusive value as an inclusive amount.",
+        "The source tests in tests/integration/checkout/test_calculator.py:17–52 cover prices with and without known tax. The observation applies to the standard assembled surcharge set and identifies the distinction between incomplete data and an actual total. Tax eligibility, policy and payment provider behavior remain outside its scope."
       ],
       "context_requirement_ids": []
     }

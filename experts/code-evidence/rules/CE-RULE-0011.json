@@ -93,7 +93,7 @@
       "edition_id": "CE-EDITION-0038",
       "collected_on": "2026-11-20",
       "relationship": "proposes",
-      "qualification": "not_critically_reviewed",
+      "qualification": "candidate",
       "functions": [
         {
           "id": "CE-REPO-0038:CE-EDITION-0038:fn25",
@@ -125,8 +125,8 @@
         }
       ],
       "explanation": [
-        "flat_tax can keep gross while quantizing a reduced net or keep net while quantizing an increased gross. TaxedMoney then computes tax as gross-net and checks currency compatibility.",
-        "Reapplying flat_tax to already different net/gross components uses the current chosen component, not a universal replace-tax rule. No jurisdiction, effective-date, exemption or statutory precision is resolved."
+        "For a pre-existing TaxedMoney pair, the keep-gross branch divides the prior net to produce the new net and preserves the prior gross. The other branch multiplies the prior gross and preserves the prior net. Scalar Money uses the scalar as the base.",
+        "Under ordinary USD cents quantization, a prior net 100.00 and gross 120.00 with a 20 percent rate and keep-gross yields a calculated net 83.33, while a scalar gross 120.00 yields 100.00. This follows the pinned static formulas. The existing test source uses equal prior components and does not settle unequal reapplication. Tax accounting intent and statutory policy require separate evidence."
       ],
       "context_requirement_ids": []
     },

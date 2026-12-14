@@ -1029,43 +1029,6 @@
       ]
     },
     {
-      "id": "CE-FINDING-0237",
-      "title": "Raw-minor numeric JSON differs from major-decimal Core representation",
-      "library_id": "CE-REPO-0021",
-      "edition_id": "CE-EDITION-0021",
-      "collected_on": "2026-11-21",
-      "relationship": "counterpoint",
-      "qualification": "alternative_policy",
-      "functions": [
-        {
-          "id": "CE-REPO-0021:CE-EDITION-0021:fn014",
-          "path": "src/Money.php",
-          "name": "Money::jsonSerialize",
-          "start_line": 108,
-          "end_line": 114
-        },
-        {
-          "id": "CE-REPO-0021:CE-EDITION-0021:fn016",
-          "path": "src/Money.php",
-          "name": "Money::getConvertedAmount",
-          "start_line": 131,
-          "end_line": 134
-        },
-        {
-          "id": "CE-REPO-0021:CE-EDITION-0021:fn011",
-          "path": "src/IntlFormatter.php",
-          "name": "IntlFormatter::format",
-          "start_line": 48,
-          "end_line": 54
-        }
-      ],
-      "explanation": [
-        "Native integer minor-unit JSON and ICU display require explicit conversion to Core major decimal-string JSON.",
-        "jsonSerialize emits integer amount and code; getConvertedAmount divides using live currency subunit then rounds to live fraction digits before Intl formatting. Identical amount/currency member names do not make minor-unit integer values Core major-unit decimal strings. Display rounding alone is not evidence native integer storage was changed.",
-        "Use native JSON directly as portable interchange or depend on converted display under mutable currency metadata. A stable native minor-unit schema can be valid for its own API. No reverse parser, current ICU output or external exact roundtrip was executed. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed."
-      ]
-    },
-    {
       "id": "CE-FINDING-0243",
       "title": "Binary and SQL profiles assume code structure that registration does not enforce",
       "library_id": "CE-REPO-0022",

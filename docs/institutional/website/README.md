@@ -148,6 +148,11 @@ governance, transparency, contribution, licensing and privacy.
 | Founder | `about.html#who` and `founder-cases.html`: approved biography and optional professional background, selected work links and the existing six cases. |
 | Discovery and site information | `publications.html`, `search.html`, `privacy.html`; `feed.xml`, `sitemap.xml`, `robots.txt`, public search and publication JSON. |
 
+Research & Evidence starts with engineering questions linked to current
+requirements and existing public readings. The same questions enter the public
+search index with focused English and Portuguese terms. Knowledge Explorer
+links back to those questions from outside its reviewed reading.
+
 These pages are implemented. No empty destination is created for a future
 program. Club, Contests and Angel carry their current planned/development status.
 There are zero repository-maintained financial implementations; consumer-owned

@@ -576,6 +576,50 @@
         "This establishes an implementation difference and a possible mismatch with the advertised convention, not an authoritative conclusion that one label is legally wrong.",
         "Unix date inputs including a day31 or cross-year ActualActual interval; compare under the exact convention a consumer intended. Use a start on a31st with an end on a30th to expose differing numerators. Existing nondiscriminating fixtures do not settle named-convention correctness. No upstream execution. The cited source branches and expressions were read; floating accuracy, actual resolved dependency versions and economic correctness are not certified. Prior R1-M1 dependency contracts are reused only within their recorded bounds. This behavior is not currently defined by FinKore Core."
       ]
+    },
+    {
+      "id": "CE-FINDING-0409",
+      "title": "Ex-coupon amount changes accrual basis while accrued days retain elapsed days",
+      "library_id": "CE-REPO-0010",
+      "edition_id": "CE-EDITION-0010",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn032",
+          "path": "ql/cashflows/fixedratecoupon.cpp",
+          "name": "QuantLib::FixedRateCoupon::accruedAmount",
+          "start_line": 73,
+          "end_line": 89
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn033",
+          "path": "ql/cashflows/coupon.cpp",
+          "name": "QuantLib::Coupon::accruedPeriod",
+          "start_line": 57,
+          "end_line": 69
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn034",
+          "path": "ql/cashflows/coupon.cpp",
+          "name": "QuantLib::Coupon::accruedDays",
+          "start_line": 71,
+          "end_line": 78
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn035",
+          "path": "ql/cashflow.cpp",
+          "name": "QuantLib::CashFlow::tradingExCoupon",
+          "start_line": 51,
+          "end_line": 61
+        }
+      ],
+      "explanation": [
+        "From after accrual start through payment date, ordinary fixed-rate accrued amount compounds from accrual start through the earlier of the reference date and accrual end. From the ex-coupon date it instead negates the amount calculated over the interval from the reference date to the later of reference date and accrual end. The accrued-days method retains the elapsed-start interval.",
+        "Accrued days alone cannot identify the cashflow's ex-coupon monetary adjustment. Source tests in test-suite/bonds.cpp:1233–1260,1361–1388 expect the sign change for specific ActualActual profiles. Other day counters, entitlement policy and exact Money semantics need their own evidence. The larger QuantLib investigation remains partial."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

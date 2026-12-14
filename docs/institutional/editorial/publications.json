@@ -115,7 +115,7 @@
           "path": "learn/data/portal-content.json",
           "source_id": null,
           "fragment": null,
-          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+          "sha256": "6931926661e04ef8df64dadced6a2abf4eec4357e5fe68254c197409098b516a"
         }
       ],
       "related": [
@@ -188,7 +188,7 @@
           "path": "learn/data/portal-content.json",
           "source_id": null,
           "fragment": null,
-          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+          "sha256": "6931926661e04ef8df64dadced6a2abf4eec4357e5fe68254c197409098b516a"
         }
       ],
       "related": [
@@ -262,7 +262,7 @@
           "path": "learn/data/portal-content.json",
           "source_id": null,
           "fragment": null,
-          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+          "sha256": "6931926661e04ef8df64dadced6a2abf4eec4357e5fe68254c197409098b516a"
         }
       ],
       "related": [],
@@ -323,7 +323,7 @@
           "path": "docs/releases/README.md",
           "source_id": null,
           "fragment": null,
-          "sha256": "07417fa1db48f3fdd74408f9c717c35899e74ca5f0564b4f2ab66682ff90482e"
+          "sha256": "2175d8dde94f056862ec509dab65ac24d00452bc7cc23f8194749550430d3302"
         }
       ],
       "related": [],
@@ -637,7 +637,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-11-26",
         "reference": "docs/institutional/decision-log.md#pub-0009-approval",
-        "fingerprint": "2f359bc6377e1e71d58392b7610b8941d18af70fa98bd8fc247d6ed1321a8a9e"
+        "fingerprint": "324ea38ff47d85d0f23a30f315cb02fde49cb003dc0b2467114200743870e9b7"
       },
       "publication_date": null,
       "revision_date": null,
@@ -653,7 +653,7 @@
           "path": "learn/data/portal-content.json",
           "source_id": "CE-FINDING-0001",
           "fragment": null,
-          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+          "sha256": "6931926661e04ef8df64dadced6a2abf4eec4357e5fe68254c197409098b516a"
         },
         {
           "path": "docs/institutional/research-methodology/cases.md",
@@ -1209,7 +1209,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-11-26",
         "reference": "docs/institutional/decision-log.md#pub-0014-approval",
-        "fingerprint": "114278612bd78ec788b7bb80d8cbda9792ebc09391cdf768a3165b6456350549"
+        "fingerprint": "3f88595cc6273fa4d95a1e2733611f6568b145444c01d265bb4d76465b922773"
       },
       "publication_date": null,
       "revision_date": null,
@@ -1231,7 +1231,7 @@
           "path": "experts/research/allFindings.md",
           "source_id": "REV-0011",
           "fragment": "rev-0011",
-          "sha256": "07a852dde670930b7b26fc212b168a787c1c01f4f61e4bb568513f1a7c13c46a"
+          "sha256": "b62bb0d31f8d81956e0c8feda81da3e57767ae4c822095428560fe36ffce469d"
         },
         {
           "path": "docs/institutional/research-methodology/evidence-and-uncertainty.md",
@@ -1745,7 +1745,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-12-01",
         "reference": "docs/institutional/decision-log.md#pub-0018-approval",
-        "fingerprint": "cc2e8a88786e8c349840b23c51386702551ec3d8f22b25b4975a2d0a040887c5"
+        "fingerprint": "c792c5576a083fa52910ff83459c2fbe315aace32bde6217c03603a4f3364498"
       },
       "publication_date": null,
       "revision_date": null,
@@ -1833,7 +1833,7 @@
           "path": "learn/data/portal-content.json",
           "source_id": null,
           "fragment": null,
-          "sha256": "a59afbfaad18f56f8eed07b968e065290dc16fc59148c5498de3403c6893bdc4"
+          "sha256": "6931926661e04ef8df64dadced6a2abf4eec4357e5fe68254c197409098b516a"
         }
       ],
       "related": [
@@ -2245,7 +2245,7 @@
         "by": "Founder / lead maintainer",
         "date": "2026-12-01",
         "reference": "docs/institutional/decision-log.md#pub-0021-release-discovery-selection",
-        "fingerprint": "773c1358ef5aea0bd2c25c86e3fe8d48b64d99ef8d0cc6846614019225337443"
+        "fingerprint": "54ab9ee856d88c8b081cb82a6ddd8554ec559e968f5dac57a8f2fb83b03d4b16"
       },
       "publication_date": "2026-11-30",
       "revision_date": null,
@@ -2261,7 +2261,7 @@
           "path": "docs/releases/README.md",
           "source_id": null,
           "fragment": "finkore-core-210-2026-11-30",
-          "sha256": "07417fa1db48f3fdd74408f9c717c35899e74ca5f0564b4f2ab66682ff90482e"
+          "sha256": "2175d8dde94f056862ec509dab65ac24d00452bc7cc23f8194749550430d3302"
         }
       ],
       "related": [],

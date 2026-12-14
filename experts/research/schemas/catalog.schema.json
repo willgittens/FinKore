@@ -90,6 +90,18 @@
         }
       }
     },
+    "currentReviewSource": {
+      "type": "object",
+      "required": ["path", "sha256", "size_bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "const": "allFindings.md" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "heading": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 }
+      }
+    },
     "revision": {
       "type": "object",
       "required": [
@@ -170,6 +182,7 @@
         },
         "review_revisions": {
           "type": "array",
+          "description": "Legacy report snapshot history. Current builds use the Markdown report and leave this list empty.",
           "items": {
             "$ref": "#/$defs/source"
           }
@@ -181,6 +194,9 @@
             },
             {
               "$ref": "#/$defs/source"
+            },
+            {
+              "$ref": "#/$defs/currentReviewSource"
             }
           ]
         },
@@ -538,8 +554,36 @@
       "required": [
         "work_ids",
         "source",
-        "is_current",
-        "notes"
+        "is_current"
+      ],
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "is_current": {
+                "const": true
+              }
+            }
+          },
+          {
+            "properties": {
+              "origin_id": {}
+            },
+            "required": ["origin_id"]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "notes": {}
+        },
+        "required": ["notes"]
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "origin_id": {} }, "required": ["origin_id"] },
+          "then": { "properties": { "source": { "$ref": "#/$defs/source" } } }
+        }
       ],
       "properties": {
         "work_ids": {
@@ -549,13 +593,17 @@
           }
         },
         "source": {
-          "$ref": "#/$defs/source"
+          "oneOf": [
+            { "$ref": "#/$defs/source" },
+            { "$ref": "#/$defs/currentReviewSource" }
+          ]
         },
         "is_current": {
           "type": "boolean"
         },
         "notes": {
-          "type": "string"
+          "type": "string",
+          "description": "Inline section text from the current report or imported source notebook."
         },
         "exact_quote": {
           "type": [

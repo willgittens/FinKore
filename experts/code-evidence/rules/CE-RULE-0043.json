@@ -27,6 +27,108 @@
         "The selected declaration-rejection cases map one eligible actor to approving_user and absent/null eligibility to an absent native approver. Other native policy fields are explicitly unset; the method itself does not check a FinKore Requirement identifier or subject association. Returning normally is a successful validation call, not an inferred PENDING or APPROVED result.",
         "On 2026-11-23, the exact pinned validate_rule AST was executed in isolation with Python 3.10.12. Translation and framework throw were dependency doubles; the throw facade raised a validation exception, and any unexpected numeric helper call failed rather than providing a financial substitute. Frappe Document lifecycle, database validation, permissions, role resolution, discount arithmetic and Decision history were not executed. Checks in surrounding layers may differ; no whole-ERPNext or full Approval implementation claim follows."
       ]
+    },
+    {
+      "id": "CE-FINDING-0408",
+      "title": "The order amount and discount gate reevaluates the current actor",
+      "library_id": "CE-REPO-0015",
+      "edition_id": "CE-EDITION-0015",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn04",
+          "path": "erpnext/selling/doctype/sales_order/sales_order.py",
+          "name": "SalesOrder.on_submit",
+          "start_line": 572,
+          "end_line": 582
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn05",
+          "path": "erpnext/controllers/accounts_controller.py",
+          "name": "erpnext.controllers.accounts_controller.update_child_qty_rate",
+          "start_line": 5145,
+          "end_line": 5161
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn06",
+          "path": "erpnext/setup/doctype/authorization_control/authorization_control.py",
+          "name": "AuthorizationControl.validate_auth_rule",
+          "start_line": 64,
+          "end_line": 120
+        },
+        {
+          "id": "CE-REPO-0015:CE-EDITION-0015:fn07",
+          "path": "erpnext/setup/doctype/authorization_control/authorization_control.py",
+          "name": "AuthorizationControl.validate_approving_authority",
+          "start_line": 163,
+          "end_line": 242
+        }
+      ],
+      "explanation": [
+        "Sales order submission passes the current document and base total into rules for the actor, applicable roles, amounts and discounts. The selected rate or quantity change path recalculates totals and runs the gate again. When a matching rule requires an approving user or role, the gate checks the session actor.",
+        "The inspected gate checks authority against the current facts. It does not construct an individual committed decision identifying exactly what was approved. This distinguishes reevaluation of access from preservation and reevaluation of prior decision evidence. Source tests in test_authorization_control.py:128–191,219–247 exercise actor and threshold cases and mocked calls. The underlying Workflow and database behavior remain outside this reading."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0490",
+      "title": "Checker approval reprocesses a stored command and records its result and deciding actor",
+      "library_id": "CE-REPO-0012",
+      "edition_id": "CE-EDITION-0012",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn07",
+          "path": "fineract-core/src/main/java/org/apache/fineract/commands/service/PortfolioCommandSourceWritePlatformServiceImpl.java",
+          "name": "PortfolioCommandSourceWritePlatformServiceImpl.approveEntry",
+          "start_line": 98,
+          "end_line": 119
+        },
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn08",
+          "path": "fineract-core/src/main/java/org/apache/fineract/commands/service/CommandSourceService.java",
+          "name": "CommandSourceService.processCommandAndSaveResult",
+          "start_line": 116,
+          "end_line": 124
+        },
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn09",
+          "path": "fineract-core/src/main/java/org/apache/fineract/commands/service/CommandSourceService.java",
+          "name": "CommandSourceService.validateMakerChecker",
+          "start_line": 126,
+          "end_line": 143
+        },
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn10",
+          "path": "fineract-core/src/main/java/org/apache/fineract/commands/domain/CommandSource.java",
+          "name": "CommandSource.markAsChecked",
+          "start_line": 198,
+          "end_line": 202
+        },
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn11",
+          "path": "fineract-core/src/main/java/org/apache/fineract/commands/domain/CommandSource.java",
+          "name": "CommandSource.markAsRejected",
+          "start_line": 208,
+          "end_line": 212
+        },
+        {
+          "id": "CE-REPO-0012:CE-EDITION-0012:fn12",
+          "path": "fineract-core/src/main/java/org/apache/fineract/commands/service/PortfolioCommandSourceWritePlatformServiceImpl.java",
+          "name": "PortfolioCommandSourceWritePlatformServiceImpl.rejectEntry",
+          "start_line": 177,
+          "end_line": 189
+        }
+      ],
+      "explanation": [
+        "The approval service loads a pending CommandSource and reconstructs the handler inputs from its stored command and identifiers. The transactional path runs the handler and then records the checker and audit time when maker–checker applies and the operation is checked. It saves the result against the command. The rejection path records a checker, time and rejected status on the pending record without running that approval handler.",
+        "The pinned integration-tests/src/test/java/org/apache/fineract/integrationtests/LoanDisbursementMakerCheckerIntegrationTest.java:81–98 expects an initial queued request, a returned loan identifier on checker disbursement and an active loan after approval. Those assertions show the intended service outcomes. The field writes follow from the static source. The stored command shapes the operation being authorized, but this path does not establish a general comparison of an immutable earlier snapshot of the loan’s governing facts."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

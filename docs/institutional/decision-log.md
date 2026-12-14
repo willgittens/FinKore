@@ -395,6 +395,24 @@ push, merge, public deployment, hosting change or new third-party content reuse.
 No such remote action was performed. It supplies no independent source validation,
 financial conformance execution, external user testing or accessibility certification.
 
+**Existing reader source receipts, 2026-12-13:** Codex /root checked PUB-0001,
+PUB-0002 and PUB-0003 against the rebuilt portal source. The reader bytes
+and selected content are identical. The bound portal source updates project
+reading statuses and source input fingerprints. The original source
+selection and human acceptance scope remain in force.
+
+The second 2026-12-13 source check covered seven further edition reading
+statuses and the updated input fingerprints. PUB-0001 through PUB-0003
+retain the same selected sources and reader bytes.
+
+The 2026-12-13 check after waves 7 and 8 covered sixteen further edition reading
+statuses and the updated input fingerprints. PUB-0001 through PUB-0003
+retain the same selected sources and reader bytes.
+
+The 2026-12-13 source check after waves 9–13 covered 14 edition reading statuses and updated input fingerprints. Codex /root compared the selected source entries and the reader bytes for PUB-0001 through PUB-0003 with the preceding accepted scope.
+
+The 2026-12-13 source check after waves 14–23 covered a reading status change for CE-EDITION-0010 and updated input fingerprints. Codex /root compared the selected source entries and the reader bytes for PUB-0001 through PUB-0003 with the preceding accepted scope.
+
 ## M08 editorial review items
 
 **Status:** Accepted scope recorded on 2026-11-26 in [M08 acceptance](#m08-acceptance).
@@ -438,6 +456,11 @@ Prepared channel copy is accepted as delivered material, not an instruction to
 publish it or a claim that its canonical URL is live. Independent source/financial
 validation and original permission limits remain separate.
 
+**Source-receipt maintenance for 2.2.4, 2026-12-13.** PUB-0001, PUB-0002 and
+PUB-0003 retain the same selected sources and reader bytes as `69e0644`.
+The portal source changed only its input digest for CE-RULE-0042. The
+original selection and acceptance remain in force.
+
 ## M08 manuscript approvals
 
 ### PUB-0009 approval
@@ -460,6 +483,35 @@ unchanged. The metadata-aligned fingerprint is `2f359bc6377e1e71d58392b7610b8941
 the original reviewed fingerprint above remains historical. This maintenance
 records an exact source comparison, not a new human approval, source reading,
 specialist validation or publication event.
+
+**Source-receipt maintenance, 2026-12-13:** Codex /root compared the
+approved manuscript and selected evidence in the prior and rebuilt portal
+source. Only project reading statuses and source input fingerprints changed.
+The selected evidence, manuscript, other sources, and permissions are
+identical. The source-aligned fingerprint is `f4d3ae15ddbe7a975a02309844816c5f987b3835a5e499cc6f6fdc4df04cc752`.
+The original human receipt above preserves its scope.
+
+On the second 2026-12-13 source check, Codex /root recorded the fingerprint
+`965e1ddf07416208ee02f6492855a8ab9026020999618ca55ec7f6ba731d55b7`. The portal again changed seven edition reading
+statuses and input fingerprints. The selected source records, other sources
+and manuscript were checked against the preceding versions and are identical. The human approval and permission
+remain within their recorded scope.
+
+On the 2026-12-13 source check after waves 7 and 8, Codex /root recorded the fingerprint
+`95a38626a97c6ac41ad724119e12de8a106bfebc238b1180a9f2ddbc71ebaa25`. The portal changed sixteen edition reading
+statuses and input fingerprints. The selected source records, other sources
+and manuscript were checked against the preceding versions and are identical. The human approval and permission
+remain within their recorded scope.
+
+On 2026-12-13 after waves 9–13, Codex /root recorded the source-aligned fingerprint `d8f34367d256824bd67f1347ccb16823d9eae878c53a9c27195ad2f33f953537`. Edition reading statuses and source input fingerprints changed in the portal. The selected source records and the manuscript bytes matched the preceding versions. This synchronization preserves the existing human receipt and its approved use.
+
+On 2026-12-13 after waves 14–23, Codex /root recorded the source-aligned fingerprint `1af4204e889629bb5db60fd44b4f5e7d2c79aab379466e2450db7aa32168cbfd`. Edition reading statuses and source input fingerprints changed in the portal. The selected source records and the manuscript bytes matched the preceding versions. This synchronization preserves the existing human receipt and its approved use.
+
+**Source-receipt maintenance for 2.2.4, 2026-12-13.** The manuscript, selected CE-FINDING-0001 evidence and other sources
+match `69e0644`. The portal source changed only its input digest for
+CE-RULE-0042.
+The existing human approval and permission retain their scope. The
+source-aligned fingerprint for PUB-0009 is `324ea38ff47d85d0f23a30f315cb02fde49cb003dc0b2467114200743870e9b7`.
 
 ### PUB-0010 approval
 
@@ -514,6 +566,43 @@ specialist validation or publication event.
 The manuscript and bound editorial/source metadata are approved for the local
 publication-ready artifact. No actual publication date, independent financial
 validation, deployment or external posting is established by this receipt.
+
+**Source-receipt maintenance, 2026-12-13:** Codex /root compared the
+approved manuscript, its other sources and the cited REV-0011 and EVD-0011
+sections of the academic notebook against the accepted bytes. The two
+sections are identical. The new session records follow-up provenance
+separately and retains the original review decision on destructive history.
+The manuscript's claim, attribution, permissions and human approval scope
+are preserved. The source-aligned fingerprint is `bd29047a9df7fdf6d0450685c83d29a6976ec370876ab5b83ea394be01de52d7`.
+The original human fingerprint appears above. This entry records a technical
+source impact review within that scope.
+
+On the second 2026-12-13 source check, Codex /root recorded the fingerprint
+`94b329d0680c07e89d949b64838d73f100b6bb6fea33dfe8c745e262f715da31`. The additional research session changed the source
+file digest. REV-0011, EVD-0011, the other sources and the manuscript were
+checked against the preceding versions and are byte-identical. The human approval and permission
+remain within their recorded scope.
+
+On the 2026-12-13 source check after waves 7 and 8, Codex /root recorded the fingerprint
+`f0a9eec7680c53a85dd4d1be7e497f852e9653d77490494dff9164740b6711de`. The additional research sessions changed the source
+file digest. REV-0011, EVD-0011, the other sources and the manuscript were
+checked against the preceding versions and are byte-identical. The human approval and permission
+remain within their recorded scope.
+
+On 2026-12-13 after waves 9–13, Codex /root recorded the source-aligned fingerprint `9ee2fc8a80b0334226ff65b8cd8ae985d69f775f5b12d9cf6910df063ae8fa81`. The follow-up sessions changed the review file digest. REV-0011 and EVD-0011 and the manuscript bytes matched the preceding versions. This synchronization preserves the existing human receipt and its approved use.
+
+On 2026-12-13 after waves 14–23, Codex /root recorded the source-aligned fingerprint `278176db02eac0b016aa7cbebcb23767815a1548019b61a453ef2260f6254b6f`. The follow-up sessions changed the review file digest. REV-0011 and EVD-0011 and the manuscript bytes matched the preceding versions. This synchronization preserves the existing human receipt and its approved use.
+
+On 2026-12-13 after waves 24–43, Codex /root recorded the source-aligned fingerprint `8066d2ed3763f33e476f3bf79e439b41e9f1793c1cf21abdfe26a4e1c23f4eb3`. The follow-up sessions changed the review file digest. REV-0011, EVD-0011 and the manuscript bytes matched the preceding versions. The existing human receipt and its approved use still apply.
+
+On 2026-12-13 after waves 44–93, Codex /root recorded the source-aligned fingerprint `15457b4bc1454eab1c31168987818f6c9f346b4f10701c868c040d57b6db6b40`. The follow-up sessions changed the review file digest. REV-0011, EVD-0011 and the manuscript bytes matched the preceding versions. The existing human receipt and its approved use still apply.
+
+On 2026-12-13 after waves 94–143, Codex /root recorded the source-aligned fingerprint `f420207f376a28f663b8bedf60580624b216f6d19855adbea629f0775f01b507`. The follow-up sessions changed the review file digest. REV-0011, EVD-0011 and the manuscript bytes matched the preceding versions. The existing human receipt and its approved use still apply.
+
+**Source-receipt maintenance for 2.2.4, 2026-12-13.** The manuscript, REV-0011 and EVD-0011 sections and other sources
+match `69e0644`. Reorganizing the research report changed its file digest.
+The existing human approval and permission retain their scope. The
+source-aligned fingerprint for PUB-0014 is `3f88595cc6273fa4d95a1e2733611f6568b145444c01d265bb4d76465b922773`.
 
 ### PUB-0015 approval
 
@@ -747,6 +836,34 @@ a source-review renewal, participant derivative permission, a recorded publicati
 date, external distribution or deployment authorization. The guide remains distinct
 from the two planned new editorial articles.
 
+**Source-receipt maintenance, 2026-12-13:** Codex /root compared the
+approved manuscript and selected evidence in the prior and rebuilt portal
+source. Only project reading statuses and source input fingerprints changed.
+The selected evidence, manuscript, other sources, and permissions are
+identical. The source-aligned fingerprint is `c04f99ce62ac2326e24136d5cb497bb25e4d2234c5d477294a224803e212439a`.
+The original human receipt above preserves its scope.
+
+On the second 2026-12-13 source check, Codex /root recorded the fingerprint
+`92dff68346d5d533ec5e036761ba13c6adc595c07680b95cb07bf4467ac2733d`. The portal again changed seven edition reading
+statuses and input fingerprints. The selected source records, other sources
+and manuscript were checked against the preceding versions and are identical. The human approval and permission
+remain within their recorded scope.
+
+On the 2026-12-13 source check after waves 7 and 8, Codex /root recorded the fingerprint
+`f7a73de940f217bc85111b17101040a26e0faf0888503874c8dffb6d9401e21d`. The portal changed sixteen edition reading
+statuses and input fingerprints. The selected source records, other sources
+and manuscript were checked against the preceding versions and are identical. The human approval and permission
+remain within their recorded scope.
+
+On 2026-12-13 after waves 9–13, Codex /root recorded the source-aligned fingerprint `7fdaba420071900f5d63b9ba13889d369eba2f43b700f826a1cf3f756d39f95d`. Edition reading statuses and source input fingerprints changed in the portal. The selected source records and the manuscript bytes matched the preceding versions. This synchronization preserves the existing human receipt and its approved use.
+
+On 2026-12-13 after waves 14–23, Codex /root recorded the source-aligned fingerprint `d8ae767eeeae19b16da013dc9dceec09085c8775810f4df32ac7e48b37f6c0ca`. Edition reading statuses and source input fingerprints changed in the portal. The selected source records and the manuscript bytes matched the preceding versions. This synchronization preserves the existing human receipt and its approved use.
+
+**Source-receipt maintenance for 2.2.4, 2026-12-13.** The manuscript, selected evidence and other sources match `69e0644`. The
+portal source changed only its input digest for CE-RULE-0042.
+The existing human approval and permission retain their scope. The
+source-aligned fingerprint for PUB-0018 is `c792c5576a083fa52910ff83459c2fbe315aace32bde6217c03603a4f3364498`.
+
 ## Financial responsibilities chapter approval
 
 **Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit
@@ -842,6 +959,20 @@ Unreleased 2.2.3 notes. The complete file hash for PUB-0004 and PUB-0021 is
 `07417fa1db48f3fdd74408f9c717c35899e74ca5f0564b4f2ab66682ff90482e`. The current derived PUB-0021 fingerprint is
 `773c1358ef5aea0bd2c25c86e3fe8d48b64d99ef8d0cc6846614019225337443`. Published release sections, the original approval,
 publication event, attribution and permissions retain their recorded scope.
+On 2026-12-13, the Experts evidence review entry under Unreleased updated the
+whole-file source receipt for PUB-0004 and PUB-0021 to `1cbf62f049ed5e13a3d0454ea721a25a2a4143c23ddc11cb5e6e0cb485e8711f`.
+The derived PUB-0021 fingerprint is `5f5ea09ccc293dd73609a72c126fe173ce7dd1d324f18c49cc7dfd6b06ea7ad7`. The published release text
+matched the previous version byte for byte. The original approval covers the
+existing release selection.
+
+On 2026-12-13, the Unreleased 2.2.4 notes updated the file source receipt
+for PUB-0004 and PUB-0021 to
+`2175d8dde94f056862ec509dab65ac24d00452bc7cc23f8194749550430d3302`.
+The derived PUB-0021 fingerprint is
+`54ab9ee856d88c8b081cb82a6ddd8554ec559e968f5dac57a8f2fb83b03d4b16`.
+All dated release sections matched byte for byte. The original approval,
+publication event, attribution and permissions retain their recorded scope.
+
 
 ## Knowledge Explorer selection approval
 
@@ -868,6 +999,33 @@ or implementation execution, renew source-reading dates, authorize new Legacy or
 Reviews relationships/participant reuse, or authorize deployment or external
 distribution. Code Evidence retains the selected historical publication separately
 from current curation; the two existing derivative manuscript holds remain.
+
+**Source-receipt maintenance, 2026-12-13:** Codex /root compared both
+Knowledge Explorer models and rendered content. The only model differences
+are the metadata-aligned editorial receipt fingerprints for PUB-0018.
+The selected relationship records and rendered content are identical.
+The source-aligned fingerprint for the same selection in `knowledge.html`
+is `258f7384920c3a1a4b62aa21c20e267b9c67763aa12152b3b9722ad216964242`. The original human receipt above preserves its scope.
+
+The second 2026-12-13 metadata check found only the PUB-0018 receipt
+fingerprint changed in the explorer model. The selected edges and rendered
+reader match the preceding versions. The current source-aligned fingerprint
+is `11bb6ac52211d79d89c4e6c7db972ba81129bfe390d86c5186d2214b59be1600`.
+
+The 2026-12-13 metadata check after waves 7 and 8 found only the PUB-0018 receipt
+fingerprint changed in the explorer model. The selected edges and rendered
+reader match the preceding versions. The current source-aligned fingerprint
+is `20161c41e4dfd40ec452976e294652abab361f3941b39b4a4aa07e7606d36b92`.
+
+The 2026-12-13 source check after waves 9–13 identified only a source-aligned PUB-0018 receipt fingerprint change in the model. The selected records and rendered content matched the preceding versions. The current source-aligned fingerprint is `77b0f2222056d763d2cd1fec14f5c3ebe221552cdb7cefca1d15a654e99c86db`.
+
+The 2026-12-13 source check after waves 14–23 identified only a source-aligned PUB-0018 receipt fingerprint change in the model. The selected records and rendered content matched the preceding versions. The current source-aligned fingerprint is `cde0465fc7fe386bc6cd4ad037f1d8057ef81c8308fb76ee0784c691e6134ff1`.
+
+**Source-receipt maintenance for 2.2.4, 2026-12-13.** The source-aligned
+PUB-0018 fingerprint is the only change in the Explorer model. The seven
+selected relationships and the render bound to the human receipt match
+`69e0644`. The source-aligned fingerprint for `knowledge.html` is
+`147554814b7d186a11f410e1ece6737aaec66fe45b0449ab921149067e60fba5`.
 
 ## PUB-0022 approval
 

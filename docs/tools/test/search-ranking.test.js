@@ -90,6 +90,35 @@ test('exact financial identifiers lead to their defining fragment with original 
   }
 })
 
+test('engineering questions are discoverable in English and Portuguese alongside exact requirements', async () => {
+  const visitor = browser(); await visitor.load(index)
+  const questions = [
+    ['arredondamento', 'rounding'],
+    ['centavos residuais', 'residual-allocation'],
+    ['transição rejeitada', 'rejected-transition'],
+    ['aprovação fatos alterados', 'approval-facts-change'],
+    ['histórico após correção', 'historical-correction'],
+    ['reprocessar sem duplicar', 'retry-effects'],
+    ['identidade da entidade', 'entity-identity'],
+    ['modernização regras de negócio', 'modernization'],
+    ['política de negócio', 'consumer-policy'],
+    ['aprovação fato ausente', 'approval-fact-missing'],
+    ['retry duplicate', 'retry-effects'],
+    ['Can I retry without duplicating an effect?', 'retry-effects'],
+    ['Does retrying repeat the financial effect?', 'retry-effects'],
+    ['What happens after a rejected financial transition?', 'rejected-transition'],
+    ['How can financial identity survive migration?', 'entity-identity'],
+    ['What if a required approval fact is missing?', 'approval-fact-missing'],
+  ]
+  for (const [query, id] of questions) {
+    const href = 'evidence.html#' + id
+    assert.equal(visitor.search(query)[0]?.href, href, query)
+    assertTarget(href)
+  }
+  assert.equal(visitor.search('APPROVAL-CONDITION-006?')[0]?.href, 'spec-approvals-conditions.html#approval-condition-006')
+  assert.equal(visitor.search('CORE-004.2')[0]?.href, 'coredoc.html#core-004-2')
+})
+
 test('general, partial, filtered, unknown and empty queries preserve public search behavior', async () => {
   const visitor = browser(); await visitor.load(index)
   assert.equal(visitor.ids['search-results'].children.length, 0, 'Loading alone must preserve browse links without rendering search results')
@@ -123,6 +152,22 @@ test('generic relevance outranks filename ordering and defining identifiers outr
   ] })
   assert.deepEqual(visitor.search('precision policy').map(entry => entry.href), ['z-exact.html', 'c-phrase.html', 'b-heading.html', 'a-broader-heading.html', 'a-body.html'])
   assert.equal(visitor.search('ROUND-TEST-001')[0]?.href, 'z-definition.html#round-test-001')
+})
+
+test('long queries can recover topical word matches while short and identifier searches stay strict', async () => {
+  const entry = (title, href, fields = {}) => ({ title, href, excerpt: '', collection: 'Core', keywords: '', headings: [], identifiers: [], content: '', ...fields })
+  const visitor = browser(); await visitor.load({ schema_version: '1.1.0', entries: [
+    entry('Unrelated document', 'a-body.html', { content: 'posting the reserve' }),
+    entry('Reserve review', 'b-review.html', { content: 'posting policy', collection: 'Institutional' }),
+    entry('Posting a reserve', 'c-reserve.html'),
+  ] })
+  const query = 'Could the reserves we posted be inspected?'
+  assert.equal(visitor.search(query)[0]?.href, 'c-reserve.html')
+  assert.deepEqual(visitor.search(query, 'Core').map(entry => entry.href), ['c-reserve.html'])
+  assert.deepEqual(visitor.search(query, 'Institutional').map(entry => entry.href), ['b-review.html'])
+  assert.equal(visitor.search('posted reserves').length, 0)
+  assert.equal(visitor.search('Can you find posted reserves for RESERVE-RULE-999?').length, 0)
+  assert.equal(visitor.search('How is the reserve connected to surflax in xenodors?').length, 0)
 })
 
 test('normalized matching and title/fragment tie-breaking remain deterministic under input reorder', async () => {

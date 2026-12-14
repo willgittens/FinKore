@@ -110,15 +110,21 @@ def render(document):
     for name, item in document['collections'].items():
         lines.append(f"| [{name}]({name}/README.md) | {item['status']} | " + cell('; '.join(item['errors']) or 'Specialist source checks applied.') + ' |')
     lines += ['', 'Unavailable or invalid collections remain explicit above. Their absence must not be read as a rule having no related evidence.', '',
-              '## By rule', '', '| Rule | Research | Legacy | Reviews | Code Evidence |', '| --- | --- | --- | --- | --- |']
+              '## By rule', '',
+              'Context links explain a related mechanism. Links marked “limits a claim” identify what the cited evidence leaves unproved.', '',
+              '| Rule | Research | Legacy | Reviews | Code Evidence |', '| --- | --- | --- | --- | --- |']
+    role_labels = {'context_only': 'context', 'limits_claim': 'limits a claim'}
     for tid, keys in document['by_target'].items():
         target = document['targets'].get(tid)
         title = f"[{tid}]({link(target['path'], target.get('anchor'))})" if target else tid + ' (target missing)'
-        cells = []
-        for collection in COLLECTIONS:
-            selected = [records[k] for k in keys if records[k]['collection'] == collection]
-            cells.append(', '.join(f"[{r['id']}]({link(r['local_index']['path'], r['local_index']['anchor'])})" for r in selected) or '—')
-        lines.append('| ' + title + ' | ' + ' | '.join(cells) + ' |')
+        cells = {collection: [] for collection in COLLECTIONS}
+        for key in keys:
+            record = records[key]
+            role = next(b['evidence_role'] for b in record['bindings'] if b['target_id'] == tid)
+            label = role_labels.get(role)
+            reference = f"[{record['id']}]({link(record['local_index']['path'], record['local_index']['anchor'])})"
+            cells[record['collection']].append(f'{reference} ({label})' if label else reference)
+        lines.append('| ' + title + ' | ' + ' | '.join(', '.join(row) or '—' for row in cells.values()) + ' |')
     lines += ['', '## By collection', '']
     for name in COLLECTIONS:
         lines += [f'### {name}', '', f'[Collection index]({name}/traceability.md).', '',

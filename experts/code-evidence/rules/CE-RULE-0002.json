@@ -1159,6 +1159,57 @@
           "money.compare.order-currency-mismatch-001"
         ]
       }
+    },
+    {
+      "id": "CE-FINDING-0488",
+      "title": "Mixed-currency arithmetic can select an operand currency and round the conversion",
+      "library_id": "CE-REPO-0010",
+      "edition_id": "CE-EDITION-0010",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn47",
+          "path": "ql/money.cpp",
+          "name": "QuantLib::convertTo",
+          "start_line": 29,
+          "end_line": 36
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn48",
+          "path": "ql/money.cpp",
+          "name": "QuantLib::apply",
+          "start_line": 45,
+          "end_line": 64
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn49",
+          "path": "ql/money.cpp",
+          "name": "QuantLib::Money::operator+=",
+          "start_line": 67,
+          "end_line": 84
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn50",
+          "path": "ql/money.hpp",
+          "name": "QuantLib::Money::rounded",
+          "start_line": 181,
+          "end_line": 183
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn51",
+          "path": "ql/exchangerate.cpp",
+          "name": "QuantLib::ExchangeRate::exchange",
+          "start_line": 25,
+          "end_line": 48
+        }
+      ],
+      "explanation": [
+        "The pinned Money implementation applies its configured conversion mode to currency-mismatched operands. BaseCurrencyConversion converts to the configured base. AutomatedConversion converts the right operand into the left operand’s currency. The mixed-currency Money path rounds each converted operand using its destination currency. Direct ExchangeRate exchange returns a converted amount without that Money helper’s rounding, and a derived rate chains exchanges before the Money helper rounds the final amount.",
+        "The source tests in test-suite/money.cpp:73–102 and :105–137 expect EUR for the configured-base scenario and GBP for the automated expression with GBP first. The expected values use the fixture rates and a tolerance. Operand ordering and the conversion rounding call are static observations. Rates, currency definitions and their rounding policies are version-specific."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

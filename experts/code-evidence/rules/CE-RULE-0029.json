@@ -69,6 +69,57 @@
         "Direct expireOne invocation bypasses the selection-time check. Strict timestamp comparison and query locking require generated-query/dependency verification. The stale-save test checks the exception and absent dedup write, but not restored object state. Database rollback, caller object restoration, log/metric atomicity, clock boundaries and fairness are separate questions."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0442",
+      "title": "Recurring metric enrichment can resolve subscription eligibility at processing time",
+      "library_id": "CE-REPO-0058",
+      "edition_id": "CE-EDITION-0058",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0058:CE-EDITION-0058:fn01",
+          "path": "events-processor/processors/events_processor/enrichment_service.go",
+          "name": "EventEnrichmentService.EnrichEvent",
+          "start_line": 25,
+          "end_line": 66
+        },
+        {
+          "id": "CE-REPO-0058:CE-EDITION-0058:fn02",
+          "path": "events-processor/models/subscriptions.go",
+          "name": "ApiStore.FetchSubscription",
+          "start_line": 26,
+          "end_line": 52
+        },
+        {
+          "id": "CE-REPO-0058:CE-EDITION-0058:fn03",
+          "path": "events-processor/cache/subscriptions.go",
+          "name": "Cache.SearchSubscriptions",
+          "start_line": 45,
+          "end_line": 116
+        },
+        {
+          "id": "CE-REPO-0058:CE-EDITION-0058:fn04",
+          "path": "events-processor/processors/events_processor/processor.go",
+          "name": "EventProcessor.processEvent",
+          "start_line": 42,
+          "end_line": 80
+        },
+        {
+          "id": "CE-REPO-0058:CE-EDITION-0058:fn05",
+          "path": "events-processor/processors/events_processor/enrichment_service_test.go",
+          "name": "TestEnrichEvent",
+          "start_line": 151,
+          "end_line": 249
+        }
+      ],
+      "explanation": [
+        "The native event processor begins subscription lookup at the event timestamp. For a known recurring metric, a noncapturable miss triggers a lookup at time.Now(). An unresolved noncapturable result continues without a subscription, while a capturable failure returns an enrichment error.",
+        "The producer can emit basic enriched output without a subscription. Subscription presence gates the separate pay-in-advance and refresh branch for events not already API post-processed. Cache and database fixtures were read. Both billing settlement and the separate API repository revision are outside this source observation."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

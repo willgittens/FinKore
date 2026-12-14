@@ -1,11 +1,10 @@
 {
   "current_review": {
     "path": "allFindings.md",
-    "sha256": "07a852dde670930b7b26fc212b168a787c1c01f4f61e4bb568513f1a7c13c46a",
-    "size_bytes": 178788,
-    "snapshot": "catalog/snapshots/07a852dde670930b7b26fc212b168a787c1c01f4f61e4bb568513f1a7c13c46a.gz"
+    "sha256": "b62bb0d31f8d81956e0c8feda81da3e57767ae4c822095428560fe36ffce469d",
+    "size_bytes": 685055
   },
-  "generation_id": "82e52a59-eada-46e2-b1c1-44b90a832e6d",
+  "generation_id": "931c59d8-3620-4003-ab71-44c9e1f2dd1b",
   "identities": {
     "work:00157015-7f7f-5705-8569-78d7e657ad6d": {
       "aliases": [
@@ -6863,28 +6862,1095 @@
     }
   },
   "redirects": {},
-  "review_revisions": [
-    {
-      "path": "allFindings.md",
-      "sha256": "96f5628c2bdf3748b6ed18454bb085d5b149fcffbdee0e9f271ad80c4cc7277c",
-      "size_bytes": 179072,
-      "snapshot": "catalog/snapshots/96f5628c2bdf3748b6ed18454bb085d5b149fcffbdee0e9f271ad80c4cc7277c.gz"
-    },
-    {
-      "path": "allFindings.md",
-      "sha256": "3f525adee34ef10dcdc9f317debcb556b30373cc9ff8e9912284991b6f49c2a5",
-      "size_bytes": 178209,
-      "snapshot": "catalog/snapshots/3f525adee34ef10dcdc9f317debcb556b30373cc9ff8e9912284991b6f49c2a5.gz"
-    },
-    {
-      "path": "allFindings.md",
-      "sha256": "07a852dde670930b7b26fc212b168a787c1c01f4f61e4bb568513f1a7c13c46a",
-      "size_bytes": 178788,
-      "snapshot": "catalog/snapshots/07a852dde670930b7b26fc212b168a787c1c01f4f61e4bb568513f1a7c13c46a.gz"
-    }
-  ],
+  "review_revisions": [],
   "schema_version": "1.1.0",
   "sessions": {
+    "07b18f50-1f01-4194-8fa6-457e37d1896f": {
+      "current_revision": "57e3f6d46af64dbf8e5f9e4ebabb0f8d20e3d75f5b64d8852ae2e062a435bdbc",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:50:30.597116Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave101/findings.md",
+              "sha256": "b82faf79b9777b13937832fe2f0b2764a2ecf20283e01712a803cb1ff3788847",
+              "size_bytes": 5007,
+              "snapshot": "catalog/snapshots/b82faf79b9777b13937832fe2f0b2764a2ecf20283e01712a803cb1ff3788847.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave101/manifest.json",
+              "sha256": "e3e1a9e0cf1cbd76d71e6afc6ddbbb4c81f6453c6592a72b626c7e8d68afc1ff",
+              "size_bytes": 75644,
+              "snapshot": "catalog/snapshots/e3e1a9e0cf1cbd76d71e6afc6ddbbb4c81f6453c6592a72b626c7e8d68afc1ff.gz"
+            }
+          },
+          "revision_id": "57e3f6d46af64dbf8e5f9e4ebabb0f8d20e3d75f5b64d8852ae2e062a435bdbc"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "08590925-f4da-4454-a7d5-ef19962c6f72": {
+      "current_revision": "b3b940a6c61fe3d14406298bbc174376e3f7cdba95343a1920315d6a9a613b52",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:51:14.136647Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave102/findings.md",
+              "sha256": "0f078bee090edc986a822ef5da31b09f2b11012baadf78cc5493d16a11cb705b",
+              "size_bytes": 6732,
+              "snapshot": "catalog/snapshots/0f078bee090edc986a822ef5da31b09f2b11012baadf78cc5493d16a11cb705b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave102/manifest.json",
+              "sha256": "61efb3ac5a23d87a4437223b135a54bfe1c254c6b22d3d65446db30aaee8995a",
+              "size_bytes": 168880,
+              "snapshot": "catalog/snapshots/61efb3ac5a23d87a4437223b135a54bfe1c254c6b22d3d65446db30aaee8995a.gz"
+            }
+          },
+          "revision_id": "b3b940a6c61fe3d14406298bbc174376e3f7cdba95343a1920315d6a9a613b52"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "09d80e23-48a9-4ce4-9249-2e4a863f205f": {
+      "current_revision": "4a613a13cbc2832d0e3e070a0d683325af0e34ac1d45c263b53ea1ad0683415e",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:15:53.680940Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave126/findings.md",
+              "sha256": "8f6aee7c3115e82a74a0e4ec79cc5e8942b85370561c36da8c025eec60020123",
+              "size_bytes": 5259,
+              "snapshot": "catalog/snapshots/8f6aee7c3115e82a74a0e4ec79cc5e8942b85370561c36da8c025eec60020123.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave126/manifest.json",
+              "sha256": "458c55a44259616d2e3f3baf184365bb882f736ab9a2effbb4a4998d92f24692",
+              "size_bytes": 126988,
+              "snapshot": "catalog/snapshots/458c55a44259616d2e3f3baf184365bb882f736ab9a2effbb4a4998d92f24692.gz"
+            }
+          },
+          "revision_id": "4a613a13cbc2832d0e3e070a0d683325af0e34ac1d45c263b53ea1ad0683415e"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "0ae2c6db-9aa4-4e6e-babc-21180ba24161": {
+      "current_revision": "58cc683ed5845e12c3e172e83cd453ae8413f458d6f15b0a8bf41befaff3470d",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:39:59.869772Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave45/findings.md",
+              "sha256": "8283c7455e47f283a83af986a387d2bfe2dc1ca3defc1e051e27b5436c4e6ab2",
+              "size_bytes": 6515,
+              "snapshot": "catalog/snapshots/8283c7455e47f283a83af986a387d2bfe2dc1ca3defc1e051e27b5436c4e6ab2.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave45/manifest.json",
+              "sha256": "4ece03115078e996be07fdcd45a31438e2e03698b31e95eb3a74df97cee39ab1",
+              "size_bytes": 109642,
+              "snapshot": "catalog/snapshots/4ece03115078e996be07fdcd45a31438e2e03698b31e95eb3a74df97cee39ab1.gz"
+            }
+          },
+          "revision_id": "58cc683ed5845e12c3e172e83cd453ae8413f458d6f15b0a8bf41befaff3470d"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "0f077a2d-faae-44c4-8585-4ca30cbf4104": {
+      "current_revision": "8220b276e46056498c74122be8cc7623a43cf92f4ca917f7319900155c6d74a5",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:57:05.927797Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave16/findings.md",
+              "sha256": "31317fd9136d27dc6bd0d6d1095b49b114ea8167c9ab60d7f410e294b0d8b6ab",
+              "size_bytes": 20590,
+              "snapshot": "catalog/snapshots/31317fd9136d27dc6bd0d6d1095b49b114ea8167c9ab60d7f410e294b0d8b6ab.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave16/manifest.json",
+              "sha256": "50ebd6f79b7359439031bde49483bc5e4ea98539fe2de4bbd1d2e36fc42f727a",
+              "size_bytes": 324232,
+              "snapshot": "catalog/snapshots/50ebd6f79b7359439031bde49483bc5e4ea98539fe2de4bbd1d2e36fc42f727a.gz"
+            }
+          },
+          "revision_id": "8220b276e46056498c74122be8cc7623a43cf92f4ca917f7319900155c6d74a5"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "103a0f7f-9d58-4fc0-a2b1-33855c76af92": {
+      "current_revision": "ec47dcf29610ea3600905872309b9d6353f474b6ce89fbb3c92acde6eb679c08",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:22:13.741097Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave93/findings.md",
+              "sha256": "4e1deb1bf913f25502c5e2cb4aac722cb7ab2e37dfbbef8dd7a35f0facea02a8",
+              "size_bytes": 6720,
+              "snapshot": "catalog/snapshots/4e1deb1bf913f25502c5e2cb4aac722cb7ab2e37dfbbef8dd7a35f0facea02a8.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave93/manifest.json",
+              "sha256": "2215c6fe8eb026751d25d37316cbbfb12ca5071e24f2346666ed44066f181509",
+              "size_bytes": 110588,
+              "snapshot": "catalog/snapshots/2215c6fe8eb026751d25d37316cbbfb12ca5071e24f2346666ed44066f181509.gz"
+            }
+          },
+          "revision_id": "ec47dcf29610ea3600905872309b9d6353f474b6ce89fbb3c92acde6eb679c08"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "11b970be-fea1-4130-bc97-c20d89c59f54": {
+      "current_revision": "76cd149911fd476abfa72215eb9c822b1575632f962946330a6181715043e631",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:26:19.861545Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave135/findings.md",
+              "sha256": "9f01e81b376424f689dbe8b98d66d8ceaa3b770531530bf27d10f9dd25868519",
+              "size_bytes": 5901,
+              "snapshot": "catalog/snapshots/9f01e81b376424f689dbe8b98d66d8ceaa3b770531530bf27d10f9dd25868519.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave135/manifest.json",
+              "sha256": "c73ff40e5920590cfd64407cb67f33f4a70137411ff5186c080f9a51f8811431",
+              "size_bytes": 127691,
+              "snapshot": "catalog/snapshots/c73ff40e5920590cfd64407cb67f33f4a70137411ff5186c080f9a51f8811431.gz"
+            }
+          },
+          "revision_id": "76cd149911fd476abfa72215eb9c822b1575632f962946330a6181715043e631"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "11bc1180-0fca-4403-b33f-9dd8d64df760": {
+      "current_revision": "6fd014a3f3f173c3e3d90268aa4f1723825f49e537a03a489925511763dd2603",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:15:32.418808Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave87/findings.md",
+              "sha256": "849a9ab5e8e2ae550078ee41278d8e37bb02d5a63c8cb5d4d41ec2a69100d3c1",
+              "size_bytes": 6958,
+              "snapshot": "catalog/snapshots/849a9ab5e8e2ae550078ee41278d8e37bb02d5a63c8cb5d4d41ec2a69100d3c1.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave87/manifest.json",
+              "sha256": "ee9a6a6bb40d57c0f490c98e5f536a465646afe03bb07398248fbe436de1b156",
+              "size_bytes": 153595,
+              "snapshot": "catalog/snapshots/ee9a6a6bb40d57c0f490c98e5f536a465646afe03bb07398248fbe436de1b156.gz"
+            }
+          },
+          "revision_id": "6fd014a3f3f173c3e3d90268aa4f1723825f49e537a03a489925511763dd2603"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "11fb56c9-958e-44c9-a776-9b0ed3b5b0ef": {
+      "current_revision": "9efb788edf794ad69104fb7ade535ea97cbda5fe36193a007d4509cf29e45767",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:47:44.161718Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave34/findings.md",
+              "sha256": "cc06467dd404c24a4922ab3602f1c5ce1b6e9d67725bc343ada31ceedb73e524",
+              "size_bytes": 6573,
+              "snapshot": "catalog/snapshots/cc06467dd404c24a4922ab3602f1c5ce1b6e9d67725bc343ada31ceedb73e524.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave34/manifest.json",
+              "sha256": "297fb89568518e7c0ba2dba3a194043ffbf00cb3063d445a1ac52a352676da7d",
+              "size_bytes": 100391,
+              "snapshot": "catalog/snapshots/297fb89568518e7c0ba2dba3a194043ffbf00cb3063d445a1ac52a352676da7d.gz"
+            }
+          },
+          "revision_id": "9efb788edf794ad69104fb7ade535ea97cbda5fe36193a007d4509cf29e45767"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "14227f13-2f7e-42c4-a1b4-f71da867f007": {
+      "current_revision": "8b921a174e04c46c34d5f39683d9266eb618b72d3cc0852e16656058069ebea3",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T08:16:41.914650Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave21/findings.md",
+              "sha256": "35c09e3c5694a9589a3c91d40c98706b66d134447decb892dbbac1c0344eb774",
+              "size_bytes": 20894,
+              "snapshot": "catalog/snapshots/35c09e3c5694a9589a3c91d40c98706b66d134447decb892dbbac1c0344eb774.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave21/manifest.json",
+              "sha256": "9413270f2d3cead351dc1dc876ee39f8f64131dd03f61e2950cc0b0c11a7db03",
+              "size_bytes": 327366,
+              "snapshot": "catalog/snapshots/9413270f2d3cead351dc1dc876ee39f8f64131dd03f61e2950cc0b0c11a7db03.gz"
+            }
+          },
+          "revision_id": "5d5ad63d2bc9d58a3552555d9b73a79cede82850fc098fb7cea33b2c2fe1f526"
+        },
+        {
+          "imported_at": "2026-12-13T08:17:28.425029Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave21/findings.md",
+              "sha256": "e59ad90640c05550d3f05f916683e599c355a421a8b4c51f576794bbaad5bdef",
+              "size_bytes": 21055,
+              "snapshot": "catalog/snapshots/e59ad90640c05550d3f05f916683e599c355a421a8b4c51f576794bbaad5bdef.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave21/manifest.json",
+              "sha256": "9413270f2d3cead351dc1dc876ee39f8f64131dd03f61e2950cc0b0c11a7db03",
+              "size_bytes": 327366,
+              "snapshot": "catalog/snapshots/9413270f2d3cead351dc1dc876ee39f8f64131dd03f61e2950cc0b0c11a7db03.gz"
+            }
+          },
+          "revision_id": "8b921a174e04c46c34d5f39683d9266eb618b72d3cc0852e16656058069ebea3"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "1a4fbb67-fe53-4be0-8ccd-36c1bccd2270": {
+      "current_revision": "f2ab43687aa7883bd7e607fd2a4dce556d307971a7d6cd9461026c95f1ce0311",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T08:12:39.578561Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave20/findings.md",
+              "sha256": "41c9f791c4310e0bdf82e0f11836143598a2b2ac9121ffa7ee6977196a98f01d",
+              "size_bytes": 17415,
+              "snapshot": "catalog/snapshots/41c9f791c4310e0bdf82e0f11836143598a2b2ac9121ffa7ee6977196a98f01d.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave20/manifest.json",
+              "sha256": "6c61e67e0dba4b3215b64d90cac4eb7add86ed3c497803bc294edd506802a7d0",
+              "size_bytes": 229700,
+              "snapshot": "catalog/snapshots/6c61e67e0dba4b3215b64d90cac4eb7add86ed3c497803bc294edd506802a7d0.gz"
+            }
+          },
+          "revision_id": "f2ab43687aa7883bd7e607fd2a4dce556d307971a7d6cd9461026c95f1ce0311"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "1bd147af-d710-490b-a8db-5c6c9af0fceb": {
+      "current_revision": "130efd45b21c4f279dfd7c1d97393df0dcc20bbec543108157e93d5d507b30f3",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:04:52.451170Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave74/findings.md",
+              "sha256": "79fcf328c3cad0562e4e150fef540067d56f15b7bed7d4347337a2dca05e69cb",
+              "size_bytes": 6530,
+              "snapshot": "catalog/snapshots/79fcf328c3cad0562e4e150fef540067d56f15b7bed7d4347337a2dca05e69cb.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave74/manifest.json",
+              "sha256": "f21d9f3b1730ff944e5d5c9ea629ee8acc22861054b6c7ad4ada744b66400aa2",
+              "size_bytes": 135207,
+              "snapshot": "catalog/snapshots/f21d9f3b1730ff944e5d5c9ea629ee8acc22861054b6c7ad4ada744b66400aa2.gz"
+            }
+          },
+          "revision_id": "130efd45b21c4f279dfd7c1d97393df0dcc20bbec543108157e93d5d507b30f3"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "1cf68289-b961-4c67-9a08-5090ffc4b286": {
+      "current_revision": "9e276625ded40a470f8f96f73a447a834234df43934c3eb4c4f79b637d5d5a2a",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:20:55.797494Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave131/findings.md",
+              "sha256": "b223895a0dda618d6d6e8969ed29992b18e2efec3b5694d60b1def6d5b996d83",
+              "size_bytes": 7194,
+              "snapshot": "catalog/snapshots/b223895a0dda618d6d6e8969ed29992b18e2efec3b5694d60b1def6d5b996d83.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave131/manifest.json",
+              "sha256": "9374434831cccef8513850f9f3a83fc90abdb747a55cb813537e44d53655d412",
+              "size_bytes": 109114,
+              "snapshot": "catalog/snapshots/9374434831cccef8513850f9f3a83fc90abdb747a55cb813537e44d53655d412.gz"
+            }
+          },
+          "revision_id": "9e276625ded40a470f8f96f73a447a834234df43934c3eb4c4f79b637d5d5a2a"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "1eb357ec-8640-4f65-b97f-2c6ee0a9a679": {
+      "current_revision": "5976c7923a125cd9d9d88b91bd0b4eaec35a106e9e8771c172b806f55e594388",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:55:02.075945Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave106/findings.md",
+              "sha256": "ab0b9e853648b3dbec0d426baf8bf4565f1c44e88d90b60f62ba753c26c5eea9",
+              "size_bytes": 7140,
+              "snapshot": "catalog/snapshots/ab0b9e853648b3dbec0d426baf8bf4565f1c44e88d90b60f62ba753c26c5eea9.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave106/manifest.json",
+              "sha256": "c893c7582fd9aa78a9729cb3d046461913825e66a8d6b8c91bc157b68a41055d",
+              "size_bytes": 132651,
+              "snapshot": "catalog/snapshots/c893c7582fd9aa78a9729cb3d046461913825e66a8d6b8c91bc157b68a41055d.gz"
+            }
+          },
+          "revision_id": "5976c7923a125cd9d9d88b91bd0b4eaec35a106e9e8771c172b806f55e594388"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "255dd626-122d-4334-a469-48c1a5514840": {
+      "current_revision": "58a5870594238262a8426ea1ff4cf19a15de96c349e3c1aaab3c59c1e3c59429",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:51:58.110746Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave103/findings.md",
+              "sha256": "3c119a47955150dfac78677dfad7b44adab37ad1a2c3368bde4c6e46bdd9f689",
+              "size_bytes": 7685,
+              "snapshot": "catalog/snapshots/3c119a47955150dfac78677dfad7b44adab37ad1a2c3368bde4c6e46bdd9f689.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave103/manifest.json",
+              "sha256": "12dc61e05a279dc7e6f1c91b8e7150e1f1fb590b0c3a2db1c505121d149f7638",
+              "size_bytes": 123874,
+              "snapshot": "catalog/snapshots/12dc61e05a279dc7e6f1c91b8e7150e1f1fb590b0c3a2db1c505121d149f7638.gz"
+            }
+          },
+          "revision_id": "85c3808b3d066d76f708e60f34d392d0314fa8a2e95008f8b73daac5a81f3e7c"
+        },
+        {
+          "imported_at": "2026-12-13T14:00:33.449791Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave103/findings.md",
+              "sha256": "ef3ed5a39eac8b3b2194cb92da06a7d86d61ba2cb88ef60e26f97741e04165fe",
+              "size_bytes": 7731,
+              "snapshot": "catalog/snapshots/ef3ed5a39eac8b3b2194cb92da06a7d86d61ba2cb88ef60e26f97741e04165fe.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave103/manifest.json",
+              "sha256": "12dc61e05a279dc7e6f1c91b8e7150e1f1fb590b0c3a2db1c505121d149f7638",
+              "size_bytes": 123874,
+              "snapshot": "catalog/snapshots/12dc61e05a279dc7e6f1c91b8e7150e1f1fb590b0c3a2db1c505121d149f7638.gz"
+            }
+          },
+          "revision_id": "58a5870594238262a8426ea1ff4cf19a15de96c349e3c1aaab3c59c1e3c59429"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "2777358e-464a-4d9d-afb3-208d45df944d": {
+      "current_revision": "00faa4dabb576f3b4dd9abfb825a772162bd03b0f368d3f13c85fb42611ba754",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:11:03.315636Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave122/findings.md",
+              "sha256": "875cee642a2e6690dd355e3d5f712a4c30485dd27211e96d58840d7780f5cc0d",
+              "size_bytes": 7247,
+              "snapshot": "catalog/snapshots/875cee642a2e6690dd355e3d5f712a4c30485dd27211e96d58840d7780f5cc0d.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave122/manifest.json",
+              "sha256": "391a1d0236267d46ddf066858bc7b5ff6590ba86430dc9790d6eef8941805916",
+              "size_bytes": 106608,
+              "snapshot": "catalog/snapshots/391a1d0236267d46ddf066858bc7b5ff6590ba86430dc9790d6eef8941805916.gz"
+            }
+          },
+          "revision_id": "00faa4dabb576f3b4dd9abfb825a772162bd03b0f368d3f13c85fb42611ba754"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "2d78e3bb-77ec-4c7d-9b78-e418324eb9e4": {
+      "current_revision": "7ff016f54fef03f7b8f1df2d64b41df5683ce6dc2fa13e5945ed38c2fca12c97",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:59:34.490014Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave70/findings.md",
+              "sha256": "04dc9eb3ded51f5d584d489fcd70e80b540605a65bd46bba4110b0a856a64880",
+              "size_bytes": 6154,
+              "snapshot": "catalog/snapshots/04dc9eb3ded51f5d584d489fcd70e80b540605a65bd46bba4110b0a856a64880.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave70/manifest.json",
+              "sha256": "7d982d0603098fa667eabd5b2e6c17bec0b12d7a8c67ffdc498350e072fa7d4d",
+              "size_bytes": 112288,
+              "snapshot": "catalog/snapshots/7d982d0603098fa667eabd5b2e6c17bec0b12d7a8c67ffdc498350e072fa7d4d.gz"
+            }
+          },
+          "revision_id": "7ff016f54fef03f7b8f1df2d64b41df5683ce6dc2fa13e5945ed38c2fca12c97"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "317f3b2f-f34c-453b-88f8-2c7a20a2d61d": {
+      "current_revision": "6f6b64585ef8f708ea8c6952364f85fcb6ef4f971600f5833aad213bc8d61905",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:25:03.551708Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave134/findings.md",
+              "sha256": "9dc567b7eed008befe9f0d1b4b3cb779cc0602c90ce09eb393aab885dee7b56b",
+              "size_bytes": 5951,
+              "snapshot": "catalog/snapshots/9dc567b7eed008befe9f0d1b4b3cb779cc0602c90ce09eb393aab885dee7b56b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave134/manifest.json",
+              "sha256": "0fcd98d5f5fa1d880b7302e7d77c4c4e5a8175e55072978a824ec46c45b9152e",
+              "size_bytes": 102522,
+              "snapshot": "catalog/snapshots/0fcd98d5f5fa1d880b7302e7d77c4c4e5a8175e55072978a824ec46c45b9152e.gz"
+            }
+          },
+          "revision_id": "ad9027386304853efb717919cc20868f0b533d8fd1621b4ced79b4e8368ee38b"
+        },
+        {
+          "imported_at": "2026-12-13T14:34:48.776179Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave134/findings.md",
+              "sha256": "cea65c9ee5cb4d2ae95b12eb5d67e98c51f6a2d756183f302efccebfb48b06be",
+              "size_bytes": 5999,
+              "snapshot": "catalog/snapshots/cea65c9ee5cb4d2ae95b12eb5d67e98c51f6a2d756183f302efccebfb48b06be.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave134/manifest.json",
+              "sha256": "0fcd98d5f5fa1d880b7302e7d77c4c4e5a8175e55072978a824ec46c45b9152e",
+              "size_bytes": 102522,
+              "snapshot": "catalog/snapshots/0fcd98d5f5fa1d880b7302e7d77c4c4e5a8175e55072978a824ec46c45b9152e.gz"
+            }
+          },
+          "revision_id": "6f6b64585ef8f708ea8c6952364f85fcb6ef4f971600f5833aad213bc8d61905"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "3656d0c0-614a-48db-ad60-64689174e308": {
+      "current_revision": "87576f2f2b02f830ef63817bb80a0becb19a1b7cfec3cadeeac2cb3d8648ca6d",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:13:59.354881Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave124/findings.md",
+              "sha256": "c1edb83e323bed40545b337ad6a03e116a10c27447472534c9233b8fc0c41580",
+              "size_bytes": 6084,
+              "snapshot": "catalog/snapshots/c1edb83e323bed40545b337ad6a03e116a10c27447472534c9233b8fc0c41580.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave124/manifest.json",
+              "sha256": "19647fabbe36630df681bf3c25131a834dad7d5e116f6f776ac68b995e4e1994",
+              "size_bytes": 127930,
+              "snapshot": "catalog/snapshots/19647fabbe36630df681bf3c25131a834dad7d5e116f6f776ac68b995e4e1994.gz"
+            }
+          },
+          "revision_id": "87576f2f2b02f830ef63817bb80a0becb19a1b7cfec3cadeeac2cb3d8648ca6d"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "37369337-aada-4ad2-ba4c-cedb41c3130a": {
+      "current_revision": "f1ba1a0998a7439542886c7fed3103fa1ae817702a9dacafbef116d0adaada0c",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:30:16.541740Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave27/findings.md",
+              "sha256": "5f99e7f6ddd0b889668aadebf5f24c43cf1f5aacd6c97a373410fbeb4c7c6390",
+              "size_bytes": 10945,
+              "snapshot": "catalog/snapshots/5f99e7f6ddd0b889668aadebf5f24c43cf1f5aacd6c97a373410fbeb4c7c6390.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave27/manifest.json",
+              "sha256": "bc88a58ff1a08b052b8cd252cec7e80ab35f91e76d396d5cfd3410ccb5fd76eb",
+              "size_bytes": 132512,
+              "snapshot": "catalog/snapshots/bc88a58ff1a08b052b8cd252cec7e80ab35f91e76d396d5cfd3410ccb5fd76eb.gz"
+            }
+          },
+          "revision_id": "f1ba1a0998a7439542886c7fed3103fa1ae817702a9dacafbef116d0adaada0c"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "39fbeaa7-221f-4ba1-9539-e5671ebe3b5b": {
+      "current_revision": "9ae2d36b394ffc0d43e7262bcb797c91ccfc05fdd73934799be0c65ea985a659",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:52:32.938370Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave37/findings.md",
+              "sha256": "8c6ba044adb676c0b4de7d5a88f627f68ad4cf57a58295fe9c4dc821f5dbd2cf",
+              "size_bytes": 7704,
+              "snapshot": "catalog/snapshots/8c6ba044adb676c0b4de7d5a88f627f68ad4cf57a58295fe9c4dc821f5dbd2cf.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave37/manifest.json",
+              "sha256": "8c0ff41d5703e22658b6e33de8c6e316fcd7a37b3d43791bf8112dd4e3d3547a",
+              "size_bytes": 118779,
+              "snapshot": "catalog/snapshots/8c0ff41d5703e22658b6e33de8c6e316fcd7a37b3d43791bf8112dd4e3d3547a.gz"
+            }
+          },
+          "revision_id": "9ae2d36b394ffc0d43e7262bcb797c91ccfc05fdd73934799be0c65ea985a659"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "3de4abe4-4b71-47f9-b393-ec262a574f56": {
+      "current_revision": "1ab20767d9ed0a99ef2ab7b2a9fe3b80baa8b2329ad841446f57bb8a26784e87",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:41:31.226703Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave13/findings.md",
+              "sha256": "e87483e91b8ea97afea3365e3c5086446126fcca8e5bdf12fc1c1f253cfaf617",
+              "size_bytes": 12910,
+              "snapshot": "catalog/snapshots/e87483e91b8ea97afea3365e3c5086446126fcca8e5bdf12fc1c1f253cfaf617.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave13/manifest.json",
+              "sha256": "2a187e03bfce69bae6bd7ff9694bb540b3b717527f1e78f1967c5bda38faf973",
+              "size_bytes": 245551,
+              "snapshot": "catalog/snapshots/2a187e03bfce69bae6bd7ff9694bb540b3b717527f1e78f1967c5bda38faf973.gz"
+            }
+          },
+          "revision_id": "1ab20767d9ed0a99ef2ab7b2a9fe3b80baa8b2329ad841446f57bb8a26784e87"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "40ad861d-8b07-427b-8085-b39f0fc4a5e7": {
+      "current_revision": "4012c6b65cb1d71b78608992ad987a69698afc569a5b02cd40edc69dbf06b3ec",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:54:12.502357Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave15/findings.md",
+              "sha256": "5c7f08a5cac524befc6f7f5f77d42b71e66a2a0cb1642a266cfd88f0ddeb6cd7",
+              "size_bytes": 20339,
+              "snapshot": "catalog/snapshots/5c7f08a5cac524befc6f7f5f77d42b71e66a2a0cb1642a266cfd88f0ddeb6cd7.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave15/manifest.json",
+              "sha256": "46fe4f75c8664bafb83174668a1a32ad66b06d5a583482d32b08abbb2d9d9660",
+              "size_bytes": 381506,
+              "snapshot": "catalog/snapshots/46fe4f75c8664bafb83174668a1a32ad66b06d5a583482d32b08abbb2d9d9660.gz"
+            }
+          },
+          "revision_id": "4012c6b65cb1d71b78608992ad987a69698afc569a5b02cd40edc69dbf06b3ec"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "40f89533-b05f-4b49-926e-19424ae508d3": {
+      "current_revision": "fe0f0a40c9fd7a67e86af46d18d313056bc8fa73514f36bb67a7c823587a0c1c",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:53:47.148550Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave63/findings.md",
+              "sha256": "84def01a0d28eb3a949c71d61a4e5df7ef23cb5846de32adb87fdc1fbba3f407",
+              "size_bytes": 8212,
+              "snapshot": "catalog/snapshots/84def01a0d28eb3a949c71d61a4e5df7ef23cb5846de32adb87fdc1fbba3f407.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave63/manifest.json",
+              "sha256": "54ec07ea173bc4dc1fff93fd52de5b76a6a66aaacd3e3b954c7daceaa6b8563d",
+              "size_bytes": 146062,
+              "snapshot": "catalog/snapshots/54ec07ea173bc4dc1fff93fd52de5b76a6a66aaacd3e3b954c7daceaa6b8563d.gz"
+            }
+          },
+          "revision_id": "fe0f0a40c9fd7a67e86af46d18d313056bc8fa73514f36bb67a7c823587a0c1c"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "41377f0a-a6d1-48ae-be91-ca91b338e583": {
+      "current_revision": "02d20f568a862db3da10553729fde1222ef56ba5b72246ced829f64444dbc53c",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:44:22.693344Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave32/findings.md",
+              "sha256": "975970f449705a21193f75edd7f7372abfc81b7c9ab94fe9070e2feb0630130f",
+              "size_bytes": 8517,
+              "snapshot": "catalog/snapshots/975970f449705a21193f75edd7f7372abfc81b7c9ab94fe9070e2feb0630130f.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave32/manifest.json",
+              "sha256": "7b129f5173eb45b06fd404724ffb0b489f13d7e9a8315dfd8bb6243cbc3ddeba",
+              "size_bytes": 146586,
+              "snapshot": "catalog/snapshots/7b129f5173eb45b06fd404724ffb0b489f13d7e9a8315dfd8bb6243cbc3ddeba.gz"
+            }
+          },
+          "revision_id": "02d20f568a862db3da10553729fde1222ef56ba5b72246ced829f64444dbc53c"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "4291651e-6194-4a16-ba37-efe07e50bfa5": {
+      "current_revision": "e7cd235a84e18207cd24e97f8aa62929e71431d65ad7ab49b1ff9b2fedf714c4",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:23:01.576007Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave133/findings.md",
+              "sha256": "0e7b0b2a6873451eb68e941d1401a6da5a17b4feaf05a5817767ea7b8c357798",
+              "size_bytes": 6490,
+              "snapshot": "catalog/snapshots/0e7b0b2a6873451eb68e941d1401a6da5a17b4feaf05a5817767ea7b8c357798.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave133/manifest.json",
+              "sha256": "92099a0f0b61bfae27a5091dceb07d74dc42b5ff5660e0fdeded8f85ec2511ba",
+              "size_bytes": 101191,
+              "snapshot": "catalog/snapshots/92099a0f0b61bfae27a5091dceb07d74dc42b5ff5660e0fdeded8f85ec2511ba.gz"
+            }
+          },
+          "revision_id": "e7cd235a84e18207cd24e97f8aa62929e71431d65ad7ab49b1ff9b2fedf714c4"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "43333beb-0d0a-47ed-8c59-6b687d1f1854": {
+      "current_revision": "dfe6a9182fc031944d5c65e241184a7b947553b4c019cda2b079cb4776a1615c",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:41:09.498128Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave46/findings.md",
+              "sha256": "eabfeed2ccfb83954261be2cced3f419c6b781a983b0ec3f89ec8d1b3cf1c82f",
+              "size_bytes": 7827,
+              "snapshot": "catalog/snapshots/eabfeed2ccfb83954261be2cced3f419c6b781a983b0ec3f89ec8d1b3cf1c82f.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave46/manifest.json",
+              "sha256": "971fd4f97f1c87cde9349fa5005141e6b0df7ad720ecaf45d19aac0ba47b1707",
+              "size_bytes": 132927,
+              "snapshot": "catalog/snapshots/971fd4f97f1c87cde9349fa5005141e6b0df7ad720ecaf45d19aac0ba47b1707.gz"
+            }
+          },
+          "revision_id": "dfe6a9182fc031944d5c65e241184a7b947553b4c019cda2b079cb4776a1615c"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "458b5142-b9d2-4740-b337-01c5d4b67a11": {
+      "current_revision": "744f6a8ed4ef1eb20d96d0a79dc7799c60f5ac670208fc211e88c3deecb2e065",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:03:00.690318Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave114/findings.md",
+              "sha256": "0c12d192fe8ea4199f6ecf9695e77c4347a29f532e1ac614529ce61224443d4f",
+              "size_bytes": 5682,
+              "snapshot": "catalog/snapshots/0c12d192fe8ea4199f6ecf9695e77c4347a29f532e1ac614529ce61224443d4f.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave114/manifest.json",
+              "sha256": "00cd03e9639976ac51499415fec1b257d16bcd42cd1d76eecb8ad156b1131f47",
+              "size_bytes": 135012,
+              "snapshot": "catalog/snapshots/00cd03e9639976ac51499415fec1b257d16bcd42cd1d76eecb8ad156b1131f47.gz"
+            }
+          },
+          "revision_id": "744f6a8ed4ef1eb20d96d0a79dc7799c60f5ac670208fc211e88c3deecb2e065"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "4b519e4e-c326-45af-934f-43175216ee48": {
+      "current_revision": "eddafbc0730e37f0a361dd890cf0f63a9e870e2a1f1037586f8b6d7994c775c6",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:22:38.145906Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave24/findings.md",
+              "sha256": "2c1bd29a63009481ea8872ca5ff9f7fa337a960e552725a6face4827b3666c6c",
+              "size_bytes": 12283,
+              "snapshot": "catalog/snapshots/2c1bd29a63009481ea8872ca5ff9f7fa337a960e552725a6face4827b3666c6c.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave24/manifest.json",
+              "sha256": "5768faf42ad63fdbf9d441aca568a54e71e51b377b0855be2c124d395094293e",
+              "size_bytes": 165308,
+              "snapshot": "catalog/snapshots/5768faf42ad63fdbf9d441aca568a54e71e51b377b0855be2c124d395094293e.gz"
+            }
+          },
+          "revision_id": "eddafbc0730e37f0a361dd890cf0f63a9e870e2a1f1037586f8b6d7994c775c6"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "4c8149ab-2d1d-4f50-b040-99d9b495aaf3": {
+      "current_revision": "eca6d2bc74a8de4f62d1423caa64bee7946e09ad25f0b1bd9917ad6e1fd2918b",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:55:56.938006Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave64/findings.md",
+              "sha256": "da953ef064a8266384c00958c5c7f829f710078d015b8df548ee13ef32f34e6d",
+              "size_bytes": 8633,
+              "snapshot": "catalog/snapshots/da953ef064a8266384c00958c5c7f829f710078d015b8df548ee13ef32f34e6d.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave64/manifest.json",
+              "sha256": "64970a99b8875866d2c8edca8e6ef754561b623d28117200b1d0a1275d5a204f",
+              "size_bytes": 139244,
+              "snapshot": "catalog/snapshots/64970a99b8875866d2c8edca8e6ef754561b623d28117200b1d0a1275d5a204f.gz"
+            }
+          },
+          "revision_id": "eca6d2bc74a8de4f62d1423caa64bee7946e09ad25f0b1bd9917ad6e1fd2918b"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "4c8d46a1-938f-4b3a-80be-96e0a0f18971": {
+      "current_revision": "1c880ab1fb8c535cdb924cf450eb58979e45ba7b1922fcbeaec94466a0bf8cfd",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T08:20:59.224332Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave22/findings.md",
+              "sha256": "9bcfcda3d8f4e40f42e51b3a4ff8c7bfbd901e1aed46842869dc5e4bdd6ed56e",
+              "size_bytes": 22365,
+              "snapshot": "catalog/snapshots/9bcfcda3d8f4e40f42e51b3a4ff8c7bfbd901e1aed46842869dc5e4bdd6ed56e.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave22/manifest.json",
+              "sha256": "3bd7e6ff4c0d996ae8c67faf436b23c3842901847accf8ed13fd555c7ac5f793",
+              "size_bytes": 341941,
+              "snapshot": "catalog/snapshots/3bd7e6ff4c0d996ae8c67faf436b23c3842901847accf8ed13fd555c7ac5f793.gz"
+            }
+          },
+          "revision_id": "1c880ab1fb8c535cdb924cf450eb58979e45ba7b1922fcbeaec94466a0bf8cfd"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "4e5709e1-f4cb-4da0-b886-dcfaa0a7db84": {
+      "current_revision": "45d752398ff4b991a4dc2ccbb0a195178500cc990b61174dc8ef2ecf99e965f6",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:00:33.449791Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave112/findings.md",
+              "sha256": "90a6af22d5e11485da7a03a7022a00d7aae26fb5e68d7477b61492c6a2d2f172",
+              "size_bytes": 6395,
+              "snapshot": "catalog/snapshots/90a6af22d5e11485da7a03a7022a00d7aae26fb5e68d7477b61492c6a2d2f172.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave112/manifest.json",
+              "sha256": "e11e82b4a3adb74fff25b101f44e2267fd9cc3a33f46a9ab1003b5adebd1946e",
+              "size_bytes": 146612,
+              "snapshot": "catalog/snapshots/e11e82b4a3adb74fff25b101f44e2267fd9cc3a33f46a9ab1003b5adebd1946e.gz"
+            }
+          },
+          "revision_id": "45d752398ff4b991a4dc2ccbb0a195178500cc990b61174dc8ef2ecf99e965f6"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "51f4eb29-9413-4641-ac94-4754707b87f3": {
+      "current_revision": "dc5636fedbc05abcfe56cf1ab7d25df84c1a90d73e8f99214b96b6db4eccfa77",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:31:09.527940Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave10/findings.md",
+              "sha256": "235811d207056f29728f9649aab5926dc6d9b482b7703ec51fd6a0e4e9812e38",
+              "size_bytes": 12375,
+              "snapshot": "catalog/snapshots/235811d207056f29728f9649aab5926dc6d9b482b7703ec51fd6a0e4e9812e38.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave10/manifest.json",
+              "sha256": "80d13a883acbad776eb69de135073b64ada6d2a319b6e3b9b5bc7f5553e255ef",
+              "size_bytes": 319294,
+              "snapshot": "catalog/snapshots/80d13a883acbad776eb69de135073b64ada6d2a319b6e3b9b5bc7f5553e255ef.gz"
+            }
+          },
+          "revision_id": "dc5636fedbc05abcfe56cf1ab7d25df84c1a90d73e8f99214b96b6db4eccfa77"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "56206be7-2af0-44d1-aa42-00eed7e3e0a7": {
+      "current_revision": "743ec897c63cbe8fa7296c04e6bc2599b682317274c257feccf96239141ddcdf",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:38:46.137557Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave12/findings.md",
+              "sha256": "a21e0a59465a0db280babdd5d64ee73b7f136a227563e0809d8923e2a7ae4a38",
+              "size_bytes": 13121,
+              "snapshot": "catalog/snapshots/a21e0a59465a0db280babdd5d64ee73b7f136a227563e0809d8923e2a7ae4a38.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave12/manifest.json",
+              "sha256": "0c0dfb16b50d1a045ef2edc6839f569ac2e58b0efeff2dad677bd753b6deef2e",
+              "size_bytes": 359526,
+              "snapshot": "catalog/snapshots/0c0dfb16b50d1a045ef2edc6839f569ac2e58b0efeff2dad677bd753b6deef2e.gz"
+            }
+          },
+          "revision_id": "743ec897c63cbe8fa7296c04e6bc2599b682317274c257feccf96239141ddcdf"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "5d00aef0-2275-4510-a216-28bf429aefcc": {
+      "current_revision": "e304db636f09dced3d0fd9ae3bb75fd10d77d9b050baf059e64c9d8e88d9ba71",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:45:50.647595Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave53/findings.md",
+              "sha256": "48413416b7df39cefaf3d11b0fac9ae5b87198aa02d714a0876361bc7b0d972a",
+              "size_bytes": 6170,
+              "snapshot": "catalog/snapshots/48413416b7df39cefaf3d11b0fac9ae5b87198aa02d714a0876361bc7b0d972a.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave53/manifest.json",
+              "sha256": "547504e216f70a0df53e01c55deed29b9c99567dfe712582680e96e0f9a59cdc",
+              "size_bytes": 150063,
+              "snapshot": "catalog/snapshots/547504e216f70a0df53e01c55deed29b9c99567dfe712582680e96e0f9a59cdc.gz"
+            }
+          },
+          "revision_id": "e304db636f09dced3d0fd9ae3bb75fd10d77d9b050baf059e64c9d8e88d9ba71"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "5d475f43-6408-4dc8-9985-6d3e4417cc05": {
+      "current_revision": "3816fbafe195850228756d633472367b2270d63b9f84176668888de2ff30b746",
+      "revisions": [
+        {
+          "imported_at": "2026-12-12T23:56:04.788307Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave7/findings.md",
+              "sha256": "105788ac9b29ed80425aad086ec4e82ab4864205a9e3f56d8ce177876006d966",
+              "size_bytes": 18555,
+              "snapshot": "catalog/snapshots/105788ac9b29ed80425aad086ec4e82ab4864205a9e3f56d8ce177876006d966.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave7/manifest.json",
+              "sha256": "1a60422640622454ce43b393d6340bbef87d403da2688faf0319efd248bba0c8",
+              "size_bytes": 397371,
+              "snapshot": "catalog/snapshots/1a60422640622454ce43b393d6340bbef87d403da2688faf0319efd248bba0c8.gz"
+            }
+          },
+          "revision_id": "3816fbafe195850228756d633472367b2270d63b9f84176668888de2ff30b746"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "5da3fe2d-3b7d-41c5-918c-f430290ed7e4": {
+      "current_revision": "ba901525dec2dfa52d6b84583e17046138e34bfe9390cb0d0f192c1707a53ef6",
+      "revisions": [
+        {
+          "imported_at": "2026-12-12T23:59:42.539956Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave8/findings.md",
+              "sha256": "7932b16ec23af65e2d9b2a8242348605e48c48e80ed5e98d3e929d887fe5767c",
+              "size_bytes": 19465,
+              "snapshot": "catalog/snapshots/7932b16ec23af65e2d9b2a8242348605e48c48e80ed5e98d3e929d887fe5767c.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave8/manifest.json",
+              "sha256": "057dff463b40e7e19826781743ed1d69c8f884107d9646cf8cafcc56e6b9104c",
+              "size_bytes": 487608,
+              "snapshot": "catalog/snapshots/057dff463b40e7e19826781743ed1d69c8f884107d9646cf8cafcc56e6b9104c.gz"
+            }
+          },
+          "revision_id": "ba901525dec2dfa52d6b84583e17046138e34bfe9390cb0d0f192c1707a53ef6"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "5e21ba27-d751-498c-b987-903eac6ff76a": {
+      "current_revision": "eb494845763e76a5bc82aa99453f4fe9af31ac1770086b6f6ab4bb5a60200d2e",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:35:36.254471Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave11/findings.md",
+              "sha256": "d411bfbec7855e53209d167bbca536e4905b4e2d7b302964d256845c6c0297bc",
+              "size_bytes": 13271,
+              "snapshot": "catalog/snapshots/d411bfbec7855e53209d167bbca536e4905b4e2d7b302964d256845c6c0297bc.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave11/manifest.json",
+              "sha256": "d797daa6c2d7c68240a73516180d1ec6676e431be671d6b1d40217bfc4b05440",
+              "size_bytes": 279520,
+              "snapshot": "catalog/snapshots/d797daa6c2d7c68240a73516180d1ec6676e431be671d6b1d40217bfc4b05440.gz"
+            }
+          },
+          "revision_id": "eb494845763e76a5bc82aa99453f4fe9af31ac1770086b6f6ab4bb5a60200d2e"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "5ea89546-7bc5-48bd-a840-14260a9db4f1": {
+      "current_revision": "9904933dca768c417e1cd4c2c0c2ac37cb62c3afb856956f002421b141638759",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:54:16.435490Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave105/findings.md",
+              "sha256": "da7be52470fcce283c75a7045eba0159151a7321213d5c7b7c066f4441b2e48c",
+              "size_bytes": 5667,
+              "snapshot": "catalog/snapshots/da7be52470fcce283c75a7045eba0159151a7321213d5c7b7c066f4441b2e48c.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave105/manifest.json",
+              "sha256": "7a849d397ff0ebd31823bea869399a89996e8f8b96d15ba1403c32d97304a8b2",
+              "size_bytes": 102997,
+              "snapshot": "catalog/snapshots/7a849d397ff0ebd31823bea869399a89996e8f8b96d15ba1403c32d97304a8b2.gz"
+            }
+          },
+          "revision_id": "9904933dca768c417e1cd4c2c0c2ac37cb62c3afb856956f002421b141638759"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "5ef0b1f2-f648-45f5-8c80-b7eeaa67482a": {
+      "current_revision": "2427c0105a1116afc411a91aeff94b749c26143f24f0e8316d98916d35c6c49c",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:46:23.320492Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave96/findings.md",
+              "sha256": "77c4138e610627c7e9d7ebde32f933154f5850d3711fdf60423a31aa9b6d179c",
+              "size_bytes": 5440,
+              "snapshot": "catalog/snapshots/77c4138e610627c7e9d7ebde32f933154f5850d3711fdf60423a31aa9b6d179c.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave96/manifest.json",
+              "sha256": "770c45eb38c2b7391734ca574f65b14776c40627d2d1463f5809a18048429015",
+              "size_bytes": 96274,
+              "snapshot": "catalog/snapshots/770c45eb38c2b7391734ca574f65b14776c40627d2d1463f5809a18048429015.gz"
+            }
+          },
+          "revision_id": "2427c0105a1116afc411a91aeff94b749c26143f24f0e8316d98916d35c6c49c"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "609a0617-f272-4aa0-9c1a-834e9831af13": {
+      "current_revision": "4f79a934cad9ac5b74cc94ca57fcda4de154d87f44c4c1e31dffd159aa4e10fd",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:19:51.542069Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave91/findings.md",
+              "sha256": "e9afad3c22272d2d548ad8c653c67bea6486b65b8510f0518f1fafd329dc5c05",
+              "size_bytes": 5464,
+              "snapshot": "catalog/snapshots/e9afad3c22272d2d548ad8c653c67bea6486b65b8510f0518f1fafd329dc5c05.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave91/manifest.json",
+              "sha256": "efb2b45ea829fb3c54efb18f83ee11fcceab489e03b8b54446dd155d8c29c163",
+              "size_bytes": 103040,
+              "snapshot": "catalog/snapshots/efb2b45ea829fb3c54efb18f83ee11fcceab489e03b8b54446dd155d8c29c163.gz"
+            }
+          },
+          "revision_id": "4f79a934cad9ac5b74cc94ca57fcda4de154d87f44c4c1e31dffd159aa4e10fd"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "60acb552-f281-4357-a283-80f2ab37f634": {
+      "current_revision": "50a70969d502f08db0d5cbd8d584a2c6d5e095b7407facc3c870ebc821411d67",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:42:51.006741Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave31/findings.md",
+              "sha256": "94f864510c20c9bbddaf41cdc95d1510f4c68d3aa60642dbf6b2400fac41befc",
+              "size_bytes": 7789,
+              "snapshot": "catalog/snapshots/94f864510c20c9bbddaf41cdc95d1510f4c68d3aa60642dbf6b2400fac41befc.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave31/manifest.json",
+              "sha256": "46ffd1a4b20d1a8d704e3f2400f7daba7fbcb67f3176370af8399aaba9153b98",
+              "size_bytes": 152822,
+              "snapshot": "catalog/snapshots/46ffd1a4b20d1a8d704e3f2400f7daba7fbcb67f3176370af8399aaba9153b98.gz"
+            }
+          },
+          "revision_id": "50a70969d502f08db0d5cbd8d584a2c6d5e095b7407facc3c870ebc821411d67"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "60adfcba-4e70-440a-8e29-83a0bb16c593": {
+      "current_revision": "2ac146a856ddf187e0bd3615b2fad0c54839c221c0551217382b65a2fefa7538",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T08:00:29.102038Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave17/findings.md",
+              "sha256": "3687977bcaa8aa1ade26765b846d748f4ef90912bf345f0a19f99e930eae7ca3",
+              "size_bytes": 20611,
+              "snapshot": "catalog/snapshots/3687977bcaa8aa1ade26765b846d748f4ef90912bf345f0a19f99e930eae7ca3.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave17/manifest.json",
+              "sha256": "66f8f80386ec29b0be81e2e100cfb034f7f5e1e634ebacadb8e17934aa581f68",
+              "size_bytes": 343503,
+              "snapshot": "catalog/snapshots/66f8f80386ec29b0be81e2e100cfb034f7f5e1e634ebacadb8e17934aa581f68.gz"
+            }
+          },
+          "revision_id": "2ac146a856ddf187e0bd3615b2fad0c54839c221c0551217382b65a2fefa7538"
+        }
+      ],
+      "storage_mode": "unified"
+    },
     "60ae7dd3-c56f-4aa7-a6ac-23796248a017": {
       "current_revision": "c6ed275a2fd319ffcdd38c8b09b3538d4a7665c8aa13fe305bf5ab1eb7e6a8f1",
       "legacy_source_present": true,
@@ -6928,6 +7994,942 @@
       ],
       "storage_mode": "unified"
     },
+    "61196eca-6937-43d3-bcca-6e79ddf250bb": {
+      "current_revision": "002656f0dd13397d1363510aefa166d46ea379b818c700b6468e38edb808e20f",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:58:15.332088Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave68/findings.md",
+              "sha256": "08286243e299ead577f470302e4f7aa6efea95f4d2b43624b825d073fdcb02f2",
+              "size_bytes": 8620,
+              "snapshot": "catalog/snapshots/08286243e299ead577f470302e4f7aa6efea95f4d2b43624b825d073fdcb02f2.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave68/manifest.json",
+              "sha256": "283c6db94b2dca05e9fe33fc74e92fd4850683108ddf706a48296028a52008d7",
+              "size_bytes": 114476,
+              "snapshot": "catalog/snapshots/283c6db94b2dca05e9fe33fc74e92fd4850683108ddf706a48296028a52008d7.gz"
+            }
+          },
+          "revision_id": "002656f0dd13397d1363510aefa166d46ea379b818c700b6468e38edb808e20f"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "61ccd0d0-06b5-4e67-813d-0b07f46fc75c": {
+      "current_revision": "13a9222f014c8a25b053d6316359934def884434edf58e6c49c4ecf9dcabc437",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:25:10.182759Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave25/findings.md",
+              "sha256": "113db0fb7422cb1998cb2d9454765000fad2c5541dbac0a818d175eaa969fb78",
+              "size_bytes": 10904,
+              "snapshot": "catalog/snapshots/113db0fb7422cb1998cb2d9454765000fad2c5541dbac0a818d175eaa969fb78.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave25/manifest.json",
+              "sha256": "f9d6b0ab39a588aa9fbd74e9b4d628ee6fbc6f44b4ce512d63310c2b0405e11e",
+              "size_bytes": 128595,
+              "snapshot": "catalog/snapshots/f9d6b0ab39a588aa9fbd74e9b4d628ee6fbc6f44b4ce512d63310c2b0405e11e.gz"
+            }
+          },
+          "revision_id": "13a9222f014c8a25b053d6316359934def884434edf58e6c49c4ecf9dcabc437"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "62f0d216-d56e-48a3-9681-ce708e1323c9": {
+      "current_revision": "df1a28f7b9cdc3eae33d9b0d9ecca399ca700187fa792d44d1ed37c7f94e45b2",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:32:57.017180Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave28/findings.md",
+              "sha256": "475980120ac6063bf4a8d956779db4b83f4d5c78e12b1afe3ab3704216cff27d",
+              "size_bytes": 9250,
+              "snapshot": "catalog/snapshots/475980120ac6063bf4a8d956779db4b83f4d5c78e12b1afe3ab3704216cff27d.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave28/manifest.json",
+              "sha256": "f9865f76734d9e44076f31caca1251e6f39ef740d0059723a2ab4fc582793cf3",
+              "size_bytes": 216962,
+              "snapshot": "catalog/snapshots/f9865f76734d9e44076f31caca1251e6f39ef740d0059723a2ab4fc582793cf3.gz"
+            }
+          },
+          "revision_id": "df1a28f7b9cdc3eae33d9b0d9ecca399ca700187fa792d44d1ed37c7f94e45b2"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "633b571e-51c8-4610-876b-6f9e7ca8f1dc": {
+      "current_revision": "4c5377e69b6629d45e0d004a4f7b0e680f6e9d0d88677c3b8f030d524a7aa6df",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T08:24:46.332554Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave23/findings.md",
+              "sha256": "78cf654bb6dcc7b5f7afaa4ee75169eea37efe7e034bc3125494b47c9f0e79a4",
+              "size_bytes": 22357,
+              "snapshot": "catalog/snapshots/78cf654bb6dcc7b5f7afaa4ee75169eea37efe7e034bc3125494b47c9f0e79a4.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave23/manifest.json",
+              "sha256": "e413cdf758e93dca617cc7fcb16b274a808a93575ae794342c03c407852d7a1f",
+              "size_bytes": 348833,
+              "snapshot": "catalog/snapshots/e413cdf758e93dca617cc7fcb16b274a808a93575ae794342c03c407852d7a1f.gz"
+            }
+          },
+          "revision_id": "4c5377e69b6629d45e0d004a4f7b0e680f6e9d0d88677c3b8f030d524a7aa6df"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "6b586452-8501-4027-831a-0bceeb6658a4": {
+      "current_revision": "5ca9d02007676cc426d72092dcc07f12b3379396780c769a15d78a1112e62a20",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:10:24.922607Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave80/findings.md",
+              "sha256": "5883e7deb18845a69c2bb482c8edc9fe09c28d5fd0411b05c621579bd7aaea5b",
+              "size_bytes": 8671,
+              "snapshot": "catalog/snapshots/5883e7deb18845a69c2bb482c8edc9fe09c28d5fd0411b05c621579bd7aaea5b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave80/manifest.json",
+              "sha256": "868cb190b50aa79a8eda4116ee5dc4b1b63ef347db897df4f379f721051a5edb",
+              "size_bytes": 147044,
+              "snapshot": "catalog/snapshots/868cb190b50aa79a8eda4116ee5dc4b1b63ef347db897df4f379f721051a5edb.gz"
+            }
+          },
+          "revision_id": "5ca9d02007676cc426d72092dcc07f12b3379396780c769a15d78a1112e62a20"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "6bdd2323-38f9-4edb-af26-3d841107e47a": {
+      "current_revision": "4ae771bfc54f763d561b094c4920ecc90c7c4c4afc56e5089fc21ab8ff0cb271",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:51:09.725193Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave36/findings.md",
+              "sha256": "ca2cdbd495c1747ad2208ddb9a699f7844bd4730810374fbbf546b7a75721f4c",
+              "size_bytes": 8770,
+              "snapshot": "catalog/snapshots/ca2cdbd495c1747ad2208ddb9a699f7844bd4730810374fbbf546b7a75721f4c.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave36/manifest.json",
+              "sha256": "1028c79dd8851fc18e40a302377e8f98bc479e644afddbef08e9b2a04a734221",
+              "size_bytes": 154653,
+              "snapshot": "catalog/snapshots/1028c79dd8851fc18e40a302377e8f98bc479e644afddbef08e9b2a04a734221.gz"
+            }
+          },
+          "revision_id": "4ae771bfc54f763d561b094c4920ecc90c7c4c4afc56e5089fc21ab8ff0cb271"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "6da2e7b1-6a4b-4e17-9950-8a07d532664c": {
+      "current_revision": "e5e09b8ed482e3be7180e8eb0a0ebe2432a0376e1e921904c0c88a029b1f9ca9",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:18:47.740337Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave90/findings.md",
+              "sha256": "4fa050a24c3291d07ac183c6c16fe5f4e595137b7629902ca0cc8e24eed72094",
+              "size_bytes": 6850,
+              "snapshot": "catalog/snapshots/4fa050a24c3291d07ac183c6c16fe5f4e595137b7629902ca0cc8e24eed72094.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave90/manifest.json",
+              "sha256": "4384427f5ce74f16b50b124c19e9f6949f28a59d2cac4b42eb3cb3964dbfdd88",
+              "size_bytes": 155422,
+              "snapshot": "catalog/snapshots/4384427f5ce74f16b50b124c19e9f6949f28a59d2cac4b42eb3cb3964dbfdd88.gz"
+            }
+          },
+          "revision_id": "e5e09b8ed482e3be7180e8eb0a0ebe2432a0376e1e921904c0c88a029b1f9ca9"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "74b14374-ea50-4db1-bc3e-5e49e111a455": {
+      "current_revision": "dc7615844401491a1772000183be65b833acd41a9c8c030ff4315a6712c18312",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:45:42.841127Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave95/findings.md",
+              "sha256": "ea29a5d1d9273ca5bc0cd4966fcd29bbf0c405734a23865b293c05d752fd71c0",
+              "size_bytes": 7562,
+              "snapshot": "catalog/snapshots/ea29a5d1d9273ca5bc0cd4966fcd29bbf0c405734a23865b293c05d752fd71c0.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave95/manifest.json",
+              "sha256": "cf32ff08b67f50bd9180e68ef2da12b079d1fc3d51145e4bf86c811f2ef28a74",
+              "size_bytes": 139821,
+              "snapshot": "catalog/snapshots/cf32ff08b67f50bd9180e68ef2da12b079d1fc3d51145e4bf86c811f2ef28a74.gz"
+            }
+          },
+          "revision_id": "dc7615844401491a1772000183be65b833acd41a9c8c030ff4315a6712c18312"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "89260345-0fdf-4686-a687-f034246bc37b": {
+      "current_revision": "89a6fd2ef821b11171f3653c8c01beecde7be7aaf18cdc34d6a09d9f496509f6",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:20:30.298865Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave92/findings.md",
+              "sha256": "4920e2673ab2f50d60ef4e88931b86e1e68c016004d43d80b0a0d819d1bdad51",
+              "size_bytes": 6683,
+              "snapshot": "catalog/snapshots/4920e2673ab2f50d60ef4e88931b86e1e68c016004d43d80b0a0d819d1bdad51.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave92/manifest.json",
+              "sha256": "82c39f99af724e0c560277dc5c015ff685be13e9cb16ea3841eee827619e4786",
+              "size_bytes": 156246,
+              "snapshot": "catalog/snapshots/82c39f99af724e0c560277dc5c015ff685be13e9cb16ea3841eee827619e4786.gz"
+            }
+          },
+          "revision_id": "89a6fd2ef821b11171f3653c8c01beecde7be7aaf18cdc34d6a09d9f496509f6"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "8c949e50-c7f8-494d-939a-c1aaeb5a8b5a": {
+      "current_revision": "c8ddbe4fdffcb3525c744aeb5d12e6ca526483d10fb9d3aefa8b1fa66cd905fb",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:56:23.249281Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave65/findings.md",
+              "sha256": "e3f1640eaf709477600630f93426c3c5973af64d88758b594638b475e20ecc9b",
+              "size_bytes": 7027,
+              "snapshot": "catalog/snapshots/e3f1640eaf709477600630f93426c3c5973af64d88758b594638b475e20ecc9b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave65/manifest.json",
+              "sha256": "b657cf6d1776df357d4526986f9e23c32baedc132d5d1dcafa3b320bdac7a170",
+              "size_bytes": 169795,
+              "snapshot": "catalog/snapshots/b657cf6d1776df357d4526986f9e23c32baedc132d5d1dcafa3b320bdac7a170.gz"
+            }
+          },
+          "revision_id": "c8ddbe4fdffcb3525c744aeb5d12e6ca526483d10fb9d3aefa8b1fa66cd905fb"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "8cc5b338-6124-4d01-852b-e721ffba0d1d": {
+      "current_revision": "150dd76ec1a083c88ed7f7a59bca55eac3e0dd0362dcde2911630bf9f57f2dd2",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T10:04:22.198102Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave43/findings.md",
+              "sha256": "c9c5aef3473964ffa3aca163dd83319fcdf4d2d732c7aa846c0517f1bbaa3aff",
+              "size_bytes": 10045,
+              "snapshot": "catalog/snapshots/c9c5aef3473964ffa3aca163dd83319fcdf4d2d732c7aa846c0517f1bbaa3aff.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave43/manifest.json",
+              "sha256": "005e6b10de8198abe9614f83ccaefaf00969612288454abf1d01566f1ec0738c",
+              "size_bytes": 111134,
+              "snapshot": "catalog/snapshots/005e6b10de8198abe9614f83ccaefaf00969612288454abf1d01566f1ec0738c.gz"
+            }
+          },
+          "revision_id": "150dd76ec1a083c88ed7f7a59bca55eac3e0dd0362dcde2911630bf9f57f2dd2"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "8d55a868-60de-4d73-a90f-87f1fc231bc3": {
+      "current_revision": "33a163ebcda41d9758696cdffe2929e31c169b571cd59adafe03b2164c17ec61",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:08:00.415532Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave119/findings.md",
+              "sha256": "1a2090832e09622396b23cb8da93b213b39aac4fd8d174050c1cda3a9bb999dc",
+              "size_bytes": 6563,
+              "snapshot": "catalog/snapshots/1a2090832e09622396b23cb8da93b213b39aac4fd8d174050c1cda3a9bb999dc.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave119/manifest.json",
+              "sha256": "b2e7b4be101cfdd10febaf296dbf1bcce0225423e8c6683b2f4fea817c480f4e",
+              "size_bytes": 147547,
+              "snapshot": "catalog/snapshots/b2e7b4be101cfdd10febaf296dbf1bcce0225423e8c6683b2f4fea817c480f4e.gz"
+            }
+          },
+          "revision_id": "33a163ebcda41d9758696cdffe2929e31c169b571cd59adafe03b2164c17ec61"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "8dc29d91-385e-4bdd-aa68-3f00a28bcb8d": {
+      "current_revision": "c5539b6716c35e22ddaf7c9efa67374ce0f4505c61accd3c4b935041265e8b7a",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:37:37.105187Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave44/findings.md",
+              "sha256": "438ae70c890a5b945095364f535e1b0597110dfd6e3ab2fc1bcdea079b548d8d",
+              "size_bytes": 7451,
+              "snapshot": "catalog/snapshots/438ae70c890a5b945095364f535e1b0597110dfd6e3ab2fc1bcdea079b548d8d.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave44/manifest.json",
+              "sha256": "66c240076f51e89ab73929c98910db1a3b61db64f2cdd80fa55fc7c954e28fa4",
+              "size_bytes": 155374,
+              "snapshot": "catalog/snapshots/66c240076f51e89ab73929c98910db1a3b61db64f2cdd80fa55fc7c954e28fa4.gz"
+            }
+          },
+          "revision_id": "c5539b6716c35e22ddaf7c9efa67374ce0f4505c61accd3c4b935041265e8b7a"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "9148a915-1704-4412-988d-97b0882e6d3e": {
+      "current_revision": "9a17194e90f64256762da376156ec790a4151561d3601eb05d6b5a8e4774f35d",
+      "revisions": [
+        {
+          "imported_at": "2026-12-12T23:45:09.603438Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave6/findings.md",
+              "sha256": "27c7260e942a13abfabd2727a71cea97163557ba88b7d0df73dd938911be96d6",
+              "size_bytes": 15898,
+              "snapshot": "catalog/snapshots/27c7260e942a13abfabd2727a71cea97163557ba88b7d0df73dd938911be96d6.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave6/manifest.json",
+              "sha256": "2b05593cce412d952dbaeecc4df1f5ca10f1e2bf65d076da554f5abecc172058",
+              "size_bytes": 427590,
+              "snapshot": "catalog/snapshots/2b05593cce412d952dbaeecc4df1f5ca10f1e2bf65d076da554f5abecc172058.gz"
+            }
+          },
+          "revision_id": "9a17194e90f64256762da376156ec790a4151561d3601eb05d6b5a8e4774f35d"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "928b7cca-a8a2-47f2-9174-dfd69799e287": {
+      "current_revision": "f83518450223e13f8a8003802a27584f3fd126bc0f28a3dd3d016d323d320ce2",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:42:31.966866Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave49/findings.md",
+              "sha256": "20803dfb7d57335bf5ae377de46e1f2ffc4e009e2858ee8d05b868200027a469",
+              "size_bytes": 6831,
+              "snapshot": "catalog/snapshots/20803dfb7d57335bf5ae377de46e1f2ffc4e009e2858ee8d05b868200027a469.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave49/manifest.json",
+              "sha256": "cb53ce3cffc2f51d928a7706d2e6cc9a59b7c71ab9d72f95960fdf13ef2edc16",
+              "size_bytes": 123210,
+              "snapshot": "catalog/snapshots/cb53ce3cffc2f51d928a7706d2e6cc9a59b7c71ab9d72f95960fdf13ef2edc16.gz"
+            }
+          },
+          "revision_id": "f83518450223e13f8a8003802a27584f3fd126bc0f28a3dd3d016d323d320ce2"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "96a65d07-c6a5-40f6-9604-a94416159691": {
+      "current_revision": "e9ee41dcc56c85185667cb953b798c079364521a3ac7fb078a663446607007a1",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:46:17.017543Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave33/findings.md",
+              "sha256": "288d70cb84554d25ca7800b803d3a139556a2676c85b85c828fff1448adbe2fb",
+              "size_bytes": 9498,
+              "snapshot": "catalog/snapshots/288d70cb84554d25ca7800b803d3a139556a2676c85b85c828fff1448adbe2fb.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave33/manifest.json",
+              "sha256": "459c315083ade71355d579918b4daac321cedb7e613f62393bc3f0829a2e0f11",
+              "size_bytes": 184579,
+              "snapshot": "catalog/snapshots/459c315083ade71355d579918b4daac321cedb7e613f62393bc3f0829a2e0f11.gz"
+            }
+          },
+          "revision_id": "e9ee41dcc56c85185667cb953b798c079364521a3ac7fb078a663446607007a1"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "96f21dd1-e01b-45b4-b49c-d44b3e17f868": {
+      "current_revision": "ee5eafb47ca07ae8a32b20064b915e25cc37f74d9ae372a6b01d4a7ec6dfb986",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:47:23.354394Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave55/findings.md",
+              "sha256": "1ade6b679c3946fec5af53bd08de504525d976460c7005c44618b48c01394592",
+              "size_bytes": 6541,
+              "snapshot": "catalog/snapshots/1ade6b679c3946fec5af53bd08de504525d976460c7005c44618b48c01394592.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave55/manifest.json",
+              "sha256": "32837979987942eebe3d118377572ba2bf65557d198c3bc2eb09b3c7a534a509",
+              "size_bytes": 140855,
+              "snapshot": "catalog/snapshots/32837979987942eebe3d118377572ba2bf65557d198c3bc2eb09b3c7a534a509.gz"
+            }
+          },
+          "revision_id": "ee5eafb47ca07ae8a32b20064b915e25cc37f74d9ae372a6b01d4a7ec6dfb986"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "975021ba-e8e4-405b-bc54-2d74b5d8b87d": {
+      "current_revision": "09b625fd37f2d2dd8498a506ff702f22e0bb15b2ac74f301a0d71198aff27b96",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:17:54.337134Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave128/findings.md",
+              "sha256": "ba643f84e2e88d17c0bcd48e6d678d60b17d1f2435863b63eb0034d7a713ccf9",
+              "size_bytes": 5180,
+              "snapshot": "catalog/snapshots/ba643f84e2e88d17c0bcd48e6d678d60b17d1f2435863b63eb0034d7a713ccf9.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave128/manifest.json",
+              "sha256": "e4b9593ba8b0cfa53acf7458c690a975ee1d59fe610d34802570e8d7021f9641",
+              "size_bytes": 184391,
+              "snapshot": "catalog/snapshots/e4b9593ba8b0cfa53acf7458c690a975ee1d59fe610d34802570e8d7021f9641.gz"
+            }
+          },
+          "revision_id": "09b625fd37f2d2dd8498a506ff702f22e0bb15b2ac74f301a0d71198aff27b96"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "97cf05b0-f161-4221-9cca-0b190a3e9295": {
+      "current_revision": "0f9106745b1c2b4ee9b0b94d6e7c750e1b8951859b3961ecd6181b424cf2a3ad",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:16:52.717593Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave89/findings.md",
+              "sha256": "aae0a36f9d509c0b49c8a1506c162c46cadcec7946f33ee87d486d987b5ca905",
+              "size_bytes": 8315,
+              "snapshot": "catalog/snapshots/aae0a36f9d509c0b49c8a1506c162c46cadcec7946f33ee87d486d987b5ca905.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave89/manifest.json",
+              "sha256": "efa06b93eaaab58952339b07535a46228d35775d8b3d25536d43d8c0aeb226e3",
+              "size_bytes": 140747,
+              "snapshot": "catalog/snapshots/efa06b93eaaab58952339b07535a46228d35775d8b3d25536d43d8c0aeb226e3.gz"
+            }
+          },
+          "revision_id": "0f9106745b1c2b4ee9b0b94d6e7c750e1b8951859b3961ecd6181b424cf2a3ad"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "99a9d7ae-a362-4edf-a2c0-0681a7c3ed15": {
+      "current_revision": "3f7216f184b5929d3170518853e16c5de6386dabd1408d61c23e31ba5b6acd84",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:57:42.995669Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave40/findings.md",
+              "sha256": "ca63ef24ed077400fd42062e07506972bde39cc25f8b247debae96e187c98e12",
+              "size_bytes": 7557,
+              "snapshot": "catalog/snapshots/ca63ef24ed077400fd42062e07506972bde39cc25f8b247debae96e187c98e12.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave40/manifest.json",
+              "sha256": "9de6b7979c201918d9e936b92d6bc14bb8ab90095202d96a6ed8272541d4bfdb",
+              "size_bytes": 188235,
+              "snapshot": "catalog/snapshots/9de6b7979c201918d9e936b92d6bc14bb8ab90095202d96a6ed8272541d4bfdb.gz"
+            }
+          },
+          "revision_id": "3f7216f184b5929d3170518853e16c5de6386dabd1408d61c23e31ba5b6acd84"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "9d6470a9-24b7-4288-9e4f-00705bd8756c": {
+      "current_revision": "d14ff72cb2198d14ad33cf147b12b11f74928f631b2295a8c5d3efdbe99251a7",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:02:36.198304Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave73/findings.md",
+              "sha256": "40ca02dadf148697ae24bdd37b1236eed1a9354f6a7226e6b44bc69f12ebc9bb",
+              "size_bytes": 7208,
+              "snapshot": "catalog/snapshots/40ca02dadf148697ae24bdd37b1236eed1a9354f6a7226e6b44bc69f12ebc9bb.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave73/manifest.json",
+              "sha256": "96e7bf6549344601d94f352128e84ec46b5e4df9b374668065a15a57e4733598",
+              "size_bytes": 136805,
+              "snapshot": "catalog/snapshots/96e7bf6549344601d94f352128e84ec46b5e4df9b374668065a15a57e4733598.gz"
+            }
+          },
+          "revision_id": "d14ff72cb2198d14ad33cf147b12b11f74928f631b2295a8c5d3efdbe99251a7"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "9dfa4c0a-701d-4c85-a1a5-132c24503ce9": {
+      "current_revision": "c156785fc9afcdae58435b5d03d72354e6bb43baf1bdbdb84b3cdfa6fd45c3c1",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:07:07.032404Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave118/findings.md",
+              "sha256": "8e7251d9bdbfe958d8d963d7d5a73b4ddf4465ca9c0ae8dea02e8d53a2dc9328",
+              "size_bytes": 7922,
+              "snapshot": "catalog/snapshots/8e7251d9bdbfe958d8d963d7d5a73b4ddf4465ca9c0ae8dea02e8d53a2dc9328.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave118/manifest.json",
+              "sha256": "9b144bf27e8488dba25e343b75d2a6ce1e202a9b2c37546d6a91e17b4c484de2",
+              "size_bytes": 169884,
+              "snapshot": "catalog/snapshots/9b144bf27e8488dba25e343b75d2a6ce1e202a9b2c37546d6a91e17b4c484de2.gz"
+            }
+          },
+          "revision_id": "c156785fc9afcdae58435b5d03d72354e6bb43baf1bdbdb84b3cdfa6fd45c3c1"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "a0c4dcc2-2f77-4753-b2aa-6b4cd0b15809": {
+      "current_revision": "2c553b91c1ca767f387ba4d024b5764f08ae6b4293cbeefd7f040bf47ee8b4ad",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:01:23.540400Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave113/findings.md",
+              "sha256": "30ef5340d997d034ab463125e922544b52e298b4cedc8bc2cf009b39bfa2c4d8",
+              "size_bytes": 6856,
+              "snapshot": "catalog/snapshots/30ef5340d997d034ab463125e922544b52e298b4cedc8bc2cf009b39bfa2c4d8.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave113/manifest.json",
+              "sha256": "3a398b029f996458a5f63b1259b9eebc0cdf017e529662780aebca1d7e02ce30",
+              "size_bytes": 122627,
+              "snapshot": "catalog/snapshots/3a398b029f996458a5f63b1259b9eebc0cdf017e529662780aebca1d7e02ce30.gz"
+            }
+          },
+          "revision_id": "2c553b91c1ca767f387ba4d024b5764f08ae6b4293cbeefd7f040bf47ee8b4ad"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "a19bc055-5012-457a-999b-c844922cb602": {
+      "current_revision": "b06a8196419d7eaa52fc7cebf50beb6596463967db49fd757ba30622925d572a",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:48:25.038744Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave57/findings.md",
+              "sha256": "d5e79d26904e80c54d6aeb840082cf356cb9de4bf9ad79cd3fa68573ac848a08",
+              "size_bytes": 7489,
+              "snapshot": "catalog/snapshots/d5e79d26904e80c54d6aeb840082cf356cb9de4bf9ad79cd3fa68573ac848a08.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave57/manifest.json",
+              "sha256": "dc048544d6e007ba7d88413b6c7526fa7cc03e1f0c0e47a6d19c052c96613d9c",
+              "size_bytes": 156840,
+              "snapshot": "catalog/snapshots/dc048544d6e007ba7d88413b6c7526fa7cc03e1f0c0e47a6d19c052c96613d9c.gz"
+            }
+          },
+          "revision_id": "b06a8196419d7eaa52fc7cebf50beb6596463967db49fd757ba30622925d572a"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "a34aba2f-919e-4768-b740-a30fe75f11dc": {
+      "current_revision": "c7a325757c3a97942536bb437da82178d1f0e021ecf31c2a81b4a713664d6f35",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:28:29.570629Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave137/findings.md",
+              "sha256": "89f0006a5511484b3cec1720123acdee6a3136ad32d741031862fff570e27ac9",
+              "size_bytes": 6683,
+              "snapshot": "catalog/snapshots/89f0006a5511484b3cec1720123acdee6a3136ad32d741031862fff570e27ac9.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave137/manifest.json",
+              "sha256": "7fb276bec9daa78e30be1f91c7ae4f0551713b3703278d5e8843966f40ae6987",
+              "size_bytes": 167228,
+              "snapshot": "catalog/snapshots/7fb276bec9daa78e30be1f91c7ae4f0551713b3703278d5e8843966f40ae6987.gz"
+            }
+          },
+          "revision_id": "c7a325757c3a97942536bb437da82178d1f0e021ecf31c2a81b4a713664d6f35"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "a6a8e376-593b-4982-93d6-de4530fa7692": {
+      "current_revision": "209cc83c49f63926bf7e9fbd79df34274ec75d7acd87f806edf6ca32de8d53df",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:59:17.037330Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave111/findings.md",
+              "sha256": "3821d9aeef965c0c1106a9cba8f67d6647417b45042b142ba8a3b1665dcac5f2",
+              "size_bytes": 7006,
+              "snapshot": "catalog/snapshots/3821d9aeef965c0c1106a9cba8f67d6647417b45042b142ba8a3b1665dcac5f2.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave111/manifest.json",
+              "sha256": "31741ebf6b179de386c5970339185fe9f3b3330a33b60ae6c78e15130ac37a10",
+              "size_bytes": 136520,
+              "snapshot": "catalog/snapshots/31741ebf6b179de386c5970339185fe9f3b3330a33b60ae6c78e15130ac37a10.gz"
+            }
+          },
+          "revision_id": "209cc83c49f63926bf7e9fbd79df34274ec75d7acd87f806edf6ca32de8d53df"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "a8f92536-b5e8-4cc1-ada5-5fc5d60364a0": {
+      "current_revision": "abe3d248f6851a3cc143d8709f00b4272b95379de98a5a82bd12496d8c578906",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:13:35.944135Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave84/findings.md",
+              "sha256": "658426e6c114d5d51c2c908a9d4a2069ee1dc7eae7a014564979de2997ada371",
+              "size_bytes": 5971,
+              "snapshot": "catalog/snapshots/658426e6c114d5d51c2c908a9d4a2069ee1dc7eae7a014564979de2997ada371.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave84/manifest.json",
+              "sha256": "5575e9e87396135da4693a953029fb7b77dc77bf01b0793a60f31531b6473993",
+              "size_bytes": 161273,
+              "snapshot": "catalog/snapshots/5575e9e87396135da4693a953029fb7b77dc77bf01b0793a60f31531b6473993.gz"
+            }
+          },
+          "revision_id": "abe3d248f6851a3cc143d8709f00b4272b95379de98a5a82bd12496d8c578906"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "a96085e3-c39c-4e00-b748-71dfd425d349": {
+      "current_revision": "f9a33321a9ab9840ffdd782c63505d72ea86924b7ba078fc2aeb94e5514e48d6",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:56:50.346153Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave66/findings.md",
+              "sha256": "88403afa53dc5a0aa07aa7696e42d0fce251aabade40911c49bc136bd09b86fa",
+              "size_bytes": 7905,
+              "snapshot": "catalog/snapshots/88403afa53dc5a0aa07aa7696e42d0fce251aabade40911c49bc136bd09b86fa.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave66/manifest.json",
+              "sha256": "8602c39826855cdc7af0f01b2d690256655689a8f7f6c239264871482e3a04e7",
+              "size_bytes": 170834,
+              "snapshot": "catalog/snapshots/8602c39826855cdc7af0f01b2d690256655689a8f7f6c239264871482e3a04e7.gz"
+            }
+          },
+          "revision_id": "f9a33321a9ab9840ffdd782c63505d72ea86924b7ba078fc2aeb94e5514e48d6"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ab855df9-9263-4c92-93fa-e7edf0e6aec7": {
+      "current_revision": "fef150d83758552e86fe3b2efe78136ecbc763f1b8f42fb2df638fdace19df89",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:31:59.095586Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave140/findings.md",
+              "sha256": "1f1d42b50e7b9e4222ab864e5d274989431b819e3e85ae28e7e605e1a891b188",
+              "size_bytes": 5872,
+              "snapshot": "catalog/snapshots/1f1d42b50e7b9e4222ab864e5d274989431b819e3e85ae28e7e605e1a891b188.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave140/manifest.json",
+              "sha256": "8084f3ca2f931a4a2e8e2f650d8e7fa15e1ade7f7c61a07e3b9a0970762d0809",
+              "size_bytes": 128487,
+              "snapshot": "catalog/snapshots/8084f3ca2f931a4a2e8e2f650d8e7fa15e1ade7f7c61a07e3b9a0970762d0809.gz"
+            }
+          },
+          "revision_id": "fef150d83758552e86fe3b2efe78136ecbc763f1b8f42fb2df638fdace19df89"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ae1c4e51-95ba-4f15-b521-50cf3be71f86": {
+      "current_revision": "ae4b02e0bef2c81738330b3df129f3dc831a5846cbc02c945f570c79a2dc64a7",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:11:59.094235Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave123/findings.md",
+              "sha256": "09b99e08e1f435d9f76cdd8ae573f50cda659ebadac276c4bc2f454bc70af32b",
+              "size_bytes": 7477,
+              "snapshot": "catalog/snapshots/09b99e08e1f435d9f76cdd8ae573f50cda659ebadac276c4bc2f454bc70af32b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave123/manifest.json",
+              "sha256": "b24cc9c2c3653ce59e572b29b03c29e640817a2da27fbdd62f1e3cdc4ed3e9ab",
+              "size_bytes": 137327,
+              "snapshot": "catalog/snapshots/b24cc9c2c3653ce59e572b29b03c29e640817a2da27fbdd62f1e3cdc4ed3e9ab.gz"
+            }
+          },
+          "revision_id": "ae4b02e0bef2c81738330b3df129f3dc831a5846cbc02c945f570c79a2dc64a7"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "b090d9d6-8ea4-49da-beb1-b77723b5c59b": {
+      "current_revision": "314ac4e26359ae5f74bc9847550d894c653adf9fe43e364382a21ca2dfb6316e",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:56:52.124432Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave108/findings.md",
+              "sha256": "12412a77b334e3e51c6b34ee416f274c5f57c4997ce60f4470f1d70266e9b83a",
+              "size_bytes": 6743,
+              "snapshot": "catalog/snapshots/12412a77b334e3e51c6b34ee416f274c5f57c4997ce60f4470f1d70266e9b83a.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave108/manifest.json",
+              "sha256": "9ccbc9d2ae1482e053de30957cbee7af205e2cfe2b0ae8da24de452fc8fc7115",
+              "size_bytes": 118124,
+              "snapshot": "catalog/snapshots/9ccbc9d2ae1482e053de30957cbee7af205e2cfe2b0ae8da24de452fc8fc7115.gz"
+            }
+          },
+          "revision_id": "314ac4e26359ae5f74bc9847550d894c653adf9fe43e364382a21ca2dfb6316e"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "b83265c1-9608-4fe2-84ac-521fe6e4a386": {
+      "current_revision": "93c0111e9f093a8e1531c0ae2da5f99a06713cea201785687f879bccba27c084",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:49:11.378421Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave58/findings.md",
+              "sha256": "cfd4174d0ab0e16ebdfa2183d91b05777b5c61610eaecd0a7600c5d3dd5dc579",
+              "size_bytes": 7258,
+              "snapshot": "catalog/snapshots/cfd4174d0ab0e16ebdfa2183d91b05777b5c61610eaecd0a7600c5d3dd5dc579.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave58/manifest.json",
+              "sha256": "65525e9a217962da2b5a693a933743256f114c37039aab266db584cf43d72b79",
+              "size_bytes": 140028,
+              "snapshot": "catalog/snapshots/65525e9a217962da2b5a693a933743256f114c37039aab266db584cf43d72b79.gz"
+            }
+          },
+          "revision_id": "93c0111e9f093a8e1531c0ae2da5f99a06713cea201785687f879bccba27c084"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "b896a4cb-6e73-41e7-8a2d-353f8659d258": {
+      "current_revision": "156e6b718d2e51788d87e4a283fb1e982ffef750f15323857dca9efa6e2b4a3b",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:47:01.171864Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave54/findings.md",
+              "sha256": "64050d7260b33cfae341792c68e4a73e72d7c1b9685a6ee554a7c5923ae8131f",
+              "size_bytes": 7024,
+              "snapshot": "catalog/snapshots/64050d7260b33cfae341792c68e4a73e72d7c1b9685a6ee554a7c5923ae8131f.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave54/manifest.json",
+              "sha256": "534909cc2f64cd36d0cbf8f033fd96304cd48d4eb8ca4156091918d818e3c21f",
+              "size_bytes": 151349,
+              "snapshot": "catalog/snapshots/534909cc2f64cd36d0cbf8f033fd96304cd48d4eb8ca4156091918d818e3c21f.gz"
+            }
+          },
+          "revision_id": "156e6b718d2e51788d87e4a283fb1e982ffef750f15323857dca9efa6e2b4a3b"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "b8e4a45d-ec17-447f-9679-0d10db9f778b": {
+      "current_revision": "249f04290b3a6ab14864b24e9ed5acf51bc73dd2035ebd5e2f2636dd6bbc73ee",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:37:54.318450Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave30/findings.md",
+              "sha256": "f99c0b8df52ec1ccdb261052db757b6e526f9607560fe4da5bf928232c2e385e",
+              "size_bytes": 9994,
+              "snapshot": "catalog/snapshots/f99c0b8df52ec1ccdb261052db757b6e526f9607560fe4da5bf928232c2e385e.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave30/manifest.json",
+              "sha256": "c094e0249cac3f4ab3c21ee96d9fd37a86566cab29ce0da16c3b502b6bd52a7a",
+              "size_bytes": 148316,
+              "snapshot": "catalog/snapshots/c094e0249cac3f4ab3c21ee96d9fd37a86566cab29ce0da16c3b502b6bd52a7a.gz"
+            }
+          },
+          "revision_id": "249f04290b3a6ab14864b24e9ed5acf51bc73dd2035ebd5e2f2636dd6bbc73ee"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ba694547-7d43-4d40-b52c-5fe02876fb1c": {
+      "current_revision": "29b555f803fea5ef7464b42d0bc3ff632e1b92a3409dd73a13e41165bb71d72c",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:27:28.591699Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave26/findings.md",
+              "sha256": "950f0ee1fc4a18a4cdc90cc17965cc97ed0a78b24ebe9a6619ee8b1b3913816b",
+              "size_bytes": 8272,
+              "snapshot": "catalog/snapshots/950f0ee1fc4a18a4cdc90cc17965cc97ed0a78b24ebe9a6619ee8b1b3913816b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave26/manifest.json",
+              "sha256": "27bb6a7c11971b341698ea9ed31248bc67e9d7444b90d7750f688fa7b9ef3379",
+              "size_bytes": 148440,
+              "snapshot": "catalog/snapshots/27bb6a7c11971b341698ea9ed31248bc67e9d7444b90d7750f688fa7b9ef3379.gz"
+            }
+          },
+          "revision_id": "29b555f803fea5ef7464b42d0bc3ff632e1b92a3409dd73a13e41165bb71d72c"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "bb054a54-37f6-4a61-b815-5be3c946273e": {
+      "current_revision": "c089e7d9cb9e253a9c11c18b0dd94be1123b39709fa9c07031f769eca634c078",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:21:58.716848Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave132/findings.md",
+              "sha256": "7bccea9ffe9095ca5ff6958d0c891d7a5364e3811f792418b5c95e04e0478078",
+              "size_bytes": 6995,
+              "snapshot": "catalog/snapshots/7bccea9ffe9095ca5ff6958d0c891d7a5364e3811f792418b5c95e04e0478078.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave132/manifest.json",
+              "sha256": "ddfb67d80a026393aa36d1326e14ce69562b6e9432ab9b8ab1d165b9beec2aac",
+              "size_bytes": 134578,
+              "snapshot": "catalog/snapshots/ddfb67d80a026393aa36d1326e14ce69562b6e9432ab9b8ab1d165b9beec2aac.gz"
+            }
+          },
+          "revision_id": "c089e7d9cb9e253a9c11c18b0dd94be1123b39709fa9c07031f769eca634c078"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "bb5ab0dc-504f-49fe-a4e9-956aab3b9ff1": {
+      "current_revision": "9e6da852ba4a74292752b3c131fb50e09b585f834a670097c659222c6a3699ab",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T08:04:48.842439Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave18/findings.md",
+              "sha256": "21f9191696d8c5c4691ad4e08cefbaa3265fb5277158ab5655cd2f41644b7040",
+              "size_bytes": 19188,
+              "snapshot": "catalog/snapshots/21f9191696d8c5c4691ad4e08cefbaa3265fb5277158ab5655cd2f41644b7040.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave18/manifest.json",
+              "sha256": "d1723f37b76f0b670df9ca8d292ec3fb4c459978887dfca0f590c7a18a7db343",
+              "size_bytes": 242799,
+              "snapshot": "catalog/snapshots/d1723f37b76f0b670df9ca8d292ec3fb4c459978887dfca0f590c7a18a7db343.gz"
+            }
+          },
+          "revision_id": "9e6da852ba4a74292752b3c131fb50e09b585f834a670097c659222c6a3699ab"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "bc90343d-635c-4ac8-b060-f3853b3dd293": {
+      "current_revision": "38e37c65b9ae90242b9efabcf3d5c7a75f7c4c5700f072bda9ab7e5a57dc42bd",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:44:01.280275Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave51/findings.md",
+              "sha256": "9466a6897808b2c68831a81ddfc19df0b9c0a0b8c0d3befd4c4b24563c936e86",
+              "size_bytes": 7193,
+              "snapshot": "catalog/snapshots/9466a6897808b2c68831a81ddfc19df0b9c0a0b8c0d3befd4c4b24563c936e86.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave51/manifest.json",
+              "sha256": "376512eadaec0bc7e23d9d4b7a956c7be08aebbff6da427b0f7c4dc904efc7eb",
+              "size_bytes": 238316,
+              "snapshot": "catalog/snapshots/376512eadaec0bc7e23d9d4b7a956c7be08aebbff6da427b0f7c4dc904efc7eb.gz"
+            }
+          },
+          "revision_id": "38e37c65b9ae90242b9efabcf3d5c7a75f7c4c5700f072bda9ab7e5a57dc42bd"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "bd02d522-c765-4a10-bbe0-d80fe6520505": {
+      "current_revision": "cc12339115ebf9ede9a1092dfd61a70fc413c90bad80bf0c1a49cb15ff620f4a",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:18:54.192241Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave129/findings.md",
+              "sha256": "52fd11ae6a3ca435c8f3546692ca94c192b32a611a0cde52a5962fc12f2a4f6b",
+              "size_bytes": 5791,
+              "snapshot": "catalog/snapshots/52fd11ae6a3ca435c8f3546692ca94c192b32a611a0cde52a5962fc12f2a4f6b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave129/manifest.json",
+              "sha256": "ebdb6dcb595b7356f3f67485a993f62ff8a050d9030dc40d98d8e5129f6a707c",
+              "size_bytes": 113937,
+              "snapshot": "catalog/snapshots/ebdb6dcb595b7356f3f67485a993f62ff8a050d9030dc40d98d8e5129f6a707c.gz"
+            }
+          },
+          "revision_id": "cc12339115ebf9ede9a1092dfd61a70fc413c90bad80bf0c1a49cb15ff620f4a"
+        }
+      ],
+      "storage_mode": "unified"
+    },
     "bf4b60b9-dd02-476c-b256-9578112b0504": {
       "current_revision": "83bfe9deedcab70871cd0158a932852d29a95a36d6dbbd866eda665692bdc156",
       "legacy_source_present": true,
@@ -6964,7 +8966,817 @@
         }
       ],
       "storage_mode": "unified"
+    },
+    "c0f49cad-b44f-48dd-9636-a31d8b1589dd": {
+      "current_revision": "be24e9e69d809c5dc0491c2c7f9d5865311f5643579d16eeea66b1a7398be78c",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:58:58.657621Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave69/findings.md",
+              "sha256": "80437f63557cd23976de84d417f35e7dd9e56470db3ffcc8da4fac19dd27bbb2",
+              "size_bytes": 6827,
+              "snapshot": "catalog/snapshots/80437f63557cd23976de84d417f35e7dd9e56470db3ffcc8da4fac19dd27bbb2.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave69/manifest.json",
+              "sha256": "c015b71049c246576062b177c65d5a2e3a85881d3fdb758fd10f84b7aacf235d",
+              "size_bytes": 134462,
+              "snapshot": "catalog/snapshots/c015b71049c246576062b177c65d5a2e3a85881d3fdb758fd10f84b7aacf235d.gz"
+            }
+          },
+          "revision_id": "be24e9e69d809c5dc0491c2c7f9d5865311f5643579d16eeea66b1a7398be78c"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "c1b7d1c4-97db-48c4-a5af-2f5e8f9c6cba": {
+      "current_revision": "753b31276efdab6fc17b6a093fbeaa35cad81127bcd9b9d0c9108db3805b84d4",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:34:59.160828Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave29/findings.md",
+              "sha256": "8ad1180fa9fdba5bb8b7a37ccfcd32df15cb467a0a8404eae1b8c508ccb6e1b4",
+              "size_bytes": 8165,
+              "snapshot": "catalog/snapshots/8ad1180fa9fdba5bb8b7a37ccfcd32df15cb467a0a8404eae1b8c508ccb6e1b4.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave29/manifest.json",
+              "sha256": "e3801e4158db5b28ce6bd0124a77ab7d34972c67318d502b34563bff27d76bb1",
+              "size_bytes": 169159,
+              "snapshot": "catalog/snapshots/e3801e4158db5b28ce6bd0124a77ab7d34972c67318d502b34563bff27d76bb1.gz"
+            }
+          },
+          "revision_id": "753b31276efdab6fc17b6a093fbeaa35cad81127bcd9b9d0c9108db3805b84d4"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "c8c5c9f6-9db5-4521-ab83-021da6c8d60f": {
+      "current_revision": "2ffa4e2f2e0648eb1b62cfb0ca12954327573f6f3da7b582eab08b01635c580b",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:03:51.933749Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave115/findings.md",
+              "sha256": "d6f466bee51a5342a5de96cafd008efff91b33ce97208c18eb0cca45cae15048",
+              "size_bytes": 5775,
+              "snapshot": "catalog/snapshots/d6f466bee51a5342a5de96cafd008efff91b33ce97208c18eb0cca45cae15048.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave115/manifest.json",
+              "sha256": "f02dc7c8ca8ac41722f2117885b366d161106858468cfdd38244162b11dc752d",
+              "size_bytes": 110373,
+              "snapshot": "catalog/snapshots/f02dc7c8ca8ac41722f2117885b366d161106858468cfdd38244162b11dc752d.gz"
+            }
+          },
+          "revision_id": "2ffa4e2f2e0648eb1b62cfb0ca12954327573f6f3da7b582eab08b01635c580b"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "c917f500-b70f-4f21-9036-5e64c925c436": {
+      "current_revision": "791e5e1896094ee0a8688fff7f11101cfeff02db0d4b269b119f56753d76c4f2",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:47:45.986179Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave56/findings.md",
+              "sha256": "f472cb8cd63a6a362ed974f7f8fa944cf14314bf4ee479896b9727f418602518",
+              "size_bytes": 6146,
+              "snapshot": "catalog/snapshots/f472cb8cd63a6a362ed974f7f8fa944cf14314bf4ee479896b9727f418602518.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave56/manifest.json",
+              "sha256": "5ce6692292eaaac077308cb33cbe58e077935abe117dc7c0a2f47929bd264981",
+              "size_bytes": 149557,
+              "snapshot": "catalog/snapshots/5ce6692292eaaac077308cb33cbe58e077935abe117dc7c0a2f47929bd264981.gz"
+            }
+          },
+          "revision_id": "791e5e1896094ee0a8688fff7f11101cfeff02db0d4b269b119f56753d76c4f2"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "cab57e0b-a182-414b-b7f8-05d4890c73b6": {
+      "current_revision": "c10b39e5298648801c227152cf64e12813e77570bfd4d0067cda08a31c62c777",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:48:43.848320Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave99/findings.md",
+              "sha256": "d8c53eebde75ea0d1fc35767d03c5e3633b5aae14c45ae5a5bc9ae0351dfc02d",
+              "size_bytes": 6200,
+              "snapshot": "catalog/snapshots/d8c53eebde75ea0d1fc35767d03c5e3633b5aae14c45ae5a5bc9ae0351dfc02d.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave99/manifest.json",
+              "sha256": "f8912500e885cc576fd163d1abb18ca0d1988c1c5e233662ecf3d400fe45c8dc",
+              "size_bytes": 177158,
+              "snapshot": "catalog/snapshots/f8912500e885cc576fd163d1abb18ca0d1988c1c5e233662ecf3d400fe45c8dc.gz"
+            }
+          },
+          "revision_id": "c10b39e5298648801c227152cf64e12813e77570bfd4d0067cda08a31c62c777"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "cca3a9d3-0d25-4c59-a5c6-0912345a218d": {
+      "current_revision": "8ed5c0b73ae76d483f7e8fa2aaffc16d5df9ae4b93226a5548ca11f2f9527415",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:57:34.713386Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave67/findings.md",
+              "sha256": "38dd7d73bcdb72f745f334775b5d8b831950ed4396dffe91e9962b8d27bf611b",
+              "size_bytes": 5939,
+              "snapshot": "catalog/snapshots/38dd7d73bcdb72f745f334775b5d8b831950ed4396dffe91e9962b8d27bf611b.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave67/manifest.json",
+              "sha256": "daaa419ecc2ee8e81abf636a98e7d7f0ff00dd5cf5b89f4620f38c7b053b9bce",
+              "size_bytes": 207253,
+              "snapshot": "catalog/snapshots/daaa419ecc2ee8e81abf636a98e7d7f0ff00dd5cf5b89f4620f38c7b053b9bce.gz"
+            }
+          },
+          "revision_id": "8ed5c0b73ae76d483f7e8fa2aaffc16d5df9ae4b93226a5548ca11f2f9527415"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "cd8de429-77cb-4dc9-b801-b66adb5ecf1f": {
+      "current_revision": "a4bfd8ddb6f1b4e202fb6fcc7643f394f43fc729cea7415aa2e5e9b6d4301280",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:14:20.792052Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave85/findings.md",
+              "sha256": "0c90c7b8761d027c6e3324e8ee2b49270ab5eb867224bf05c53b9a2461047085",
+              "size_bytes": 8064,
+              "snapshot": "catalog/snapshots/0c90c7b8761d027c6e3324e8ee2b49270ab5eb867224bf05c53b9a2461047085.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave85/manifest.json",
+              "sha256": "36ac00ba3c101d82deba7f593b2718b47b12f088d26bb272663058e7b3691b10",
+              "size_bytes": 135396,
+              "snapshot": "catalog/snapshots/36ac00ba3c101d82deba7f593b2718b47b12f088d26bb272663058e7b3691b10.gz"
+            }
+          },
+          "revision_id": "a4bfd8ddb6f1b4e202fb6fcc7643f394f43fc729cea7415aa2e5e9b6d4301280"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ced8e23d-ae7a-4027-8ede-65518701a0a7": {
+      "current_revision": "cc43cd5c91bf222a35d602e24b5ba62cb52561210303b41ce4ee39b74a31a7d6",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:30:50.916263Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave139/findings.md",
+              "sha256": "4ee3428a38de105a723d32b8a638d65f84f4c912ba5f45347742660874d7f6ff",
+              "size_bytes": 5111,
+              "snapshot": "catalog/snapshots/4ee3428a38de105a723d32b8a638d65f84f4c912ba5f45347742660874d7f6ff.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave139/manifest.json",
+              "sha256": "7d5ad706493953a7dff41be993e80aafec96e2f02d5509159025ca36e19cc8dd",
+              "size_bytes": 121388,
+              "snapshot": "catalog/snapshots/7d5ad706493953a7dff41be993e80aafec96e2f02d5509159025ca36e19cc8dd.gz"
+            }
+          },
+          "revision_id": "cc43cd5c91bf222a35d602e24b5ba62cb52561210303b41ce4ee39b74a31a7d6"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "d2d32ed6-7cfa-4447-96f2-da9e4e02d9f3": {
+      "current_revision": "83f1638231812a13f685633a107354052e23e58c53b03bf08e1655648b71351d",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:55:48.790849Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave107/findings.md",
+              "sha256": "0da6b355672d5de4388e8eacc97138875c0bd5fec00bd3487d8da79ad8c2518a",
+              "size_bytes": 6466,
+              "snapshot": "catalog/snapshots/0da6b355672d5de4388e8eacc97138875c0bd5fec00bd3487d8da79ad8c2518a.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave107/manifest.json",
+              "sha256": "68db073e434a6848e91e956bd1ac4582fac73bb34c9dba4d111bf7a99179fe07",
+              "size_bytes": 259458,
+              "snapshot": "catalog/snapshots/68db073e434a6848e91e956bd1ac4582fac73bb34c9dba4d111bf7a99179fe07.gz"
+            }
+          },
+          "revision_id": "83f1638231812a13f685633a107354052e23e58c53b03bf08e1655648b71351d"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "d3efca01-3f57-4836-86ab-e042f700d14c": {
+      "current_revision": "8f2d4adbbf9868d0d4699f96a2a9ed127f55b3a5430ab4b5acf3e5194930468f",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:14:56.457170Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave125/findings.md",
+              "sha256": "bcecfb909f4fd2cc3abae6697de9f5476a5a903a5f74aa4b16479ba9f54bb67c",
+              "size_bytes": 7666,
+              "snapshot": "catalog/snapshots/bcecfb909f4fd2cc3abae6697de9f5476a5a903a5f74aa4b16479ba9f54bb67c.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave125/manifest.json",
+              "sha256": "ec6a40b2ac7f12163dca65f145778a5eca33c4e55243ec97f0c55c7cfee3272d",
+              "size_bytes": 119263,
+              "snapshot": "catalog/snapshots/ec6a40b2ac7f12163dca65f145778a5eca33c4e55243ec97f0c55c7cfee3272d.gz"
+            }
+          },
+          "revision_id": "8f2d4adbbf9868d0d4699f96a2a9ed127f55b3a5430ab4b5acf3e5194930468f"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "d4c2d815-6019-4647-9449-989e457bdf43": {
+      "current_revision": "853ad18ec1b82f8f9cd70121fd03c335737777c7890150bda3e60868bec9a27e",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T08:09:15.175880Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave19/findings.md",
+              "sha256": "37ebc9cc0fd5807e9fe1d9ef9c945ad3626008321a80a73dc1c70610e7addba1",
+              "size_bytes": 20306,
+              "snapshot": "catalog/snapshots/37ebc9cc0fd5807e9fe1d9ef9c945ad3626008321a80a73dc1c70610e7addba1.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave19/manifest.json",
+              "sha256": "3b0b63401745c403af7017cc0dbefa81a6184b4c77fbc03afec92f55ae1b3bf1",
+              "size_bytes": 303306,
+              "snapshot": "catalog/snapshots/3b0b63401745c403af7017cc0dbefa81a6184b4c77fbc03afec92f55ae1b3bf1.gz"
+            }
+          },
+          "revision_id": "853ad18ec1b82f8f9cd70121fd03c335737777c7890150bda3e60868bec9a27e"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "d7c93dac-9a2d-4785-b3c0-3212e9181b59": {
+      "current_revision": "707eaabce95c5e431ed93fe6e0dfab0220995fafc6a4fe59e56d7e31c0b9450f",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:48:02.161351Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave98/findings.md",
+              "sha256": "26430a73294e0c8d26ac15342b691df5e29c0915b7a8373f672ef8c704323cb4",
+              "size_bytes": 5374,
+              "snapshot": "catalog/snapshots/26430a73294e0c8d26ac15342b691df5e29c0915b7a8373f672ef8c704323cb4.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave98/manifest.json",
+              "sha256": "0cfdab4aaef69bd25a9c59cc8aa2d3814751eada6e9e8a793d29f98aa1ab7a44",
+              "size_bytes": 108387,
+              "snapshot": "catalog/snapshots/0cfdab4aaef69bd25a9c59cc8aa2d3814751eada6e9e8a793d29f98aa1ab7a44.gz"
+            }
+          },
+          "revision_id": "707eaabce95c5e431ed93fe6e0dfab0220995fafc6a4fe59e56d7e31c0b9450f"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "d8c52f7e-97d8-4466-9923-881f1be2a7dc": {
+      "current_revision": "c6a1e9bcb58ae9671675022fa155c35200da5543781b05d1688531d733e35467",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:43:40.463792Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave50/findings.md",
+              "sha256": "f516a895fd4306a7f2ab1ddece726b782102c9d6f1bb370ba1e119b8948ec795",
+              "size_bytes": 6373,
+              "snapshot": "catalog/snapshots/f516a895fd4306a7f2ab1ddece726b782102c9d6f1bb370ba1e119b8948ec795.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave50/manifest.json",
+              "sha256": "d6b053e973def47fd047ab5243a16aa7ec5c9f7391cf026abda3f008f43a4233",
+              "size_bytes": 87764,
+              "snapshot": "catalog/snapshots/d6b053e973def47fd047ab5243a16aa7ec5c9f7391cf026abda3f008f43a4233.gz"
+            }
+          },
+          "revision_id": "c6a1e9bcb58ae9671675022fa155c35200da5543781b05d1688531d733e35467"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "daca28ad-8b5e-46b1-96e4-8e913490df2d": {
+      "current_revision": "5c1c10e845ba48968252511e6dee5af09b774d058b4cd269c83204f6c0e7485d",
+      "revisions": [
+        {
+          "imported_at": "2026-12-12T23:20:44.591484Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion/findings.md",
+              "sha256": "d954f0784d826927ae12b7fd448b06983e3151a45ac2f289db4cbbf564b40a0d",
+              "size_bytes": 46524,
+              "snapshot": "catalog/snapshots/d954f0784d826927ae12b7fd448b06983e3151a45ac2f289db4cbbf564b40a0d.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion/manifest.json",
+              "sha256": "4dd9ff6d3ad39fe558ec049fdf5d17ccf96e7a49cab63722b71ebcb4f06bcdeb",
+              "size_bytes": 1500798,
+              "snapshot": "catalog/snapshots/4dd9ff6d3ad39fe558ec049fdf5d17ccf96e7a49cab63722b71ebcb4f06bcdeb.gz"
+            }
+          },
+          "revision_id": "5c1c10e845ba48968252511e6dee5af09b774d058b4cd269c83204f6c0e7485d"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "e0d2acfc-3387-4422-950f-db5e7bcad830": {
+      "current_revision": "521f93ab8b693596d920d43146924e528c7ad37e5c045757e60c25d20f89c0ab",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:34:48.776179Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave142/findings.md",
+              "sha256": "af691f38a5b113375e5d431e9584a94761df8e9e3d6690d5c703424374842efc",
+              "size_bytes": 7045,
+              "snapshot": "catalog/snapshots/af691f38a5b113375e5d431e9584a94761df8e9e3d6690d5c703424374842efc.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave142/manifest.json",
+              "sha256": "646c71da6839ce58eecfd968360324e0deb890a9b03103764f6e6eafc36a8fe1",
+              "size_bytes": 108980,
+              "snapshot": "catalog/snapshots/646c71da6839ce58eecfd968360324e0deb890a9b03103764f6e6eafc36a8fe1.gz"
+            }
+          },
+          "revision_id": "521f93ab8b693596d920d43146924e528c7ad37e5c045757e60c25d20f89c0ab"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "e1000843-860b-4add-9edd-8342fee1b15d": {
+      "current_revision": "17f2029c32c5d398c87d46f2a59aa93ee82f863837c8e069bda151a712e32bfd",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:56:11.108647Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave39/findings.md",
+              "sha256": "aa491e25e2a88f65fbac14e1a791e66baa20facb3b71e2dfc773b8b4911df5e7",
+              "size_bytes": 9003,
+              "snapshot": "catalog/snapshots/aa491e25e2a88f65fbac14e1a791e66baa20facb3b71e2dfc773b8b4911df5e7.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave39/manifest.json",
+              "sha256": "47170b6c3826b07c8c0969267543f892f6f47658108f6b9b2cc3e1ea8f5d5e9c",
+              "size_bytes": 156176,
+              "snapshot": "catalog/snapshots/47170b6c3826b07c8c0969267543f892f6f47658108f6b9b2cc3e1ea8f5d5e9c.gz"
+            }
+          },
+          "revision_id": "17f2029c32c5d398c87d46f2a59aa93ee82f863837c8e069bda151a712e32bfd"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "e2241833-6892-4d18-b257-84bfe10e655e": {
+      "current_revision": "19331d811f5f8ad2eb16eac6d8b0716895ec861232cbd7c75a09f9399636f468",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:50:37.967382Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave60/findings.md",
+              "sha256": "6f6825929389854a9af8b0969c41ff5d61a8df3b08a34be08cc5dd4ca1a8e5d0",
+              "size_bytes": 7224,
+              "snapshot": "catalog/snapshots/6f6825929389854a9af8b0969c41ff5d61a8df3b08a34be08cc5dd4ca1a8e5d0.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave60/manifest.json",
+              "sha256": "29cbefb32dcd2c280fd7736d9745bd23a6c37e4ceed31ec439224943d8450e7e",
+              "size_bytes": 156641,
+              "snapshot": "catalog/snapshots/29cbefb32dcd2c280fd7736d9745bd23a6c37e4ceed31ec439224943d8450e7e.gz"
+            }
+          },
+          "revision_id": "19331d811f5f8ad2eb16eac6d8b0716895ec861232cbd7c75a09f9399636f468"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "e5594162-a405-439e-b095-4ab11a95e8db": {
+      "current_revision": "0de5306df14bd56da3aa54f647651af774e3505c81df871cb445c615427c6742",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:49:50.522496Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave59/findings.md",
+              "sha256": "b0bc41f53f0d13658e817971f49678a874cbc315f6f0589049f0b0ab5e22ffea",
+              "size_bytes": 7703,
+              "snapshot": "catalog/snapshots/b0bc41f53f0d13658e817971f49678a874cbc315f6f0589049f0b0ab5e22ffea.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave59/manifest.json",
+              "sha256": "775235c955a4b3eb1835c012f5d713a10dc9f30cac630c762697c840c94b656a",
+              "size_bytes": 150461,
+              "snapshot": "catalog/snapshots/775235c955a4b3eb1835c012f5d713a10dc9f30cac630c762697c840c94b656a.gz"
+            }
+          },
+          "revision_id": "0de5306df14bd56da3aa54f647651af774e3505c81df871cb445c615427c6742"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "e63f11c4-fc5d-4dca-ae59-b3c920640ac3": {
+      "current_revision": "1591a98895b82e2d0258b75b2cfb41ae4659abe374fff7ee52892b26f0bce6f2",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:06:48.399530Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave77/findings.md",
+              "sha256": "3236fa274b471df1db250c89f23bb7c6408546c76758b7f9e6a30df3e6757118",
+              "size_bytes": 8297,
+              "snapshot": "catalog/snapshots/3236fa274b471df1db250c89f23bb7c6408546c76758b7f9e6a30df3e6757118.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave77/manifest.json",
+              "sha256": "0f3170fa25aea1648ebdd7a687ecba9d10e440e0f6247106587d2f47e434a7d9",
+              "size_bytes": 193989,
+              "snapshot": "catalog/snapshots/0f3170fa25aea1648ebdd7a687ecba9d10e440e0f6247106587d2f47e434a7d9.gz"
+            }
+          },
+          "revision_id": "f9d0cc40758a5fe8b401c163364cc600c5f55195973747edaaaf2b754054aaf9"
+        },
+        {
+          "imported_at": "2026-12-13T12:22:13.741097Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave77/findings.md",
+              "sha256": "9535ceb8040f717275e401d18f406bcc53641575c3d62d910784010c23185b2a",
+              "size_bytes": 8377,
+              "snapshot": "catalog/snapshots/9535ceb8040f717275e401d18f406bcc53641575c3d62d910784010c23185b2a.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave77/manifest.json",
+              "sha256": "0f3170fa25aea1648ebdd7a687ecba9d10e440e0f6247106587d2f47e434a7d9",
+              "size_bytes": 193989,
+              "snapshot": "catalog/snapshots/0f3170fa25aea1648ebdd7a687ecba9d10e440e0f6247106587d2f47e434a7d9.gz"
+            }
+          },
+          "revision_id": "1591a98895b82e2d0258b75b2cfb41ae4659abe374fff7ee52892b26f0bce6f2"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "e855b973-77e9-45b2-82cd-ca9e568708dc": {
+      "current_revision": "ce5254a755272c4e841d9c8c016c8013a41d6caea8a6e5a72c9fd6a84085a748",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:06:14.362757Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave76/findings.md",
+              "sha256": "60a4c04ee6623f189b74c5303e913b5333729a2036fe08d78be7a03d84a3903e",
+              "size_bytes": 7928,
+              "snapshot": "catalog/snapshots/60a4c04ee6623f189b74c5303e913b5333729a2036fe08d78be7a03d84a3903e.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave76/manifest.json",
+              "sha256": "e8fae4437ecd6f207ea86b48fb3ac4237c2a05f9f07613478ff1e0e0435d32dc",
+              "size_bytes": 172426,
+              "snapshot": "catalog/snapshots/e8fae4437ecd6f207ea86b48fb3ac4237c2a05f9f07613478ff1e0e0435d32dc.gz"
+            }
+          },
+          "revision_id": "ce5254a755272c4e841d9c8c016c8013a41d6caea8a6e5a72c9fd6a84085a748"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "e9ec8dc0-2782-44ef-b600-d24a8587665e": {
+      "current_revision": "1144eceddc8ed26e74c2430351221b4e49d7b6eab4dc39989dba52c1e5e4ee94",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:11:45.232843Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave82/findings.md",
+              "sha256": "40a7becd7fd7a76141c89c1de1f5096d0dd71c48fdee87ff46ce062cd504a7ad",
+              "size_bytes": 6590,
+              "snapshot": "catalog/snapshots/40a7becd7fd7a76141c89c1de1f5096d0dd71c48fdee87ff46ce062cd504a7ad.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave82/manifest.json",
+              "sha256": "992b79b0ced29f6e3c4c656faa207af918212bd9d7b83168fd9d3db02a8cb5a1",
+              "size_bytes": 147095,
+              "snapshot": "catalog/snapshots/992b79b0ced29f6e3c4c656faa207af918212bd9d7b83168fd9d3db02a8cb5a1.gz"
+            }
+          },
+          "revision_id": "1144eceddc8ed26e74c2430351221b4e49d7b6eab4dc39989dba52c1e5e4ee94"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "eaa8cf5b-8c5f-419a-841e-07e8316eb3de": {
+      "current_revision": "eb5147d9fa014b2c3edfa8494b93135c54f9eb99d8f0012748e95aa0dd54bc83",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:19:54.902203Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave130/findings.md",
+              "sha256": "2ff837a51573baa093658deee5c928096ba463bfc27bb0cf8bbffaa89f7fc98c",
+              "size_bytes": 6366,
+              "snapshot": "catalog/snapshots/2ff837a51573baa093658deee5c928096ba463bfc27bb0cf8bbffaa89f7fc98c.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave130/manifest.json",
+              "sha256": "34f666c594438b012455c408e2a174d6bf9349f9c77d23f0cc93f9621f5eefc7",
+              "size_bytes": 141710,
+              "snapshot": "catalog/snapshots/34f666c594438b012455c408e2a174d6bf9349f9c77d23f0cc93f9621f5eefc7.gz"
+            }
+          },
+          "revision_id": "eb5147d9fa014b2c3edfa8494b93135c54f9eb99d8f0012748e95aa0dd54bc83"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ee44d5d3-749c-4a17-b846-6e1824dd4952": {
+      "current_revision": "43d9e5dcc02e31bd9df7a6563454d697dd252b08e3213afb7acd1f73486f1d12",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:41:38.015997Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave47/findings.md",
+              "sha256": "404ec618a8bc42c46ddf276f9eb4559f5c185902205d97293f8e0426047dcfcd",
+              "size_bytes": 7308,
+              "snapshot": "catalog/snapshots/404ec618a8bc42c46ddf276f9eb4559f5c185902205d97293f8e0426047dcfcd.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave47/manifest.json",
+              "sha256": "2038bf62d53077a8b8c57538eadbff9f69488448a8729bea2bacc1da704fffe7",
+              "size_bytes": 101024,
+              "snapshot": "catalog/snapshots/2038bf62d53077a8b8c57538eadbff9f69488448a8729bea2bacc1da704fffe7.gz"
+            }
+          },
+          "revision_id": "43d9e5dcc02e31bd9df7a6563454d697dd252b08e3213afb7acd1f73486f1d12"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ee4ccc71-7c89-4d1e-aa18-a33a232dff0c": {
+      "current_revision": "114b5ca1154dc8a909c8c7a26dfc660420a0fa1cec475ab6c401c8091ec35b48",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:05:23.388548Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave75/findings.md",
+              "sha256": "d14774ee88401d26f98a23e6dc6314e786b9fbd6a4d7836fe465ea5eaacc3140",
+              "size_bytes": 8344,
+              "snapshot": "catalog/snapshots/d14774ee88401d26f98a23e6dc6314e786b9fbd6a4d7836fe465ea5eaacc3140.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave75/manifest.json",
+              "sha256": "0e451aef7a4efd88ed6e11590cbad9ef130324788f11f2a91b30d62aa08b33df",
+              "size_bytes": 143229,
+              "snapshot": "catalog/snapshots/0e451aef7a4efd88ed6e11590cbad9ef130324788f11f2a91b30d62aa08b33df.gz"
+            }
+          },
+          "revision_id": "114b5ca1154dc8a909c8c7a26dfc660420a0fa1cec475ab6c401c8091ec35b48"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ef2718ad-a6cc-404a-a1e5-75164f99f9ba": {
+      "current_revision": "a948c8277a5f96ad3902b711fa8578819e48634283ecc6e74bbbc088976e7e75",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T13:49:26.241230Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave100/findings.md",
+              "sha256": "5d99692fe948da49be82121caec0da4faf3ab524c2c182aad3d2e12045945fea",
+              "size_bytes": 6761,
+              "snapshot": "catalog/snapshots/5d99692fe948da49be82121caec0da4faf3ab524c2c182aad3d2e12045945fea.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave100/manifest.json",
+              "sha256": "2cad00fb8ebe847c23a14356077bc2ab4dfd5f4b8780d2d7e59dd73776b7b560",
+              "size_bytes": 184896,
+              "snapshot": "catalog/snapshots/2cad00fb8ebe847c23a14356077bc2ab4dfd5f4b8780d2d7e59dd73776b7b560.gz"
+            }
+          },
+          "revision_id": "a948c8277a5f96ad3902b711fa8578819e48634283ecc6e74bbbc088976e7e75"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "f0876be1-bcb2-4387-becd-edbef4389d35": {
+      "current_revision": "026dcae2c4a37286659ea88c68fa9b50c6cab2c2842b9c5ce0be8feee958f087",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T09:54:12.177773Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave38/findings.md",
+              "sha256": "36fe1092fe4b45486c0e8ae6cf6cde7da96aa15d97a206b41ac7498ef153bf78",
+              "size_bytes": 7982,
+              "snapshot": "catalog/snapshots/36fe1092fe4b45486c0e8ae6cf6cde7da96aa15d97a206b41ac7498ef153bf78.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave38/manifest.json",
+              "sha256": "949d719d4792fcaf9dece4790b34ca172ddb2886416c0420634ecee9118d4080",
+              "size_bytes": 126291,
+              "snapshot": "catalog/snapshots/949d719d4792fcaf9dece4790b34ca172ddb2886416c0420634ecee9118d4080.gz"
+            }
+          },
+          "revision_id": "026dcae2c4a37286659ea88c68fa9b50c6cab2c2842b9c5ce0be8feee958f087"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "f0c88fb7-c48d-44f4-a8d8-d230bfabae5e": {
+      "current_revision": "dacb3eaa28f6163bcaf50434727eb020faab46aa7c15c271c20196b5f03035d8",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:27:28.507372Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave9/findings.md",
+              "sha256": "5d1bf6daef17203204a0d736722598165db94a7cce22955bcc6402888328618e",
+              "size_bytes": 12506,
+              "snapshot": "catalog/snapshots/5d1bf6daef17203204a0d736722598165db94a7cce22955bcc6402888328618e.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave9/manifest.json",
+              "sha256": "3e5a3ef34af70b450ab780c25acf77fadc2a9a46ba795747365c0f0c7c64017a",
+              "size_bytes": 353623,
+              "snapshot": "catalog/snapshots/3e5a3ef34af70b450ab780c25acf77fadc2a9a46ba795747365c0f0c7c64017a.gz"
+            }
+          },
+          "revision_id": "dacb3eaa28f6163bcaf50434727eb020faab46aa7c15c271c20196b5f03035d8"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "f47fc2af-d3ce-4761-bb09-f20cca66928d": {
+      "current_revision": "d6ff893f1b67b72168d12395939de09a0af9ed92fb5f321c54bbb2349ee81873",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:16:52.440197Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave127/findings.md",
+              "sha256": "6743946e3cf4075b02dbff2197a411de5c0926f41732232619d26226026a4953",
+              "size_bytes": 6267,
+              "snapshot": "catalog/snapshots/6743946e3cf4075b02dbff2197a411de5c0926f41732232619d26226026a4953.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave127/manifest.json",
+              "sha256": "83a615dc619072b4e67e06b226ed41ab175b10ef85eb9d4c1ec9103337ebff5a",
+              "size_bytes": 91447,
+              "snapshot": "catalog/snapshots/83a615dc619072b4e67e06b226ed41ab175b10ef85eb9d4c1ec9103337ebff5a.gz"
+            }
+          },
+          "revision_id": "d6ff893f1b67b72168d12395939de09a0af9ed92fb5f321c54bbb2349ee81873"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "f5655443-fa8e-4bcd-aa89-cbfae9e64dde": {
+      "current_revision": "4e2730c8708ff5673dee31c33c3ddde485ae77cc3d7a3a8263db5c033f283c78",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:09:14.019773Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave120/findings.md",
+              "sha256": "d487c4e7d7c66807ec54826568a6138986b439a275bb14b78fdb4d12db0c339f",
+              "size_bytes": 7129,
+              "snapshot": "catalog/snapshots/d487c4e7d7c66807ec54826568a6138986b439a275bb14b78fdb4d12db0c339f.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave120/manifest.json",
+              "sha256": "1286720d2eb78be39e8929565da545fc59d1ea0ddff2f75dd5686c97ce7df04d",
+              "size_bytes": 157839,
+              "snapshot": "catalog/snapshots/1286720d2eb78be39e8929565da545fc59d1ea0ddff2f75dd5686c97ce7df04d.gz"
+            }
+          },
+          "revision_id": "4e2730c8708ff5673dee31c33c3ddde485ae77cc3d7a3a8263db5c033f283c78"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "f89b275d-c12f-4921-88ef-5494fca9beb5": {
+      "current_revision": "8386c4ad4d081c2bd35e4860f4906e8eb51e565fb69e39b24072221819d4d2e2",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T12:14:56.499854Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave86/findings.md",
+              "sha256": "13a70aaaecf682dae4275313356179ee5e1e8930c68f6de2ce070e16dc8104b7",
+              "size_bytes": 5979,
+              "snapshot": "catalog/snapshots/13a70aaaecf682dae4275313356179ee5e1e8930c68f6de2ce070e16dc8104b7.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave86/manifest.json",
+              "sha256": "53909901e797f9cbf3f763302eb003bee6b1e9378394f2485ca8e6756342d9ea",
+              "size_bytes": 166354,
+              "snapshot": "catalog/snapshots/53909901e797f9cbf3f763302eb003bee6b1e9378394f2485ca8e6756342d9ea.gz"
+            }
+          },
+          "revision_id": "8386c4ad4d081c2bd35e4860f4906e8eb51e565fb69e39b24072221819d4d2e2"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "fe6d6785-be92-4946-9c66-b26b873e9b96": {
+      "current_revision": "171979c2272da793335376fe1f37d0baccf7f42d6eff372a1a5f824159004ba9",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T14:27:24.554192Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave136/findings.md",
+              "sha256": "f9d74c9a2b7dccf647a8dbc14d002a1df3a0e0acd00b4a62ca9418dbcb245a36",
+              "size_bytes": 6993,
+              "snapshot": "catalog/snapshots/f9d74c9a2b7dccf647a8dbc14d002a1df3a0e0acd00b4a62ca9418dbcb245a36.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave136/manifest.json",
+              "sha256": "2d7313c4b91963687954242da9e9767bfb4e53baa9f5cbb345e4323445686d2d",
+              "size_bytes": 86541,
+              "snapshot": "catalog/snapshots/2d7313c4b91963687954242da9e9767bfb4e53baa9f5cbb345e4323445686d2d.gz"
+            }
+          },
+          "revision_id": "171979c2272da793335376fe1f37d0baccf7f42d6eff372a1a5f824159004ba9"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "feaf2cc0-8737-4ad2-8088-db5f620cea00": {
+      "current_revision": "952f2f0d88aa4d797779056e77df415eedc023e4499493a20b07a46b42987ac1",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T11:41:56.206257Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave48/findings.md",
+              "sha256": "57b2b02a4503f3e0e68abeb95c45a3917a8704615119f83eab3f16a5f42778f8",
+              "size_bytes": 8416,
+              "snapshot": "catalog/snapshots/57b2b02a4503f3e0e68abeb95c45a3917a8704615119f83eab3f16a5f42778f8.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave48/manifest.json",
+              "sha256": "b3ad0c2fd683aa45d5d275fe4c264ce2cf2070e17f1f6aa9a64e625200111c92",
+              "size_bytes": 197125,
+              "snapshot": "catalog/snapshots/b3ad0c2fd683aa45d5d275fe4c264ce2cf2070e17f1f6aa9a64e625200111c92.gz"
+            }
+          },
+          "revision_id": "952f2f0d88aa4d797779056e77df415eedc023e4499493a20b07a46b42987ac1"
+        }
+      ],
+      "storage_mode": "unified"
+    },
+    "ff15fa6a-8470-42c0-82aa-3b245591d42c": {
+      "current_revision": "2f0483cb9d8b8fda9033c79dcb48d4eea7a9933c1be8272443b4f11775226a11",
+      "revisions": [
+        {
+          "imported_at": "2026-12-13T07:51:07.938420Z",
+          "inputs": {
+            "findings.md": {
+              "path": "manifests/20261213-evidence-completion-wave14/findings.md",
+              "sha256": "7106126dd4ec259bb5a58208bea183818da88bcb871826f927f365b86674cef2",
+              "size_bytes": 20048,
+              "snapshot": "catalog/snapshots/7106126dd4ec259bb5a58208bea183818da88bcb871826f927f365b86674cef2.gz"
+            },
+            "manifest.json": {
+              "path": "manifests/20261213-evidence-completion-wave14/manifest.json",
+              "sha256": "7695341d3104a13ece6eb08528875ab58987065210ebd83cb7fb508cf80c3074",
+              "size_bytes": 376275,
+              "snapshot": "catalog/snapshots/7695341d3104a13ece6eb08528875ab58987065210ebd83cb7fb508cf80c3074.gz"
+            }
+          },
+          "revision_id": "2f0483cb9d8b8fda9033c79dcb48d4eea7a9933c1be8272443b4f11775226a11"
+        }
+      ],
+      "storage_mode": "unified"
     }
   },
-  "updated_at": "2026-11-19T08:21:29.115523Z"
+  "updated_at": "2026-12-13T21:14:44.355780Z"
 }

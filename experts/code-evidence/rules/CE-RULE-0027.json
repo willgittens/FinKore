@@ -83,6 +83,108 @@
         "Equal numeric values spelled as 10 and 10.00 can identify different requests because the hash uses the original scale. This is a derived static scenario, not an executed test. All integrity violations enter the same recovery branch; key lifetime, caller/provider scope, canonicalization, commit visibility and concurrent different-body requests need explicit policy."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0482",
+      "title": "An idempotency hit reuses a stored transaction while the listener applies its own gate",
+      "library_id": "CE-REPO-0013",
+      "edition_id": "CE-EDITION-0013",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn08",
+          "path": "internal/controller/ledger/log_process.go",
+          "name": "ledger.logProcessor.forgeLog",
+          "start_line": 137,
+          "end_line": 182
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn14",
+          "path": "internal/controller/ledger/log_process.go",
+          "name": "ledger.logProcessor.fetchLogWithIK",
+          "start_line": 221,
+          "end_line": 239
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn15",
+          "path": "internal/storage/ledger/logs.go",
+          "name": "ledger.Store.ReadLogWithIdempotencyKey",
+          "start_line": 115,
+          "end_line": 138
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn16",
+          "path": "internal/log.go",
+          "name": "ledger.ComputeIdempotencyHash",
+          "start_line": 457,
+          "end_line": 466
+        },
+        {
+          "id": "CE-REPO-0013:CE-EDITION-0013:fn17",
+          "path": "internal/controller/ledger/controller_with_events.go",
+          "name": "ledger.ControllerWithEvents.CreateTransaction",
+          "start_line": 65,
+          "end_line": 77
+        }
+      ],
+      "explanation": [
+        "On a matching ledger and idempotency key, the controller returns the stored creation payload before invoking the script and write callback. When a hash is present it compares the hash of Input, the normalized command. DryRun and SchemaVersion are separate parameters. The compatibility branch replays a historical log with an empty hash without the comparison. A configured event wrapper still schedules CommittedTransactions for a successful non-dry-run response, including an idempotency hit.",
+        "The pinned API assertions at test/e2e/api_idempotency_test.go:50–101 expect the same transaction ID on a repeat and a validation error when the amount changes. The controller test at internal/controller/ledger/log_process_test.go:20–70 mocks the conflict retry and accepts a stored log with an empty hash. The same-key change of outer parameters and the listener hook on a replay follow from source inspection. The tests cited do not establish externally delivered duplicates."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0483",
+      "title": "A transient failure can reserve a transfer ID after linked writes roll back",
+      "library_id": "CE-REPO-0014",
+      "edition_id": "CE-EDITION-0014",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn05",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).execute_create",
+          "start_line": 3002,
+          "end_line": 3213
+        },
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn06",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).transient_error",
+          "start_line": 3215,
+          "end_line": 3252
+        },
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn03",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).create_transfer",
+          "start_line": 3719,
+          "end_line": 3986
+        },
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn07",
+          "path": "src/state_machine.zig",
+          "name": "state_machine.StateMachineType(Storage).get_transfer",
+          "start_line": 4467,
+          "end_line": 4472
+        },
+        {
+          "id": "CE-REPO-0014:CE-EDITION-0014:fn08",
+          "path": "src/lsm/groove.zig",
+          "name": "groove.GrooveType.insert_orphaned_primary_key",
+          "start_line": 1916,
+          "end_line": 1933
+        }
+      ],
+      "explanation": [
+        "When a linked transfer chain fails, the state machine discards the chain's scoped writes. After that discard, a transfer result classified as transient can record its ID as a primary key with no transfer object. The create path checks this key and returns id_already_failed before account, pending-transfer, and balance validation. Transfer lookup omits the key because it has no object.",
+        "The pinned test in src/state_machine_tests.zig:1915–1946 uses a three-transfer chain broken by exceeds_debits. A later submission can create transfers under the first and third IDs. The middle ID returns id_already_failed. The analogous exceeds_credits case at lines 1948–1972 expects the same distinction. These are native test expectations and a static state-machine reading. Storage durability and replication were outside scope."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

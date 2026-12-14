@@ -132,7 +132,7 @@
           "version": "3.2.3",
           "commit_sha": "eeda2aa2a3204ffb980dab11220b2abde5e80b38",
           "observed_on": "2026-11-18",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -147,7 +147,7 @@
           "version": "v1.44",
           "commit_sha": "ab4cb476d35f7275834bc05b47d1324403d1823b",
           "observed_on": "2026-11-18",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -162,7 +162,7 @@
           "version": "v1.69.0",
           "commit_sha": "314f990cf2809d6f9848d0b8df5767eb19b0cf17",
           "observed_on": "2026-11-18",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -177,7 +177,7 @@
           "version": "1.16.1",
           "commit_sha": "c643dab306fe29798951591ce825fd5e5272923e",
           "observed_on": "2026-11-18",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -192,7 +192,7 @@
           "version": "v2.4.18",
           "commit_sha": "83cd8dc7a66ba02a0418a36ec45663b19e26dcb3",
           "observed_on": "2026-11-18",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -207,7 +207,7 @@
           "version": "0.17.9",
           "commit_sha": "cc1c06a924e49b11089c521b2209d34c92caaf18",
           "observed_on": "2026-11-18",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -222,7 +222,7 @@
           "version": "v16.60.0",
           "commit_sha": "886ab6ae187244e7f1b852393384ab6019d56264",
           "observed_on": "2026-11-18",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -237,7 +237,7 @@
           "version": "main",
           "commit_sha": "6892c754006515a0900a22ba4b45ac9b1de194fe",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -402,7 +402,7 @@
           "version": "master",
           "commit_sha": "046df0a5b25773830f19f791135cdae14f2a6986",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -417,7 +417,7 @@
           "version": "master",
           "commit_sha": "f59d609964a437d5e858fa0ed891b32e9271f00c",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -447,7 +447,7 @@
           "version": "master",
           "commit_sha": "5ed979c305c525644ab43bb16f6661c770f5eaed",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -522,7 +522,7 @@
           "version": "main",
           "commit_sha": "6f7cf3571ca571cd2896580698794065ddd8c723",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -537,7 +537,7 @@
           "version": "main",
           "commit_sha": "b1e19778b8db34a76f200e43c928b05f987dea92",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -552,7 +552,7 @@
           "version": "main",
           "commit_sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -567,7 +567,7 @@
           "version": "master",
           "commit_sha": "95fd44366d9ba1ab2684d8313542bae3be3922b9",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -627,7 +627,7 @@
           "version": "main",
           "commit_sha": "5f31a85684051fb6badb542afba0ac1af5a68f9c",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -657,7 +657,7 @@
           "version": "main",
           "commit_sha": "d44068e2a7c6aecbc14688569b1108e7bfd6a123",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -672,7 +672,7 @@
           "version": "master",
           "commit_sha": "3e902104e122928ba3ca5e23fcccb20b22205aed",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -687,7 +687,7 @@
           "version": "main",
           "commit_sha": "171b1c3c9347e36534f014779064b1ff1bc19216",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -702,7 +702,7 @@
           "version": "main",
           "commit_sha": "c09575a923809d90aed5a16a0e3477f62432eff3",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -732,7 +732,7 @@
           "version": "master",
           "commit_sha": "8451e5a01b1e7ca2ce0c1b33a0e1a91a2b3c6eaf",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -747,7 +747,7 @@
           "version": "master",
           "commit_sha": "55269e9603d28cf1de644f49d7af7c1d36b5864d",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -762,7 +762,7 @@
           "version": "2.3",
           "commit_sha": "9a37349f664271b3b739f5e3742562417dfc8650",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -777,7 +777,7 @@
           "version": "master",
           "commit_sha": "b50060c2b94bd9477b9c1c42bdee912ae3787e49",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -792,7 +792,7 @@
           "version": "master",
           "commit_sha": "6456d9d2bca3af73e2ce26a734c2cd555c22f5ac",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -807,7 +807,7 @@
           "version": "master-old",
           "commit_sha": "99fa93cab518f6b0627ea8b725d44a0104d1844a",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -822,7 +822,7 @@
           "version": "2.2",
           "commit_sha": "0ca6789ac408f43e05452ee8595c1fe219c3c3d2",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -837,7 +837,7 @@
           "version": "2.x",
           "commit_sha": "530f6f9456ece5c61a17b087e3eb3ba4a0845c73",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -852,7 +852,7 @@
           "version": "master",
           "commit_sha": "8881b6617a7ef2d0bd5e1dd354d37405eb1362d6",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -867,7 +867,7 @@
           "version": "main",
           "commit_sha": "1a30b73b951cc14e329605b1329207ffbb93fc8c",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -882,7 +882,7 @@
           "version": "main",
           "commit_sha": "89885040af362088d5daef922c7b930d690c21ad",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -897,7 +897,7 @@
           "version": "master",
           "commit_sha": "00637f47c487d95e3f0cb15502a951e3dc6446c0",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -912,7 +912,7 @@
           "version": "master",
           "commit_sha": "c2b4d1fe29982407df1d6e7e3e01d8d2a641c447",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -927,7 +927,7 @@
           "version": "master",
           "commit_sha": "ff5a7c207d82db7e38f85ab88b3542053500daeb",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -942,7 +942,7 @@
           "version": "main",
           "commit_sha": "b77367ebd1c31b24cc11a597ed0aa361be23eb5e",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -957,7 +957,7 @@
           "version": "master",
           "commit_sha": "1a2f0048e2195df0bb2965a5059a087438d5aa07",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -972,7 +972,7 @@
           "version": "master",
           "commit_sha": "a5ed3c9c17d4cf6ee18aa9795b493172416ab68b",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -987,7 +987,7 @@
           "version": "main",
           "commit_sha": "fe58299d2e8c2c39c4f263f9eae6c667cdcc149f",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1002,7 +1002,7 @@
           "version": "main",
           "commit_sha": "67893cc5a58cc119d58febc12e46f7ab3eb93f9d",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1017,7 +1017,7 @@
           "version": "main",
           "commit_sha": "c4d4d2be5208c0bd85316c91788ef7d74b9f9487",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1032,7 +1032,7 @@
           "version": "master",
           "commit_sha": "32cc7ae50d0ce529cfa50ddbaa2711c469a89ee1",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1047,7 +1047,7 @@
           "version": "main",
           "commit_sha": "f1474f0fe160edadd3b3264397b85d38d3a7751d",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1062,7 +1062,7 @@
           "version": "master",
           "commit_sha": "00bc47b1d1f3754730fcb18e456047bcccd80397",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1077,7 +1077,7 @@
           "version": "master",
           "commit_sha": "e76d2be4e626b819fe209b5461db390d49c33c09",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1092,7 +1092,7 @@
           "version": "develop",
           "commit_sha": "3dffac172b43dba576c326ef6e5319b1aa4d7ccd",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1107,7 +1107,7 @@
           "version": "main",
           "commit_sha": "7593b4ff9fff4d78b11599237b895f20c43d2b83",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1122,7 +1122,7 @@
           "version": "main",
           "commit_sha": "bfb3b69566080eef71a4178ddebb22941aa1e55c",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1137,7 +1137,7 @@
           "version": "master",
           "commit_sha": "e35f00214a2713d7c7964da763136fa038aebc9b",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1152,7 +1152,7 @@
           "version": "master",
           "commit_sha": "05aa282eb151466fd6b80c431e1cf9b2fada9cdd",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1167,7 +1167,7 @@
           "version": "master",
           "commit_sha": "df3b9939839054706f7235d12cc904fbcbb0d174",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1182,7 +1182,7 @@
           "version": "master",
           "commit_sha": "981af0ae62d4b3aeb8d01d3609a4ac2964238089",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1197,7 +1197,7 @@
           "version": "master",
           "commit_sha": "a0214be588f12b03ca2cf5b6cf989730f5baa227",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1212,7 +1212,7 @@
           "version": "master",
           "commit_sha": "d42c8af6f6dd8ee29033bc98cc41baf8323b0744",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1227,7 +1227,7 @@
           "version": "master",
           "commit_sha": "9dd1884d9b62235eceed0918e9538753ec5988cb",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1242,7 +1242,7 @@
           "version": "3.x",
           "commit_sha": "af9987299645a8f85c703e36b6e7fed409a7fe84",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1257,7 +1257,7 @@
           "version": "main",
           "commit_sha": "53a4adf2c203df507502053816ee6c4325c1e685",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1272,7 +1272,7 @@
           "version": "main",
           "commit_sha": "71a6ccbd006432010e3c61ec8e1583c2c0eebca5",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1287,7 +1287,7 @@
           "version": "main",
           "commit_sha": "27ae1e716b7d6d38907f83a7f1c27ff52c8490b0",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1302,7 +1302,7 @@
           "version": "master",
           "commit_sha": "4596b89e457d27ad2c114dda2b2ed04043f6327c",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1317,7 +1317,7 @@
           "version": "master",
           "commit_sha": "39ca47cce3b2b750e305cd84b7d98f3d670f6504",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1332,7 +1332,7 @@
           "version": "master",
           "commit_sha": "9c785df1a6efa1889e446219d88f031e760bf60f",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1347,7 +1347,7 @@
           "version": "master",
           "commit_sha": "54ce3f900ef23395928a480b90c4857ca61eea48",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1362,7 +1362,7 @@
           "version": "master",
           "commit_sha": "4a316bc20a02df231bceec95fc7fbf5ac8c71953",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1377,7 +1377,7 @@
           "version": "master",
           "commit_sha": "8813d0d002350e3fa08352728d6c44da80676277",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1392,7 +1392,7 @@
           "version": "master",
           "commit_sha": "50024ae74f46794105589cf62bf5156784bc14d4",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1407,7 +1407,7 @@
           "version": "main",
           "commit_sha": "fd6e87d446341643eadfb0580f641d7688498b22",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1422,7 +1422,7 @@
           "version": "master",
           "commit_sha": "f7102a95c484aa30b8ac70bec00cd7e448ee2c5d",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1437,7 +1437,7 @@
           "version": "main",
           "commit_sha": "1c4e6f060e1b251f166221a03323336c295ba68a",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1497,7 +1497,7 @@
           "version": "master",
           "commit_sha": "0d915541fa76e076c09153cfdf5c460a03ad6958",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1512,7 +1512,7 @@
           "version": "master",
           "commit_sha": "103e6851f253056bbbf9102c781eb195e6b12daf",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1572,7 +1572,7 @@
           "version": "master",
           "commit_sha": "97756a375769e45059c7d58fc51fc7e391bc4984",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1587,7 +1587,7 @@
           "version": "master",
           "commit_sha": "fbb6403da804921e7001325c381783efb1a414e3",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1602,7 +1602,7 @@
           "version": "master",
           "commit_sha": "70d1798c5175e2b46356af0c7fe688a731285160",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1617,7 +1617,7 @@
           "version": "master",
           "commit_sha": "b2f6be595cdd30cd722ef9d1706da0d100ba8eff",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1677,7 +1677,7 @@
           "version": "master",
           "commit_sha": "dbfb00702cb5a9387b701607c09f93ebe5bf222f",
           "observed_on": "2026-11-20",
-          "reading_status": "partial"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1707,7 +1707,7 @@
           "version": "master",
           "commit_sha": "5207a1cda2df8815c2c6b4f73cdac062724595cc",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     },
@@ -1722,7 +1722,7 @@
           "version": "master",
           "commit_sha": "c481872120ade8f123f74a501fd6a13842495c93",
           "observed_on": "2026-11-20",
-          "reading_status": "not_started"
+          "reading_status": "complete"
         }
       ]
     }

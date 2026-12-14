@@ -73,6 +73,66 @@
         "Probability tolerance is not Money equality. Invalid final sums can leave injected callback effects, though project-owned buffers do not escape as a returned valid projection. No runtime execution."
       ],
       "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0404",
+      "title": "Only the first balance check can trigger padding for a currency",
+      "library_id": "CE-REPO-0009",
+      "edition_id": "CE-EDITION-0009",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0009:CE-EDITION-0009:fn03",
+          "path": "beancount/ops/pad.py",
+          "name": "beancount.ops.pad.pad",
+          "start_line": 29,
+          "end_line": 201
+        }
+      ],
+      "explanation": [
+        "A Pad directive names the source account for a generated adjustment. For a cost-free position, the first balance assertion for that currency after the directive can generate equal and opposite postings dated at the Pad when the absolute discrepancy exceeds the tolerance. A first assertion inside or exactly at tolerance consumes the opportunity for that currency without generating postings.",
+        "The adjustment is explicit in the processed transaction list. Exact equality and a product-specific assertion tolerance answer different questions. Source tests in beancount/ops/pad_test.py:484–501 cover tolerance and in beancount/ops/balance_test.py:322–391 cover balance-check behavior. The result is a static observation of ledger processing. At-cost paths can record an error and continue synthesis."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0451",
+      "title": "Journal balance validation depends on how posting amounts were supplied",
+      "library_id": "CE-REPO-0071",
+      "edition_id": "CE-EDITION-0071",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "suspected_defect",
+      "functions": [
+        {
+          "id": "CE-REPO-0071:CE-EDITION-0071:fn01",
+          "path": "src/statement_executor.rs",
+          "name": "StatementExecutor::create_journal",
+          "start_line": 160,
+          "end_line": 227
+        },
+        {
+          "id": "CE-REPO-0071:CE-EDITION-0071:fn02",
+          "path": "src/statement_executor.rs",
+          "name": "StatementExecutor::build_ledger_entries",
+          "start_line": 229,
+          "end_line": 304
+        },
+        {
+          "id": "CE-REPO-0071:CE-EDITION-0071:fn03",
+          "path": "crates/dblentry-memory/src/lib.rs",
+          "name": "InMemoryStorage::create_journal",
+          "start_line": 133,
+          "end_line": 186
+        }
+      ],
+      "explanation": [
+        "The journal builder computes every posting amount. A missing per-line amount uses the journal amount. The executor compares aggregate debits and credits only when every posting supplies an amount or unit specification. On the inspected FQL-to-memory path, storage inserts the computed amounts without repeating that exact balance check.",
+        "Integration tests in tests/integration_tests.rs:3678–3710 assert explicit balanced and unequal totals. Those tests do not exercise unequal totals involving an implicit amount. This is a static candidate gap in the bounded entry path. No execution, database-wide invariant, or production exposure was established."
+      ],
+      "context_requirement_ids": []
     }
   ],
   "historical_publications": [

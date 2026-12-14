@@ -12,7 +12,7 @@
       "edition_id": "CE-EDITION-0038",
       "collected_on": "2026-11-20",
       "relationship": "counterpoint",
-      "qualification": "not_critically_reviewed",
+      "qualification": "suspected_defect",
       "functions": [
         {
           "id": "CE-REPO-0038:CE-EDITION-0038:fn02",
@@ -51,8 +51,8 @@
         }
       ],
       "explanation": [
-        "fractional_discount forwards from_gross but omits rounding when recursing into range endpoints. Scalar paths use the supplied rounding; range quantize wrappers forward it explicitly.",
-        "The existing half-up discount tests exercise scalar TaxedMoney only. Proposed counterexample: apply 50 percent HALF_UP to a 1.01 USD singleton range versus its scalar endpoint; no runtime comparison was executed."
+        "fractional_discount accepts a rounding mode on scalar Money and TaxedMoney. For MoneyRange and TaxedMoneyRange it forwards from_gross to the endpoint calls and lets those calls use the internal rounding default. Range quantize methods have their own mode-forwarding path.",
+        "Source tests in tests/test_fractional_discount.py:9–20,32–44 and tests/test_percentage_discount.py:19–31 cover default ranges and explicit HALF_UP scalar cases. For default USD precision, a static example with 1.01 and 50 percent yields a range endpoint of 0.51 through ROUND_DOWN of the discount and scalar 0.50 through HALF_UP. The example depends on ordinary decimal precision. No pinned runtime was exercised."
       ],
       "context_requirement_ids": [
         "MONEY-ROUNDING-001",
@@ -66,7 +66,7 @@
       "edition_id": "CE-EDITION-0112",
       "collected_on": "2026-11-20",
       "relationship": "counterpoint",
-      "qualification": "not_critically_reviewed",
+      "qualification": "suspected_defect",
       "functions": [
         {
           "id": "CE-REPO-0112:CE-EDITION-0112:fn04",
@@ -84,8 +84,8 @@
         }
       ],
       "explanation": [
-        "The IBAN request helper reads VATTimeout even though IBANBICTimeout is separately exported. Its timeout test changes IBANBICTimeout and expects only an error; a malformed mock response can also produce that error.",
-        "Static configuration mismatch is directly visible. No test was executed or timing measured. The assertion does not establish which timeout caused failure, and test order can leave the unrelated VAT timeout modified."
+        "The selected IBAN request helper reads VATTimeout, while IBANBICTimeout is separately exported. The test changes and restores IBANBICTimeout, serves a plaintext mock response and expects an error. Response parsing can produce that error without a timeout.",
+        "The separate VAT timeout test restores its own setting. This corrects the earlier suggestion that it may be left altered by test order. The selected FX timeout test concerns a different configuration field. No measured timing or live external-request behavior is established."
       ],
       "context_requirement_ids": []
     },
@@ -251,36 +251,6 @@
         "The expense-splitter example uses a one-time sorted greedy matching of positive/negative balances; it does not establish a globally minimum transfer count.",
         "Each loop exhausts the current creditor or debtor without reconsidering a globally better matching. The explicit counterexample distinguishes conservation of balances from transfer-count optimality. Core defines neither settlement execution nor a minimum-transfer optimizer.",
         "Use same-currency finite net balances, with creditors sorted10,8,2 and debtor magnitudes8,7,5; example transfer entries remain local data. The traced greedy sequence emits8,2,5,3,2, while matching8-to8 and splitting the remaining10/2 across7/5 uses four transfers. No payment executes and no universal optimum is inferred. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
-      "id": "CE-FINDING-0128",
-      "title": "Editing expense participants rewrites allocation context and requires callback guards",
-      "library_id": "CE-REPO-0005",
-      "edition_id": "CE-EDITION-0005",
-      "collected_on": "2026-11-21",
-      "relationship": "proposes",
-      "qualification": "candidate",
-      "functions": [
-        {
-          "id": "CE-REPO-0005:CE-EDITION-0005:fn062",
-          "path": "examples/expense-splitter/src/App.tsx",
-          "name": "examples/expense-splitter/src/App.tsx::App@115",
-          "start_line": 115,
-          "end_line": 291
-        },
-        {
-          "id": "CE-REPO-0005:CE-EDITION-0005:fn085",
-          "path": "examples/expense-splitter/src/components/add-expense.tsx",
-          "name": "examples/expense-splitter/src/components/add-expense.tsx::AddExpense@12",
-          "start_line": 12,
-          "end_line": 301
-        }
-      ],
-      "explanation": [
-        "The expense demo deletes payer expenses, redistributes remaining participant ratios and checks percentage/selection constraints in button disabling rather than repeating them in the submit callback.",
-        "The App callback rewrites local expense state; onSubmit checks description and positive parsed amount but not the selected-person count or percentage sum. This is an illustrative application boundary, not a committed journal, backend guard or Core Audit history.",
-        "Invoke the submit callback with an invalid retained selection/percentage state, or remove a participant; ordinary disabled-button UI flow may prevent some such requests. Removing a payer discards those local expense records; an invoked callback can build shares without checking100 percent. No normal-user DOM bypass or durable financial-history rewrite was executed. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
       ]
     },
     {
@@ -988,71 +958,6 @@
       ]
     },
     {
-      "id": "CE-FINDING-0315",
-      "title": "JSR354 API: default callbacks trust type and effects instead of enforcing interface promises",
-      "library_id": "CE-REPO-0109",
-      "edition_id": "CE-EDITION-0109",
-      "collected_on": "2026-11-21",
-      "relationship": "corroborates",
-      "qualification": "partial_support",
-      "functions": [
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn105",
-          "path": "src/main/java/javax/money/MonetaryAmount.java",
-          "name": "javax.money.MonetaryAmount.query",
-          "start_line": 127,
-          "end_line": 129
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn106",
-          "path": "src/main/java/javax/money/MonetaryAmount.java",
-          "name": "javax.money.MonetaryAmount.with",
-          "start_line": 174,
-          "end_line": 176
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn312",
-          "path": "src/main/java/javax/money/spi/Bootstrap.java",
-          "name": "javax.money.spi.Bootstrap.init",
-          "start_line": 68,
-          "end_line": 84
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn317",
-          "path": "src/main/java/javax/money/spi/Bootstrap.java",
-          "name": "javax.money.spi.Bootstrap.getService",
-          "start_line": 120,
-          "end_line": 126
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn346",
-          "path": "src/main/java/javax/money/spi/MonetaryFormatsSingletonSpi.java",
-          "name": "javax.money.spi.MonetaryFormatsSingletonSpi.getAmountFormat",
-          "start_line": 76,
-          "end_line": 82
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn349",
-          "path": "src/main/java/javax/money/spi/MonetaryFormatsSingletonSpi.java",
-          "name": "javax.money.spi.MonetaryFormatsSingletonSpi.getAmountFormat",
-          "start_line": 116,
-          "end_line": 118
-        },
-        {
-          "id": "CE-REPO-0109:CE-EDITION-0109:fn350",
-          "path": "src/main/java/javax/money/spi/MonetaryFormatsSingletonSpi.java",
-          "name": "javax.money.spi.MonetaryFormatsSingletonSpi.getAmountFormat",
-          "start_line": 129,
-          "end_line": 131
-        }
-      ],
-      "explanation": [
-        "Default callbacks delegate type/effect obligations, while service and formatter selection follows provider collection order.",
-        "query/with call the supplied callbacks directly without verifying returned type or preventing external effects. Bootstrap.init replaces the service provider under a lock and getService chooses the first result; format selection chooses the first available format. These are observable extension policies, but arbitrary callback misbehavior is not evidence that native arithmetic mutates Money.",
-        "Supply a callback with unexpected return/effects, explicitly replace Bootstrap, or supply multiple ordered service/format results. Compliant immutable implementations and identity callbacks remain possible; no automatic Core FinancialEntity/Workflow mapping follows. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed. This behavior is not currently defined by FinKore Core."
-      ]
-    },
-    {
       "id": "CE-FINDING-0324",
       "title": "JavaMoney validated amount wraps results but its factory loses source template",
       "library_id": "CE-REPO-0111",
@@ -1281,6 +1186,101 @@
       "explanation": [
         "Backward valuation traverses reachable rows and later requests rows again; a one-shot row object is supported per call, while a stateful changing model is not made deterministic. condition filters/normalizes arbitrary pair input without check_distribution, rejecting only a zero kept total.",
         "Do not infer valid probability law from the helper name; project remains open for complete product and dependency evaluation."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0444",
+      "title": "An archived tracking pair can carry forward in an existing journal edit",
+      "library_id": "CE-REPO-0073",
+      "edition_id": "CE-EDITION-0073",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn01",
+          "path": "packages/server/src/modules/ManualJournals/commands/EditManualJournal.service.ts",
+          "name": "EditManualJournal.editJournalEntries",
+          "start_line": 106,
+          "end_line": 177
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn02",
+          "path": "packages/server/src/modules/TrackingCategories/commands/CommandTrackingCategoryValidator.service.ts",
+          "name": "CommandTrackingCategoryValidator.validateEntries",
+          "start_line": 181,
+          "end_line": 300
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn03",
+          "path": "packages/server/test/manual-journal.e2e-spec.ts",
+          "name": "preserves archived tracking assignments and blocks new ones",
+          "start_line": 301,
+          "end_line": 381
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn11",
+          "path": "packages/server/test/manual-journal.e2e-spec.ts",
+          "name": "preserves archived option assignments and blocks new ones",
+          "start_line": 383,
+          "end_line": 456
+        },
+        {
+          "id": "CE-REPO-0073:CE-EDITION-0073:fn12",
+          "path": "packages/server/test/manual-journal.e2e-spec.ts",
+          "name": "blocks removing a tracking option that is in use",
+          "start_line": 458,
+          "end_line": 524
+        }
+      ],
+      "explanation": [
+        "The validator rejects a newly introduced assignment of an inactive category or option. For a journal edit, it derives previously used category and option pairs from the old journal and accepts an exact prior pair. That lookup is journal-wide, so its static allowance is wider than maintaining the prior pair on one particular line.",
+        "The inspected tests contrast editing previously assigned archived tracking with rejection on a new journal. They also cover deletion rejected for assigned definitions. They do not isolate moving the old pair to another line."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0480",
+      "title": "A rejected fixing batch can retain accepted observations and notify observers",
+      "library_id": "CE-REPO-0010",
+      "edition_id": "CE-EDITION-0010",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "candidate",
+      "functions": [
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn41",
+          "path": "ql/index.hpp",
+          "name": "QuantLib::Index::addFixings (iterator overload)",
+          "start_line": 99,
+          "end_line": 108
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn43",
+          "path": "ql/indexes/indexmanager.hpp",
+          "name": "QuantLib::IndexManager::addFixings",
+          "start_line": 69,
+          "end_line": 113
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn45",
+          "path": "ql/timeseries.hpp",
+          "name": "QuantLib::TimeSeries::operator[] (non-const)",
+          "start_line": 102,
+          "end_line": 105
+        },
+        {
+          "id": "CE-REPO-0010:CE-EDITION-0010:fn46",
+          "path": "ql/indexes/interestrateindex.hpp",
+          "name": "QuantLib::InterestRateIndex::isValidFixingDate",
+          "start_line": 100,
+          "end_line": 102
+        }
+      ],
+      "explanation": [
+        "The public batch supplies the index's fixing-date predicate. For InterestRateIndex that predicate checks the fixing calendar's business days. The manager iterates over the stored series directly, records accepted values, and continues after flagging an invalid date or conflicting value. The mutable lookup can also insert a null entry when it reads a previously absent invalid date.",
+        "For an otherwise normally completing mixed batch, accepted entries encountered before or after a rejected entry remain in the series. The manager calls the history notifier before raising the accumulated validation error. The source tests at test-suite/indexes.cpp:46–81 check notification after successful single additions. The SOFR coupon test in test-suite/overnightindexedcoupon.cpp:1326–1330 loads supplied observations as a batch after clearing history. The mixed batch's retained state and notification order come from static control flow."
       ],
       "context_requirement_ids": []
     }

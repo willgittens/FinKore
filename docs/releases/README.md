@@ -13,35 +13,39 @@ current execution evidence.
 
 <a id="finkore-222-complexity-reduction"></a>
 <a id="finkore-221-architectural-positioning-knowledge-interface-pilot"></a>
+<a id="finkore-223-simpler-readers-and-maintenance"></a>
 
-### FinKore 2.2.3 — Simpler readers and maintenance
+### FinKore 2.2.4 — More focused evidence
 
-This candidate brings together the unreleased 2.2.1 and 2.2.2 work.
-FinKore 2.2.0, published under tag `2.2`, remains the latest published project
-release.
+This local candidate includes the unreleased work from 2.2.1 through 2.2.3.
+FinKore 2.2.0 remains the latest published project release, under tag `2.2`.
 
-- Start with the [illustrated architecture reader](../../learn/architecture.html).
-  Follow a Money rounding example from rule to acceptance cases, then open the
-  full technical reference for the two architectural perspectives, responsibility
-  diagrams, stack examples and glossary.
-- Explore [Will Gittens’s engineering portfolio](../../learn/founder-cases.html).
-  Six short cases connect engineering decisions to inspectable work and credit
-  the people and sources behind it.
-- Find rules, evidence and contribution paths in plainer language. Search leads
-  directly to defining requirement fragments and architectural glossary entries.
-- Use one [website maintenance workflow](../institutional/website/maintenance.md)
-  for reader edits, source updates and asset builds. Completed execution records
-  remain in Git history.
+- Start from a [financial engineering question](../../learn/evidence.html)
+  to find a rule and supporting evidence. Search accepts English and Portuguese
+  terms for these questions and still opens exact requirement identifiers.
+- Follow source limits, competing policies and counterexamples in
+  [Experts](../../experts/README.md#follow-a-question). The smaller active catalog
+  prioritizes findings that help answer these questions or guide further work.
+- Review the [illustrated architecture reader](../../learn/architecture.html)
+  and [engineering portfolio](../../learn/founder-cases.html) for a worked
+  rounding example, an architectural reference and six attributed engineering cases.
 
 The [local Money rounding review pilot](../institutional/knowledge-interface-pilot.md#use-the-local-pilot)
 retains its pinned sources and [18 frozen observations](../institutional/knowledge-interface-pilot-cases.json).
 Human outcome review remains pending.
 
-The financial baseline remains **FinKore Core 2.1.0 stable**, with the same
-specifications, portable errors, acceptance cases and Agentic operation semantics.
-Conformance manifest and vector formats remain 0.1, the search index remains
-1.1.0, research methodology remains 0.1.0 and private maintenance tooling remains
-0.1.0.
+### Experts evidence review
+
+The evidence review closes with scoped readings for all 115 registered software
+editions and reassessments of 504 of the 876 publication identities in the
+historical catalog. Cumulative review copies remain recoverable in Git history.
+The [research workflow](../../experts/research/README.md#update-after-each-session)
+maintains the active review and its cited source snapshots. Open evidence and
+specialist questions remain visible alongside the findings they qualify.
+
+**FinKore Core 2.1.0 stable** remains the financial baseline for the specification,
+portable errors, conformance cases and Agentic Contract. Conformance formats
+remain at 0.1.
 
 ## FinKore 2.2.0 — 2026-12-08
 

@@ -12,7 +12,7 @@
       "edition_id": "CE-EDITION-0106",
       "collected_on": "2026-11-20",
       "relationship": "proposes",
-      "qualification": "not_critically_reviewed",
+      "qualification": "candidate",
       "functions": [
         {
           "id": "CE-REPO-0106:CE-EDITION-0106:fn08",
@@ -65,8 +65,8 @@
         }
       ],
       "explanation": [
-        "Basic direct debit validates parties before building XML, but transfer output calls no required-field validator; XML functions mutate stored identifiers and missing IDs are filled from time. Validation and formatting are observable steps with different preconditions.",
-        "The two supplied PHPUnit-named examples only write XML files and contain no assertions. They do not prove validation, nonmutation, determinism, totals or output correctness. Error paths may occur after format/ID/party mutation; no in-memory rollback is implemented."
+        "Basic direct-debit XML validates parties before writing and can assign normalized identifiers back to their objects. The inspected credit-transfer XML methods leave stored IBAN and BIC fields alone and its wrapper does not call the same required-field validator. Missing identifiers and format selection can also use time-dependent defaults.",
+        "The two supplied examples write XML with no assertions. They do not establish nonmutation, determinism, output validation or all-failure rollback. The difference between direct-debit and transfer paths qualifies the earlier blanket claim about identifier mutation."
       ],
       "context_requirement_ids": []
     },
@@ -127,6 +127,161 @@
         "ParseCurr returns XXX on invalid code. UnmarshalJSON/Text and supported Scan types assign that result then wrap error; unsupported Scan types skip currency assignment. NullCurrency sets Valid=true before nonnull delegation, so an unsupported type can preserve old currency with changed Valid. JSON currency decoding strips quotes without JSON-unescaping, rejecting escaped valid codes. These are actual currency decoder state boundaries, not automatically Core Money failure atomicity.",
         "Decode invalid supported text into a populated Currency or decode unsupported nonnull value into an invalid NullCurrency; escaped JSON code exposes lexical issue. Exactnull resets nullable state and is a no-op for plain Currency JSON. No Currency decoder execution or enclosing Money-operation mutation was observed. Static review of the pinned bodies and prior attributed dependency contracts only; no upstream build, runtime outcome, deployed state or concurrency schedule was executed."
       ]
+    },
+    {
+      "id": "CE-FINDING-0465",
+      "title": "ISOAmount construction and field decoding select their decimal scale differently",
+      "library_id": "CE-REPO-0085",
+      "edition_id": "CE-EDITION-0085",
+      "collected_on": "2026-12-13",
+      "relationship": "proposes",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0085:CE-EDITION-0085:fn01",
+          "path": "jpos/src/main/java/org/jpos/iso/ISOAmount.java",
+          "name": "ISOAmount(int,int,BigDecimal)",
+          "start_line": 58,
+          "end_line": 69
+        },
+        {
+          "id": "CE-REPO-0085:CE-EDITION-0085:fn02",
+          "path": "jpos/src/main/java/org/jpos/iso/ISOAmount.java",
+          "name": "ISOAmount.setValue",
+          "start_line": 88,
+          "end_line": 105
+        },
+        {
+          "id": "CE-REPO-0085:CE-EDITION-0085:fn03",
+          "path": "jpos/src/main/java/org/jpos/iso/IFA_AMOUNT2003.java",
+          "name": "IFA_AMOUNT2003.createComponent",
+          "start_line": 25,
+          "end_line": 27
+        },
+        {
+          "id": "CE-REPO-0085:CE-EDITION-0085:fn04",
+          "path": "jpos/src/main/java/org/jpos/iso/ISOStringFieldPackager.java",
+          "name": "ISOStringFieldPackager.unpack(ISOComponent,byte[],int)",
+          "start_line": 169,
+          "end_line": 191
+        },
+        {
+          "id": "CE-REPO-0085:CE-EDITION-0085:fn05",
+          "path": "jpos/src/main/java/org/jpos/iso/packager/XMLPackager.java",
+          "name": "XMLPackager.startElement",
+          "start_line": 207,
+          "end_line": 262
+        }
+      ],
+      "explanation": [
+        "The jPOS ISOAmount constructor taking a BigDecimal looks up the numeric currency code and sets the amount to the currency’s registered decimal places. It rejects a change of scale that would require rounding. XML parsing of an amount field follows that constructor. The ASCII amount field packager creates an empty ISOAmount and its inherited unpacker passes the decoded string to setValue. That method reads numeric currency, scale digit and amount from the string without repeating the currency lookup or reconciling the two scales.",
+        "The tests in jpos/src/test/java/org/jpos/iso/ISOAmountTest.java:58–66 and 183–209 cover formatted observations, short or malformed encoded values and a constructor rejection when scale conversion requires rounding. The difference between lookup-derived and encoded scale follows from the static paths. A cross-entry-point regression test for different scales was outside this reading."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0468",
+      "title": "A mandatory-field diagnostic can coexist with an appended XML node",
+      "library_id": "CE-REPO-0088",
+      "edition_id": "CE-EDITION-0088",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "alternative_policy",
+      "functions": [
+        {
+          "id": "CE-REPO-0088:CE-EDITION-0088:fn01",
+          "path": "src/DOMImproved.php",
+          "name": "NFePHP\\Common\\DOMImproved::addChild",
+          "start_line": 166,
+          "end_line": 189
+        }
+      ],
+      "explanation": [
+        "In the fiscal XML helper, a missing optional child returns without appending. A required child given null or an empty string instead adds a diagnostic to the document's error collection when force is false. Processing continues and the required node is appended with empty content. Explicit force suppresses that diagnostic. Diagnostic accumulation and mutation of the in-progress document are separate observations.",
+        "The visible testAddChild method in tests/DomImprovedTest.php:19–22 is a placeholder assertion, so it supplies no coverage of either outcome. This static reading concerns the shared DOM construction helper at its own registered pin. The caller's later validation, its publication choice and any fiscal submission are outside that scope."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0472",
+      "title": "Barcode assembly relies on a width precondition beyond amount padding",
+      "library_id": "CE-REPO-0092",
+      "edition_id": "CE-EDITION-0092",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn03",
+          "path": "Boleto2.Net/Banco/Banco.cs",
+          "name": "Banco.FormataCodigoBarra",
+          "start_line": 40,
+          "end_line": 54
+        },
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn05",
+          "path": "Boleto2.Net/Boleto/CodigoBarra.cs",
+          "name": "CodigoBarra.CodigoDeBarras",
+          "start_line": 20,
+          "end_line": 35
+        },
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn06",
+          "path": "Boleto2.Net/Boleto/CodigoBarra.cs",
+          "name": "CodigoBarra.DigitoVerificador",
+          "start_line": 73,
+          "end_line": 102
+        },
+        {
+          "id": "CE-REPO-0092:CE-EDITION-0092:fn07",
+          "path": "Boleto2.Net/Extensions/StringExtensions.cs",
+          "name": "StringExtensions.Right",
+          "start_line": 7,
+          "end_line": 12
+        }
+      ],
+      "explanation": [
+        "The Boleto2Net formatter checks the bank-specific free field length and formats the decimal title amount with N2, removes commas and periods, and left-pads to ten characters. That padding sets a minimum width without independently bounding the amount or normalizing other culture-specific separators. The barcode's overall digit uses the full concatenation, while rendering takes a fixed-size suffix from that concatenation. Their equivalence therefore relies on the encoded fields already having their expected widths.",
+        "The pinned Itaú and Bradesco tests assert the barcode, printable line and overall digit for ordinary two-decimal amounts in Boleto2.Net.Testes/BancoItauCarteira109Tests.cs:38–66 and Boleto2.Net.Testes/BancoBradescoCarteira09.cs:41–70. The observed paths provide no test for an over-width amount or an alternative separator in these fixtures."
+      ],
+      "context_requirement_ids": []
+    },
+    {
+      "id": "CE-FINDING-0475",
+      "title": "Mixed-model NF-e batch rejection follows writes to the original note objects",
+      "library_id": "CE-REPO-0089",
+      "edition_id": "CE-EDITION-0089",
+      "collected_on": "2026-12-13",
+      "relationship": "counterpoint",
+      "qualification": "partial_support",
+      "functions": [
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn06",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/webservices/WSFacade.java",
+          "name": "com.fincatto.documentofiscal.nfe400.webservices.WSFacade#enviaLote",
+          "start_line": 295,
+          "end_line": 308
+        },
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn07",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/webservices/WSLoteEnvio.java",
+          "name": "com.fincatto.documentofiscal.nfe400.webservices.WSLoteEnvio#enviaLote",
+          "start_line": 40,
+          "end_line": 45
+        },
+        {
+          "id": "CE-REPO-0089:CE-EDITION-0089:fn08",
+          "path": "src/main/java/com/fincatto/documentofiscal/nfe400/webservices/WSLoteEnvio.java",
+          "name": "com.fincatto.documentofiscal.nfe400.webservices.WSLoteEnvio#getLoteAssinado",
+          "start_line": 54,
+          "end_line": 96
+        }
+      ],
+      "explanation": [
+        "The 4.00 send route calls batch preparation before transmission. Preparation writes the check digit and access identifier to each original note and fills the random-code field when blank. It signs that batch, reads a separate signed instance, and rejects a mixture of NF-e and NFC-e models after traversing the signed notes.",
+        "For a mixed batch that reaches this later rejection, writes to caller-owned notes already occurred and the exception bypasses the transmission call. The reviewed key tests cover key generation rather than the mixed-model failure's retained object state. The observation follows the local static path and does not establish a remote financial effect."
+      ],
+      "context_requirement_ids": []
     }
   ]
 }

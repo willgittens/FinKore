@@ -58,17 +58,28 @@ test('source paths reject traversal and symlinks escaping the repository', t => 
   assert.throws(() => containedPath(join(dir, 'repo'), 'alias.md'), /Invalid source destination/)
 })
 
-test('baseline units distinguish registered work, scoped reading and historical review versions', () => {
+test('current counts distinguish registered editions, scoped readings and review versions', () => {
   const s = sourceSnapshot(root, data())
-  assert.equal(s.code.editions, 115)
-  assert.equal(s.code.scoped_readings.complete, 38)
-  assert.equal(s.research.review_versions, 114)
-  assert.equal(s.research.current_considerations, 38)
+  const { libraries } = JSON.parse(readFileSync(join(root, 'experts/code-evidence/repositories.json'), 'utf8'))
+  const editions = libraries.flatMap(library => library.editions)
+  const { reviews } = JSON.parse(readFileSync(join(root, 'experts/research/allFindings.json'), 'utf8'))
+  assert.equal(s.code.editions, editions.length)
+  assert.equal(s.code.scoped_readings.complete, editions.filter(edition => edition.reading_status === 'complete').length)
+  assert.equal(s.research.review_versions, reviews.length)
+  assert.equal(s.research.current_considerations, reviews.filter(review => review.is_current).length)
   assert.equal(s.core.vectors, 1874)
   assert.equal(s.core.canonical_operations, 20)
   assert.equal(s.core.portable_error_catalog, 32)
   assert.equal(s.core.agentic_error_references, 24)
   assert.ok(findAssets(data(), { audience: 'Auditors', query: 'approval' }).length)
+})
+
+test('the frozen inventory keeps its original evidence measurements', () => {
+  const baseline = JSON.parse(readFileSync(join(root, 'docs/institutional/knowledge-inventory/snapshot.json'), 'utf8'))
+  assert.equal(baseline.code.editions, 115)
+  assert.equal(baseline.code.scoped_readings.complete, 38)
+  assert.equal(baseline.research.review_versions, 114)
+  assert.equal(baseline.research.current_considerations, 38)
 })
 
 test('derived metadata retains failed source synchronization without promoting it to approval', () => {
