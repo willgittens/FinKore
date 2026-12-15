@@ -1605,3 +1605,21 @@ consumer execution, external participant, independent validation or human
 acceptance of unseen results. A real controlled review awaits a supplied case.
 Global installation, official distribution, public deployment and broader domain
 work retain their separate scope.
+
+## PUB-0023 approval
+
+**Date recorded:** 2026-12-15. **Authority:** Will Gittens, founder and lead
+maintainer. Will supplied the [final case study](editorial/articles/PUB-0023.md)
+after reviewing and approving the text with Melissa Monfre dos Santos. He then
+instructed FinKore to publish that final version. The receipt covers the supplied
+prose, the quoted interview excerpts as presented in the article, the local
+illustration from the review page, and publication on FinKore Learn. The full
+interview and local research files remain private.
+
+**PUB-0023 fingerprint:**
+`3cc0f60862b23bde1111185eaf5ea0941271177a84b4eebcb6579070f415dbba`
+
+Melissa is credited as KofBank's creator and interview participant. The article
+records the author's own COBOL career account and the observed results of a
+controlled local investigation. The technical scope is the [inspected KofBank
+revision](https://github.com/melmonfre/kofbank/tree/cf9e12b20e3c379d7560561806adc0c11536d3d4) and the cited CoreDoc rule.

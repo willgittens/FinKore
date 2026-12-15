@@ -881,6 +881,43 @@
         "financial-controls",
         "verification"
       ]
+    },
+    {
+      "ai_assistance": "AI assisted the source review, local experiments, fact-checking, illustration and web preparation. Will Gittens supplied the final prose.",
+      "authors": [
+        {
+          "name": "Will Gittens",
+          "role": "Author"
+        }
+      ],
+      "category": "technical_case_study",
+      "corrections": [],
+      "credits": [
+        "Melissa Monfre dos Santos, KofBank creator and interview participant"
+      ],
+      "editorial_attribution": "Will Gittens — Author",
+      "href": "article-kofbank-case-study.html",
+      "id": "PUB-0023",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0023",
+      "reading_minutes": 6,
+      "related": [],
+      "review_status": "Local KofBank experiments at a pinned revision and an attributed participant interview. The recovery observations apply to the interruptions exercised in that setup.",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/coreDoc/core-doc.md",
+      "status": "approved",
+      "summary": "A controlled interruption in KofBank shows why testing a transfer means checking the accounts and accounting records as well as the response.",
+      "superseded_by": null,
+      "title": "What a €7 transfer taught me about building and testing financial software.",
+      "topic": "financial-state",
+      "topics": [
+        "financial-state",
+        "financial-history",
+        "verification"
+      ]
     }
   ],
   "schema_version": "1.1.0"
