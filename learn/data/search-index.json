@@ -369,6 +369,16 @@
       "title": "Internal precision is not a display setting"
     },
     {
+      "collection": "Institutional",
+      "content": "",
+      "excerpt": "A controlled interruption in KofBank shows why testing a transfer means checking the accounts and accounting records as well as the response.",
+      "headings": [],
+      "href": "article-kofbank-case-study.html",
+      "identifiers": [],
+      "keywords": "PUB-0023 technical_case_study financial-state financial-history verification Melissa Monfre dos Santos, KofBank creator and interview participant",
+      "title": "What a €7 transfer taught me about building and testing financial software."
+    },
+    {
       "collection": "Code Evidence",
       "content": "",
       "excerpt": "Two allocations can preserve the total while choosing different recipients for the residual unit.",
@@ -2587,6 +2597,7 @@
         "When does an approval stop being effective?",
         "FinKore Core 2.1.0",
         "Auditability review checklist",
+        "What a €7 transfer taught me about building and testing financial software.",
         "Follow a reading path .",
         "Browse a subject."
       ],

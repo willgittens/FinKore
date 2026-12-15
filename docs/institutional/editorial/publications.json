@@ -2489,6 +2489,104 @@
       ],
       "distribution": null,
       "external_sources": []
+    },
+    {
+      "id": "PUB-0023",
+      "legacy_id": null,
+      "title": "What a €7 transfer taught me about building and testing financial software.",
+      "summary": "A controlled interruption in KofBank shows why testing a transfer means checking the accounts and accounting records as well as the response.",
+      "href": "article-kofbank-case-study.html",
+      "type": "technical_case_study",
+      "topics": [
+        "financial-state",
+        "financial-history",
+        "verification"
+      ],
+      "audiences": [
+        "Financial software engineers",
+        "Test engineers",
+        "Software architects"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "Will Gittens",
+          "role": "Author"
+        }
+      ],
+      "credits": [
+        "Melissa Monfre dos Santos, KofBank creator and interview participant"
+      ],
+      "ai_assistance": "AI assisted the source review, local experiments, fact-checking, illustration and web preparation. Will Gittens supplied the final prose.",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0023.md",
+      "status": "approved",
+      "visibility": "public",
+      "permission": "cleared",
+      "approval": {
+        "state": "recorded",
+        "by": "Will Gittens",
+        "date": "2026-12-15",
+        "reference": "docs/institutional/decision-log.md#pub-0023-approval",
+        "fingerprint": "3cc0f60862b23bde1111185eaf5ea0941271177a84b4eebcb6579070f415dbba"
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Local KofBank experiments at a pinned revision and an attributed participant interview. The recovery observations apply to the interruptions exercised in that setup.",
+      "review": {
+        "date": "2026-12-15",
+        "editorial": "Will Gittens supplied the final prose after review and approval with Melissa Monfre dos Santos and authorized publication of that version.",
+        "technical": "Internal comparison with the pinned KofBank source, local experiment observations and the CoreDoc rule for rejected financial actions. The COBOL career statement is the author’s own account.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "source_id": "CORE-002.3",
+          "fragment": "core-0023-rejected-actions-have-no-partial-financial-effect",
+          "sha256": "f8c616d1948fab2bf7aa82ae2aee9acd2712008720c84cd724b12074c61b1fac"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-12-15",
+          "by": "Will Gittens",
+          "reason": "Final prose supplied by Will Gittens following his review with Melissa Monfre dos Santos."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-12-15",
+          "by": "Codex AI assistance",
+          "reason": "Checked the prose against the pinned source, local experiment observations and CoreDoc."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-12-15",
+          "by": "Codex AI assistance",
+          "reason": "Prepared the exact final prose for local presentation in the FinKore publication workflow."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-12-15",
+          "by": "Will Gittens",
+          "reason": "The founder instructed FinKore to publish the final version he supplied after review and approval with Melissa Monfre dos Santos."
+        }
+      ],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": [
+        "https://github.com/melmonfre/kofbank/tree/cf9e12b20e3c379d7560561806adc0c11536d3d4",
+        "https://github.com/melmonfre/kofbank",
+        "https://github.com/willgittens/FinKore/blob/364f7872ef69dcae4799373b0eefe60b089be7e1/docs/coreDoc/core-doc.md#L262-L291"
+      ]
     }
   ]
 }

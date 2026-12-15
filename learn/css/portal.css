@@ -109,6 +109,7 @@
 .prose{max-width:var(--reading-width);font-size:1.0625rem;line-height:1.8;min-width:0;overflow-wrap:anywhere;}
 .prose>h2,.prose>h3{margin-block:2.5rem 1.2rem;}
 .prose>p,.prose>ul,.prose>ol,.prose>blockquote{margin-block:1.3rem;}
+.article-layout .learn-document-image{max-width:100%;height:auto;}
 .prose ul,.prose ol{padding-left:1.5rem;}
 .prose li{margin-bottom:.6rem;}
 .prose blockquote{border-left:3px solid var(--accent);padding:1rem 1.5rem;background:#f3f4ff;}
