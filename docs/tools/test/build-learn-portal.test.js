@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import vm from 'node:vm'
 import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading,shell} from '../build-learn-portal.js'
-import {LEARN_PAGES,renderLearnPage} from '../build-learn-pages.js'
+import {LEARN_PAGES,renderLearnMarkdown,renderLearnPage} from '../build-learn-pages.js'
 import {parseCoreDoc,renderReader} from '../build-learn-coredoc.js'
 import {readLearnAssetVersion} from '../build-learn-assets.js'
 import {PORTAL_PAGES} from '../learn-portal-pages.js'
@@ -254,6 +254,48 @@ test('Home prompt controls cannot authorize scripts or controls elsewhere',()=>{
  ])assert.equal(hasUnsupportedLearnInteraction('learn/index.html',invalid),true)
  assert.equal(hasUnsupportedLearnInteraction('learn/founder.html',html),true)
  assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html),true)
+})
+
+test('Publications decorates its listing and limits filtering to its own page',()=>{
+ const path='learn/publications.html',html=read(ROOT,path)
+ const rows=[...html.matchAll(/<article class="editorial-row publication-row" data-publication-category="([^"]+)">[\s\S]*?<\/article>/g)]
+ const filter=html.match(/<select id="publication-category" aria-controls="publication-results">([\s\S]*?)<\/select>/)[1]
+ const options=[...filter.matchAll(/<option value="([^"]+)">/g)].map(match=>match[1])
+ assert.equal(options.shift(),'all')
+ assert.deepEqual(new Set(options),new Set(rows.map(row=>row[1])))
+ assert.ok(!options.includes('project_update'))
+ assert.ok(rows.every(row=>row[0].includes('<div class="publication-row-visual"><img ')))
+ const interviews=rows.filter(row=>row[1]==='legacy_interview').map(row=>row[0])
+ assert.ok(interviews.some(row=>row.includes('bio-Elaine-Richardson.jpg')&&row.includes('legacy-001-elaine-richardson.html')))
+ assert.ok(interviews.some(row=>row.includes('bio-Otilia-Borges.jpg')&&row.includes('legacy-002-otilia-borges.html')))
+
+ assert.equal(hasUnsupportedLearnInteraction(path,html),false)
+ assert.equal(hasUnsupportedLearnInteraction('learn/topic-architecture.html',html),true)
+ for(const invalid of [
+  html.replace('js/publications.js','js/search.js'),
+  html.replace('aria-controls="publication-results"','aria-controls="main"'),
+  html.replace('id="publication-filter-status"','id="unused-status"'),
+  html.replace('</main>','<input type="text" /></main>')
+ ])assert.equal(hasUnsupportedLearnInteraction(path,invalid),true)
+})
+
+test('KofBank renders section headings in one column and preserves the approved narrative',()=>{
+ const html=read(ROOT,'learn/article-kofbank-case-study.html')
+ const manuscript='docs/institutional/editorial/articles/PUB-0023.md'
+ const approved=renderLearnMarkdown(read(ROOT,manuscript),manuscript).html.replace(/^<h1\b[^>]*>[^\n]*<\/h1>\n/,'')
+ const reading=html.match(/<article class="prose">([\s\S]*?)<p class="meta article-editorial-credit">/)[1]
+ const headings=[...reading.matchAll(/<h2 id="([^"]+)">[^<]+<\/h2>\n/g)]
+ assert.deepEqual(headings.map(match=>match[1]),[
+  'who-decides-when-money-has-moved',
+  'why-the-journal-comes-first',
+  'what-recovery-showed',
+  'two-errors-two-different-outcomes',
+  'what-to-verify-in-a-transfer-test'
+ ])
+ assert.equal(reading.replace(/<h2\b[^>]*>[^<]+<\/h2>\n/g,''),approved)
+ assert.match(html,/class="container article-layout article-layout--narrative"/)
+ assert.match(html,/AI assisted the source review/)
+ assert.doesNotMatch(html,/<aside\b|Citing this publication/)
 })
 
 test('publication metadata derives the canonical release and does not invent finding dates',t=>{

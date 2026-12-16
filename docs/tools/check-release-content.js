@@ -292,12 +292,20 @@ export function hasUnsupportedLearnInteraction(path,text) {
   const readerEnabled = path === 'learn/coredoc.html' && scripts.length === 1 &&
     scripts[0][0] === readerScript && htmlAttributes(markup, new Set(['id'])).includes('core-mobile-index')
   const searchScript = '<script src="js/search.js" defer></script>'
-  const searchControls = [...markup.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
+  const controls = [...markup.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
   const searchEnabled = path === 'learn/search.html' && scripts.length === 1 && scripts[0][0] === searchScript &&
-    searchControls.length === 4 && searchControls[0] === '<form id="search-form" role="search" action="search.html" method="get">' &&
-    searchControls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding, mainframes or MONEY-ROUNDING-003" />' &&
-    searchControls[2] === '<select id="search-collection" name="collection">' && searchControls[3] === '<button type="submit">' &&
+    controls.length === 4 && controls[0] === '<form id="search-form" role="search" action="search.html" method="get">' &&
+    controls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding, mainframes or MONEY-ROUNDING-003" />' &&
+    controls[2] === '<select id="search-collection" name="collection">' && controls[3] === '<button type="submit">' &&
     ['search-form','search-query','search-collection','search-status','search-results'].every(id => htmlAttributes(markup,new Set(['id'])).includes(id))
+  const publicationScript = '<script src="js/publications.js" defer></script>'
+  const publicationSelect = '<select id="publication-category" aria-controls="publication-results">'
+  const publicationsEnabled = path === 'learn/publications.html' && scripts.length === 1 &&
+    scripts[0][0] === publicationScript && controls.length === 1 && controls[0] === publicationSelect &&
+    markup.includes('<div id="publication-filter" class="publication-filter" hidden>') &&
+    markup.includes('<label for="publication-category">Filter by category</label>') &&
+    markup.includes('<p id="publication-filter-status" class="meta" role="status">') &&
+    markup.includes('<div class="editorial-list" id="publication-results">')
   const promptScript = '<script src="js/prompts.js" defer></script>'
   const promptSection = markup.match(/<section class="container prompt-library" id="prompt-library" aria-labelledby="prompt-library-title">[\s\S]*?<\/section>/)?.[0] ?? ''
   const promptControls = [
@@ -315,12 +323,13 @@ export function hasUnsupportedLearnInteraction(path,text) {
     promptSection.includes('<div class="prompt-categories" role="group" aria-label="Prompt topics" hidden>') &&
     promptSection.includes('<p class="prompt-status" role="status" aria-live="polite">')
   const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') :
+    publicationsEnabled ? markup.replace(publicationScript, '').replace(publicationSelect, '') :
     promptsEnabled ? markup.replace(promptScript, '').replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup
   return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
 }
 
 function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial, knowledgeLinks } = {}) {
-  // Only the declared CoreDoc, search and Home prompt interaction profiles are allowed.
+  // Only the declared CoreDoc, search, Publications and Home prompt profiles are allowed.
   // Keep inline/other scripts and unrelated controls outside these profiles.
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
   if (hasUnsupportedLearnInteraction(path,text)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)

@@ -12,8 +12,9 @@ its own authorization.
 
 ## Runtime and build architecture
 
-The runtime remains static HTML, CSS, local images and fonts. Only CoreDoc's
-existing disclosure helper, the search page and the Home prompt library load JavaScript. There is no
+The runtime remains static HTML, CSS, local images and fonts. CoreDoc's
+disclosure helper, Search, the Home prompt library and the Publications category
+filter load page-specific JavaScript. There is no
 framework, application server, database, runtime financial calculation, analytics
 or new production dependency. Node 24 maintains artifacts; it is not a hosting
 requirement. The loopback preview uses Node's built-in HTTP module.
