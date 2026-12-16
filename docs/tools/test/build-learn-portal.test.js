@@ -7,7 +7,10 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSy
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import vm from 'node:vm'
-import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading} from '../build-learn-portal.js'
+import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading,shell} from '../build-learn-portal.js'
+import {LEARN_PAGES,renderLearnPage} from '../build-learn-pages.js'
+import {parseCoreDoc,renderReader} from '../build-learn-coredoc.js'
+import {readLearnAssetVersion} from '../build-learn-assets.js'
 import {PORTAL_PAGES} from '../learn-portal-pages.js'
 import {previewServer} from '../preview-learn.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
@@ -30,6 +33,24 @@ test('normal rendering is deterministic and works without optional research/code
  assert.equal(a.outputs.get('learn/founder.html').includes('Selected content'),false)
  for(const page of PORTAL_PAGES){const html=a.outputs.get(page.path);assert.equal((html.match(/<h1\b/g)??[]).length,1,page.path);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,page.path)}
 })
+test('portal, document, archive and CoreDoc render the same global footer',()=>{
+ const version=readLearnAssetVersion(ROOT)
+ const footer=html=>{
+  const matches=[...html.matchAll(/<footer class="site-footer">[\s\S]*?<\/footer>/g)]
+  assert.equal(matches.length,1)
+  return matches[0][0]
+ }
+ const home=PORTAL_PAGES.find(p=>p.kind==='home')
+ const expected=footer(shell(home,'',version))
+ assert.equal((expected.match(/<a href="/g)??[]).length,6)
+ for(const output of ['learn/where-to-start.html','learn/legacy.html']){
+  const page=LEARN_PAGES.find(p=>p.output===output)
+  assert.equal(footer(renderLearnPage(page,read(ROOT,page.source),version)),expected)
+ }
+ const core=footer(renderReader(parseCoreDoc(read(ROOT,'docs/coreDoc/core-doc.md')),version))
+ assert.match(core,/<a class="brand" href="#top"/)
+ assert.equal(core.replace('href="#top"','href="index.html"'),expected)
+})
 test('Home offers the architectural journey in its hero while preserving research, Core and prompt controls',t=>{
  const root=fixture(t),html=buildPortal(root).outputs.get('learn/index.html')
  const hero=html.slice(html.indexOf('<div class="container home-opening">'),html.indexOf('<!-- BEGIN GENERATED COREDOC INDEX -->'))
@@ -45,6 +66,8 @@ test('Home offers the architectural journey in its hero while preserving researc
  for(const id of ['prompt-library','core-explorer','founder'])assert.ok(html.includes('id="'+id+'"'))
  assert.ok(html.indexOf('id="core-explorer"')<html.indexOf('class="collection-directory"'))
  assert.ok(html.indexOf('class="collection-directory"')<html.indexOf('id="prompt-library"'))
+ const evidence=html.slice(html.indexOf('<h2>Explore the evidence</h2>'),html.indexOf('class="collection-directory"'))
+ assert.match(evidence,/<a href="article-kofbank-case-study.html">What a €7 transfer/)
  const core=html.slice(html.indexOf('id="core-explorer"'),html.indexOf('<!-- END GENERATED COREDOC INDEX -->'))
  assert.doesNotMatch(core,/architecture-entry|href="architecture.html"/)
 })

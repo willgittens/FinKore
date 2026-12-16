@@ -7,9 +7,7 @@
 .review-report .legacy-chapters nav a, .review-report .legacy-mobile-index nav a,
 .review-report .legacy-all-interviews { font-size: 0.875rem; }
 .review-archive .legacy-prose { font-size: 1rem; }
-.review-feature-art { background: var(--dark); font-size: 0.875rem; }
-.review-feature-art::after { border-color: #63616a; }
-.review-feature-art .legacy-feature-number { color: var(--orange-light); }
+.review-feature-art { font-size: 0.875rem; }
 .review-report-title { margin-top: 0.75rem; font-size: 1.125rem; font-weight: 600; }
 .review-card-note { margin-top: 1rem; color: var(--muted); font-size: 0.875rem; }
 .review-areas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; margin-top: 2rem; }
@@ -18,7 +16,6 @@
 .review-area p { margin-top: 1rem; }
 .review-area p:not(:last-child) { color: var(--muted); }
 .review-area p:last-child a { font-weight: 650; }
-.review-process { padding-top: 0; }
 .review-process .legacy-prose { max-width: none; }
 .review-process ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; margin-block: 2rem; }
 .review-process li + li { margin-top: 0; }

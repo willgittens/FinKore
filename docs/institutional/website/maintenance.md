@@ -322,8 +322,15 @@ the checklist in that contract without committing credentials or inventing index
 ## Internal layout and recommended reading
 
 Breadcrumbs were removed on 2026-12-06; do not generate a hidden BreadcrumbList.
-Keep native page indexes, return links and original anchors. Internal `section`
-elements have no top padding; the Home layout retains its own spacing.
+Keep native page indexes, return links and original anchors. Standard portal
+and archive sections use the shared section and heading spacing in
+`design.css`. The first portal section following an opening uses the
+opening's bottom spacing. Nested components retain their own insets.
+
+`renderLearnFooter()` in `learn-presentation.js` owns the global footer for the
+portal, document readers, archives and CoreDoc. Its grid lives in `design.css`.
+Keep source, contribution and return links in the reader or archive template
+that owns them.
 
 Use `renderRecommendedReading(groups)` from `learn-presentation.js` for every
 `.reading-note`. Supply plain-text titles, descriptions and original credit
