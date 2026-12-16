@@ -3532,7 +3532,7 @@
   "schema_version": "0.1.0",
   "source_baseline": {
     "algorithm": "sha256",
-    "digest": "585de37c71e5c18731485d98c98200de6769abb180f7f6bb00c855c1fe523cc4",
+    "digest": "713c9144f1fee2a29345404bb1a0411e4b06bc1834ed041b5608f6b56a1032e1",
     "inputs": [
       {
         "path": "AGENTS.md",
@@ -3820,11 +3820,11 @@
       },
       {
         "path": "docs/tools/build-learn-coredoc.js",
-        "sha256": "42688717e44902007d0dd4ca33a7d45f935391f2a1cf51f110011235ed926477"
+        "sha256": "2ecda3a5d9d2e5da40c17eb41fe406f02c6b2936538ac993f27d479d017a6feb"
       },
       {
         "path": "docs/tools/build-learn-pages.js",
-        "sha256": "c0ac2299690a9c0ca835119d09b5fa52de280c7736417dc66550b3b7a123e0e0"
+        "sha256": "6fb878081678e902e6591bb7decec2fe300a87b23e80b6e79004c71ac8f044dc"
       },
       {
         "path": "docs/tools/check-agentic.js",
