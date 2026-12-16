@@ -5,7 +5,7 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior, modify normative metadata, or assess conformance.
  */
-import {renderLearnCollectionImage,renderLearnHeading} from './learn-presentation.js'
+import {renderLearnCollectionImage,renderLearnHeading,renderLearnFooter} from './learn-presentation.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -176,13 +176,7 @@ ${r.sections.map((s, i) => `            <section class="core-rule-section${i ===
       </div>
     </div>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-layout">
-      <a class="brand" href="#top"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a>
-      <p>Financial behavior, made explicit.</p>
-      <nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav>
-    </div>
-  </footer>
+  ${renderLearnFooter({ backToTop: true })}
 </body>
 </html>
 `, assetVersion)

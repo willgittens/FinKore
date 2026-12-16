@@ -90,6 +90,11 @@ Retained review screenshots do not belong in the public Learn tree.
 
 ## Approval and publication are different events
 
+The KofBank reader adds section headings in `render-editorial.js` for the
+single-column web layout. The approved PUB-0023 manuscript supplies the prose,
+reading time and closing note about the illustrative currency. The registry
+records editorial assistance.
+
 New public articles need a recorded human decision, cleared source permission and
 an exact content receipt. To inspect the fingerprint without granting approval:
 

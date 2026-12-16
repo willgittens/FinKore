@@ -5,7 +5,7 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior.
  */
-import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderRecommendedReading} from './learn-presentation.js'
+import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
 import { renderArchitectureIllustration, renderArchitectureOverview, decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from './learn-architecture.js'
 import {createHash} from 'node:crypto'
 import {readPromptLibrary} from './learn-prompts.js'
@@ -469,7 +469,7 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
   <header class="site-header"><div class="container header-layout"><a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>${renderLearnNavigation()}</div></header>
   <main id="main">${content}</main>
   <div class="container legacy-colophon"><a href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source ↗</a>${page.presentation==='legacy-archive'?'<a href="network.html#legacy">Contribute to the Legacy Archive</a>':page.presentation==='legacy-interview'?'<a href="legacy.html#interviews">All interviews</a>':page.presentation==='review-report'?'<a href="reviews.html#reports">All reviews</a>':''}<a href="#top">Back to the top ↑</a></div>
-  <footer class="site-footer"><div class="container footer-layout"><a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p><nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav></div></footer>
+  ${renderLearnFooter()}
 </body></html>`, assetVersion)
 }
 
@@ -574,10 +574,7 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
       </div>
     </div>${architecture ? '\n    </details>' : ''}
   </main>
-  <footer class="site-footer"><div class="container footer-layout">
-    <a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a><p>Financial behavior, made explicit.</p>
-    <nav aria-label="Project resources"><a href="about.html">About the project</a><a href="contributing.html">Contribute</a><a href="${GITHUB_FILE_BASE_URL}LICENSE" target="_blank" rel="noopener noreferrer">MPL-2.0</a></nav>
-  </div></footer>
+  ${renderLearnFooter()}
 </body>
 </html>
 `, assetVersion)

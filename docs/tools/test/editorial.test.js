@@ -81,7 +81,8 @@ test('release discovery preserves historical identity and includes the actual cu
  assert.equal(current.href,'releases.html#finkore-core-210-2026-11-30')
  for(const [id,p] of [['2.0.5',historical],['2.1.0',current]]){
   assert.equal((first.outputs.get('learn/feed.xml').match(new RegExp('finkore-core-'+id.replaceAll('.','\\.'),'g'))??[]).length,1)
-  assert.match(first.outputs.get('learn/publications.html'),new RegExp(p.href))
+  assert.ok(!first.outputs.get('learn/publications.html').includes(p.href))
+  assert.ok(first.outputs.get('learn/topic-architecture.html').includes(p.href))
   assert.ok(JSON.parse(first.outputs.get('learn/data/search-index.json')).entries.some(e=>e.href===p.href))
  }
  assert.doesNotMatch(first.outputs.get('learn/feed.xml'),/<pubDate>|T00:00/)
@@ -137,7 +138,7 @@ test('publication gate checks current public article sources without making ordi
 test('historical release navigation and synchronized evaluation examples do not excuse stale current claims',t=>{
  const root=fixture(t);approve(root,'PUB-0016');buildPortal(root)
  const errors=()=>{try{validateReleaseContent(root);return ''}catch(error){return error.message}}
- const article='learn/article-inspectable-conformance-claim.html',index='learn/publications.html'
+ const article='learn/article-inspectable-conformance-claim.html',index='learn/topic-architecture.html'
  const originalArticle=read(root,article),originalIndex=read(root,index)
  assert.match(originalArticle,/A hypothetical report could say:[\s\S]*was evaluated against Core 2\.0\.5 using/)
  assert.match(originalIndex,/<a href="releases\.html#finkore-core-205-2026-11-24">FinKore Core 2\.0\.5<\/a>/)
@@ -152,7 +153,7 @@ test('historical release navigation and synchronized evaluation examples do not 
   originalIndex.replace('>FinKore Core 2.0.5</a>','>FinKore Core 2.0.4</a>'),
   originalIndex.replace('releases.html#finkore-core-205-2026-11-24','releases.html#unregistered-release'),
   originalIndex.replace('</main>','<p>FinKore Core 2.0.5 stable</p></main>'),
- ]){writeFileSync(join(root,index),changed);assert.match(errors(),/publications\.html: stale or contradictory Core status/)}
+ ]){writeFileSync(join(root,index),changed);assert.match(errors(),/topic-architecture\.html: stale or contradictory Core status/)}
 })
 
 test('superseded articles link a public successor and retain identity plus feed notice',t=>{const root=fixture(t);approve(root);mutate(root,r=>{const p=r.publications[8];p.status='published';p.publication_date='2026-11-25';p.history.push({from:'approved',to:'published',date:'2026-11-25',by:'Fixture human',reason:'Fixture event'});p.status='superseded';p.superseded_by='PUB-0001';p.revision_date='2026-11-25';p.corrections.push({date:'2026-11-25',kind:'supersession',summary:'Fixture successor notice'});p.history.push({from:'published',to:'superseded',date:'2026-11-25',by:'Fixture human',reason:'Fixture supersession'});receipt(root,p,read(root,p.body))});const out=buildPortal(root).outputs;assert.match(out.get('learn/article-last-cent-policy.html'),/Superseded interpretation[\s\S]*href="finding-allocation.html"/);assert.match(out.get('learn/feed.xml'),/finkore-publication-PUB-0009[\s\S]*Status: superseded/);assert.match(out.get('learn/article-last-cent-policy.html'),/A payment of 10.00/)})

@@ -7,7 +7,10 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSy
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import vm from 'node:vm'
-import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading} from '../build-learn-portal.js'
+import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading,shell} from '../build-learn-portal.js'
+import {LEARN_PAGES,renderLearnMarkdown,renderLearnPage} from '../build-learn-pages.js'
+import {parseCoreDoc,renderReader} from '../build-learn-coredoc.js'
+import {readLearnAssetVersion} from '../build-learn-assets.js'
 import {PORTAL_PAGES} from '../learn-portal-pages.js'
 import {previewServer} from '../preview-learn.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
@@ -30,6 +33,24 @@ test('normal rendering is deterministic and works without optional research/code
  assert.equal(a.outputs.get('learn/founder.html').includes('Selected content'),false)
  for(const page of PORTAL_PAGES){const html=a.outputs.get(page.path);assert.equal((html.match(/<h1\b/g)??[]).length,1,page.path);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,page.path)}
 })
+test('portal, document, archive and CoreDoc render the same global footer',()=>{
+ const version=readLearnAssetVersion(ROOT)
+ const footer=html=>{
+  const matches=[...html.matchAll(/<footer class="site-footer">[\s\S]*?<\/footer>/g)]
+  assert.equal(matches.length,1)
+  return matches[0][0]
+ }
+ const home=PORTAL_PAGES.find(p=>p.kind==='home')
+ const expected=footer(shell(home,'',version))
+ assert.equal((expected.match(/<a href="/g)??[]).length,6)
+ for(const output of ['learn/where-to-start.html','learn/legacy.html']){
+  const page=LEARN_PAGES.find(p=>p.output===output)
+  assert.equal(footer(renderLearnPage(page,read(ROOT,page.source),version)),expected)
+ }
+ const core=footer(renderReader(parseCoreDoc(read(ROOT,'docs/coreDoc/core-doc.md')),version))
+ assert.match(core,/<a class="brand" href="#top"/)
+ assert.equal(core.replace('href="#top"','href="index.html"'),expected)
+})
 test('Home offers the architectural journey in its hero while preserving research, Core and prompt controls',t=>{
  const root=fixture(t),html=buildPortal(root).outputs.get('learn/index.html')
  const hero=html.slice(html.indexOf('<div class="container home-opening">'),html.indexOf('<!-- BEGIN GENERATED COREDOC INDEX -->'))
@@ -45,6 +66,8 @@ test('Home offers the architectural journey in its hero while preserving researc
  for(const id of ['prompt-library','core-explorer','founder'])assert.ok(html.includes('id="'+id+'"'))
  assert.ok(html.indexOf('id="core-explorer"')<html.indexOf('class="collection-directory"'))
  assert.ok(html.indexOf('class="collection-directory"')<html.indexOf('id="prompt-library"'))
+ const evidence=html.slice(html.indexOf('<h2>Explore the evidence</h2>'),html.indexOf('class="collection-directory"'))
+ assert.match(evidence,/<a href="article-kofbank-case-study.html">What a €7 transfer/)
  const core=html.slice(html.indexOf('id="core-explorer"'),html.indexOf('<!-- END GENERATED COREDOC INDEX -->'))
  assert.doesNotMatch(core,/architecture-entry|href="architecture.html"/)
 })
@@ -231,6 +254,50 @@ test('Home prompt controls cannot authorize scripts or controls elsewhere',()=>{
  ])assert.equal(hasUnsupportedLearnInteraction('learn/index.html',invalid),true)
  assert.equal(hasUnsupportedLearnInteraction('learn/founder.html',html),true)
  assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html),true)
+})
+
+test('Publications decorates its listing and limits filtering to its own page',()=>{
+ const path='learn/publications.html',html=read(ROOT,path)
+ const rows=[...html.matchAll(/<article class="editorial-row publication-row" data-publication-category="([^"]+)">[\s\S]*?<\/article>/g)]
+ const filter=html.match(/<select id="publication-category" aria-controls="publication-results">([\s\S]*?)<\/select>/)[1]
+ const options=[...filter.matchAll(/<option value="([^"]+)">/g)].map(match=>match[1])
+ assert.equal(options.shift(),'all')
+ assert.deepEqual(new Set(options),new Set(rows.map(row=>row[1])))
+ assert.ok(!options.includes('project_update'))
+ assert.ok(rows.every(row=>row[0].includes('<div class="publication-row-visual"><img ')))
+ const interviews=rows.filter(row=>row[1]==='legacy_interview').map(row=>row[0])
+ assert.ok(interviews.some(row=>row.includes('bio-Elaine-Richardson.jpg')&&row.includes('legacy-001-elaine-richardson.html')))
+ assert.ok(interviews.some(row=>row.includes('bio-Otilia-Borges.jpg')&&row.includes('legacy-002-otilia-borges.html')))
+
+ assert.equal(hasUnsupportedLearnInteraction(path,html),false)
+ assert.equal(hasUnsupportedLearnInteraction('learn/topic-architecture.html',html),true)
+ for(const invalid of [
+  html.replace('js/publications.js','js/search.js'),
+  html.replace('aria-controls="publication-results"','aria-controls="main"'),
+  html.replace('id="publication-filter-status"','id="unused-status"'),
+  html.replace('</main>','<input type="text" /></main>')
+ ])assert.equal(hasUnsupportedLearnInteraction(path,invalid),true)
+})
+
+test('KofBank renders the approved narrative with section headings and its closing currency note',t=>{
+ const path='learn/article-kofbank-case-study.html'
+ const html=buildPortal(fixture(t)).outputs.get(path)
+ assert.equal(html,read(ROOT,path))
+ const manuscript='docs/institutional/editorial/articles/PUB-0023.md'
+ const approved=renderLearnMarkdown(read(ROOT,manuscript),manuscript).html.replace(/^<h1\b[^>]*>[^\n]*<\/h1>\n/,'')
+ const reading=html.match(/<article class="prose">([\s\S]*?)<p><a href="publications\.html">All public publications<\/a>/)[1]
+ const headings=[...reading.matchAll(/<h2 id="([^"]+)">[^<]+<\/h2>\n/g)]
+ assert.deepEqual(headings.map(match=>match[1]),[
+  'who-decides-when-money-has-moved',
+  'why-the-journal-comes-first',
+  'what-recovery-showed',
+  'two-errors-two-different-outcomes',
+  'what-to-verify-in-a-transfer-test'
+ ])
+ assert.equal(reading.replace(/<h2\b[^>]*>[^<]+<\/h2>\n/g,'').replace('<p class="meta article-editorial-credit">','<p>'),approved)
+ assert.match(html,/class="container article-layout article-layout--narrative"/)
+ assert.match(reading,/<p class="meta article-editorial-credit">The €7 is an editorial illustration\./)
+ assert.doesNotMatch(html,/<aside\b|Citing this publication|AI assisted the source review/)
 })
 
 test('publication metadata derives the canonical release and does not invent finding dates',t=>{
