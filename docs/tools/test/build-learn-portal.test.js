@@ -279,11 +279,13 @@ test('Publications decorates its listing and limits filtering to its own page',(
  ])assert.equal(hasUnsupportedLearnInteraction(path,invalid),true)
 })
 
-test('KofBank renders section headings in one column and preserves the approved narrative',()=>{
- const html=read(ROOT,'learn/article-kofbank-case-study.html')
+test('KofBank renders the approved narrative with section headings and its closing currency note',t=>{
+ const path='learn/article-kofbank-case-study.html'
+ const html=buildPortal(fixture(t)).outputs.get(path)
+ assert.equal(html,read(ROOT,path))
  const manuscript='docs/institutional/editorial/articles/PUB-0023.md'
  const approved=renderLearnMarkdown(read(ROOT,manuscript),manuscript).html.replace(/^<h1\b[^>]*>[^\n]*<\/h1>\n/,'')
- const reading=html.match(/<article class="prose">([\s\S]*?)<p class="meta article-editorial-credit">/)[1]
+ const reading=html.match(/<article class="prose">([\s\S]*?)<p><a href="publications\.html">All public publications<\/a>/)[1]
  const headings=[...reading.matchAll(/<h2 id="([^"]+)">[^<]+<\/h2>\n/g)]
  assert.deepEqual(headings.map(match=>match[1]),[
   'who-decides-when-money-has-moved',
@@ -292,10 +294,10 @@ test('KofBank renders section headings in one column and preserves the approved 
   'two-errors-two-different-outcomes',
   'what-to-verify-in-a-transfer-test'
  ])
- assert.equal(reading.replace(/<h2\b[^>]*>[^<]+<\/h2>\n/g,''),approved)
+ assert.equal(reading.replace(/<h2\b[^>]*>[^<]+<\/h2>\n/g,'').replace('<p class="meta article-editorial-credit">','<p>'),approved)
  assert.match(html,/class="container article-layout article-layout--narrative"/)
- assert.match(html,/AI assisted the source review/)
- assert.doesNotMatch(html,/<aside\b|Citing this publication/)
+ assert.match(reading,/<p class="meta article-editorial-credit">The €7 is an editorial illustration\./)
+ assert.doesNotMatch(html,/<aside\b|Citing this publication|AI assisted the source review/)
 })
 
 test('publication metadata derives the canonical release and does not invent finding dates',t=>{
