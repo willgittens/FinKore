@@ -98,12 +98,13 @@ function kofbankReadingSections(markdown) {
 }
 
 export function renderArticle(root,p,publications,{review=false}={}){
- const narrative = p.id === 'PUB-0023'
+ const kofbank = p.id === 'PUB-0023'
+ const narrative = kofbank || p.id === 'PUB-0024'
  const body=p.status==='withdrawn'?'':readFileSync(editorialPath(root,p.body),'utf8')
- const doc=p.status==='withdrawn'?{html:'',title:p.title}:renderLearnMarkdown(narrative ? kofbankReadingSections(body) : body,p.body)
+ const doc=p.status==='withdrawn'?{html:'',title:p.title}:renderLearnMarkdown(kofbank ? kofbankReadingSections(body) : body,p.body)
  if(doc.title!==p.title)throw new Error(`Article title differs from metadata: ${p.id}`)
  const articleBody=doc.html.replace(/^<h1\b[^>]*>[\s\S]*?<\/h1>\n?/,'').replaceAll('<div class="core-table">','<div class="core-table" tabindex="0" role="region" aria-label="Scrollable article table">')
- const content = narrative
+ const content = kofbank
    ? articleBody.replace(/<p>(?=The €7 is an editorial illustration\.)/, '<p class="meta article-editorial-credit">')
    : articleBody
  const related=p.related.map(r=>({r,p:publications.find(x=>x.id===r.id)})).filter(x=>x.p)

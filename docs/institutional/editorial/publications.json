@@ -2587,6 +2587,118 @@
         "https://github.com/melmonfre/kofbank",
         "https://github.com/willgittens/FinKore/blob/364f7872ef69dcae4799373b0eefe60b089be7e1/docs/coreDoc/core-doc.md#L262-L291"
       ]
+    },
+    {
+      "id": "PUB-0024",
+      "legacy_id": null,
+      "title": "What Leandro Moraes’s payment core taught me about what counts as a charge.",
+      "summary": "Two competing requests to java-payment-core moved a creation counter by two and left one charge in PostgreSQL.",
+      "href": "article-java-payment-core-case-study.html",
+      "type": "technical_case_study",
+      "topics": [
+        "financial-state",
+        "verification",
+        "money"
+      ],
+      "audiences": [
+        "Financial software engineers",
+        "Test engineers",
+        "Software architects"
+      ],
+      "language": "en",
+      "authors": [
+        {
+          "name": "Will Gittens",
+          "role": "Author"
+        }
+      ],
+      "credits": [
+        "Leandro Moraes, creator of java-payment-core and participant in FinKore discussion #29"
+      ],
+      "ai_assistance": "AI assisted the local engineering audit, fact-checking, editing and HTML preparation. Will Gittens supplied the first-person text and approved the final manuscript.",
+      "format": "article",
+      "body": "docs/institutional/editorial/articles/PUB-0024.md",
+      "status": "approved",
+      "visibility": "public",
+      "permission": "cleared",
+      "approval": {
+        "state": "recorded",
+        "by": "Will Gittens",
+        "date": "2026-12-17",
+        "reference": "docs/institutional/decision-log.md#pub-0024-presentation-revision",
+        "fingerprint": "60a58df02135ca9d4e3b35fc2cd880954592c48694a957e83b21ba82192b800f"
+      },
+      "publication_date": null,
+      "revision_date": null,
+      "evidence_status": "Three local HTTP audit rounds with PostgreSQL 18.7 and synthetic inputs at a fixed upstream commit. Telemetry was checked in two rounds. All 55 original unit tests passed and the original integration cases stopped during Docker discovery. The historical 500 comes from upstream history.",
+      "review": {
+        "date": "2026-12-17",
+        "editorial": "Will Gittens approved the first-person manuscript and later removed the closing test and attribution notes from the Learn presentation. The registry retains the technical scope and source and editorial credits.",
+        "technical": "Internal check against the pinned source, attribution in discussion #29, the local HTTP and SQL evidence, and the published FinKore Core 2.0.2 clauses cited in the text.",
+        "independent": "not_established"
+      },
+      "sources": [
+        {
+          "path": "docs/coreDoc/core-doc.md",
+          "source_id": "CORE-002.3",
+          "fragment": "core-0023-rejected-actions-have-no-partial-financial-effect",
+          "sha256": "f8c616d1948fab2bf7aa82ae2aee9acd2712008720c84cd724b12074c61b1fac"
+        },
+        {
+          "path": "spec/money/comparison.md",
+          "source_id": "MONEY-COMPARISON-002",
+          "fragment": "requirements",
+          "sha256": "67927d38028609911286d2a69155baec16f718a617d0751d6b4f780390e89a49"
+        }
+      ],
+      "related": [],
+      "corrections": [],
+      "superseded_by": null,
+      "history": [
+        {
+          "from": "candidate",
+          "to": "draft",
+          "date": "2026-12-17",
+          "by": "Codex AI assistance",
+          "reason": "Prepared the English case-study draft from the supplied first-person manuscript and the local idempotency audit."
+        },
+        {
+          "from": "draft",
+          "to": "under_review",
+          "date": "2026-12-17",
+          "by": "Codex AI assistance",
+          "reason": "Checked source attribution and observed outcomes and prepared an isolated HTML review."
+        },
+        {
+          "from": "under_review",
+          "to": "awaiting_founder_approval",
+          "date": "2026-12-17",
+          "by": "Codex AI assistance",
+          "reason": "Prepared the reviewed manuscript for a founder decision. Source use is limited to attribution, links to public material and factual descriptions in the original case study."
+        },
+        {
+          "from": "awaiting_founder_approval",
+          "to": "approved",
+          "date": "2026-12-17",
+          "by": "Will Gittens",
+          "reason": "In the task conversation, Will Gittens approved the reviewed manuscript and requested the final Learn article and preparation of the local commit."
+        }
+      ],
+      "opportunities": [],
+      "distribution": null,
+      "external_sources": [
+        "https://github.com/lmoraesdev/java-payment-core/tree/6892c754006515a0900a22ba4b45ac9b1de194fe",
+        "https://github.com/lmoraesdev/java-payment-core/blob/6892c754006515a0900a22ba4b45ac9b1de194fe/src/test/java/com/lmoraesdev/payment/application/usecase/CreateChargeServiceConcurrencyIT.java#L25-L69",
+        "https://github.com/willgittens/FinKore/discussions/29#discussioncomment-19428772",
+        "https://github.com/lmoraesdev/java-payment-core/commit/aa30426aa8ac2ab2b00e4008aa5741ccbe12d9e5",
+        "https://github.com/lmoraesdev/java-payment-core/blob/6892c754006515a0900a22ba4b45ac9b1de194fe/src/main/java/com/lmoraesdev/payment/application/usecase/CreateChargeService.java#L30-L67",
+        "https://github.com/willgittens/FinKore/blob/953a2aca22681ff1a81897c732e9fc7a3a14087e/docs/coreDoc/core-doc.md#L262-L292",
+        "https://github.com/lmoraesdev/java-payment-core/blob/6892c754006515a0900a22ba4b45ac9b1de194fe/src/main/java/com/lmoraesdev/payment/application/usecase/ChargeCreationCoordinator.java#L36-L69",
+        "https://github.com/lmoraesdev/java-payment-core/blob/6892c754006515a0900a22ba4b45ac9b1de194fe/src/main/java/com/lmoraesdev/payment/application/usecase/CreateChargeService.java#L30-L38",
+        "https://github.com/lmoraesdev/java-payment-core/blob/6892c754006515a0900a22ba4b45ac9b1de194fe/src/main/java/com/lmoraesdev/payment/application/usecase/CreateChargeService.java#L60-L77",
+        "https://github.com/lmoraesdev/java-payment-core/blob/6892c754006515a0900a22ba4b45ac9b1de194fe/src/main/java/com/lmoraesdev/payment/adapter/in/web/documentation/ChargeControllerDoc.java#L25-L60",
+        "https://github.com/willgittens/FinKore/blob/953a2aca22681ff1a81897c732e9fc7a3a14087e/spec/money/comparison.md#L11-L18"
+      ]
     }
   ]
 }

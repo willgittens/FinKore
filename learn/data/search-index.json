@@ -371,6 +371,16 @@
     {
       "collection": "Institutional",
       "content": "",
+      "excerpt": "Two competing requests to java-payment-core moved a creation counter by two and left one charge in PostgreSQL.",
+      "headings": [],
+      "href": "article-java-payment-core-case-study.html",
+      "identifiers": [],
+      "keywords": "PUB-0024 technical_case_study financial-state verification money Leandro Moraes, creator of java-payment-core and participant in FinKore discussion #29",
+      "title": "What Leandro Moraes’s payment core taught me about what counts as a charge."
+    },
+    {
+      "collection": "Institutional",
+      "content": "",
       "excerpt": "A controlled interruption in KofBank shows why testing a transfer means checking the accounts and accounting records as well as the response.",
       "headings": [],
       "href": "article-kofbank-case-study.html",
@@ -2596,6 +2606,7 @@
         "When does an approval stop being effective?",
         "Auditability review checklist",
         "What a €7 transfer taught me about building and testing financial software.",
+        "What Leandro Moraes’s payment core taught me about what counts as a charge.",
         "Follow a reading path .",
         "Browse a subject."
       ],

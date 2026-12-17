@@ -1623,3 +1623,38 @@ Melissa is credited as KofBank's creator and interview participant. The article
 records the author's own COBOL career account and the observed results of a
 controlled local investigation. The technical scope is the [inspected KofBank
 revision](https://github.com/melmonfre/kofbank/tree/cf9e12b20e3c379d7560561806adc0c11536d3d4) and the cited CoreDoc rule.
+
+## PUB-0024 approval
+
+**Date recorded:** 2026-12-17 (Europe/Berlin). **Authority:** Will Gittens,
+founder and lead maintainer. In the task conversation, Will approved the
+[reviewed case study](editorial/articles/PUB-0024.md) and requested its final
+Learn reader and preparation of the local commit. The receipt covers the
+reviewed first-person prose, its identified sources and the single-column
+Learn reader. The two FinKore citations label 2.0.2 as the consulted edition.
+
+**PUB-0024 fingerprint:**
+`41c3d827fba7764f869e499608ca59f0ddf63f943a6d1460c26be8eb28bc0792`
+
+Leandro Moraes receives credit for
+[java-payment-core](https://github.com/lmoraesdev/java-payment-core/tree/6892c754006515a0900a22ba4b45ac9b1de194fe)
+and his public contribution to
+[discussion #29](https://github.com/willgittens/FinKore/discussions/29#discussioncomment-19428772).
+Source use covers links, attributed factual descriptions and the author's
+account of the local investigation. It includes no copied code, interview
+excerpts or unpublished participant material. The source review records no
+separate participant endorsement. Publication date, external distribution and
+deployment remain separate from this local preparation.
+
+## PUB-0024 presentation revision
+
+**Date recorded:** 2026-12-17 (Europe/Berlin). **Authority:** Will Gittens,
+founder and lead maintainer. Will edited the Learn reader to end the article
+after its final narrative paragraph, removing the closing test note and the
+attribution paragraph. He requested a deployment check for that edit. The
+[manuscript](editorial/articles/PUB-0024.md) and renderer now reproduce that
+presentation. The [publication registry](editorial/publications.json) retains
+the evidence limits, source credit and AI assistance.
+
+**PUB-0024 fingerprint:**
+`60a58df02135ca9d4e3b35fc2cd880954592c48694a957e83b21ba82192b800f`
