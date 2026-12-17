@@ -918,6 +918,43 @@
         "financial-history",
         "verification"
       ]
+    },
+    {
+      "ai_assistance": "AI assisted the local engineering audit, fact-checking, editing and HTML preparation. Will Gittens supplied the first-person text and approved the final manuscript.",
+      "authors": [
+        {
+          "name": "Will Gittens",
+          "role": "Author"
+        }
+      ],
+      "category": "technical_case_study",
+      "corrections": [],
+      "credits": [
+        "Leandro Moraes, creator of java-payment-core and participant in FinKore discussion #29"
+      ],
+      "editorial_attribution": "Will Gittens — Author",
+      "href": "article-java-payment-core-case-study.html",
+      "id": "PUB-0024",
+      "language": "en",
+      "permission": "cleared",
+      "publication_date": null,
+      "publication_id": "PUB-0024",
+      "reading_minutes": 5,
+      "related": [],
+      "review_status": "Three local HTTP audit rounds with PostgreSQL 18.7 and synthetic inputs at a fixed upstream commit. Telemetry was checked in two rounds. All 55 original unit tests passed and the original integration cases stopped during Docker discovery. The historical 500 comes from upstream history.",
+      "revision_date": null,
+      "source_authors": [],
+      "source_path": "docs/coreDoc/core-doc.md",
+      "status": "approved",
+      "summary": "Two competing requests to java-payment-core moved a creation counter by two and left one charge in PostgreSQL.",
+      "superseded_by": null,
+      "title": "What Leandro Moraes’s payment core taught me about what counts as a charge.",
+      "topic": "financial-state",
+      "topics": [
+        "financial-state",
+        "verification",
+        "money"
+      ]
     }
   ],
   "schema_version": "1.1.0"
