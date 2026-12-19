@@ -119,7 +119,7 @@ test('missing fragments and real orphan routes fail independently of sitemap mem
 })
 test('malformed structured identity, author and dates fail',()=>{
  const path='learn/article-rounding-boundaries.html'
- for(const change of [s=>s.replace('https://schema.org/Article','https://schema.org/Rating'),s=>s.replace('itemprop="author"','data-removed="author"'),s=>s.replace('No publication date asserted','<time itemprop="datePublished" datetime="2026-02-31">2026-02-31</time>'),s=>s.replace('https://finkore.dev/article-rounding-boundaries.html#article','https://unrelated.example/article')]){
+ for(const change of [s=>s.replace('https://schema.org/Article','https://schema.org/Rating'),s=>s.replace('itemprop="author"','data-removed="author"'),s=>s.replace(' min read</p>',' min read · <time itemprop="datePublished" datetime="2026-02-31">2026-02-31</time></p>'),s=>s.replace('https://finkore.dev/article-rounding-boundaries.html#article','https://unrelated.example/article')]){
   const f=fixture();mutate(f,path,change);assert.throws(()=>validate(f),/microdata|author|breadcrumb|datePublished|identity/)
  }
 })
@@ -137,9 +137,14 @@ test('metadata and recommended reading escape payloads without permitting execut
 test('public article dates follow actual source records and About uses accepted identity',()=>{
  const f=fixture();for(const p of publicEditorial(ROOT).publications.filter(p=>p.format==='article')){
   const html=f.pages.get('learn/'+p.href);assert.ok(html.includes('itemprop="author"'))
+  assert.match(html,/<div class="container article-layout(?: article-layout--narrative)?"><article class="prose">/,p.href)
+  assert.doesNotMatch(html,/aria-label="Article topics"/,p.href)
   assert.equal(html.includes('itemprop="datePublished"'),Boolean(p.publication_date))
   assert.equal(html.includes('itemprop="dateModified"'),Boolean(p.revision_date))
-  if(p.publication_date)assert.ok(html.includes('datetime="'+p.publication_date+'"'));else assert.ok(html.includes('No publication date asserted'))
+  if(p.publication_date)assert.ok(html.includes('datetime="'+p.publication_date+'"'))
+ }
+ for(const [path,html] of f.pages){
+  assert.doesNotMatch(html,/Evidence &(?:amp;)? attribution|article-citation|No publication date asserted|Publication date not recorded/i,path)
  }
  assert.match(f.pages.get('learn/about.html'),/<title>About FinKore: financial software, open to investigation/)
  assert.ok([...f.pages.values()].every(s=>!s.includes('content="FinKore — Define once. Build many times."')))

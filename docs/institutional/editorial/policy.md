@@ -18,9 +18,9 @@ Institutional voice describes accepted project work. Analytical voice makes the
 editorial inference explicit. Contributor voice belongs to its named speaker.
 Founder voice needs an intended founder author and actual approval of personal
 statements; project integration does not prove an autobiographical claim. The
-initial collection uses an institutional editorial byline with separate source
-credits and visible AI assistance. An AI assistant is not an accountable approver
-or an independent specialist.
+initial collection uses an institutional editorial byline. Source credits and
+AI assistance are recorded in the publication metadata. An AI assistant is not
+an accountable approver or an independent specialist.
 
 Subjects need a meaningful financial-software relationship: amounts, state,
 controls, domain modeling, verification, architecture, history, method and
@@ -110,8 +110,8 @@ Before approval, review:
 - Do metadata, dates, public visibility, topic/related links and distribution drafts
   describe the same bounded publication?
 
-Do not make every paragraph a disclaimer. Put recurring status/attribution facts
-in the evidence profile and retain material conditions next to the claim.
+Record recurring status and attribution facts in the publication metadata.
+Retain material conditions next to the claim.
 
 ## Corrections, withdrawal and citation
 

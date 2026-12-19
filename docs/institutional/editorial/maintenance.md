@@ -188,8 +188,9 @@ for the changed public sources.
 
 The existing RSS URL stays `feed.xml`; the original Core GUID stays
 `finkore-core-2.0.5`. Article GUIDs use stable publication IDs, not mutable titles.
-Only dated public entries enter the feed; unknown historical dates remain null in
-the public catalog and visible page metadata. Under the [RSS specification](https://www.rssboard.org/rss-specification),
+Only dated public entries enter the feed. Unknown dates remain null in the public
+catalog and are omitted from article headers, publication listings and topic pages.
+Under the [RSS specification](https://www.rssboard.org/rss-specification),
 item publication time is optional, so date-only records describe the known date
 without fabricating a time. Author names use the Dublin Core creator extension;
 no email addresses are invented. Corrections preserve the GUID, while withdrawal

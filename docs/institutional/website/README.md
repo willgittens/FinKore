@@ -234,7 +234,7 @@ and PUB-0018. Unknown applied paths, swapped identities, aliases and type change
 fail. Existing containment, source freshness and exact human receipts apply to
 both guides; the mapping is not a new approval lifecycle or directory discovery.
 
-Reuse the existing article reader, shared navigation, source/attribution profile,
+Reuse the existing article reader, shared navigation, publication metadata,
 related-reading layout and temporary editorial preview outside `learn/`. The
 manuscript supplies the ordered sections above rather than a new executable
 application or financial calculator. Require fresh source/permission checks and
