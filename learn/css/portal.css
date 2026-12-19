@@ -177,9 +177,6 @@
 .portal-page h1,.portal-page h2,.portal-page h3{overflow-wrap:anywhere;}
 
 /* Publication-specific reading and local review; preserves the accepted M07 layouts. */
-.article-profile-heading{font-size:1rem!important;letter-spacing:0!important;margin-bottom:1rem;}
-.article-citation{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.5rem;}
-.article-citation h2{margin-block-end:var(--section-heading-gap);}
 .editorial-review-banner{background:#fff2ee;border-block:3px solid var(--orange);padding:1.25rem var(--gutter);color:var(--ink);}
 .editorial-review-banner strong{font-size:1.125rem;}.editorial-review-banner p{font-size:1rem;margin-top:.6rem;}
 .portal-article .prose>h2{margin-top:3rem;}.portal-article .prose table{font-size:1rem;}

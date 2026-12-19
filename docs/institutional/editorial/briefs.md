@@ -343,7 +343,7 @@ reading and limits. Each question states evidence/purpose, actual source and a
 bounded interpretation/owner. `CHECK-01`–`CHECK-16` are editorial question IDs,
 not normative requirements. Stable matching fragments support citations. No real
 customer scenario or participant material is introduced; hypothetical references
-are generic. The existing article renderer supplies byline, citations and layout.
+are generic. The existing article renderer supplies the byline and layout.
 
 | Item | Exact governing source / internal review | Consequential overclaim excluded |
 | --- | --- | --- |

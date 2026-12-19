@@ -383,10 +383,11 @@ Its complete guidance, original link and `scoped-review` anchor remain. Publicat
 omits recommended reading; its complete publication index and topic navigation
 remain the discovery paths. Core and Research & Evidence retain Applied knowledge.
 
-Internal portal articles fill their assigned grid columns. Paragraphs, headings
-and nested prose use the article's available content width; padding retains the
-inner inset. Keep hero widths, Home composition, sidebar columns, local table
-scrolling and the separate Network guidance column independent of this rule.
+Editorial publications use a single reading column, capped at 50rem and aligned
+with the article header. The Publications listing and topic pages provide topic
+navigation. Other internal portal articles fill their assigned grid columns.
+Paragraphs, headings and nested prose use the article's available content width.
+Padding retains the inner inset. Preserve local table scrolling.
 
 ## Architecture presentation
 
