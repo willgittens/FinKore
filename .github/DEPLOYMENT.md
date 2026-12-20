@@ -36,11 +36,12 @@ Commit the generated files with their sources so deployment can validate and
 upload the same version.
 
 Only after validation succeeds does the deployment job enter the `production`
-Environment. Both checkouts use the same event commit SHA, never an unmerged
+Environment. All checkouts use the same event commit SHA, never an unmerged
 PR or a later branch revision. Deployment uses the verified committed files;
 it does not build or install repository dependencies in the credential-bearing
-job. Both jobs have 15-minute timeouts. The `production-learn` concurrency group
-prevents simultaneous uploads and does not cancel a running deployment.
+job. The validation and transfer jobs have 15-minute timeouts. The
+`production-learn` concurrency group covers the transfer and its verification
+without canceling a running deployment.
 GitHub may replace a pending run when newer runs arrive; this is not a FIFO
 release queue.
 
@@ -181,9 +182,11 @@ directory that already exists. Each access check keeps the upload destination
 unchanged. If access and creation both fail, the transfer stops before uploading
 files.
 
-The client uploads each selected file to its exact relative destination. It
-overwrites matching file contents and requests no remote deletion, mirror, or
-cleanup operation. File/directory type
+The client uploads each selected file to its exact relative destination. Assets
+are sent before HTML so pages only begin linking to a content-addressed script
+or index after that resource is available. The transfer retains previous asset
+filenames for visitors with cached HTML and requests no remote deletion, mirror,
+or cleanup operation. File/directory type
 conflicts fail rather than replacing existing remote content. Unrelated remote
 files and files removed from Git remain on the server; the maintainer must
 review any desired cleanup separately.
@@ -194,11 +197,29 @@ replacements. There is no server-side checksum or reliable timestamp contract
 configured here. This costs additional transfer time but preserves the required
 non-deleting behavior without maintaining remote synchronization state.
 
-Transfers are not an atomic site release. A failed or interrupted upload can
-leave mixed versions or incomplete files. A successful transfer means the
-client completed; it does not verify HTTP availability, CDN freshness, or the
-rendered production site. Re-run the reviewed commit from `main` when suitable,
-or restore content through the host's separately managed backup process.
+Transfers are not atomic. After a successful real transfer, a separate job checks
+public HTTP responses and the resources Chrome actually uses against the same
+commit. The job has no production credentials and skips diagnostic runs. It
+checks search, exact result links and prompt copy with an isolated clipboard
+probe. The workflow summary distinguishes an incomplete transfer, a public
+revision mismatch and an interaction failure. The public job tries at most
+three times to allow for propagation.
+
+Run the same read-only verification from the exact published checkout with
+Node 24, Chrome and the locked dependencies installed.
+
+```sh
+npm ci --no-audit
+node docs/tools/check-live-learn.js https://finkore.dev/ --attempts 3
+node docs/tools/check-live-learn.js https://finkore.dev/ --full
+```
+
+For a local release rehearsal, start `npm run website:preview` and use
+`node docs/tools/check-live-learn.js http://127.0.0.1:8765/ --full`. Hold the
+project tag if the public check for the exact revision fails. Check the
+reported path and compare the release files first. The maintainer can re-run
+the reviewed workflow for the accepted commit, or restore content through
+the host's separately managed backup process, then repeat the public check.
 
 ## Manual deployment and failures
 

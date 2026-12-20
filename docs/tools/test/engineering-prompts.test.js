@@ -10,6 +10,7 @@ import vm from 'node:vm'
 import {readPromptLibrary,promptRecords,PROMPT_SOURCE} from '../learn-prompts.js'
 import {renderLearnMarkdown} from '../build-learn-pages.js'
 import {buildPortal} from '../build-learn-portal.js'
+import {interactionAssetPath} from '../build-learn-assets.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
 const ROOT=resolve(import.meta.dirname,'../../..'),read=(root,path)=>readFileSync(join(root,path),'utf8')
 const appliedAnchors=['prompt-auditability','prompt-approval-changes','prompt-ai-boundaries']
@@ -48,7 +49,10 @@ test('approved reader, exact Home profile and contextual links use the same seve
  const model=readPromptLibrary(ROOT),out=buildPortal(ROOT,{check:true}).outputs,reader=read(ROOT,'learn/engineering-prompts.html'),home=out.get('learn/index.html')
  assert.equal((home.match(/class="prompt-copy"/g)??[]).length,4);assert.equal((home.match(/class="prompt-category"/g)??[]).length,4);assert.equal(hasUnsupportedLearnInteraction('learn/index.html',home),false)
  assert.equal(hasUnsupportedLearnInteraction('learn/engineering-prompts.html',reader),false)
- assert.equal((reader.match(/<script src="js\/prompts\.js" defer><\/script>/g)??[]).length,1)
+ const script=interactionAssetPath('js/prompts.js',read(ROOT,'learn/js/prompts.js'))
+ const exactTag=`<script src="${script}" defer></script>`
+ assert.equal(reader.split(exactTag).length,2)
+ assert.equal(home.split(exactTag).length,2)
  assert.equal((reader.match(/<button .*? hidden>/g)??[]).length,3)
  assert.doesNotMatch(reader,/<form\b|<input\b|<textarea\b/)
  assert.ok(home.includes('href="engineering-prompts.html"'))
@@ -103,7 +107,7 @@ test('the applied reader profile rejects other scripts, controls, targets and lo
  assert.equal(hasUnsupportedLearnInteraction(path,reader),false)
  assert.equal(hasUnsupportedLearnInteraction('learn/index.html',reader),true)
  for(const modified of [
-  reader.replace('js/prompts.js','js/search.js'),
+  reader.replace('js/prompts.','js/search.'),
   reader.replace('aria-controls="prompt-auditability-body"','aria-controls="prompt-approval-changes-body"'),
   reader.replace('role="status" aria-live="polite"','role="status"'),
   reader.replace('id="prompt-auditability-body"','id="unexpected-body"'),

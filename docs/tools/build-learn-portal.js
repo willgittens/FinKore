@@ -7,14 +7,14 @@
  * participant consent, publication permission or independent validation.
  */
 import {createHash} from 'node:crypto'
-import {readFileSync,writeFileSync,existsSync,mkdirSync,realpathSync,lstatSync,readdirSync} from 'node:fs'
+import {readFileSync,writeFileSync,existsSync,mkdirSync,realpathSync,lstatSync,readdirSync,unlinkSync} from 'node:fs'
 import {resolve,relative,dirname,isAbsolute,basename} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
 import {PORTAL_PAGES,PORTAL_PATHS,PORTAL_DOCUMENTS,ABOUT_ALIASES,aboutHref,eligibleInvestigations} from './learn-portal-pages.js'
 import {renderLearnMarkdown,renderLearnNavigation,renderLearnOpenGraph,assertArchitectureAcceptance,LEARN_PAGES,GITHUB_FILE_BASE_URL} from './build-learn-pages.js'
 import {parseCoreDoc,renderHomeIndex} from './build-learn-coredoc.js'
-import {readLearnAssetVersion,versionLearnStylesheets} from './build-learn-assets.js'
+import {readLearnAssetVersion,versionLearnStylesheets,interactionAssetPath,INTERACTION_ASSETS} from './build-learn-assets.js'
 import {compactCodePublication,recordHash} from './code-evidence-publication.js'
 import {loadLearnEvidence,requirementClauses} from './learn-evidence.js'
 import {publicEditorial,publicPublication,publicationFeed,rejectStaleEditorialOutputs,canonicalRelease} from './editorial-publications.js'
@@ -156,7 +156,7 @@ export function featuredInvestigations(publications,{home=false}={}){
   const title=`<h3>${link(publication.href,publication.title)}</h3>`
   const questionText=`<p><strong>${escape(question)}</strong></p>`
   const article=home
-   ?`${title}<div>${credit}${questionText}<p>${escape(observation)}</p></div>`
+   ?`<h3>${link(publication.href,question)}</h3><div><p class="meta">${escape(publication.title)}</p>${credit}<p>${escape(observation)}</p></div>`
    :`<div>${credit}</div><div>${title}${questionText}<p>${escape(publication.summary)}</p></div>`
   return [`<article class="editorial-row">${article}</article>`]
  })
@@ -404,7 +404,7 @@ function pageContent(root,page,selected,content,editorial,questionArticles){
   <section class="section container home-evidence"><h2>Explore the evidence</h2><ul class="home-collection-links" role="list">${evidenceCollections.map(([,href,title,,description])=>`<li>${link(href,title)}<span>${escape(description)}</span></li>`).join('')}</ul>
   <section class="legacy-feature home-legacy" id="home-legacy"><div class="legacy-feature-layout"><div><h3>What the code cannot <span class="heading-accent">remember</span>.</h3><p>Engineers who worked with legacy systems explain the decisions their teams made and what they learned when the technology changed.</p></div><figure><img src="img/bio-Elaine-Richardson.jpg" alt="Elaine Richardson" width="600" height="600" loading="lazy" decoding="async" /><figcaption>${link('legacy-001-elaine-richardson.html','Elaine Richardson’s complete interview')}<br />An engineer’s account of mainframes and business systems.</figcaption></figure></div></section></section>
   ${promptLibrary(root)}
-  <div class="home-closing"><section class="section container founder-summary" id="founder"><div>${eyebrow('Accountable leadership')}<h2>${renderLearnHeading('Will Gittens')}</h2>${prose(biography(root,'BIO-SHORT'),'docs/institutional/founder/communication-assets.md')}<p>${link('founder-cases.html','Read the engineering cases')}${link('governance.html','How decisions are made')}</p></div><div><img src="img/bio-will-gittens.jpg" alt="Will Gittens" width="600" height="750" loading="lazy" decoding="async" /></div></section>
+  <div class="home-closing"><section class="section container founder-summary" id="founder"><div>${eyebrow('Accountable leadership')}<h2>${renderLearnHeading('Will Gittens')}</h2>${prose(biography(root,'BIO-ONE').split('\n\n')[0],'docs/institutional/founder/communication-assets.md')}<p>${link('founder-cases.html','Read the engineering cases')}${link('governance.html','How decisions are made')}</p></div><div><img src="img/bio-will-gittens.jpg" alt="Will Gittens" width="600" height="750" loading="lazy" decoding="async" /></div></section>
   <section class="section container participation split-panel"><div class="feature-heading"><h2>Bring a perspective.<br />Challenge an <span class="heading-accent">assumption</span>.</h2></div><div class="feature-summary"><p>Share a source, point out a gap or describe an engineering decision from your own experience.</p><p>${link('network.html','Find a way to contribute')}</p></div></section></div>`
  }
  if(page.kind==='evidence')return open+evidenceQuestionDirectory(questionArticles)+`<section class="container section"><h2>${renderLearnHeading('Browse the collections')}</h2>${collections()}<h2 class="section-spacer">${renderLearnHeading('Selected findings')}</h2>${findingRows(selected,content)}${readingContext('How to read a finding',`<p>Each finding links to its source and describes what was examined, how FinKore interpreted it and what limits apply.</p>`)}</section>`
@@ -424,8 +424,8 @@ function pageContent(root,page,selected,content,editorial,questionArticles){
  }
  if(page.kind==='about')return aboutContent(root,selected)
  if(page.kind==='publications')return open+featuredInvestigations(editorial.publications)+`<section class="container section"><h2>${renderLearnHeading('Read the work, with its context.')}</h2><p>Explore investigations, professional accounts and engineering cases. Read the source context and publication history alongside the interpretation.</p>${renderPublicationCatalogue(editorial.publications)}<h2 class="section-spacer">${renderLearnHeading('Follow a reading path.')}</h2><ul class="link-directory"><li>${link('topic-money.html','Amounts and the policies behind them')}<span>Allocation, precision and explicit rounding are distinct questions.</span></li><li>${link('topic-financial-history.html','Knowledge across generations')}<span>Read each original professional account with its speaker and scope.</span></li><li>${link('topic-architecture.html','The boundary between a contract and its execution')}<span>Engineering cases and recorded release context.</span></li></ul><h2 class="section-spacer">Browse a subject.</h2><p>${editorial.topics.filter(t=>editorial.publications.some(p=>p.topics.includes(t.id))).map(t=>link('topic-'+t.id+'.html',t.label)).join(' · ')}</p><p><a href="feed.xml">Subscribe through RSS</a>. The feed includes only public records with actual publication dates; undated existing pages remain discoverable here.</p></section>`
- if(page.kind==='network')return open+`<section class="container section"><div class="section-intro"><h2>${renderLearnHeading('Ways to contribute')}</h2><p>Bring a financial software question, a useful source or an account of a decision you helped make. Include context and share only material you have permission to publish.</p></div><div class="participation-routes">${[['evidence.html','Implementation or academic evidence','Link the source and explain what you examined and observed.','evidence'],['legacy-001-elaine-richardson.html','Historical engineering experience','Read Elaine Richardson’s account, then use the interview route below to offer your own experience.','legacy'],['reviews.html','A specialist perspective','Identify the question you can address and the limits of your review.','reviews'],['contributing.html','Technical work or criticism','Clarify a rule, propose a case, improve documentation or challenge an interpretation.','contributing']].map(([href,title,description,imageKind])=>`<article>${imageKind?renderLearnCollectionImage(imageKind,{thumbnail:true}):renderLearnPlaceholder('card')}<h3>${link(href,title)}</h3><p>${description}</p></article>`).join('')}</div><p>${external('https://github.com/willgittens/FinKore/discussions','Join a discussion')}${external('https://github.com/willgittens/FinKore/issues','Report a correction or propose a change')}${link('contributing.html','Read the contribution guide')}</p><p>${external('https://github.com/willgittens/FinKore/discussions/42','Offer a Legacy Archive interview')} Share only public-safe context in the discussion. You can arrange an interview privately and review the account before deciding whether to approve publication.</p>${readingContext('Review one thing.',prose(section(text(root,'docs/institutional/relaunch/participation.md'),'## Review one thing'),'docs/institutional/relaunch/participation.md'),{id:'scoped-review',plain:true})}${readingContext('Suggest a correction',`<p>Link the claim, explain what is missing and share evidence you can make public. Use the ${repoLink('SECURITY.md','Security Policy')} to report exploitable defects privately.</p>`,{plain:true})}<section class="program-status"><h2>Programs in development.</h2><details id="club"><summary>FinKore Club</summary><p>Discussions are available. Regular events and formal membership are not established offerings.</p></details><details id="contests"><summary>FinKore Contests</summary><p>Planned. No open contest, published challenge rules or available prize is announced here.</p></details><details id="angel"><summary>FinKore Angel</summary><p>Under development. No grants, applications, funding commitment or investment service is available.</p></details></section></section>`
- if(page.kind==='search')return open+`<section class="container section"><form id="search-form" role="search" action="search.html" method="get"><div class="search-fields"><div><label for="search-query">Question, title or identifier</label><input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding, mainframes or MONEY-ROUNDING-003" /></div><div><label for="search-collection">Collection or area</label><select id="search-collection" name="collection"><option value="">All public content</option>${['Code Evidence','Academic Research','Legacy Archive','Core','Founder','Institutional'].map(x=>`<option value="${escape(x)}">${escape(x)}</option>`).join('')}</select></div><button type="submit">Search</button></div></form><p id="search-status" role="status" aria-live="polite">Search loads only the site’s public index. It runs in your browser. Results may lead to a page or a section within a page.</p><div id="search-results" class="search-results"></div><noscript><p>Interactive search needs JavaScript. All public knowledge remains available through the collection directory below.</p></noscript><h2 class="section-spacer">Browse without a query.</h2>${collections()}<p>${link('core.html','Technical reference')}${link('founder.html','Founder portfolio')}${link('publications.html','Publications')}</p></section>`
+ if(page.kind==='network')return open+`<section class="container section"><div class="section-intro"><h2>${renderLearnHeading('Ways to contribute')}</h2><p>Bring a financial software question, a useful source or an account of a decision you helped make. Include context and share only material you have permission to publish.</p></div><div class="participation-routes">${[['evidence.html','Implementation or academic evidence','Link the source and explain what you examined and observed.','evidence'],['legacy-001-elaine-richardson.html','Read Elaine Richardson’s interview','A first-hand account of mainframes, business rules and migration.','legacy'],['reviews.html','A specialist perspective','Identify the question you can address and the limits of your review.','reviews'],['contributing.html','Technical work or criticism','Clarify a rule, propose a case, improve documentation or challenge an interpretation.','contributing']].map(([href,title,description,imageKind])=>`<article>${imageKind?renderLearnCollectionImage(imageKind,{thumbnail:true}):renderLearnPlaceholder('card')}<h3>${link(href,title)}</h3><p>${description}</p></article>`).join('')}</div><p>${external('https://github.com/willgittens/FinKore/discussions','Join a discussion')}${external('https://github.com/willgittens/FinKore/issues','Report a correction or propose a change')}${link('contributing.html','Read the contribution guide')}</p><p>${external('https://github.com/willgittens/FinKore/discussions/42','Share your experience on GitHub (public)')} Share only context you have permission to make public. You can arrange an interview privately and review the account before deciding whether to approve publication.</p>${readingContext('Review one thing.',prose(section(text(root,'docs/institutional/relaunch/participation.md'),'## Review one thing'),'docs/institutional/relaunch/participation.md'),{id:'scoped-review',plain:true})}${readingContext('Suggest a correction',`<p>Link the claim, explain what is missing and share evidence you can make public. Use the ${repoLink('SECURITY.md','Security Policy')} to report exploitable defects privately.</p>`,{plain:true})}<section class="program-status"><h2>Programs in development.</h2><details id="club"><summary>FinKore Club</summary><p>Discussions are available. Regular events and formal membership are not established offerings.</p></details><details id="contests"><summary>FinKore Contests</summary><p>Planned. No open contest, published challenge rules or available prize is announced here.</p></details><details id="angel"><summary>FinKore Angel</summary><p>Under development. No grants, applications, funding commitment or investment service is available.</p></details></section></section>`
+ if(page.kind==='search')return open+`<section class="container section"><form id="search-form" role="search" action="search.html" method="get"><div class="search-fields"><div><label for="search-query">Question, title or identifier</label><input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding" /></div><div><label for="search-collection">Collection or area</label><select id="search-collection" name="collection"><option value="">All public content</option>${['Code Evidence','Academic Research','Legacy Archive','Core','Founder','Institutional'].map(x=>`<option value="${escape(x)}">${escape(x)}</option>`).join('')}</select></div><button type="submit">Search</button></div></form><p id="search-status" role="status" aria-live="polite">Search loads only the site’s public index. It runs in your browser. Results may lead to a page or a section within a page.</p><div id="search-results" class="search-results"></div><noscript><p>Interactive search needs JavaScript. All public knowledge remains available through the collection directory below.</p></noscript><h2 class="section-spacer">Browse without a query.</h2>${collections()}<p>${link('core.html','Technical reference')}${link('founder.html','Founder portfolio')}${link('publications.html','Publications')}</p></section>`
  throw new Error('Unknown portal page type')
 }
 function validateMetrics(doc){
@@ -549,6 +549,34 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
  return entries.map(entry=>({headings:[],identifiers:[],content:'',...entry})).sort((a,b)=>a.href.localeCompare(b.href,'en'))
 }
 function writeOutputs(root,outputs,{check=false}={}){const stale=[];for(const [path,value] of outputs){const dest=contained(root,path,{missing:true});if(!existsSync(dest)||readFileSync(dest,'utf8')!==value)stale.push(path)}if(check){assert(!stale.length,`Portal outputs are stale: ${stale.join(', ')}. Run npm run website:build and review the diff.`);return []}for(const path of stale){const dest=contained(root,path,{missing:true});mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,outputs.get(path))}return stale}
+function bindInteractionAssets(root, outputs, index, {check}) {
+ const assets=new Map()
+ const unused=[]
+ for(const path of INTERACTION_ASSETS){
+  const body=path==='data/search-index.json'?index:text(root,'learn/'+path)
+  const versioned=interactionAssetPath(path,body)
+  assets.set(path,versioned)
+  const directory=dirname(path),name=basename(path),extension=name.lastIndexOf('.')
+  const [stem,suffix]=[name.slice(0,extension),name.slice(extension)]
+  for(const entry of readdirSync(contained(root,'learn/'+directory),{withFileTypes:true})){
+   if(entry.name===basename(versioned)||!entry.name.startsWith(stem+'.')||!entry.name.endsWith(suffix))continue
+   const digest=entry.name.slice(stem.length+1,-suffix.length)
+   if(!/^[a-f0-9]{64}$/.test(digest))continue
+   const candidate='learn/'+directory+'/'+entry.name
+   assert(entry.isFile()&&directory+'/'+entry.name===interactionAssetPath(path,text(root,candidate)),`Invalid versioned Learn asset: ${candidate}`)
+   unused.push(candidate)
+  }
+  outputs.set('learn/'+versioned,body)
+ }
+ if(check)assert(unused.length===0,`Stale versioned Learn assets: ${unused.join(', ')}. Run npm run website:build.`)
+ for(const [page,source] of [['learn/index.html','js/prompts.js'],['learn/search.html','js/search.js']]){
+  const html=outputs.get(page),marker=`<script src="${source}" defer></script>`
+  assert(html.includes(marker),`Missing Learn interaction binding: ${page}`)
+  const binding=source==='js/search.js'?` data-index="${assets.get('data/search-index.json')}"`:''
+  outputs.set(page,html.replace(marker,`<script src="${assets.get(source)}"${binding} defer></script>`))
+ }
+ return unused
+}
 export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
  if(LEARN_PAGES.some(p=>p.output==='learn/engineering-prompts.html'))readPromptLibrary(root)
  if(refresh){const value=serialize(createPublicProjection(root));return {changed:writeOutputs(root,new Map([[PROJECTION,value]]),{check}),pages:0}}
@@ -566,7 +594,10 @@ export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
  for(const p of editorial.publications.filter(p=>p.format==='article')){const article=articles.get(p.id);const path='learn/'+p.href;outputs.set(path,shell({path,title:p.title,description:p.summary,kind:'article'},article.body,version));extraRoutes.push(path)}
  for(const topic of editorial.topics.filter(t=>editorial.publications.some(p=>p.topics.includes(t.id)))){const path='learn/topic-'+topic.id+'.html';outputs.set(path,shell({path,title:topic.label+' — publications',description:'Public reading paths for '+topic.label+', with sources and limitations.',kind:'topic'},renderTopic(topic,editorial.publications.filter(p=>p.topics.includes(topic.id))),version));extraRoutes.push(path)}
  rejectStaleEditorialOutputs(root,extraRoutes)
- const entries=searchEntries(outputs,root,editorial,articles);outputs.set('learn/data/search-index.json',serialize({schema_version:'1.1.0',entries}))
+ const entries=searchEntries(outputs,root,editorial,articles)
+ const index=serialize({schema_version:'1.1.0',entries})
+ outputs.set('learn/data/search-index.json',index)
+ const unused=bindInteractionAssets(root,outputs,index,{check})
  const routes=[...new Set([...PORTAL_PATHS,...LEARN_PAGES.map(p=>p.output),'learn/coredoc.html',privacy.path,...extraRoutes])].sort()
  outputs.set('learn/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.filter(p=>!ABOUT_ALIASES[p]).map(p=>`<url><loc>https://finkore.dev/${p==='learn/index.html'?'':basename(p)}</loc></url>`).join('')}</urlset>\n`)
  outputs.set('learn/robots.txt','User-agent: *\nAllow: /\nSitemap: https://finkore.dev/sitemap.xml\n')
@@ -583,7 +614,11 @@ export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
  })
  const pages=new Map([...new Set([...htmlPaths('learn'),...routes])].map(path=>[path,outputs.get(path)??text(root,path)]))
  validateLearnDiscovery(pages,{routes,sitemap:outputs.get('learn/sitemap.xml'),robots:outputs.get('learn/robots.txt')})
- return {changed:writeOutputs(root,outputs,{check}),pages:PORTAL_PAGES.length+1+extraRoutes.length,outputs}
+ const changed=writeOutputs(root,outputs,{check})
+ // Only recognized byte-matching generated copies are removed here. Deploy
+ // retains all previously served versions so existing pages can keep using them.
+ for(const path of unused)unlinkSync(contained(root,path))
+ return {changed:[...changed,...unused],pages:PORTAL_PAGES.length+1+extraRoutes.length,outputs}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{const args=process.argv.slice(2);assert(args.every(a=>['--write','--check','--refresh-content'].includes(a))&&args.includes('--write')!==args.includes('--check'),'Choose exactly --write or --check, with optional --refresh-content');const r=buildPortal(ROOT,{check:args.includes('--check'),refresh:args.includes('--refresh-content')});console.log(`Portal ${args.includes('--check')?'checked':'generated'}: ${r.pages} pages; ${r.changed.length} changed outputs. No financial behavior or deployment executed.`)}catch(e){console.error(`Portal failed: ${e.message}`);process.exitCode=1}}
 

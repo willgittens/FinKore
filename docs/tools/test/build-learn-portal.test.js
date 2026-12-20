@@ -70,8 +70,8 @@ test('Home offers investigations and rules first while preserving architecture, 
  for(const path of ['code-evidence.html','academic.html','legacy.html','reviews.html'])assert.ok(html.includes('href="'+path+'"'))
  assert.match(html,/id="home-legacy"[\s\S]*?<h3>What the code cannot [\s\S]*?src="img\/bio-Elaine-Richardson.jpg"[\s\S]*?href="legacy-001-elaine-richardson.html"/)
  const investigations=html.slice(html.indexOf('id="featured-investigations"'),html.indexOf('id="financial-questions"'))
- assert.match(investigations,/<a href="article-kofbank-case-study.html">What a €7 transfer/)
- assert.match(investigations,/<a href="article-java-payment-core-case-study.html">What Leandro Moraes/)
+ assert.match(investigations,/<h3><a href="article-kofbank-case-study.html">When has an interrupted transfer actually moved money\?<\/a><\/h3>[\s\S]*?What a €7 transfer/)
+ assert.match(investigations,/<h3><a href="article-java-payment-core-case-study.html">What should count as a committed charge\?<\/a><\/h3>[\s\S]*?What Leandro Moraes/)
  const core=html.slice(html.indexOf('id="core-explorer"'),html.indexOf('<!-- END GENERATED COREDOC INDEX -->'))
  assert.doesNotMatch(core,/architecture-entry|href="architecture.html"/)
 })
@@ -307,18 +307,18 @@ test('Applied knowledge links only eligible existing readings and explicitly sel
 test('release interaction profile permits only the exact search page, script, targets and controls',()=>{
  const html=read(ROOT,'learn/search.html')
  assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html),false)
- const invalid=[html.replace(' defer></script>','></script>'),html.replace('js/search.js','js/other.js'),html.replace('</head>','<script>unsafe()</script></head>'),html.replace('id="search-status"','id="missing-status"'),html.replace('name="q"','name="q" onfocus="bad()"'),html.replace('</main>','<input type="password" /></main>'),html.replace('action="search.html"','action="https://example.org/"')]
+ const invalid=[html.replace(' defer></script>','></script>'),html.replace('js/search.','js/other.'),html.replace('</head>','<script>unsafe()</script></head>'),html.replace('data-index="data/','data-index="https://example.org/'),html.replace('id="search-status"','id="missing-status"'),html.replace('name="q"','name="q" onfocus="bad()"'),html.replace('</main>','<input type="password" /></main>'),html.replace('action="search.html"','action="https://example.org/"')]
  for(const source of invalid)assert.equal(hasUnsupportedLearnInteraction('learn/search.html',source),true)
  assert.equal(hasUnsupportedLearnInteraction('learn/founder.html',html),true)
- assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html.replace('<script src="js/search.js" defer></script>','')),true)
+ assert.equal(hasUnsupportedLearnInteraction('learn/search.html',html.replace(/<script[^>]+><\/script>/,'')),true)
 })
 
 test('Home prompt controls cannot authorize scripts or controls elsewhere',()=>{
  const html=read(ROOT,'learn/index.html')
  assert.equal(hasUnsupportedLearnInteraction('learn/index.html',html),false)
  for(const invalid of [
-  html.replace('js/prompts.js','js/search.js'),
-  html.replace('<script src="js/prompts.js" defer></script>',''),
+  html.replace('js/prompts.','js/search.'),
+  html.replace(/<script[^>]+><\/script>/,''),
   html.replace('</head>','<script>unsafe()</script></head>'),
   html.replace('id="prompt-rules"','id="missing-prompt"'),
   html.replace('id="prompt-contribute"','id="missing-contribute"'),
@@ -460,7 +460,8 @@ test('Network offers scoped review and separate reuse choices without publishing
  assert.match(network,/does not automatically authorize quotation/)
  assert.match(network,/href="https:\/\/github\.com\/willgittens\/FinKore\/issues"/)
  assert.match(network,/href="https:\/\/github\.com\/willgittens\/FinKore\/discussions\/42"/)
- assert.match(network,/href="legacy-001-elaine-richardson\.html"/)
+ assert.match(network,/href="legacy-001-elaine-richardson\.html">Read Elaine Richardson’s interview<\/a>/)
+ assert.match(network,/discussions\/42"[^>]*>Share your experience on GitHub \(public\)<\/a> Share only context you have permission to make public\./)
  assert.ok(network.indexOf('Suggest a correction')<network.indexOf('id="club"'))
  const guide=read(ROOT,'learn/contributing.html')
  assert.match(guide,/GitHub restricts upstream Pull Request creation to collaborators/)
@@ -508,6 +509,7 @@ test('About owns What/Who/How while Home ends with the existing biography and pa
  assert.doesNotMatch(about,/<script\b|<form\b|<input\b|<button\b/)
  assert.ok(home.indexOf('founder-summary')<home.indexOf('participation split-panel'))
  const founder=home.slice(home.indexOf('class="section container founder-summary"'))
+ assert.match(founder,/Will Gittens is FinKore(?:'|&#39;)s Founder and Lead Maintainer, connecting financial/)
  assert.match(founder,/<a href="founder-cases.html">Read the engineering cases<\/a>/)
  assert.match(founder,/<a href="about.html#how">How decisions are made<\/a>/)
  assert.match(founder,/<a href="network.html">Find a way to contribute<\/a>/)

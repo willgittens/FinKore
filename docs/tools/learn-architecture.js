@@ -27,7 +27,7 @@ export function renderArchitectureOverview(githubFileBaseUrl) {
     <div>
       <h2 id="rounding-example">One amount, <span class="heading-accent">two rounding modes</span></h2>
       <p>At scale 2, <strong>10.005 EUR</strong> is a tie between 10.00 EUR and 10.01 EUR. The mode determines which value to return. Your team chooses the applicable business policy and implementation technology. The specification defines what each selected mode means, so the expected result stays the same across implementations.</p>
-      <p class="architecture-source-links"><a href="spec-money-rounding.html#money-rounding-003">Read the rounding requirement</a><a href="${githubFileBaseUrl}conformance/money/rounding.json" target="_blank" rel="noopener noreferrer">Inspect the rounding acceptance cases <span aria-hidden="true">↗</span></a></p>
+      <p class="architecture-source-links"><a href="where-to-start.html#walk-through-one-rounding-case">Try this rounding case in your own stack</a><a href="spec-money-rounding.html#money-rounding-003">Read the rounding requirement</a><a href="${githubFileBaseUrl}conformance/money/rounding.json" target="_blank" rel="noopener noreferrer">Inspect the rounding acceptance cases <span aria-hidden="true">↗</span></a></p>
     </div>
     <dl aria-label="Expected results at scale 2">
       <dt><code>HALF_UP</code></dt><dd>10.01 EUR</dd>

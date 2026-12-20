@@ -23,7 +23,7 @@ before(() => {
 })
 after(() => { if (temporaryRoot) rmSync(temporaryRoot, { recursive: true, force: true }) })
 
-function browser() {
+function browser(indexAttribute = null) {
   class Element {
     constructor(tag = 'div') { this.tagName = tag; this.children = []; this.events = {}; this.value = ''; this.options = []; this.textContent = '' }
     append(...children) { this.children.push(...children) }
@@ -33,15 +33,18 @@ function browser() {
   }
   const ids = Object.fromEntries(['search-form', 'search-query', 'search-collection', 'search-results', 'search-status'].map(id => [id, new Element()]))
   ids['search-collection'].options = ['', 'Core', 'Institutional', 'Legacy Archive', 'Founder', 'Code Evidence', 'Academic Research'].map(value => ({ value }))
-  let resolveIndex
+  let resolveIndex, indexUrl
   const pendingIndex = new Promise(resolve => { resolveIndex = resolve })
   vm.runInNewContext(client(), {
     URL, URLSearchParams, location: new URL('https://finkore.dev/search.html'), history: { pushState() {} }, addEventListener() {},
-    document: { getElementById: id => ids[id], createElement: tag => new Element(tag) },
-    fetch: () => pendingIndex,
+    document: {
+      currentScript: { getAttribute: name => name === 'data-index' ? indexAttribute : null },
+      getElementById: id => ids[id], createElement: tag => new Element(tag),
+    },
+    fetch: url => { indexUrl = url; return pendingIndex },
   })
   return {
-    ids,
+    ids, indexUrl,
     async load(data) { resolveIndex({ ok: true, json: async () => data }); await new Promise(resolve => setImmediate(resolve)) },
     search(query, collection = '') {
       ids['search-query'].value = query; ids['search-collection'].value = collection
@@ -57,6 +60,17 @@ function assertTarget(href) {
   if (fragment) assert.ok(html.includes('id="' + fragment + '"'), 'Missing indexed fragment: ' + href)
   return html
 }
+
+test('search fetches the page-paired index and keeps the legacy same-site fallback', () => {
+  const versioned = 'data/search-index.' + 'a'.repeat(64) + '.json'
+  assert.equal(browser(versioned).indexUrl, versioned)
+  assert.equal(browser().indexUrl, 'data/search-index.json')
+  for (const indexAttribute of ['', '../' + versioned, 'https://other.invalid/' + versioned, versioned + '?v=1']) {
+    const visitor = browser(indexAttribute)
+    assert.equal(visitor.indexUrl, undefined)
+    assert.match(visitor.ids['search-status'].textContent, /unavailable/)
+  }
+})
 
 test('integrated index resolves every page and fragment, including eight architectural definitions', () => {
   for (const entry of index.entries) assertTarget(entry.href)
@@ -259,6 +273,24 @@ test('topical questions and short inflections recover matches while unknown iden
   assert.equal(visitor.search('posted reserves')[0]?.href, 'c-reserve.html')
   assert.equal(visitor.search('Can you find posted reserves for RESERVE-RULE-999?').length, 0)
   assert.equal(visitor.search('How is the reserve connected to surflax in xenodors?').length, 0)
+})
+
+test('financial questions find relevant sources through bilingual and related terminology', async () => {
+  const visitor = browser(); await visitor.load(index)
+  const queries = [
+    ['double charge', 'article-java-payment-core-case-study.html'],
+    ['cobrado duas vezes', 'article-java-payment-core-case-study.html'],
+    ['payment concurrency', 'article-java-payment-core-case-study.html'],
+    ['quórum de aprovação', 'spec-approvals-composition.html'],
+    ['negate money', 'spec-money-arithmetic.html#money-arithmetic-003'],
+    ['importar workflow', 'spec-workflow-import.html'],
+    ['Can a rejected workflow import leave a partial instance?', 'spec-workflow-import.html'],
+  ]
+  for (const [query, href] of queries) {
+    assert.equal(visitor.search(query)[0]?.href, href, query)
+    assertTarget(href)
+  }
+  assert.equal(visitor.search('reconciliação', 'Core').some(result => result.href === 'review-001-vandeir-silva.html'), false)
 })
 
 test('related terminology does not turn distinct unsupported payment intents into case matches', async () => {

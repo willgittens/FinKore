@@ -1,17 +1,24 @@
 // SPDX-License-Identifier: MPL-2.0
 /**
- * Refreshes the CSS cache version shared by the static Learn pages.
+ * Refreshes stylesheet cache keys and computes content-addressed Learn paths.
  * This developer tool reads HTML without changing canonical Markdown. Build mode
  * writes the home stylesheet URLs; its helpers otherwise write nothing. It does
  * not define or execute financial behavior.
  */
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const VERSION = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const HOME = 'learn/index.html'
+export const INTERACTION_ASSETS = ['js/search.js', 'js/prompts.js', 'data/search-index.json']
+
+export function interactionAssetPath(path, content) {
+  const extension = path.lastIndexOf('.')
+  const digest = createHash('sha256').update(content).digest('hex')
+  return path.slice(0, extension) + '.' + digest + path.slice(extension)
+}
 
 function assetVersion(html) {
   const matches = [...html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="css\/styles\.css\?v=([^"<>]+)"[^>]*>/g)]

@@ -15,7 +15,8 @@ execute financial-domain behavior.
 | `check-license.js` | Validate license metadata, source headers, and repository license text. | `npm run license:check` |
 | `build-learn-coredoc.js`, `build-learn-pages.js` | Generate the CoreDoc reader, home index and linked document readers, or check that they match canonical Markdown without writing files. | `npm run website:build`, `npm run learn:check` |
 | `build-learn-evidence.js` | Export explicitly selected comparisons from the saved unified Experts index into the independent Learn publication snapshot, without approving changed evidence. | `npm run learn:build`, `npm run learn:evidence:check` |
-| `build-learn-assets.js` | Refresh the shared CSS cache version in the home page before generating the Learn readers. | `npm run learn:build` |
+| `build-learn-assets.js` | Refresh the shared CSS cache version and compute immutable Learn asset paths. | `npm run learn:build` |
+| `check-live-learn.js` | Compare public HTTP and Chrome responses with the expected Learn files and probe search and prompt actions without writes to the site. | `node docs/tools/check-live-learn.js https://finkore.dev/ --full` |
 | `learn-presentation.js` | Render shared collection illustrations and decorative image slots with explicit intrinsic dimensions; preserve canonical text and write nothing. | Used by the Learn generators |
 | `check-release-content.js` | Inspect a proposed stable publication tree for obsolete artifacts, coherent Core status, and static HTML content and links. | `npm run release:check` |
 | `build-learn-portal.js`, `learn-portal-pages.js`, `learn-architecture.js` | Generate selected institutional discovery, search, metadata and saved public projection; no financial execution or publication approval. | `npm run website:build`, `npm run website:content:build`, `npm run website:content:check` |

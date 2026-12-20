@@ -626,3 +626,27 @@ p, li, dd{overflow-wrap:break-word;}
   #engineering-prompt-reader .engineering-prompt-brief{grid-template-columns:minmax(0,1fr);gap:.2rem;}
   .engineering-prompt-brief dd:not(:last-child){margin-bottom:.55rem;}
 }
+
+/* Keep controls still when readers request reduced motion. */
+@media (prefers-reduced-motion: reduce){
+  .button,.nav-list .nav-start,.reading-paths a{transition:none;}
+}
+
+/* Reflow navigation and controls under an exceptionally narrow zoomed viewport. */
+@media (max-width:199px){
+  :root{--gutter:.5rem;}
+  .header-layout{gap:.5rem;}
+  .site-header .brand{min-width:0;flex:0 1 4.5rem;}
+  .nav-list a,.legacy-page .button,.text-link{display:block;overflow-wrap:anywhere;}
+  .search-fields,.search-fields > div{min-width:0;grid-template-columns:minmax(0,1fr);}
+  .search-fields button,.publication-filter select{max-width:100%;padding-inline:.5rem;}
+  .search-fields select{padding-inline-start:.5rem;}
+  .publication-filter > div{flex-basis:100%;}
+  .portal-page :is(.editorial-row,.publication-row,.question-card),.legacy-section-heading > *{min-width:0;overflow-wrap:anywhere;}
+  .eyebrow,.legacy-page .eyebrow,.portal-page .eyebrow{display:block;overflow-wrap:anywhere;}
+  .eyebrow::before{display:block;width:2rem;margin-bottom:.3rem;}
+  #recommended-reading .reading-note-title{display:block;overflow-wrap:anywhere;}
+  .publication-row-context,.architecture-overview,.architecture-example dl{grid-template-columns:minmax(0,1fr);}
+  .architecture-overview{overflow-wrap:anywhere;}
+  .architecture-overview ol{padding-inline-start:1rem;}
+}

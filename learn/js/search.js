@@ -9,6 +9,8 @@
   const status=document.getElementById('search-status')
   if(!form||!input||!collection||!results||!status)return
 
+  const declaredIndex=document.currentScript?.getAttribute('data-index')??null
+
   const resultLimit=40
   const compareText=(a,b)=>a<b?-1:a>b?1:0
   const normalize=text=>String(text).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
@@ -31,6 +33,8 @@
     const singular=word.length>4?word.replace(/ies$/,'y').replace(/(ss|ch|sh|x|z)es$/,'$1').replace(/([^siu])s$/,'$1'):word
     const root=singular.length>3?singular.replace(/(.{3})(ing|ed)$/,'$1').replace(/([bdfgmnprt])\1$/,'$1').replace(/e$/,''):singular
     if(['approv','approval'].includes(root))return 'approv'
+    if(['negat','negation'].includes(root))return 'negat'
+    if(['money','monetary'].includes(root))return 'money'
     if(['valid','validity'].includes(root))return 'valid'
     if(['concurrency','concurrent'].includes(root))return 'concurrent'
     if(['recover','recovery'].includes(root))return 'recover'
@@ -44,6 +48,11 @@
   // The cases and evidence questions describe the relationships in context.
   const related=new Map(Object.entries({
     payment:['transfer','charge','invoice'],
+    double:['twice','duplicate'],
+    approver:['approval','voter'],
+    vote:['voter','voting'],
+    retain:['preserve'],
+    concurrency:['concurrent','competing'],
     transfer:['payment'],
     retry:['replay','repeat'],
     duplicate:['replay','repeat','idempotency'],
@@ -67,10 +76,17 @@
     never:['absence','absent'],
     expire:['expiration'],
     moment:['instant'],
-    reconciliacao:['reconciliation'],
     failure:['fail','error'],
     fail:['failure','error','interrupted'],
   }).map(([term,alternatives])=>[termKey(term),alternatives.map(termKey)]))
+  // Translate query vocabulary without strengthening unrelated index records.
+  // These are search terms, not definitions of financial operations.
+  const queryTranslations=new Map(Object.entries({
+    aprovacao:'approval', cobranca:'charge', cobrado:'charged', cobrar:'charge',
+    duplicidad:'duplicate', duplicad:'duplicate', importar:'import', importacao:'import',
+    negacao:'negation', negar:'negate', monetario:'monetary', monetaria:'monetary',
+    dinheiro:'money', reconciliacao:'reconciliation',
+  }).map(([term,translation])=>[termKey(term),termKey(translation)]))
   const termFrequencies=new Map()
   let entries=[],state='loading',requested=false
 
@@ -110,6 +126,7 @@
     for(const key of terms.keys())termFrequencies.set(key,(termFrequencies.get(key)??0)+1)
     return {
       entry,title,terms,identifiers,titleLabel,technical,
+      subjectPhrase:!identifiers.length&&titleLabel.length>1?phraseText(titleLabel):null,
       titlePhrase:phraseText(titleTokens),headingPhrases:headingTokens.map(phraseText),keywordPhrase:phraseText(keywordTokens),
       summaryPhrase:phraseText(summaryTokens),bodyPhrase:phraseText(contentTokens),
     }
@@ -147,13 +164,15 @@
     if(!query)return records.map(record=>record.entry)
     const technical=identify(records,query)
     if(technical)return technical
-    const tokens=words(query)
+    const tokens=words(query.replace(/\bduas vezes\b/gu,'twice'))
     if(!tokens.length)return []
     const topical=tokens.filter(token=>!commonWords.has(token))
     const meaningful=topical.length>1?topical.filter(token=>token!=='finkore'):topical
-    const keys=[...new Set((meaningful.length?meaningful:tokens).map(termKey))]
+    const normalizedTerms=(meaningful.length?meaningful:tokens).map(termKey)
+    const keys=[...new Set(normalizedTerms.map(key=>queryTranslations.get(key)??key))]
     const full=phraseText(tokens)
     const focus=phraseText(meaningful)
+    const normalizedFocus=meaningful.length>1?phraseText(normalizedTerms):''
     const minHits=keys.length<=3?keys.length:Math.ceil(keys.length/2)
     const last=meaningful.at(-1)
     const queryTerms=keys.map(key=>({
@@ -202,7 +221,9 @@
       if(!phraseBonus&&((keys.length>=3&&strongest<2)||(keys.length<3&&tokens.length>=4&&strongest<3)))continue
       const focused=meaningful.length>1&&focus!==full&&
         (record.titlePhrase.includes(focus)||record.summaryPhrase.includes(focus)||record.keywordPhrase.includes(focus))
-      matches.push({record,score:score/keys.length+hits/keys.length*4+phraseBonus+Number(focused)*3})
+      // A question can name a document's subject among its other terms.
+      const namedSubject=record.subjectPhrase&&normalizedFocus.includes(record.subjectPhrase)
+      matches.push({record,score:score/keys.length+hits/keys.length*4+phraseBonus+Number(focused)*3+Number(Boolean(namedSubject))*4})
     }
     matches.sort((a,b)=>b.score-a.score||recordOrder(a.record,b.record))
     return matches.map(match=>match.record.entry)
@@ -255,7 +276,12 @@
   collection.addEventListener('change',()=>{rememberSearch();render()})
   if(typeof addEventListener==='function')addEventListener('popstate',()=>{readLocation();render()})
   readLocation()
-  fetch('data/search-index.json',{credentials:'omit'}).then(response=>{
+  if(declaredIndex!==null&&!/^data\/search-index\.[a-f0-9]{64}\.json$/u.test(declaredIndex)){
+    state='failed'
+    render()
+    return
+  }
+  fetch(declaredIndex??'data/search-index.json',{credentials:'omit'}).then(response=>{
     if(!response.ok)throw new Error('Unavailable')
     return response.json()
   }).then(data=>{

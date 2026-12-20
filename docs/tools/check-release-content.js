@@ -16,7 +16,7 @@ import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, G
 import { PORTAL_PATHS, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
-import { readLearnAssetVersion } from './build-learn-assets.js'
+import { readLearnAssetVersion, interactionAssetPath, INTERACTION_ASSETS } from './build-learn-assets.js'
 import { renderArticle } from './render-editorial.js'
 import { readKnowledge } from './learn-knowledge.js'
 import { APPLIED_PROMPTS, readPromptLibrary } from './learn-prompts.js'
@@ -294,11 +294,12 @@ export function hasUnsupportedLearnInteraction(path,text) {
   const readerScript = '<script src="js/coredoc.js" defer></script>'
   const readerEnabled = path === 'learn/coredoc.html' && scripts.length === 1 &&
     scripts[0][0] === readerScript && htmlAttributes(markup, new Set(['id'])).includes('core-mobile-index')
-  const searchScript = '<script src="js/search.js" defer></script>'
+  const searchScript = scripts[0]?.[0]
+  const versionedSearch = /^<script src="js\/search\.[a-f0-9]{64}\.js" data-index="data\/search-index\.[a-f0-9]{64}\.json" defer><\/script>$/.test(searchScript)
   const controls = [...markup.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
-  const searchEnabled = path === 'learn/search.html' && scripts.length === 1 && scripts[0][0] === searchScript &&
+  const searchEnabled = path === 'learn/search.html' && scripts.length === 1 && versionedSearch &&
     controls.length === 4 && controls[0] === '<form id="search-form" role="search" action="search.html" method="get">' &&
-    controls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding, mainframes or MONEY-ROUNDING-003" />' &&
+    controls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding" />' &&
     controls[2] === '<select id="search-collection" name="collection">' && controls[3] === '<button type="submit">' &&
     ['search-form','search-query','search-collection','search-status','search-results'].every(id => htmlAttributes(markup,new Set(['id'])).includes(id))
   const publicationScript = '<script src="js/publications.js" defer></script>'
@@ -309,7 +310,8 @@ export function hasUnsupportedLearnInteraction(path,text) {
     markup.includes('<label for="publication-category">Filter by category</label>') &&
     markup.includes('<p id="publication-filter-status" class="meta" role="status">') &&
     markup.includes('<div class="editorial-list" id="publication-results">')
-  const promptScript = '<script src="js/prompts.js" defer></script>'
+  const promptScript = scripts[0]?.[0]
+  const versionedPrompts = /^<script src="js\/prompts\.[a-f0-9]{64}\.js" defer><\/script>$/.test(promptScript)
   const promptSection = markup.match(/<section class="container prompt-library" id="prompt-library" aria-labelledby="prompt-library-title">[\s\S]*?<\/section>/)?.[0] ?? ''
   const promptControls = [
     '<button type="button" class="prompt-category" aria-pressed="true" aria-controls="prompt-core">',
@@ -320,14 +322,14 @@ export function hasUnsupportedLearnInteraction(path,text) {
   ]
   const actualPromptControls = [...promptSection.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
   const promptIds = htmlAttributes(promptSection, new Set(['id']))
-  const promptsEnabled = path === 'learn/index.html' && scripts.length === 1 && scripts[0][0] === promptScript &&
+  const promptsEnabled = path === 'learn/index.html' && scripts.length === 1 && versionedPrompts &&
     actualPromptControls.length === promptControls.length && actualPromptControls.every((tag,i) => tag === promptControls[i]) &&
     ['prompt-library','prompt-library-title','prompt-rules','prompt-investigations','prompt-core','prompt-contribute'].every(id => promptIds.filter(value => value === id).length === 1) &&
     promptSection.includes('<div class="prompt-categories" role="group" aria-label="Prompt topics" hidden>') &&
     promptSection.includes('<p class="prompt-status" role="status" aria-live="polite">')
   const engineeringReader = markup.match(/<article id="engineering-prompt-reader" class="container core-prose learn-document-prose" aria-label="Engineering prompt reader">([\s\S]*?)<\/article>/)?.[1] ?? ''
   const engineeringIds = htmlAttributes(engineeringReader, new Set(['id']))
-  const engineeringEnabled = path === 'learn/engineering-prompts.html' && scripts.length === 1 && scripts[0][0] === promptScript &&
+  const engineeringEnabled = path === 'learn/engineering-prompts.html' && scripts.length === 1 && versionedPrompts &&
     controls.length === APPLIED_PROMPTS.length && APPLIED_PROMPTS.every(([,heading,anchor], index) => {
       const body = `${anchor}-body`,status = `${anchor}-status`
       const control = `<button type="button" class="prompt-copy" aria-controls="${body}" aria-label="Copy ${heading.toLowerCase()} prompt" hidden>`
@@ -359,7 +361,7 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
   if (new Set(ids).size !== ids.length) errors.push(`${path}: duplicate HTML anchor`)
   let count = 0
   const links = [...markup.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => {
-    const destinations = htmlAttributes(tag, new Set(['href', 'src']))
+    const destinations = htmlAttributes(tag, new Set(['href', 'src', 'data-index']))
     for (const sourceSet of htmlAttributes(tag, new Set(['srcset']))) {
       for (const item of sourceSet.split(',')) {
         const candidate = /^(\S+)(?:\s+(?:[1-9]\d*w|\d+(?:\.\d+)?x))?$/.exec(item.trim())
@@ -412,6 +414,33 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
     }
   }
   return count
+}
+
+function checkInteractionAssets(files, errors) {
+  if (!files.has('learn/sitemap.xml') && !files.has('learn/data/search-index.json')) return
+  const scriptPages = new Map([
+    ['learn/index.html', 'js/prompts.js'],
+    ['learn/engineering-prompts.html', 'js/prompts.js'],
+    ['learn/search.html', 'js/search.js'],
+  ])
+  const required = new Map()
+  for (const [page, script] of scriptPages) {
+    if (!files.has(page)) continue
+    for (const source of script === 'js/search.js' ? INTERACTION_ASSETS.filter(path => path !== 'js/prompts.js') : [script]) {
+      const body = files.get('learn/' + source)
+      if (body === undefined) {
+        errors.push(`${page}: missing interaction source ${source}`)
+        continue
+      }
+      const versioned = interactionAssetPath(source, body)
+      required.set(source, versioned)
+      if (files.get('learn/' + versioned) !== body) errors.push(`${page}: missing or mismatched versioned asset ${versioned}`)
+    }
+    const index = script === 'js/search.js' ? ` data-index="${required.get('data/search-index.json')}"` : ''
+    if (!files.get(page).includes(`<script src="${required.get(script)}"${index} defer></script>`)) {
+      errors.push(`${page}: interaction assets differ from the expected revision`)
+    }
+  }
 }
 
 export function validateReleaseContent(repositoryRoot = process.cwd()) {
@@ -484,6 +513,7 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
   }
   if (!existsSync(root) || !statSync(root).isDirectory()) throw new Error(`Release content check failed: missing release tree: ${root}`)
   walk(root)
+  checkInteractionAssets(files, errors)
   const upstreamContexts = upstreamPlanningContexts(files)
   const evidence = loadLearnEvidence(root)
   const codeLinks = codeEvidenceDestinations(evidence)

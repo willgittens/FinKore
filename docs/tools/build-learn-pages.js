@@ -12,7 +12,7 @@ import {readPromptLibrary} from './learn-prompts.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { readLearnAssetVersion, versionLearnStylesheets } from './build-learn-assets.js'
+import { readLearnAssetVersion, versionLearnStylesheets, interactionAssetPath } from './build-learn-assets.js'
 import { SPECIFICATION_PAGES } from './learn-specifications.js'
 import { PORTAL_DOCUMENTS, APPLIED_PUBLICATIONS, aboutHref, eligibleInvestigations, isActivePublicArticle } from './learn-portal-pages.js'
 import { decorateSpecification, loadLearnEvidence } from './learn-evidence.js'
@@ -295,8 +295,16 @@ function renderLegacyArchive(doc) {
   // Keep the repository-storage explanation with the source link, away from the reading entry point.
   const storageNote = cards.match(/^<p>Interviews are kept as individual Markdown files in [\s\S]*?<\/p>\n/)?.[0] ?? ''
   const otherSections = sections.filter(section => !['interviews', 'why-this-archive-exists'].includes(section.id)).map(section => {
-    const content = `<h2 id="${section.id}">${section.title}</h2>${section.id === 'editorial-principles' ? `<details class="legacy-principles"><summary>How we protect people's voices and their trust <span aria-hidden="true">+</span></summary><div>${section.body}</div></details>` : `<div class="legacy-prose">${section.body}</div>`}`
-    return `<section class="legacy-section legacy-${section.id}"><div class="container">${content}</div></section>`
+    let body = section.body
+    if (section.id === 'editorial-principles') {
+      const consent = body.match(/<p><strong>Consent and review\.<\/strong>[\s\S]*?<\/p>/)?.[0]
+      if (!consent) throw new Error('Legacy Archive requires visible consent and review guidance')
+      body = `<div class="legacy-prose">${consent}</div><details class="legacy-principles"><summary>How we protect people's voices and their trust <span aria-hidden="true">+</span></summary><div>${body.replace(consent, '')}</div></details>`
+    } else {
+      if (section.id === 'share-your-story') body = body.replace('<p>Start with the ', '<p>The GitHub discussion is public. Start with the ')
+      body = `<div class="legacy-prose">${body}</div>`
+    }
+    return `<section class="legacy-section legacy-${section.id}"><div class="container"><h2 id="${section.id}">${section.title}</h2>${body}</div></section>`
   }).join('\n')
   return `<header class="legacy-archive-hero"><div class="container">
 
@@ -646,6 +654,9 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
   const readerTitle = `${page.readerTitle ?? page.title ?? page.label} — FinKore`
   const architecture = page.presentation === 'architecture'
   const engineering = page.presentation === 'engineering-prompts' ? engineeringPromptReader(readPromptLibrary(root), doc, page.source, root) : null
+  const promptScript = engineering
+    ? interactionAssetPath('js/prompts.js', readFileSync(resolve(root, 'learn/js/prompts.js')))
+    : ''
   const reading = architecture ? architectureReading(root, markdown) : ''
   if (page.presentation === 'responsibility-view') doc.html = doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable responsibility table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
   if (architecture) doc.html = decorateArchitectureDiagrams(doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable architectural reference table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">'))
@@ -669,7 +680,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/coredoc.css" />
   <link rel="stylesheet" href="css/documents.css" />
-  <link rel="stylesheet" href="css/design.css" />${engineering ? '\n  <script src="js/prompts.js" defer></script>' : ''}
+  <link rel="stylesheet" href="css/design.css" />${engineering ? `\n  <script src="${promptScript}" defer></script>` : ''}
 </head>
 <body id="top" class="core-reader learn-document"${architecture ? ' itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html"' : ''}>${architecture ? '\n  <meta itemprop="url" content="https://finkore.dev/architecture.html" />' : ''}
   <a class="skip-link" href="#main">Skip to content</a>
@@ -694,7 +705,7 @@ ${renderArchitectureOverview(GITHUB_FILE_BASE_URL)}
       <p class="architecture-markdown"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></p>` : ''}
     ${engineering ? `<article id="engineering-prompt-reader" class="container core-prose learn-document-prose" aria-label="Engineering prompt reader">
       ${engineering.body}
-      <p><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View the canonical prompt library ↗</a></p>
+      <p>The <a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">canonical prompt library</a> describes the original manual-copy format. On this page, use the copy controls when available or select the prompt text directly.</p>
       <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
     </article>` : `<div class="${architecture ? '' : 'container '}core-reader-layout">
       <aside class="core-sidebar"><nav aria-label="Table of contents"><p class="eyebrow">On this page</p>${navigation}</nav></aside>

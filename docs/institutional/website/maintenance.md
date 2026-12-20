@@ -120,6 +120,14 @@ form or changing the collection records the query in browser history, and
 back/forward restores the earlier search. Empty results show existing
 browse paths. Failure and loading have their own status messages.
 
+The Home, Search and Engineering Prompts readers bind their interaction scripts
+to filenames derived from SHA-256 of their exact bytes. Search also binds the
+public index through the script tag’s `data-index` attribute. The generator
+emits the matching files along with the readers. The stable script and index
+paths remain available for earlier readers. Deploy uploads assets before HTML and
+retains previous filenames so cached pages can still load their own resources.
+Run `npm run website:build` after changing those scripts or index inputs.
+
 `website:build` is deterministic for fixed sources, saved selections and the
 committed cache identifier. The home page's `css/styles.css?v=<identifier>`
 supplies that identifier to all generated stylesheet URLs. `learn:build`

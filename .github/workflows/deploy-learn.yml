@@ -232,6 +232,9 @@ jobs:
                   files.append(relative)
                   directories.update(parent for parent in relative.parents if parent != Path('.'))
               require(bool(files) and (staging / 'index.html').is_file(), 'No publishable Learn content remains after exclusions.')
+              # Publish dependencies before any HTML starts referring to them.
+              # Versioned files from earlier deployments remain remotely available.
+              files.sort(key=lambda path: (path.suffix.lower() in ('.html', '.htm'), path.as_posix()))
               commands = [
                   'set cmd:fail-exit yes', 'set cmd:save-cwd-history no',
                   'set cmd:save-rl-history no', 'set bmk:save-passwords no',
@@ -339,3 +342,31 @@ jobs:
             echo "Read-only diagnostic: $DIAGNOSE_ONLY"
             echo 'No remote cleanup or deletion is requested. Transfers are not an atomic site release.'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  public_verification:
+    name: Verify the public Learn delivery
+    needs: deploy
+    if: github.event_name != 'workflow_dispatch' || !inputs.diagnose_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the deployed commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install locked verification dependencies
+        run: npm ci --no-audit
+
+      - name: Compare live resources and exercise visitors' interactions in Chrome
+        run: node docs/tools/check-live-learn.js https://finkore.dev/ --attempts 3

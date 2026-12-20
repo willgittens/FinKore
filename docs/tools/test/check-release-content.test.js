@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import test from 'node:test'
+import { interactionAssetPath } from '../build-learn-assets.js'
 import { TARGET_CORE_VERSION, runReleaseContentCli, validateReleaseContent } from '../check-release-content.js'
 
 const negative = JSON.parse(readFileSync(new URL('./fixtures/release-content-negative.json', import.meta.url), 'utf8'))
@@ -44,6 +45,25 @@ test('permits the observed participation and historical release destinations on 
  assert.doesNotMatch(run(root).error, /HTML link must name a local destination/)
  put(root,'learn/network.html',`<h1>Network</h1>${link(project+'/issues/new')}`)
  assert.match(run(root).error,/HTML link must name a local destination/)
+})
+
+test('release check binds search to the exact script and index bytes', t => {
+  const root = fixture(t)
+  const script = '// Test search client'
+  const index = '{"schema_version":"1.1.0","entries":[]}'
+  const scriptPath = interactionAssetPath('js/search.js', script)
+  const indexPath = interactionAssetPath('data/search-index.json', index)
+  put(root, 'learn/js/search.js', script)
+  put(root, 'learn/data/search-index.json', index)
+  put(root, 'learn/' + scriptPath, script)
+  put(root, 'learn/' + indexPath, index)
+  put(root, 'learn/search.html', `<script src="${scriptPath}" data-index="${indexPath}" defer></script>`)
+  assert.doesNotMatch(run(root).error, /learn\/search.html: (missing or mismatched|interaction assets differ)/)
+  put(root, 'learn/' + indexPath, '{}')
+  assert.match(run(root).error, /learn\/search.html: missing or mismatched versioned asset data\/search-index/)
+  put(root, 'learn/' + indexPath, index)
+  put(root, 'learn/search.html', `<script src="${scriptPath}" data-index="data/search-index.json" defer></script>`)
+  assert.match(run(root).error, /learn\/search.html: interaction assets differ/)
 })
 
 test('allows only the exact approval discussion and issue destinations on Evidence',t=>{

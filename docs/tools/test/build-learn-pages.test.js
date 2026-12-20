@@ -8,7 +8,7 @@ import test from 'node:test'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, GITHUB_FILE_BASE_URL, buildLearnPages, learnLink, renderLearnMarkdown, renderLearnPage } from '../build-learn-pages.js'
 import { validateReleaseContent } from '../check-release-content.js'
 import { readLearnAssetVersion, refreshLearnAssetVersion } from '../build-learn-assets.js'
-import { decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from '../learn-architecture.js'
+import { decorateArchitectureDiagrams, decorateArchitecturePilotNavigation, renderArchitectureOverview } from '../learn-architecture.js'
 
 const repository = new URL('../../../', import.meta.url)
 function put(root, path, content) {
@@ -21,6 +21,7 @@ function fixture(t, { publication = false } = {}) {
   for (const page of LEARN_PAGES) put(root, page.source, readFileSync(new URL(page.source, repository), 'utf8'))
   // The registered prompt reader validates its complete approved financial-source set.
   for (const path of ['docs/coreDoc', 'agentic']) cpSync(new URL(path, repository), join(root, path), { recursive: true })
+  put(root, 'learn/js/prompts.js', readFileSync(new URL('learn/js/prompts.js', repository), 'utf8'))
   put(root, 'docs/institutional/decision-log.md', readFileSync(new URL('docs/institutional/decision-log.md', repository), 'utf8'))
   put(root, 'docs/institutional/editorial/publications.json', readFileSync(new URL('docs/institutional/editorial/publications.json', repository), 'utf8'))
   put(root, 'learn/index.html', '<h1>Keep this content</h1><link rel="stylesheet" href="css/styles.css" /><nav aria-label="Primary navigation"><a href="#start">Start reading</a></nav><a href="../LICENSING.md">License</a><a href="../spec/README.md#status">Spec</a><a href="../conformance/README.md">Cases</a><a href="../LICENSE">Full license</a>')
@@ -106,6 +107,13 @@ test('preserves interview emphasis, hard breaks, thematic breaks and safe profil
   assert.throws(() => renderLearnMarkdown('# Interview\n\n*[Profile](javascript:alert)*', 'experts/legacy/README.md'), /Unsupported/)
 })
 
+test('connects the illustrated rounding example to the existing walkthrough', () => {
+  const overview = renderArchitectureOverview('https://github.com/willgittens/FinKore/blob/main/')
+  assert.match(overview, /id="rounding-example"[\s\S]*?10\.005 EUR[\s\S]*?href="where-to-start.html#walk-through-one-rounding-case"/)
+  const start = readFileSync(new URL('../../../docs/where-to-start.md', import.meta.url), 'utf8')
+  assert.match(start, /^## Walk through one rounding case$/m)
+})
+
 test('publishes registered Legacy sources with return links and question navigation, excluding unregistered drafts and the invitation', t => {
   const root = fixture(t)
   put(root, 'experts/legacy/interviews/002-draft.md', '# Private draft\n\nUnapproved content.')
@@ -126,6 +134,8 @@ test('publishes registered Legacy sources with return links and question navigat
   assert.match(interview, /aria-label="Interview navigation"/)
   assert.match(interview, /class="legacy-mobile-index"/)
   assert.match(archive, /class="legacy-feature"/)
+  assert.match(archive, /<h2 id="editorial-principles">Editorial principles<\/h2><div class="legacy-prose"><p><strong>Consent and review\.<\/strong>[\s\S]*?<\/p><\/div><details/)
+  assert.match(archive, /The GitHub discussion is public\. Start with the <a href="https:\/\/github\.com\/willgittens\/FinKore\/discussions\/42"/)
   assert.equal(LEARN_PAGES.some(page => /002-draft|INTERVIEW-TEMPLATE/.test(page.source)), false)
   assert.doesNotMatch(archive + interview, /Unapproved content|Invitation only/)
   const archivePage = LEARN_PAGES.find(page => page.presentation === 'legacy-archive')
@@ -323,7 +333,7 @@ test('generates registered canonical documents deterministically and checks drif
     } else if (page.presentation === 'engineering-prompts') {
       assert.match(html, /aria-label="Engineering scenarios"/)
       assert.match(html, /<article id="engineering-prompt-reader"/)
-      assert.match(html, /<script src="js\/prompts\.js" defer><\/script>/)
+      assert.match(html, /<script src="js\/prompts\.[a-f0-9]{64}\.js" defer><\/script>/)
       assert.equal((html.match(/<button\b/g) ?? []).length, 3)
       assert.doesNotMatch(html, /<form\b/)
     } else {

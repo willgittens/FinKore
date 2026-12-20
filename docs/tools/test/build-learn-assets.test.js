@@ -20,7 +20,7 @@ const pages = ['learn/index.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', ...LEARN_PAGES.map(page => page.source),
+  const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', 'learn/js/prompts.js', 'learn/js/search.js', ...LEARN_PAGES.map(page => page.source),
     'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
@@ -206,6 +206,8 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   fixtureMetadata.scripts['learn:check']=fixtureMetadata.scripts['learn:check'].replace(' && node docs/tools/build-learn-portal.js --check','')
   writeFileSync(fixturePackage,JSON.stringify(fixtureMetadata))
   run(root, 'learn:build')
+  const search = readFileSync(new URL('learn/search.html', repository), 'utf8')
+  writeFileSync(join(root, 'learn/search.html'), versionLearnStylesheets(search, readLearnAssetVersion(root)))
   // The architectural reader's four public articles link further public articles
   // and topics. Retain the registered public subgraph, excluding held drafts.
   const editorial=JSON.parse(readFileSync(join(root,'docs/institutional/editorial/publications.json'),'utf8'))
