@@ -13,7 +13,7 @@ its own authorization.
 ## Runtime and build architecture
 
 The runtime remains static HTML, CSS, local images and fonts. CoreDoc's
-disclosure helper, Search, the Home prompt library and the Publications category
+disclosure helper, Search, the two prompt readers and the Publications category
 filter load page-specific JavaScript. There is no
 framework, application server, database, runtime financial calculation, analytics
 or new production dependency. Node 24 maintains artifacts; it is not a hosting
@@ -139,14 +139,14 @@ governance, transparency, contribution, licensing and privacy.
 
 | Page type | Available routes and responsibility |
 | --- | --- |
-| Institutional opening | `index.html`, in order: Hero, Explore the CoreDoc, Four ways into the evidence, Prompt Library, From the Legacy Archive, Find a way to contribute, and Founder. Source attribution remains in the repository introduction. |
-| Engineering prompts | `engineering-prompts.html`: four retained texts and three approved source-checking prompts from the single [canonical library](prompt-library.md), with identity/revision/Core-version metadata. New prompts use manual selection without scripts or new controls; see [static review and maintenance](prompt-maintenance.md). Contextual links from PUB-0017, PUB-0018 and PUB-0020 preserve their approved bodies. |
+| Institutional opening | `index.html` leads from investigations and financial questions to CoreDoc, the evidence collections and Legacy, exploration prompts, founder and participation. Source attribution remains in the repository introduction. |
+| Engineering prompts | `engineering-prompts.html` presents three applied prompts with explicit copy actions, manual selection, technical references and the experimental local rounding pilot. Home links to it from the four retained exploration prompts. All seven texts come from the [canonical library](prompt-library.md). |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
 | Professional archive | Existing `legacy.html`, two interview readers, `reviews.html` and existing specialist report. Original narratives and approval boundaries remain. |
 | Technical foundation | `core.html`, `coredoc.html`, `specification.html`, 47 specification readers, `conformance.html`, `agentic.html`, existing starting/implementation guidance and `releases.html`. |
 | Institutional reference | `about.html#what` / `#who` / `#how`, `methodology.html`, `transparency.html`, `network.html`, contribution and licensing readers. The three superseded institutional URLs remain compatibility routes. |
-| Founder | `about.html#who` and `founder-cases.html`: approved biography and optional professional background, selected work links and the existing six cases. |
+| Founder | `about.html#who` has the approved first-person introduction, professional contact and deeper career material. `founder-cases.html` leads with eligible investigations, then the six engineering cases. |
 | Discovery and site information | `publications.html`, `search.html`, `privacy.html`; `feed.xml`, `sitemap.xml`, `robots.txt`, public search and publication JSON. |
 
 Research & Evidence starts with engineering questions linked to current
@@ -170,7 +170,8 @@ implementation guidance remains available.
 | Publications | M08 [editorial registry](../editorial/publications.json), strict public filtering and approved source-reader metadata; draft manuscripts render only in isolated review. |
 | Evidence | Existing `learn/related-evidence.json`, `learn/research.md` and explicitly selected historical Code publications. A narrow saved public projection supplies discovery. |
 | Metrics | M05 `learn/data/metrics.json` and explicit history index, without recalculation from raw sources. All 64 metric definitions remain inspectable. |
-| Founder | About uses the accepted biographies and selected contribution IDs. The [engineering portfolio source](../founder/engineering-portfolio.md) supplies the six public case headings and concise narratives. It links the [original case records](../founder/case-studies.md) for attribution and scope. Professional-opportunity drafts and unrelated personal material are excluded. |
+| Founder | About uses the accepted biographies and selected contribution IDs. The [portfolio source](../founder/engineering-portfolio.md) introduces eligible investigations with attribution and keeps the [six original case records](../founder/case-studies.md) as the evidence behind the decisions. Professional-opportunity drafts and unrelated personal material are excluded. |
+| Engineering prompts | The [prompt library](prompt-library.md) owns all seven texts and revisions. The reader presents the three applied texts with copy controls, source links and scenario context. [Prompt maintenance](prompt-maintenance.md) records fidelity and permission checks. |
 | Governance | Accepted `docs/governance/README.md` sections; detailed policies remain linked. Roles do not imply staffed departments or independent assurance. |
 | Interviews and reviews | Existing explicitly registered canonical Markdown and original approval controls. No new specialist profile, quotation extraction or participant reuse. |
 
@@ -271,6 +272,17 @@ production deployment workflow, hosting protocol and credentials are unchanged.
 M07 adds no domain, remote service, secret or automatic publication. Review items
 [WEBSITE-D001 and WEBSITE-D002](../decision-log.md#m07-website-review-items)
 record design acceptance separately from pending deployment authorization.
+
+## Homepage presentation
+
+The Home portal leads with a direct route to featured investigations and a
+direct route to the CoreDoc explorer. The Publications page and Home share the
+same eligible investigation selection. A short set of Home question links
+points to the existing Research & Evidence questions, which retain their
+individual search records and links to rules, cases and professional context.
+CoreDoc, the evidence collections and the Legacy interview feature come
+before the existing prompt library. The maintainer introduction and
+participation close the page as separate destinations.
 
 ## Internal presentation — 2026-12-06
 

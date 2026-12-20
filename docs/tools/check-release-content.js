@@ -19,7 +19,7 @@ import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js
 import { readLearnAssetVersion } from './build-learn-assets.js'
 import { renderArticle } from './render-editorial.js'
 import { readKnowledge } from './learn-knowledge.js'
-import { readPromptLibrary } from './learn-prompts.js'
+import { APPLIED_PROMPTS, readPromptLibrary } from './learn-prompts.js'
 
 const LOCAL_STATE = new Set(['.git', '.tools', 'node_modules', '.npm-cache', 'coverage', 'dist', 'reports'])
 const NEGATIVE_FIXTURE = 'docs/tools/test/fixtures/release-content-negative.json'
@@ -212,8 +212,11 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/finding-freshness.html': ['https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf'],
     'learn/licensing.html': ['https://www.mozilla.org/en-US/MPL/2.0/FAQ/'],
     // Verified historical project release; this exact destination grants no publication authority.
-    'learn/releases.html': [`${GITHUB_PROJECT_URL}/releases/tag/2.2`],
-    'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`],
+    'learn/releases.html': [`${GITHUB_PROJECT_URL}/releases/tag/2.2`, `${GITHUB_PROJECT_URL}/releases/tag/2.2.4`],
+    'learn/contributing.html': [`${GITHUB_PROJECT_URL}/issues`, `${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/discussions/42`],
+    'learn/evidence.html': [`${GITHUB_PROJECT_URL}/discussions/34`, `${GITHUB_PROJECT_URL}/issues/12`],
+    'learn/founder-cases.html': [`${GITHUB_PROJECT_URL}/discussions/29`],
+    'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/issues`],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
     // Exact terminology references in the accepted architecture chapter only.
     'learn/architecture.html': [
@@ -322,14 +325,26 @@ export function hasUnsupportedLearnInteraction(path,text) {
     ['prompt-library','prompt-library-title','prompt-rules','prompt-investigations','prompt-core','prompt-contribute'].every(id => promptIds.filter(value => value === id).length === 1) &&
     promptSection.includes('<div class="prompt-categories" role="group" aria-label="Prompt topics" hidden>') &&
     promptSection.includes('<p class="prompt-status" role="status" aria-live="polite">')
+  const engineeringReader = markup.match(/<article id="engineering-prompt-reader" class="container core-prose learn-document-prose" aria-label="Engineering prompt reader">([\s\S]*?)<\/article>/)?.[1] ?? ''
+  const engineeringIds = htmlAttributes(engineeringReader, new Set(['id']))
+  const engineeringEnabled = path === 'learn/engineering-prompts.html' && scripts.length === 1 && scripts[0][0] === promptScript &&
+    controls.length === APPLIED_PROMPTS.length && APPLIED_PROMPTS.every(([,heading,anchor], index) => {
+      const body = `${anchor}-body`,status = `${anchor}-status`
+      const control = `<button type="button" class="prompt-copy" aria-controls="${body}" aria-label="Copy ${heading.toLowerCase()} prompt" hidden>`
+      const section = engineeringReader.match(new RegExp(`<section class="engineering-prompt" id="${anchor}">([\\s\\S]*?)<\\/section>`))?.[1] ?? ''
+      return controls[index] === control && section.includes(control) && section.includes(`<blockquote id="${body}">`) &&
+        section.includes(`<p class="prompt-status" id="${status}" role="status" aria-live="polite">`) &&
+        [anchor,body,status].every(id => engineeringIds.filter(value => value === id).length === 1)
+    })
   const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') :
     publicationsEnabled ? markup.replace(publicationScript, '').replace(publicationSelect, '') :
+    engineeringEnabled ? markup.replace(promptScript, '').replace(/<button\b[^>]*>/gi, '') :
     promptsEnabled ? markup.replace(promptScript, '').replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup
   return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
 }
 
 function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial, knowledgeLinks } = {}) {
-  // Only the declared CoreDoc, search, Publications and Home prompt profiles are allowed.
+  // Only the declared CoreDoc, search, Publications and prompt profiles are allowed.
   // Keep inline/other scripts and unrelated controls outside these profiles.
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
   if (hasUnsupportedLearnInteraction(path,text)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
@@ -343,8 +358,17 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
   const ids = htmlAttributes(text, new Set(['id']))
   if (new Set(ids).size !== ids.length) errors.push(`${path}: duplicate HTML anchor`)
   let count = 0
-  const links = [...markup.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) =>
-    htmlAttributes(tag, new Set(['href', 'src'])).map(href => ({ tag, href })))
+  const links = [...markup.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => {
+    const destinations = htmlAttributes(tag, new Set(['href', 'src']))
+    for (const sourceSet of htmlAttributes(tag, new Set(['srcset']))) {
+      for (const item of sourceSet.split(',')) {
+        const candidate = /^(\S+)(?:\s+(?:[1-9]\d*w|\d+(?:\.\d+)?x))?$/.exec(item.trim())
+        if (candidate) destinations.push(candidate[1])
+        else errors.push(`${path}: malformed HTML image source: ${item.trim()}`)
+      }
+    }
+    return destinations.map(href => ({ tag, href }))
+  })
   for (const { tag, href } of links) {
     count += 1
     const canonicalUrl = 'https://finkore.dev/' + (ABOUT_ALIASES[path] ? 'about.html' : path === 'learn/index.html' ? '' : path.slice('learn/'.length))
@@ -378,9 +402,13 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
       continue
     }
     if (fragment) {
-      const anchors = extname(target) === '.md' ? markdownAnchors(target) :
+      const markdown = extname(target) === '.md'
+      const anchors = markdown ? markdownAnchors(target) :
         new Set(htmlAttributes(readFileSync(target, 'utf8'), new Set(['id', 'name'])))
-      if (!anchors.has(fragment)) errors.push(`${path}: missing HTML link fragment: ${href}`)
+      if (!anchors.has(fragment) && !(markdown && href.startsWith(GITHUB_FILE_BASE_URL) &&
+          markdownAnchors(target, { preserveSpacing: true }).has(fragment))) {
+        errors.push(`${path}: missing HTML link fragment: ${href}`)
+      }
     }
   }
   return count

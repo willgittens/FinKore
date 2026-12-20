@@ -23,10 +23,10 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="FinKore — Financial software. Open to investigation." />
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
-  <link rel="stylesheet" href="css/styles.css?v=41cfaf27-d133-4055-91d0-3496a1aca959" />
-  <link rel="stylesheet" href="css/coredoc.css?v=41cfaf27-d133-4055-91d0-3496a1aca959" />
-  <link rel="stylesheet" href="css/documents.css?v=41cfaf27-d133-4055-91d0-3496a1aca959" />
-  <link rel="stylesheet" href="css/design.css?v=41cfaf27-d133-4055-91d0-3496a1aca959" />
+  <link rel="stylesheet" href="css/styles.css?v=3f80f42d-25b5-41a6-8a4e-0ad03cbbecb6" />
+  <link rel="stylesheet" href="css/coredoc.css?v=3f80f42d-25b5-41a6-8a4e-0ad03cbbecb6" />
+  <link rel="stylesheet" href="css/documents.css?v=3f80f42d-25b5-41a6-8a4e-0ad03cbbecb6" />
+  <link rel="stylesheet" href="css/design.css?v=3f80f42d-25b5-41a6-8a4e-0ad03cbbecb6" />
 </head>
 <body id="top" class="core-reader learn-document">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,52 +41,77 @@
       <div class="reader-opening"><div>
       <p class="eyebrow">Engineering portfolio</p>
       <h1 id="will-gittenss-engineering-portfolio">Will Gittens’s engineering portfolio</h1>
-      <p class="core-reader-lead">Explore six FinKore engineering cases, from making rounding predictable to reviewing AI-assisted work, with links to the artifacts behind each decision.</p>
+      <p class="core-reader-lead">See how Will Gittens tests financial behavior and inspect the decisions he maintains in FinKore.</p>
+      <div class="actions opening-links"><a href="#featured-engineering-investigations">Explore the investigations</a><a href="#engineering-decisions-behind-finkore">Inspect the engineering decisions</a></div>
       <div class="actions"><a class="text-link" href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/engineering-portfolio.md" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>
       </div><img class="image-placeholder image-placeholder-hero" src="img/founder-cases.jpg" width="1402" height="1122" alt="Open case-study book connected to six illustrations of engineering, architecture, investigation and verification." decoding="async" /></div>
       <nav class="learn-document-links" aria-label="Learn documents"><a href="where-to-start.html">Where to start</a><a href="licensing.html">Licensing</a><a href="contributing.html">Contribute</a><a href="implementation-guide.html">Implementation guide</a><a href="releases.html">Release notes</a><a href="legacy.html">Legacy Archive</a><a href="specification.html">Specifications</a><a href="coredoc.html">CoreDoc</a></nav>
     </header>
     <div class="container core-reader-layout">
-      <aside class="core-sidebar"><nav aria-label="Table of contents"><p class="eyebrow">On this page</p><a class="core-nav-intro" href="#making-monetary-rounding-predictable">Making monetary rounding predictable</a>
-<a class="core-nav-intro" href="#keeping-a-financial-contract-portable">Keeping a financial contract portable</a>
-<a class="core-nav-intro" href="#comparing-real-allocation-policies">Comparing real allocation policies</a>
-<a class="core-nav-intro" href="#bringing-banking-practice-into-approval-design">Bringing banking practice into approval design</a>
-<a class="core-nav-intro" href="#preserving-business-knowledge-through-modernization">Preserving business knowledge through modernization</a>
-<a class="core-nav-intro" href="#making-ai-assisted-engineering-reviewable">Making AI-assisted engineering reviewable</a></nav></aside>
+      <aside class="core-sidebar"><nav aria-label="Table of contents"><p class="eyebrow">On this page</p><a class="core-nav-intro" href="#featured-engineering-investigations">Featured engineering investigations</a>
+<a class="core-nav-intro learn-nav-question" href="#kofbank">KofBank</a>
+<a class="core-nav-intro learn-nav-question" href="#java-payment-core">Java Payment Core</a>
+<a class="core-nav-intro" href="#engineering-decisions-behind-finkore">Engineering decisions behind FinKore</a>
+<a class="core-nav-intro learn-nav-question" href="#making-monetary-rounding-predictable">Making monetary rounding predictable</a>
+<a class="core-nav-intro learn-nav-question" href="#keeping-a-financial-contract-portable">Keeping a financial contract portable</a>
+<a class="core-nav-intro learn-nav-question" href="#comparing-real-allocation-policies">Comparing real allocation policies</a>
+<a class="core-nav-intro learn-nav-question" href="#bringing-banking-practice-into-approval-design">Bringing banking practice into approval design</a>
+<a class="core-nav-intro learn-nav-question" href="#preserving-business-knowledge-through-modernization">Preserving business knowledge through modernization</a>
+<a class="core-nav-intro learn-nav-question" href="#making-ai-assisted-engineering-reviewable">Making AI-assisted engineering reviewable</a>
+<a class="core-nav-intro" href="#continue-exploring">Continue exploring</a></nav></aside>
       <div class="core-reader-content">
-        <details class="learn-document-index"><summary>On this page</summary><nav aria-label="Mobile table of contents"><a class="core-nav-intro" href="#making-monetary-rounding-predictable">Making monetary rounding predictable</a>
-<a class="core-nav-intro" href="#keeping-a-financial-contract-portable">Keeping a financial contract portable</a>
-<a class="core-nav-intro" href="#comparing-real-allocation-policies">Comparing real allocation policies</a>
-<a class="core-nav-intro" href="#bringing-banking-practice-into-approval-design">Bringing banking practice into approval design</a>
-<a class="core-nav-intro" href="#preserving-business-knowledge-through-modernization">Preserving business knowledge through modernization</a>
-<a class="core-nav-intro" href="#making-ai-assisted-engineering-reviewable">Making AI-assisted engineering reviewable</a></nav></details>
+        <details class="learn-document-index"><summary>On this page</summary><nav aria-label="Mobile table of contents"><a class="core-nav-intro" href="#featured-engineering-investigations">Featured engineering investigations</a>
+<a class="core-nav-intro learn-nav-question" href="#kofbank">KofBank</a>
+<a class="core-nav-intro learn-nav-question" href="#java-payment-core">Java Payment Core</a>
+<a class="core-nav-intro" href="#engineering-decisions-behind-finkore">Engineering decisions behind FinKore</a>
+<a class="core-nav-intro learn-nav-question" href="#making-monetary-rounding-predictable">Making monetary rounding predictable</a>
+<a class="core-nav-intro learn-nav-question" href="#keeping-a-financial-contract-portable">Keeping a financial contract portable</a>
+<a class="core-nav-intro learn-nav-question" href="#comparing-real-allocation-policies">Comparing real allocation policies</a>
+<a class="core-nav-intro learn-nav-question" href="#bringing-banking-practice-into-approval-design">Bringing banking practice into approval design</a>
+<a class="core-nav-intro learn-nav-question" href="#preserving-business-knowledge-through-modernization">Preserving business knowledge through modernization</a>
+<a class="core-nav-intro learn-nav-question" href="#making-ai-assisted-engineering-reviewable">Making AI-assisted engineering reviewable</a>
+<a class="core-nav-intro" href="#continue-exploring">Continue exploring</a></nav></details>
         <article class="core-prose learn-document-prose" aria-label="Will Gittens’s engineering portfolio">
 <span id="six-demonstrations-through-inspectable-work"></span>
-<p>Will Gittens leads and maintains FinKore. These cases show the decisions he integrated, the trade-offs involved and the artifacts you can inspect.</p>
+<p>Will Gittens leads and maintains FinKore. The investigations show how he works with software authors to decide what to observe and how to test it. The cases that follow explain decisions he integrated into FinKore and link to their evidence and technical artifacts.</p>
+<section id="portfolio-investigations"><h2 id="featured-engineering-investigations">Featured engineering investigations</h2>
+<h3 id="kofbank">KofBank</h3>
+<p><strong>When can an interrupted transfer already have moved money?</strong> Melissa Monfre dos Santos created KofBank and designed its COBOL decision boundary and journal order. Will examined those choices in his interview with Melissa and compared account balances, journal entries and posting records across a rejected transfer and controlled interruptions.</p>
+<p>In the local BRL 7.00 recovery test, one interruption returned an error after the balances changed. Recovery left one debit and one credit. The separate rejection left the observed records unchanged. Checking the records as well as the response exposed a difference an error-only test would miss. The €7 article title is illustrative.</p>
+<p><a href="article-kofbank-case-study.html">Read the KofBank investigation</a></p>
+<h3 id="java-payment-core">Java Payment Core</h3>
+<p><strong>Which effect actually committed when two requests competed?</strong> Leandro Moraes created the Java payment core and brought his concurrency test to the discussion. Will investigated the outcome by comparing HTTP responses, PostgreSQL records, outbox creation events and the operational counter in a controlled local test.</p>
+<p>One charge and its corresponding creation event committed. The other attempted charge rolled back, while the creation counter rose twice. A follow-up compared numeric amount equality with the representation used to identify a repeated request. The investigation covers local commitment. Delivery and settlement remain separate, and portable idempotency guarantees are still under discussion.</p>
+<p><a href="article-java-payment-core-case-study.html">Read the Java Payment Core investigation</a> · <a href="https://github.com/willgittens/FinKore/discussions/29" target="_blank" rel="noopener noreferrer">Follow the open discussion on idempotency</a></p>
+</section>
+<h2 id="engineering-decisions-behind-finkore">Engineering decisions behind FinKore</h2>
 <span id="case-a-financial-domain-complexity"></span>
-<h2 id="making-monetary-rounding-predictable">Making monetary rounding predictable</h2>
+<h3 id="making-monetary-rounding-predictable">Making monetary rounding predictable</h3>
 <p>A library default can change how a negative amount is rounded. Will integrated FinKore’s stronger Money contract, which requires an explicit scale and mode. It distinguishes <code>DOWN</code> (toward zero) from <code>FLOOR</code> (toward negative infinity) and gives teams acceptance cases that can catch an accidental substitution.</p>
 <p><a href="spec-money-rounding.html#requirements">Read the rounding rules</a> · <a href="https://github.com/willgittens/FinKore/blob/main/conformance/money/rounding.json" target="_blank" rel="noopener noreferrer">Inspect the acceptance cases</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/case-studies.md#case-a-financial-domain-complexity" target="_blank" rel="noopener noreferrer">Review the rounding case record</a></p>
 <span id="case-b-engineering-architecture"></span>
-<h2 id="keeping-a-financial-contract-portable">Keeping a financial contract portable</h2>
+<h3 id="keeping-a-financial-contract-portable">Keeping a financial contract portable</h3>
 <p>Maintaining language packages and a runner tied repository work to specific execution tooling. Will integrated the transition to specifications, portable cases and operation semantics. The project keeps the contract portable across stacks. Consumers supply the tools to run cases and report results.</p>
 <p><a href="architecture.html">Explore the architecture</a> · <a href="https://github.com/willgittens/FinKore/blob/main/conformance/consumer-guide.md" target="_blank" rel="noopener noreferrer">Read the conformance consumer guide</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/case-studies.md#case-b-engineering-architecture" target="_blank" rel="noopener noreferrer">Review the architecture case record</a></p>
 <span id="case-c-research-methodology"></span>
-<h2 id="comparing-real-allocation-policies">Comparing real allocation policies</h2>
+<h3 id="comparing-real-allocation-policies">Comparing real allocation policies</h3>
 <p>Two systems can conserve the same amount and still give the last cent to different recipients. Will coordinated the Code Evidence work and accepted the research method. The MoneyPHP comparison preserves the alternative policy, its source version and the limits of the reading, with credit to MoneyPHP’s authors for the implementation and Codex for the recorded analysis.</p>
 <p><a href="finding-allocation.html">Read the last-cent comparison</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/case-studies.md#case-c-research-methodology" target="_blank" rel="noopener noreferrer">Review the research case record</a></p>
 <span id="case-d-multidisciplinary-collaboration"></span>
-<h2 id="bringing-banking-practice-into-approval-design">Bringing banking practice into approval design</h2>
+<h3 id="bringing-banking-practice-into-approval-design">Bringing banking practice into approval design</h3>
 <p>An application permission leaves open which financial content an approval covers. Will integrated a specialist consultation into FinKore’s evidence, keeping the complete responses and identifying translation and editorial analysis separately. Vandeir Silva’s account helps identify the adjustment covered by an approval. The report leaves open revalidation between approval and execution.</p>
 <p><a href="review-001-vandeir-silva.html#er-0001-f07">Read Vandeir Silva’s consultation</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/case-studies.md#case-d-multidisciplinary-collaboration" target="_blank" rel="noopener noreferrer">Review the collaboration case record</a></p>
 <span id="case-e-legacy-preservation"></span>
-<h2 id="preserving-business-knowledge-through-modernization">Preserving business knowledge through modernization</h2>
+<h3 id="preserving-business-knowledge-through-modernization">Preserving business knowledge through modernization</h3>
 <p>A short excerpt can lose the conditions that make a legacy system’s behavior understandable. Will integrated Elaine Richardson’s approved interview into the archive with her account, its context and a visible note where supplementary material was withheld. Richardson retains credit for the professional experience recorded there.</p>
 <p><a href="legacy-001-elaine-richardson.html">Read Elaine Richardson’s interview</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/case-studies.md#case-e-legacy-preservation" target="_blank" rel="noopener noreferrer">Review the preservation case record</a></p>
 <span id="case-f-ai-assisted-engineering"></span>
-<h2 id="making-ai-assisted-engineering-reviewable">Making AI-assisted engineering reviewable</h2>
+<h3 id="making-ai-assisted-engineering-reviewable">Making AI-assisted engineering reviewable</h3>
 <p>Automatically generated counts can obscure what was counted and which data was missing. Will accepted and integrated AI-assisted metrics work with explicit counting units, source references, reproducible generation and an explicit state for unavailable values. The checks verify metadata against its inputs. Will retained responsibility for the definitions and how FinKore represents the measurements.</p>
-<p><a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/metrics/metric-definitions.md" target="_blank" rel="noopener noreferrer">Inspect the metric definitions</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/metrics/maintenance.md" target="_blank" rel="noopener noreferrer">Read the generation and verification workflow</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/case-studies.md#case-f-ai-assisted-engineering" target="_blank" rel="noopener noreferrer">Review the AI-assisted engineering case record</a></p>
+<p><a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/metrics/metric-definitions.md" target="_blank" rel="noopener noreferrer">Inspect the metric definitions</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/metrics/maintenance.md" target="_blank" rel="noopener noreferrer">Read the generation and verification workflow</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/founder/case-studies.md#case-f-ai-assisted-engineering" target="_blank" rel="noopener noreferrer">Review the AI-assisted engineering case record</a> · <a href="https://github.com/willgittens/FinKore/blob/main/docs/institutional/knowledge-interface-pilot.md#use-the-local-pilot" target="_blank" rel="noopener noreferrer">See the separate local Money rounding experiment</a></p>
+<h2 id="continue-exploring">Continue exploring</h2>
+<p><a href="methodology.html">Follow the research methodology</a> · <a href="evidence.html">Find related investigations and financial rules</a></p>
+<p><a href="about.html#who">Find Will’s professional contact on About</a> · <a href="network.html">Contribute an engineering or professional perspective</a></p>
         </article>
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>

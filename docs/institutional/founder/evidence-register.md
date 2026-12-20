@@ -47,7 +47,7 @@ in the [central decision log](../decision-log.md#founder-and-governance-review-i
 | FOUNDER-C007 — International teams and enterprise software experience. | Original homepage self-description; supplemented by the founder-provided CV excerpts on 2026-11-26, recorded below. | Firsthand self-report names work for clients in Brazil, Australia, Austria and Germany; no independent employment check. | Supports accepted, employer-free international project context. Do not infer client endorsement, team size, scale or career duration. BIO-FINANCE has its own 2026-11-26 approval. |
 | FOUNDER-C008 — Experience with financial systems, approval workflows and expense management. | Original homepage self-description plus founder-provided career context on 2026-11-26: B2B purchasing/payment processes, e-commerce payment integrations and front-end delivery for accounts-payable automation and expense-management products. See FOUNDER-C026–029 and the supplement below. | Firsthand career account, not independent verification. The financial-product contribution is explicitly front-end engineering and technical leadership, alongside distinct inspectable FinKore work. | Supports the accepted, employer-free BIO-FINANCE assets. Do not extend it to accounting/audit credentials, ownership of financial backends, quantified outcomes or employer endorsement. Existing M06 acceptance covers its original copy only. |
 | FOUNDER-C009 — Technical leadership and architecture competence can be assessed through the work. | [Portfolio](../knowledge-inventory/founder-contributions.md), scope transition `64a5ad48ba175ac2ef2f34ceef1ca6fdf8a9a34f`, governance records. | Analyst competency interpretation of attributable integration and decisions. | Accepted framing under FOUNDER-D001; no proof of organization size, independent authoring or business savings. |
-| FOUNDER-C010 — Founder experience with COBOL, mainframes or delivered legacy modernization. | No founder-specific substantiation found. Legacy interviews concern other people. | Unknown; relevant candidate area, not a credential. | Exclude from biography. Optional founder clarification; never transfer interviewee experience to Will. |
+| FOUNDER-C010 — Founder experience with COBOL, mainframes or delivered legacy modernization. | The [COBOL career account](#cobol-career-account-for-about) cites the founder’s firsthand account in PUB-0023. Legacy interviews concern other people. | Starting his career with COBOL is supported. Mainframe experience and delivered legacy modernization remain unsubstantiated. | Use the approved COBOL wording in About. Keep the remaining claims out of the biography. |
 | FOUNDER-C011 — Academic qualifications, certifications or financial specialist credentials. | No substantiating dossier found. | Unknown, not a conclusion that no qualifications exist. | Exclude until evidenced and approved; software engineering does not establish these authorities. |
 | FOUNDER-C012 — Research coordination and knowledge curation are inspectable project responsibilities. | Portfolio entries 0004/0005/0008/0011, [methodology roles](../research-methodology/governance-and-review.md#roles-and-responsibility). | Artifacts and maintainer integration established; exact private task allocation unknown. | Accepted competency wording; no claim of personally reading all publications or executing every investigation. |
 | FOUNDER-C013 — AI assists FinKore research and engineering. | [AI disclosure](../research-methodology/ai-and-ethics.md), `CE-COMPARISON-0001` attributed to Codex, [M05 assessment](../metrics/milestone-05-report.md). | Documented assistance and human approval; fine-grained authorship not always recorded. | Disclose actual scope. Do not present AI drafts/reviews as the founder's independent specialist analysis. |
@@ -128,6 +128,15 @@ progression. The institutional FinKore description keeps the accepted umbrella
 identity and consumer-owned execution boundary rather than presenting an achieved
 industry standard or certification. No private case study, proprietary code or
 new external participant information is published by this request.
+
+## COBOL career account for About
+
+The later [KofBank article](../editorial/articles/PUB-0023.md) supplies a
+firsthand account of the founder starting his career with COBOL. That source
+updates the COBOL portion of FOUNDER-C010. The
+[Round 4 receipt](../decision-log.md#round-4-founder-introduction) authorizes
+the exact BIO-ABOUT introduction for local Learn generation. Mainframe and
+assembly experience and a precise career duration are outside that selection.
 
 ## Professional background and clarification items
 

@@ -14,7 +14,7 @@ import { posix, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readLearnAssetVersion, versionLearnStylesheets } from './build-learn-assets.js'
 import { SPECIFICATION_PAGES } from './learn-specifications.js'
-import { PORTAL_DOCUMENTS, APPLIED_PUBLICATIONS, aboutHref } from './learn-portal-pages.js'
+import { PORTAL_DOCUMENTS, APPLIED_PUBLICATIONS, aboutHref, eligibleInvestigations, isActivePublicArticle } from './learn-portal-pages.js'
 import { decorateSpecification, loadLearnEvidence } from './learn-evidence.js'
 
 export const LEARN_PAGES = [
@@ -514,16 +514,145 @@ export function architectureReading(root, markdown) {
   ])
 }
 
+// Keep the portfolio source readable on its own. Learn displays the two
+// investigation entries only while their registered articles remain eligible.
+function portfolioMarkdown(root, markdown) {
+  const registry = JSON.parse(readFileSync(resolve(root, 'docs/institutional/editorial/publications.json'), 'utf8'))
+  const eligible = eligibleInvestigations(registry.publications)
+  const section = /^## Featured engineering investigations\n([\s\S]*?)(?=^## Engineering decisions behind FinKore$)/m.exec(markdown)
+  if (!section) throw new Error('Missing guarded portfolio investigation section')
+  const cases = [...section[1].trim().matchAll(/^<!-- (PUB-\d{4}) -->\n\n(### [\s\S]*?)(?=^<!-- PUB-|(?![\s\S]))/gm)]
+  const expected = new Set(['PUB-0023', 'PUB-0024'])
+  const remainder = markdown.replace(section[0], '')
+  if (cases.length !== expected.size || !cases.every(([,id]) => expected.delete(id)) ||
+      cases.map(([entry]) => entry).join('') !== section[1].trim() ||
+      /^## Featured engineering investigations$|^<!-- PUB-|article-(?:kofbank|java-payment-core)-case-study\.html/m.test(remainder)) {
+    throw new Error('Malformed guarded portfolio investigation section')
+  }
+  const featured = cases.filter(([,id,entry]) => eligible.some(p => p.id === id && entry.includes(`](../../../learn/${p.href})`)))
+  return markdown.replace(section[0], featured.length
+    ? '## Featured engineering investigations\n\n' + featured.map(([, ,entry]) => entry.trim()).join('\n\n') + '\n\n'
+    : '')
+}
+
+const promptScenarios = {
+  'PROMPT-AUDITABILITY': {
+    label: 'Review financial auditability',
+    scenario: 'A later correction changes what a customer sees. What must a reviewer be able to reconstruct from the original financial history?',
+    input: 'The original event, later correction, known actor or missing attribution, rejected path and the records your system retains.',
+    output: 'A source table, missing evidence and questions about capture and persistence for your engineering team.',
+    reading: ['../../../learn/evidence.html#historical-correction', 'Financial history and corrections'],
+  },
+  'PROMPT-APPROVAL-CHANGES': {
+    label: 'Review changed approval facts',
+    scenario: 'An invoice can be edited after approval. Which changes could affect whether the recorded decision contributes to the current evaluation?',
+    input: 'A synthetic invoice, original and current facts, your policy for selecting relevant facts or revisions, and any lifecycle or timing context.',
+    output: 'Source-backed alternatives, missing policy decisions and questions to check against the existing acceptance cases.',
+    reading: ['../../../learn/evidence.html#approval-facts-change', 'Approval sources and acceptance cases'],
+  },
+  'PROMPT-AI-BOUNDARIES': {
+    label: 'Review an AI operation boundary',
+    scenario: 'An assistant proposes a financial operation. Which effects and preconditions are documented, and what facts or decisions does your system still need to supply?',
+    input: 'The proposed operation, explicit facts and state, and your consumer-owned authorization or confirmation policy.',
+    output: 'A map of source-defined effects, missing evidence, decisions your team owns and checks before execution.',
+    reading: ['../../../agentic/README.md#agentic-readiness', 'Agentic readiness and execution boundaries'],
+  },
+}
+
+function engineeringPromptReader(model, doc, source, root) {
+  const link = (href, label) => `<a ${linkAttributes(source, href)}>${escapeHtml(label)}</a>`
+  const registry = JSON.parse(readFileSync(resolve(root, 'docs/institutional/editorial/publications.json'), 'utf8'))
+  const availableGuide = (id, label) => {
+    const guide = APPLIED_PUBLICATIONS[id]
+    return registry.publications.some(record => record.id === id && record.href === guide.href &&
+      record.body === guide.body && isActivePublicArticle(record))
+      ? `<li>${link('../../../learn/' + guide.href, label)}</li>`
+      : ''
+  }
+  const headingId = title => escapeHtml(doc.headings.find(heading => heading.title === title).id)
+  const promptTextHeadings = doc.headings.filter(heading => heading.title === 'Prompt text')
+  const pilot = '../knowledge-interface-pilot.md'
+  const navigation = model.applied.map(prompt => link('#' + prompt.anchor, promptScenarios[prompt.id].label)).concat(link('#rounding-pilot', 'Review Money rounding locally')).join('\n')
+  const prompts = model.applied.map((prompt, index) => {
+    const scenario = promptScenarios[prompt.id]
+    const bodyId = prompt.anchor + '-body'
+    const sourceLinks = prompt.paths.map(path => {
+      const label = path === 'docs/coreDoc/core-doc.md' ? 'CoreDoc' : LEARN_PAGES.find(page => page.source === path)?.label ?? ({
+        'agentic/operations.md': 'Agentic operation registry',
+        'agentic/effects.md': 'Agentic effects',
+        'agentic/safety.md': 'Agentic safety',
+      })[path]
+      return `<li>${link('../../../' + path, label)}</li>`
+    }).join('')
+    return `<section class="engineering-prompt" id="${prompt.anchor}">
+      <h2 id="${headingId(prompt.heading)}">${escapeHtml(prompt.heading)}</h2>
+      <p>${escapeHtml(scenario.scenario)}</p>
+      <dl class="engineering-prompt-brief"><dt>What to provide</dt><dd>${escapeHtml(scenario.input)}</dd><dt>What to ask for</dt><dd>${escapeHtml(scenario.output)}</dd></dl>
+      <p class="meta">${escapeHtml(prompt.metadata['Limits/privacy'])}</p>
+      <h3 id="${escapeHtml(promptTextHeadings[index].id)}">Prompt text</h3>
+      <div class="engineering-prompt-action"><button type="button" class="prompt-copy" aria-controls="${bodyId}" aria-label="Copy ${escapeHtml(prompt.heading.toLowerCase())} prompt" hidden>Copy prompt</button><p class="prompt-status" id="${prompt.anchor}-status" role="status" aria-live="polite"></p></div>
+      <blockquote id="${bodyId}">${escapeHtml(prompt.copyText)}</blockquote>
+      <h3>Sources and examples</h3>
+      <ul class="engineering-source-links">${sourceLinks}<li>${link(...scenario.reading)}</li>${prompt.id === 'PROMPT-AUDITABILITY' ? availableGuide('PUB-0017', 'Worked auditability review') : ''}</ul>
+      <details class="engineering-prompt-record">
+        <summary>Revision and review</summary>
+        <p><code>${escapeHtml(prompt.id)}</code> · Revision ${prompt.revision} · FinKore Core ${escapeHtml(prompt.version)}</p>
+        <p>${escapeHtml(prompt.metadata.History)}</p><p>${escapeHtml(prompt.metadata.Evaluation)}</p>
+      </details>
+    </section>`
+  }).join('\n')
+  const originals = model.records.filter(record => !record.anchor).map(record => `<h3 id="${headingId(record.heading)}">${escapeHtml(record.heading)}</h3><p>${escapeHtml(record.text)}</p>`).join('')
+  const body = `${prompts}
+    <section class="engineering-prompt-followup" id="rounding-pilot">
+      <h2>Review a rounding decision locally</h2>
+      <p>The experimental Money rounding Skill compares a proposed rounding decision with pinned FinKore sources. Start from a local checkout with file access and read-only Git access. The workflow currently covers Money rounding and reads sources without running financial cases.</p>
+      <p>FinKore internally reviewed instruction handling on Codex using 18 frozen synthetic responses. The exact model is unconfirmed and human outcome review remains pending for all 18.</p>
+      <ul class="engineering-source-links">
+        <li>${link(pilot + '#use-the-local-pilot', 'Use the local pilot')}</li>
+        <li>${link('../../../.agents/skills/finkore-money-rounding-review/SKILL.md', 'Read the Skill instructions')}</li>
+        <li>${link('../../../.agents/skills/finkore-money-rounding-review/references/sources.md', 'Inspect the pinned sources')}</li>
+        <li>${link(pilot + '#frozen-internal-evaluation--2026-12-10', 'Read the evaluation and its limits')}</li>
+        ${availableGuide('PUB-0018', 'See the applied monetary integrity guide')}
+      </ul>
+    </section>
+    <section class="engineering-prompt-followup" id="consumer-verification">
+      <h2>Check the behavior in your own system</h2>
+      <p>Read CoreDoc for financial obligations, the specifications for defined behavior and the Agentic Contract for operation semantics. Use Conformance for portable expected observations. Your team determines policy, authorizes operations, runs the cases and evaluates actual results in its own system.</p>
+      <ul class="engineering-source-links">
+        <li>${link('../../../learn/coredoc.html', 'CoreDoc')}</li>
+        <li>${link('../../../spec/README.md', 'Specifications')}</li>
+        <li>${link('../../../agentic/README.md', 'Agentic Contract')}</li>
+        <li>${link('../../../conformance/README.md', 'Conformance artifacts')}</li>
+        <li>${link('../../../conformance/consumer-guide.md', 'Consumer verification guide')}</li>
+        <li>${link('../research-methodology/ai-and-ethics.md', 'AI assistance methodology')}</li>
+      </ul>
+    </section>
+    <details class="engineering-prompt-record">
+      <summary>Exploration prompts and source model</summary>
+      <h2 id="${headingId('Source model and retained prompt records')}">Source model and retained prompt records</h2>
+      <p>Explore the four original discovery prompts on ${link('../../../learn/index.html#prompt-library', 'Home')}. The ${link('prompt-maintenance.md', 'prompt maintenance guide')} records their identities and the applied prompts’ review scope. FinKore editorial prompts retain original source attribution and disclose AI assistance in drafting and internal checks.</p>
+      <p><a href="${GITHUB_FILE_BASE_URL}${source}" target="_blank" rel="noopener noreferrer">Read the canonical Markdown</a></p>
+      ${originals}
+    </details>`
+  return {navigation,body}
+}
+
 export function renderLearnPage(page, markdown, assetVersion, { evidence, root = process.cwd() } = {}) {
-  const doc = renderLearnMarkdown(markdown, page.source)
+  const portfolio = page.presentation === 'founder-portfolio'
+  const doc = renderLearnMarkdown(portfolio ? portfolioMarkdown(root, markdown) : markdown, page.source)
+  if (portfolio) {
+    doc.html = doc.html.replace(/(<h2 id="featured-engineering-investigations">[\s\S]*?)(?=<h2 id="engineering-decisions-behind-finkore">)/, '<section id="portfolio-investigations">$1</section>\n')
+  }
   const readerTitle = `${page.readerTitle ?? page.title ?? page.label} — FinKore`
   const architecture = page.presentation === 'architecture'
+  const engineering = page.presentation === 'engineering-prompts' ? engineeringPromptReader(readPromptLibrary(root), doc, page.source, root) : null
   const reading = architecture ? architectureReading(root, markdown) : ''
   if (page.presentation === 'responsibility-view') doc.html = doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable responsibility table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
   if (architecture) doc.html = decorateArchitectureDiagrams(doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable architectural reference table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">'))
   if (architecture) doc.html = decorateArchitecturePilotNavigation(doc.html, GITHUB_FILE_BASE_URL)
   if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') return renderLegacyPage(page, markdown, doc, assetVersion)
   const imageKind = page.presentation === 'specification' ? 'specification' : DOCUMENT_IMAGES[page.output]
+  const portfolioActions = portfolio ? `<div class="actions opening-links">${doc.headings.some(h => h.id === 'featured-engineering-investigations') ? '<a href="#featured-engineering-investigations">Explore the investigations</a>' : ''}<a href="#engineering-decisions-behind-finkore">Inspect the engineering decisions</a></div>` : ''
   const navigation = (architecture ? '<a class="core-nav-intro" href="#where-finkore-fits">Where FinKore fits</a>\n' : '') + doc.headings.filter(h => h.level >= 2 && h.level <= (page.tocDepth ?? 2)).map(h => `<a class="core-nav-intro${h.level === 3 ? ' learn-nav-question' : ''}" href="#${escapeHtml(h.id)}">${escapeHtml(h.title)}</a>`).join('\n')
   return versionLearnStylesheets(`<!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
@@ -540,7 +669,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/coredoc.css" />
   <link rel="stylesheet" href="css/documents.css" />
-  <link rel="stylesheet" href="css/design.css" />
+  <link rel="stylesheet" href="css/design.css" />${engineering ? '\n  <script src="js/prompts.js" defer></script>' : ''}
 </head>
 <body id="top" class="core-reader learn-document"${architecture ? ' itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html"' : ''}>${architecture ? '\n  <meta itemprop="url" content="https://finkore.dev/architecture.html" />' : ''}
   <a class="skip-link" href="#main">Skip to content</a>
@@ -555,15 +684,19 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
       <div class="reader-opening"><div>
       <p class="eyebrow">${escapeHtml(page.label)}</p>
       <h1 id="${escapeHtml(doc.titleId)}"${architecture ? ' itemprop="name"' : ''}>${architecture ? 'Build financial software on <span class="heading-accent">shared knowledge</span>' : renderLearnHeading(doc.title)}</h1>
-      <p class="core-reader-lead">${escapeHtml(page.description)}</p>
-      ${architecture ? '<div class="actions opening-links"><a href="#rounding-example">See the rounding example</a><a href="#executive-summary">Open the technical reference</a></div>' : `<div class="actions"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>`}${page.parent ? `\n      <p class="learn-parent"><a class="text-link" href="${escapeHtml(page.parent.href)}">← ${escapeHtml(page.parent.label)}</a></p>` : ''}
-      </div>${architecture ? renderArchitectureIllustration() : imageKind ? renderLearnCollectionImage(imageKind) : renderLearnPlaceholder()}</div>${architecture ? '' : `\n      <nav class="learn-document-links" aria-label="Learn documents">${LEARN_PAGES.filter(p => p.documentNavigation !== false).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}<a href="coredoc.html">CoreDoc</a></nav>`}${page.presentation === 'specification' ? `\n      <nav class="learn-document-links spec-domain-links" aria-label="Specification domains">${SPECIFICATION_PAGES.filter(p => /\/README\.md$/.test(p.source)).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}</nav>` : ''}
+      <p class="core-reader-lead">${engineering ? 'Use these prompts to check financial questions against FinKore’s sources in your own AI assistant. Start with synthetic or sanitized context.' : portfolio ? 'See how Will Gittens tests financial behavior and inspect the decisions he maintains in FinKore.' : escapeHtml(page.description)}</p>${portfolioActions ? '\n      ' + portfolioActions : ''}
+      ${architecture ? '<div class="actions opening-links"><a href="#rounding-example">See the rounding example</a><a href="#executive-summary">Open the technical reference</a></div>' : engineering ? '<p><a class="text-link" href="#consumer-verification">How to verify the result in your own system</a></p>' : `<div class="actions"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>`}${page.parent ? `\n      <p class="learn-parent"><a class="text-link" href="${escapeHtml(page.parent.href)}">← ${escapeHtml(page.parent.label)}</a></p>` : ''}
+      </div>${architecture ? renderArchitectureIllustration() : imageKind ? renderLearnCollectionImage(imageKind) : renderLearnPlaceholder()}</div>${architecture ? '' : engineering ? `\n      <nav class="learn-document-links" aria-label="Engineering scenarios">${engineering.navigation}</nav>` : `\n      <nav class="learn-document-links" aria-label="Learn documents">${LEARN_PAGES.filter(p => p.documentNavigation !== false).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}<a href="coredoc.html">CoreDoc</a></nav>`}${page.presentation === 'specification' ? `\n      <nav class="learn-document-links spec-domain-links" aria-label="Specification domains">${SPECIFICATION_PAGES.filter(p => /\/README\.md$/.test(p.source)).map(p => `<a href="${posix.basename(p.output)}"${p === page ? ' aria-current="page"' : ''}>${escapeHtml(p.label)}</a>`).join('')}</nav>` : ''}
     </header>${architecture ? `
 ${renderArchitectureOverview(GITHUB_FILE_BASE_URL)}
     <details class="container architecture-reference">
       <summary>Read the full technical reference</summary>
       <p class="architecture-markdown"><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></p>` : ''}
-    <div class="${architecture ? '' : 'container '}core-reader-layout">
+    ${engineering ? `<article id="engineering-prompt-reader" class="container core-prose learn-document-prose" aria-label="Engineering prompt reader">
+      ${engineering.body}
+      <p><a class="text-link" href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View the canonical prompt library ↗</a></p>
+      <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
+    </article>` : `<div class="${architecture ? '' : 'container '}core-reader-layout">
       <aside class="core-sidebar"><nav aria-label="Table of contents"><p class="eyebrow">On this page</p>${navigation}</nav></aside>
       <div class="core-reader-content">
         <details class="learn-document-index"><summary>On this page</summary><nav aria-label="Mobile table of contents">${navigation}</nav></details>
@@ -572,7 +705,7 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
         </article>${reading}
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>
-    </div>${architecture ? '\n    </details>' : ''}
+    </div>`}${architecture ? '\n    </details>' : ''}
   </main>
   ${renderLearnFooter()}
 </body>
@@ -581,7 +714,6 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
 }
 
 export function buildLearnPages(root = process.cwd(), { check = false } = {}) {
-  if(LEARN_PAGES.some(p=>p.output==='learn/engineering-prompts.html'))readPromptLibrary(root)
   const assetVersion = readLearnAssetVersion(root)
   const evidence = loadLearnEvidence(root)
   const outputs = LEARN_PAGES.map(page => [page.output, renderLearnPage(page, readFileSync(resolve(root, page.source), 'utf8'), assetVersion, { evidence, root })])

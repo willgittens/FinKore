@@ -35,6 +35,55 @@ function run(root) {
   return { status, output: out.join('\n'), error: errors.join('\n') }
 }
 
+test('permits the observed participation and historical release destinations on their own readers',t=>{
+ const root=fixture(t),project='https://github.com/willgittens/FinKore'
+ const link=href=>`<a href="${href}" target="_blank" rel="noopener noreferrer">Read</a>`
+ put(root,'learn/contributing.html',`<h1>Contributing</h1>${link(project+'/issues')}${link(project+'/discussions')}${link(project+'/discussions/42')}`)
+ put(root,'learn/network.html',`<h1>Network</h1>${link(project+'/issues')}`)
+ put(root,'learn/releases.html',`<h1>Release notes</h1>${link(project+'/releases/tag/2.2.4')}`)
+ assert.doesNotMatch(run(root).error, /HTML link must name a local destination/)
+ put(root,'learn/network.html',`<h1>Network</h1>${link(project+'/issues/new')}`)
+ assert.match(run(root).error,/HTML link must name a local destination/)
+})
+
+test('allows only the exact approval discussion and issue destinations on Evidence',t=>{
+ const root=fixture(t),project='https://github.com/willgittens/FinKore'
+ const page='<h1>Research &amp; Evidence</h1>'+['/discussions/34','/issues/12'].map(path=>`<a href="${project+path}" target="_blank" rel="noopener noreferrer">Read</a>`).join('')
+ put(root,'learn/evidence.html',page)
+ assert.equal(run(root).status,0)
+ for(const wrong of [page.replace('/issues/12','/issues/13'),page.replace('/discussions/34','/discussions/35'),page.replace('noopener noreferrer','noopener')]){
+  put(root,'learn/evidence.html',wrong)
+  assert.match(run(root).error,/learn\/evidence.html: HTML link must name a local destination/)
+ }
+ put(root,'learn/evidence.html',page)
+ put(root,'learn/other.html',page)
+ assert.match(run(root).error,/learn\/other.html: HTML link must name a local destination/)
+})
+
+test('validates every responsive image candidate as a local asset',t=>{
+ const root=fixture(t),path='learn/index.html',home=readFileSync(join(root,path),'utf8')
+ const image='<img src="img/hero.webp" srcset="img/hero-small.webp 350w, img/hero.webp 1050w" alt="Example" />'
+ put(root,'learn/img/hero.webp','large')
+ put(root,'learn/img/hero-small.webp','small')
+ put(root,path,home+image)
+ assert.equal(run(root).status,0)
+ put(root,path,home+image.replace('hero-small.webp','missing.webp'))
+ assert.match(run(root).error,/broken or escaping HTML link: img\/missing.webp/)
+ put(root,path,home+image.replace('img/hero-small.webp','https://example.com/image.webp'))
+ assert.match(run(root).error,/HTML link must name a local destination: https:\/\/example\.com\/image\.webp/)
+})
+
+test('validates the GitHub fragment for a heading with spaced punctuation',t=>{
+ const root=fixture(t),path='learn/index.html',home=readFileSync(join(root,path),'utf8')
+ const href='https://github.com/willgittens/FinKore/blob/main/docs/local-pilot.md#frozen-evaluation--2026-12-10'
+ put(root,'docs/local-pilot.md','# Pilot\n\n## Frozen evaluation — 2026-12-10\n')
+ const link=`<a href="${href}" target="_blank" rel="noopener noreferrer">Read the evaluation</a>`
+ put(root,path,home+link)
+ assert.equal(run(root).status,0)
+ put(root,path,home+link.replace('2026-12-10','2026-12-11'))
+ assert.match(run(root).error,/missing HTML link fragment/)
+})
+
 test('allows Network discussion links only on that page with safe new-tab attributes', t => {
   const root = fixture(t)
   const href = 'https://github.com/willgittens/FinKore/discussions'
