@@ -2,14 +2,17 @@
 // Verifies browser-local discovery against generated public records in a disposable
 // tree; writes only temporary fixtures and defines or executes no financial behavior.
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test, { after, before } from 'node:test'
 import vm from 'node:vm'
 import { buildPortal } from '../build-learn-portal.js'
+import { SPECIFICATION_PAGES } from '../learn-specifications.js'
 
 const repository = resolve(import.meta.dirname, '../../..')
+const relevanceFixture = JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures/search-relevance.json'), 'utf8'))
+const exactJavaQueries = new Set(['idempotency', 'idempotency key', 'duplicate charge'])
 const client = () => readFileSync(join(repository, 'learn/js/search.js'), 'utf8')
 let temporaryRoot, generated, index
 before(() => {
@@ -29,11 +32,11 @@ function browser() {
     set innerHTML(_) { throw new Error('Search must render text without HTML interpolation') }
   }
   const ids = Object.fromEntries(['search-form', 'search-query', 'search-collection', 'search-results', 'search-status'].map(id => [id, new Element()]))
-  ids['search-collection'].options = ['', 'Core', 'Institutional', 'Legacy Archive', 'Founder'].map(value => ({ value }))
+  ids['search-collection'].options = ['', 'Core', 'Institutional', 'Legacy Archive', 'Founder', 'Code Evidence', 'Academic Research'].map(value => ({ value }))
   let resolveIndex
   const pendingIndex = new Promise(resolve => { resolveIndex = resolve })
   vm.runInNewContext(client(), {
-    URLSearchParams, location: { search: '' },
+    URL, URLSearchParams, location: new URL('https://finkore.dev/search.html'), history: { pushState() {} }, addEventListener() {},
     document: { getElementById: id => ids[id], createElement: tag => new Element(tag) },
     fetch: () => pendingIndex,
   })
@@ -90,6 +93,93 @@ test('exact financial identifiers lead to their defining fragment with original 
   }
 })
 
+test('every canonical CoreDoc and specification definition ranks first independently of the index inventory', async () => {
+  const sources = new Map(SPECIFICATION_PAGES.map(page => [page.source, page.output.slice('learn/'.length)]))
+  const ids = new Map()
+  for (const file of readdirSync(join(repository, 'spec'), { recursive: true }).filter(file => file.endsWith('.md'))) {
+    const source = 'spec/' + file
+    const text = readFileSync(join(repository, source), 'utf8')
+    for (const [, id] of text.matchAll(/^\s*-\s+\*\*([A-Z][A-Z0-9-]+-\d{3})\*\*\s*[—-]/gm)) {
+      assert.ok(sources.has(source), `A defining source has no reader: ${source}`)
+      assert.ok(!ids.has(id), `Duplicate defining identifier: ${id}`)
+      ids.set(id, sources.get(source) + '#' + id.toLowerCase())
+    }
+  }
+  const doc = readFileSync(join(repository, 'docs/coreDoc/core-doc.md'), 'utf8')
+  for (const [, id] of doc.matchAll(/^### (CORE-\d{3}\.\d+) — /gm)) {
+    assert.ok(!ids.has(id))
+    ids.set(id, 'coredoc.html#' + id.toLowerCase().replaceAll('.', '-'))
+  }
+  assert.ok(ids.size > 400, 'The independent inventory must cover more than a small sample')
+  assert.deepEqual(index.entries.flatMap(entry => entry.identifiers).sort(), [...ids.keys()].sort())
+  const visitor = browser(); await visitor.load(index)
+  for (const [id, href] of ids) {
+    for (const query of [id, id.toLowerCase(), `  ${id}  `, `${id}?`, `(${id})`]) {
+      assert.equal(visitor.search(query)[0]?.href, href, query)
+    }
+    assert.equal(visitor.search(id, 'Core')[0]?.href, href, id)
+  }
+  for(const [query,collection] of [['APPROVAL-VALIDITY-999',''],['CORE-999',''],['CORE-002','Founder'],['MONEY-ROUNDING-003.5','']]){
+    assert.equal(visitor.search(query,collection).length,0,query)
+  }
+  assert.ok(visitor.search('APPROVAL-VALIDITY-00').filter(result => result.href.includes('#approval-validity-00')).length > 1)
+})
+
+test('a full dotted conformance case identifier resolves its existing Knowledge Explorer relationship', async () => {
+  const visitor=browser(); await visitor.load(index)
+  const id='money.divide.rounded-third-half-up-001'
+  const vectors=JSON.parse(readFileSync(join(repository,'conformance/money/rounded-division.json'),'utf8')).vectors
+  assert.ok(vectors.some(vector=>vector.id===id))
+  const href='knowledge.html#edge-vector_requirement-money-divide-rounded-third-half-up-001-money-rounding-001'
+  assertTarget(href)
+  for(const query of [id,`(${id.toUpperCase()})?`])assert.equal(visitor.search(query)[0]?.href,href,query)
+  assert.equal(visitor.search('money.divide.rounded-third-half-up-999').length,0)
+  assert.equal(visitor.search(`${id}-extra`).length,0)
+  assert.equal(visitor.search(`${id}.2`).length,0)
+  assert.ok(visitor.search('finkore.money').some(result=>result.href==='agentic.html'))
+  assert.ok(visitor.search('finkore.money.add').some(result=>result.href==='agentic.html'))
+  assert.equal(visitor.search('finkore.unknown').length,0)
+})
+
+test('bounded technical-reader sampling includes examples and discovery instructions beyond the opening', () => {
+  const cases=[
+    ['spec-entities-validation.html', /proposed 20 EUR amount and 20 EUR limit/],
+    ['spec-entities-mutability.html', /update to delivery metadata/],
+    ['spec-workflow-guards.html', /live clock/],
+    ['conformance.html', /Filesystem traversal order carries no meaning/],
+  ]
+  for(const [href, evidence] of cases){
+    assert.match(index.entries.find(entry=>entry.href===href).content,evidence)
+  }
+})
+
+test('source-backed development queries meet the problem discovery target', async () => {
+  const visitor = browser(); await visitor.load(index)
+  const seen = new Set(), misses = []
+  let answerable = 0
+  for (const { query, collection, category, classification, expected, maxRank, intent, evidence } of relevanceFixture) {
+    const key = JSON.stringify([query, collection])
+    assert.ok(!seen.has(key), `Duplicate query and filter: ${query}`)
+    seen.add(key)
+    assert.ok(intent && classification && evidence.length, query)
+    for (const source of evidence) readFileSync(join(repository, source.split('#')[0]), 'utf8')
+    for (const href of expected) assertTarget(href)
+    const actual = visitor.search(query, collection).map(result => result.href)
+    if (!expected.length) {
+      assert.equal(actual.length, 0, `Negative/unsupported control: ${query}`)
+      continue
+    }
+    const hit = actual.slice(0, maxRank).some(href => expected.includes(href))
+    if (category === 'technical-identifier' || exactJavaQueries.has(query)) assert.ok(hit, `${query}: ${actual.slice(0, maxRank)}`)
+    if (category !== 'technical-identifier') {
+      answerable++
+      if (!hit) misses.push(query)
+    }
+  }
+  assert.ok(answerable >= 50, 'Keep a meaningful number of distinct answerable queries')
+  assert.ok((answerable - misses.length) / answerable >= 0.9, `${misses.length}/${answerable} misses: ${misses.join(' | ')}`)
+})
+
 test('engineering questions are discoverable in English and Portuguese alongside exact requirements', async () => {
   const visitor = browser(); await visitor.load(index)
   const questions = [
@@ -128,6 +218,7 @@ test('general, partial, filtered, unknown and empty queries preserve public sear
   assert.ok(money.some(entry => entry.collection === 'Core' && /Money/.test(entry.title)))
   assert.equal(visitor.search('Legacy Archive')[0]?.href, 'legacy.html')
   assert.equal(visitor.search('Will Gittens')[0]?.href, 'about.html#who')
+  assert.ok(visitor.search('founder engineering portfolio').slice(0, 3).some(entry => entry.href === 'founder-cases.html'))
   assert.equal(visitor.search('financial rounding')[0]?.href, 'spec-money-rounding.html')
   for (const partial of ['financial dom', 'MONEY-ROUND']) assert.ok(visitor.search(partial).length, partial)
   const filtered = visitor.search('Money', 'Core')
@@ -154,7 +245,7 @@ test('generic relevance outranks filename ordering and defining identifiers outr
   assert.equal(visitor.search('ROUND-TEST-001')[0]?.href, 'z-definition.html#round-test-001')
 })
 
-test('long queries can recover topical word matches while short and identifier searches stay strict', async () => {
+test('topical questions and short inflections recover matches while unknown identifiers stay strict', async () => {
   const entry = (title, href, fields = {}) => ({ title, href, excerpt: '', collection: 'Core', keywords: '', headings: [], identifiers: [], content: '', ...fields })
   const visitor = browser(); await visitor.load({ schema_version: '1.1.0', entries: [
     entry('Unrelated document', 'a-body.html', { content: 'posting the reserve' }),
@@ -165,9 +256,29 @@ test('long queries can recover topical word matches while short and identifier s
   assert.equal(visitor.search(query)[0]?.href, 'c-reserve.html')
   assert.deepEqual(visitor.search(query, 'Core').map(entry => entry.href), ['c-reserve.html'])
   assert.deepEqual(visitor.search(query, 'Institutional').map(entry => entry.href), ['b-review.html'])
-  assert.equal(visitor.search('posted reserves').length, 0)
+  assert.equal(visitor.search('posted reserves')[0]?.href, 'c-reserve.html')
   assert.equal(visitor.search('Can you find posted reserves for RESERVE-RULE-999?').length, 0)
   assert.equal(visitor.search('How is the reserve connected to surflax in xenodors?').length, 0)
+})
+
+test('related terminology does not turn distinct unsupported payment intents into case matches', async () => {
+  const visitor = browser(); await visitor.load(index)
+  for (const query of [
+    'crypto payment settlement',
+    'does FinKore settle card payments',
+    'duplicate charge refund',
+    'is it safe to charge twice and refund one',
+    'do we check financial crime monitoring for bank payments',
+  ]) {
+    assert.equal(visitor.search(query).length, 0, query)
+  }
+  assert.ok(visitor.search('roundin')[0]?.href)
+  assert.ok(visitor.search('Approva')[0]?.href)
+  for (const query of ['KofBank', 'KofBan']) {
+    assert.equal(visitor.search(query)[0]?.href, 'article-kofbank-case-study.html')
+  }
+  const java = visitor.search('Java Payment Core').filter(result => result.href.startsWith('article-java-payment-core-case-study.html'))
+  assert.equal(java[0]?.href, 'article-java-payment-core-case-study.html')
 })
 
 test('normalized matching and title/fragment tie-breaking remain deterministic under input reorder', async () => {

@@ -16,9 +16,12 @@ tools belong in consumer repositories.
 
 ## Contribute knowledge
 
-On the [GitHub project](https://github.com/willgittens/FinKore), use Discussions
-for a research question, professional perspective or early idea. Use Issues
-for a defect, evidence correction or focused proposal.
+Use [GitHub Discussions](https://github.com/willgittens/FinKore/discussions)
+for a research question, professional perspective or early idea. Use
+[GitHub Issues](https://github.com/willgittens/FinKore/issues) for a reproducible
+defect, evidence correction or focused change proposal. To offer an interview,
+start with the [Legacy Banking discussion](https://github.com/willgittens/FinKore/discussions/42)
+or use the private contact route in the [interview invitation](experts/legacy/README.md#share-your-story).
 
 | Contribution | A useful starting point / what to include |
 | --- | --- |
@@ -52,15 +55,18 @@ research reuse or future contact. Do not include private contact information.
 
 ## Make your first contribution
 
-1. Choose a focused change. A small editorial fix can go straight to a Pull
-   Request. Use an Issue for a defect or proposal and a Discussion for a question
-   or early idea. Discuss financial behavior changes before choosing semantics.
-2. Find the owning source below, then make the change on a focused branch in
-   your fork. Edit canonical Markdown and include any regenerated Learn reader.
-3. Run the applicable checks and review the diff. For Learn changes, check
-   desktop and mobile reading, keyboard navigation, links and overflow.
-4. Open a Pull Request into `main`. Describe the problem, change, affected
-   requirement IDs where applicable, and verification. Link related Issues.
+1. Choose the [participation route](#contribute-knowledge). For a small correction,
+   open an Issue with the exact source or reader link and the suggested edit.
+   Discuss financial behavior changes before choosing semantics.
+2. For proposed repository changes, find the owning source below. You may prepare
+   a focused change in a fork and link it from the Issue. Edit canonical Markdown
+   and include any regenerated Learn reader.
+3. If you prepare a patch, record the affected requirement IDs where applicable
+   and the checks you ran. For Learn changes, check desktop and mobile reading,
+   keyboard navigation, links and overflow.
+4. GitHub restricts upstream Pull Request creation to collaborators. The Lead
+   Maintainer reviews proposals in the Issue and coordinates upstream integration
+   through the existing review workflow.
 
 ### Find the source
 
@@ -113,9 +119,10 @@ changing portable expectations.
 
 ## Open contributions and maintainer authority
 
-Anyone may fork FinKore, open Issues, participate in Discussions, propose
-modifications, review and challenge specifications, and submit Pull Requests.
-Lead maintainer `@willgittens` retains final integration authority.
+Anyone can use the public participation routes to propose changes, review and
+challenge specifications, or share authorized evidence. GitHub allows forks and
+restricts upstream Pull Request creation to collaborators. Lead Maintainer
+`@willgittens` retains final integration authority.
 
 The [governance overview](docs/governance/README.md) explains who makes decisions
 and how to challenge them. The contributor policy and owning financial or
@@ -193,8 +200,8 @@ Nothing in this document is legal advice.
 ## Maintainer responsibilities
 
 The remaining sections cover repository administration and stable publication.
-They are maintained by the lead maintainer; contributors can submit a PR using
-the workflow above without configuring upstream access or preparing a release.
+The Lead Maintainer owns those procedures. Contributors use the participation
+workflow above.
 
 ### Manual GitHub configuration
 

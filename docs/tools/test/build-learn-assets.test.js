@@ -195,7 +195,10 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
     if(page==='learn/knowledge.html'){writeFileSync(join(root,page),'<!doctype html><html lang="en"><head><title>Fixture Explorer</title></head><body>'+explorer.body+'</body></html>');continue}
     // Minimal destinations keep this single-report fixture isolated from other
     // publication selections. Complete portal rendering has its own tests.
-    writeFileSync(join(root,page), '<!doctype html><html lang="en"><head><title>Fixture destination</title></head><body><h1>Public reading destination</h1></body></html>')
+    const anchors=page==='learn/evidence.html'
+      ? [...readFileSync(new URL(page,repository),'utf8').matchAll(/\bid="([a-z0-9-]+)"/g)].map(([,id])=>`<span id="${id}"></span>`).join('')
+      : ''
+    writeFileSync(join(root,page), `<!doctype html><html lang="en"><head><title>Fixture destination</title></head><body><h1>Public reading destination</h1>${anchors}</body></html>`)
   }
   for (const asset of ['learn/feed.xml','learn/robots.txt','learn/sitemap.xml']) cpSync(new URL(asset,repository),join(root,asset))
   const fixturePackage=join(root,'package.json'), fixtureMetadata=JSON.parse(readFileSync(fixturePackage,'utf8'))

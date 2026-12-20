@@ -103,12 +103,17 @@ This is a future asset requirement, not a redesigned logo or completed preview.
 
 ### Participation permissions
 
-The cached repository view included “Only collaborators can create PRs”. Actual
-effective access settings were not inspected. The maintainer should verify whether
-external fork Pull Requests can be submitted under the documented contributor
-workflow, and reconcile any restriction with that policy. Do not infer merge/admin
-permissions from this banner, CODEOWNERS or a public repository. No permission or
-Ruleset change is recommended without that verification and explicit authorization.
+The public [Pull Requests view](https://github.com/willgittens/FinKore/pulls)
+displayed collaborator-only creation on 2026-12-20. The public API reported
+Issues, Discussions and forking enabled. [CONTRIBUTING](../../../CONTRIBUTING.md)
+uses Issues and Discussions for external contributions and leaves upstream
+integration with the Lead Maintainer.
+
+The public `main` rules showed protections against deletion and force pushes
+and a Pull Request rule with discussion resolution. The public response did
+not list the documented `Verify repository` required check. The maintainer
+owns verification of authenticated external access, fork workflow settings
+and effective protections. Settings changes require separate authorization.
 
 ## Founder execution instructions
 

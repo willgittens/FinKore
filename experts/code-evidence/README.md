@@ -344,7 +344,7 @@ The completed Round 1 working plan is preserved in ordinary local Git history
 at branch `codex/code-evidence-round1-completion`, commit
 `99a08302ccfc19f35bf75eb0a8ca9cb6939ac4bb`.
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `713c9144f1fe` (content fingerprint; no financial execution).
+Source snapshot `c53aca869ea9` (content fingerprint; no financial execution).
 
 - **115** — [Cataloged software projects](../../docs/institutional/metrics/metric-definitions.md#code-projects).
 - **115** — [Registered pinned software editions](../../docs/institutional/metrics/metric-definitions.md#code-editions).

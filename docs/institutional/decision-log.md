@@ -973,6 +973,20 @@ The derived PUB-0021 fingerprint is
 All dated release sections matched byte for byte. The original approval,
 publication event, attribution and permissions retain their recorded scope.
 
+The 2026-12-20 release-source reconciliation records the verified project
+release 2.2.4 ahead of the older published history. All bytes from the 2.2.0
+heading onward, including the selected Core release text, remain unchanged.
+The complete release-note source receipt for PUB-0004 and PUB-0021 changed
+from `2175d8dde94f056862ec509dab65ac24d00452bc7cc23f8194749550430d3302` to `63ec9d8e6f3532a6976605566eac0ef3240aedb48f1e8c77fbd616b38e8fa9dd`. The current
+PUB-0021 derived fingerprint is `613f72fa505591ac5f0713af3e3d0bc92c20837aec0027bc4f05809bf039b4f0`
+(previously `54ab9ee856d88c8b081cb82a6ddd8554ec559e968f5dac57a8f2fb83b03d4b16`). The original approval and
+publication dates, selected release summary and feed scope are preserved.
+
+The 2.4.0 candidate adds notes under Unreleased. The selected Core 2.0.5
+and 2.1.0 release sections, existing approvals, publication dates and feed
+membership are preserved. The whole-file source receipt for PUB-0004 and
+PUB-0021 is `b2d6411684640c6a3e012a8f78e60fa6edfd2df81f7f734f1e63f0fb62543cd6`. The derived
+PUB-0021 fingerprint is `f4cd0e1338657188fe4b131f46de85fe67946415401ba4effc1c634b027e4236`.
 
 ## Knowledge Explorer selection approval
 
@@ -1658,3 +1672,31 @@ the evidence limits, source credit and AI assistance.
 
 **PUB-0024 fingerprint:**
 `60a58df02135ca9d4e3b35fc2cd880954592c48694a957e83b21ba82192b800f`
+
+## PUB-0020 closing clarification
+
+On 2026-12-20 (Europe/Berlin), the maintainer approved the exact replacement of
+the final paragraph of PUB-0020 for local Learn generation. The revised wording
+records editorial approval and preserves AI and contributor credit. Independent
+specialist validation and consumer financial execution remain outside the
+evidence presented. The original decision and publication-date status remain in
+[the initial approval receipt](#pub-0020-approval).
+
+Original fingerprint: `e0a8376df81443ec0bc774b0cf3bdc9000a13054afdc2020c3209deb564f6223`.
+Revised fingerprint: `b50a1c2902acb7c7b39001735f760f73a1d0c98b0651909a73b9a236ecc299d5`.
+
+## Round 4 founder introduction
+
+The founder and lead maintainer approved the exact three paragraphs of
+[BIO-ABOUT](founder/communication-assets.md#bio-about-first-person-about-introduction)
+for local Learn generation on `about.html#who` on 2026-12-29.
+
+> Aprovo o texto exato para geração local no Learn
+
+**Approved text SHA-256:** `5159c17f41bae7dc9f40c10b6cd6f41a15f7185675c25efb19ba2e0c0f72ffaf`
+
+The introduction uses the founder’s own COBOL account from
+[PUB-0023](editorial/articles/PUB-0023.md), the accepted financial software
+background and the founder’s adopted project narrative. Its scope is the
+About introduction. Source provenance, contributor credit, the earlier
+biography assets and the separate deployment boundary continue to apply.

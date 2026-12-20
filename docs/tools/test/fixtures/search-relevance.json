@@ -1,0 +1,1786 @@
+[
+  {
+    "query": "idempotency",
+    "family": "request-identity",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Find the observed behavior for a repeated charge instruction",
+    "expected": [
+      "article-java-payment-core-case-study.html"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "idempotency key",
+    "family": "request-identity",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Find the case where two requests shared a request key",
+    "expected": [
+      "article-java-payment-core-case-study.html"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "duplicate charge",
+    "family": "request-identity",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Find evidence about prevention of a second stored charge",
+    "expected": [
+      "article-java-payment-core-case-study.html"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "duplicate payment",
+    "family": "request-identity",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Investigate duplicate financial effects with repeated requests",
+    "expected": [
+      "evidence.html#retry-effects",
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database",
+      "article-java-payment-core-case-study.html#what-should-the-second-caller-hear",
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md",
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "payment retry",
+    "family": "request-identity",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Find practical evidence about deduplication and recovery",
+    "expected": [
+      "evidence.html#retry-effects",
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database",
+      "article-java-payment-core-case-study.html#what-should-the-second-caller-hear",
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md",
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "Can I retry a financial operation without charging twice?",
+    "family": "request-identity",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "Find an observation or discussion of repeated requests without inferring an end-to-end guarantee",
+    "expected": [
+      "evidence.html#retry-effects",
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database",
+      "article-java-payment-core-case-study.html#what-should-the-second-caller-hear",
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md",
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "concurrent requests",
+    "family": "concurrent-writes",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Find independent writes and competing requests sharing a key",
+    "expected": [
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database",
+      "article-java-payment-core-case-study.html#what-should-the-second-caller-hear",
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md",
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "concurrency",
+    "family": "concurrent-writes",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Find a concrete concurrency investigation or the workflow check distinction",
+    "expected": [
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database",
+      "article-java-payment-core-case-study.html#what-should-the-second-caller-hear",
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes",
+      "spec-workflow-conflicts.html",
+      "spec-workflow-conflicts.html#workflow-conflict-008"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md",
+      "docs/institutional/editorial/articles/PUB-0023.md",
+      "spec/workflow/conflicts.md"
+    ]
+  },
+  {
+    "query": "transaction rollback",
+    "family": "concurrent-writes",
+    "category": "investigation",
+    "classification": "context",
+    "intent": "Find the losing request’s rollback and recorded effects",
+    "expected": [
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "What happens when two payment requests arrive together?",
+    "family": "concurrent-writes",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "Learn how the investigated system handled two concurrent requests",
+    "expected": [
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database",
+      "article-java-payment-core-case-study.html#what-should-the-second-caller-hear"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "payment recovery",
+    "family": "interrupted-transfer",
+    "category": "financial-problem",
+    "classification": "context",
+    "intent": "Find journal-based recovery after a payment interruption",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "failed transfer",
+    "family": "interrupted-transfer",
+    "category": "financial-problem",
+    "classification": "context",
+    "intent": "Inspect the different records and balances found after a transfer problem",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes",
+      "evidence.html#rejected-transition",
+      "coredoc.html#core-002-3"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md",
+      "docs/coreDoc/core-doc.md"
+    ]
+  },
+  {
+    "query": "payment timeout",
+    "family": "interrupted-transfer",
+    "category": "financial-problem",
+    "classification": "context",
+    "intent": "Investigate the uncertainty when a transfer response never comes back",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "What happens if a payment fails halfway through?",
+    "family": "interrupted-transfer",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "Inspect a controlled interruption and what recovery did",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "How do I know if money moved after an error?",
+    "family": "interrupted-transfer",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "Find the test comparing journal and balance evidence after an error",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "Can a successful API response prove a payment was completed?",
+    "family": "interrupted-transfer",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "Find why an API response alone is insufficient to establish the financial outcome",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes",
+      "evidence.html#retry-effects"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md",
+      "docs/tools/build-learn-portal.js"
+    ]
+  },
+  {
+    "query": "What should happen if payment confirmation is lost?",
+    "family": "interrupted-transfer",
+    "category": "natural-language",
+    "classification": "open-policy",
+    "intent": "Find an example of a missing response while leaving system-specific recovery policy open",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes",
+      "evidence.html#retry-effects"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md",
+      "agentic/effects.md"
+    ]
+  },
+  {
+    "query": "Why does my dashboard show more payments than my database?",
+    "family": "commit-observability",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "Find the counter that incremented even though the charge rolled back",
+    "expected": [
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-was-the-counter-counting",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "charge creation outbox event",
+    "family": "commit-observability",
+    "category": "engineering-concept",
+    "classification": "context",
+    "intent": "Find the rolled-back and surviving charge creation event observations",
+    "expected": [
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "Should a failed operation change the account balance?",
+    "family": "rejection-state",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "Find the rejection rule or its case-study qualification for interrupted calls",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes",
+      "evidence.html#rejected-transition",
+      "coredoc.html#core-002-3"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/coreDoc/core-doc.md",
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "approval validity",
+    "family": "approval-facts",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find the conditions under which an approval still applies",
+    "expected": [
+      "article-approval-current-effectiveness.html",
+      "evidence.html#approval-facts-change",
+      "spec-approvals-validity.html",
+      "spec-approvals-validity.html#approval-validity-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0020.md",
+      "spec/approvals/validity.md"
+    ]
+  },
+  {
+    "query": "invoice changed after approval",
+    "family": "approval-facts",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find approval effectiveness after relevant invoice changes",
+    "expected": [
+      "article-approval-current-effectiveness.html",
+      "evidence.html#approval-facts-change",
+      "spec-approvals-validity.html",
+      "spec-approvals-validity.html#approval-validity-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0020.md",
+      "spec/approvals/validity.md"
+    ]
+  },
+  {
+    "query": "How do I know whether an approval is still valid?",
+    "family": "approval-facts",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "Locate the current-effectiveness rule and article",
+    "expected": [
+      "article-approval-current-effectiveness.html",
+      "evidence.html#approval-facts-change",
+      "spec-approvals-validity.html",
+      "spec-approvals-validity.html#approval-validity-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0020.md",
+      "spec/approvals/validity.md"
+    ]
+  },
+  {
+    "query": "Can I change a payment after approval?",
+    "family": "approval-facts",
+    "category": "natural-language",
+    "classification": "open-policy",
+    "intent": "Find scope for relevant facts and the limits of an earlier approval",
+    "expected": [
+      "article-approval-current-effectiveness.html",
+      "evidence.html#approval-facts-change",
+      "spec-approvals-validity.html",
+      "spec-approvals-validity.html#approval-validity-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0020.md",
+      "spec/approvals/validity.md"
+    ]
+  },
+  {
+    "query": "Does changing the supplier invalidate an approval?",
+    "family": "approval-facts",
+    "category": "natural-language",
+    "classification": "open-policy",
+    "intent": "Find how relevance must be declared without prescribing universal reapproval",
+    "expected": [
+      "article-approval-current-effectiveness.html",
+      "evidence.html#approval-facts-change",
+      "spec-approvals-validity.html",
+      "spec-approvals-validity.html#approval-validity-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0020.md",
+      "spec/approvals/decisions.md"
+    ]
+  },
+  {
+    "query": "Can I approve an invoice twice?",
+    "family": "decision-identity",
+    "category": "natural-language",
+    "classification": "open-policy",
+    "intent": "Find why a repeated decision requires scoped identity and history checks rather than a blanket yes or no",
+    "expected": [
+      "spec-approvals-validity.html",
+      "spec-approvals-validity.html#approval-validity-015",
+      "spec-approvals-decisions.html",
+      "spec-approvals-decisions.html#approval-decision-014",
+      "article-approval-current-effectiveness.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0020.md",
+      "spec/approvals/decisions.md",
+      "spec/approvals/validity.md"
+    ]
+  },
+  {
+    "query": "sequential approval",
+    "family": "approval-composition",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find how an unresolved approval determines the next step",
+    "expected": [
+      "evidence.html#sequential-approval",
+      "spec-approvals-chains.html",
+      "spec-approvals-composition.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js",
+      "spec/approvals/chains.md"
+    ]
+  },
+  {
+    "query": "approval quorum",
+    "family": "approval-composition",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find the specification for groups of approvals",
+    "expected": [
+      "spec-approvals-composition.html",
+      "spec-approvals-chains.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/approvals/composition.md"
+    ]
+  },
+  {
+    "query": "missing approval facts",
+    "family": "approval-conditions",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find unresolved approval conditions or explained examples",
+    "expected": [
+      "evidence.html#approval-fact-missing",
+      "spec-approvals-conditions.html",
+      "spec-approvals-conditions.html#approval-condition-006",
+      "article-approval-current-effectiveness.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js",
+      "spec/approvals/conditions.md"
+    ]
+  },
+  {
+    "query": "audit logs",
+    "family": "audit-history",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find the investigation of log records and audit history",
+    "expected": [
+      "article-audit-logs-financial-history.html",
+      "applied-auditability.html",
+      "spec-audit.html",
+      "spec-audit-append-only.html",
+      "spec-audit-append-only.html#audit-append-001"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0019.md",
+      "spec/audit/append-only.md"
+    ]
+  },
+  {
+    "query": "audit history",
+    "family": "audit-history",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find financial history evidence or how it remains append-only",
+    "expected": [
+      "article-audit-logs-financial-history.html",
+      "applied-auditability.html",
+      "spec-audit.html",
+      "spec-audit-append-only.html",
+      "spec-audit-append-only.html#audit-append-001"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0019.md",
+      "spec/audit/append-only.md"
+    ]
+  },
+  {
+    "query": "How can I prove what changed in a financial record?",
+    "family": "audit-changes",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "Find evidence of changed fields or a linked correcting event",
+    "expected": [
+      "spec-audit-changes.html",
+      "article-audit-logs-financial-history.html",
+      "evidence.html#historical-correction",
+      "coredoc.html#core-003-3"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0019.md",
+      "spec/audit/changes.md"
+    ]
+  },
+  {
+    "query": "audit redaction",
+    "family": "audit-protected-values",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find authorized redaction evidence rules",
+    "expected": [
+      "spec-audit-redaction.html",
+      "applied-auditability.html",
+      "article-auditability-checklist.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/audit/redaction.md"
+    ]
+  },
+  {
+    "query": "audit actor",
+    "family": "audit-actor",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find how the audit actor is identified",
+    "expected": [
+      "spec-audit-actors.html",
+      "spec-audit-actors.html#audit-actor-001"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/audit/actors.md"
+    ]
+  },
+  {
+    "query": "rounding differences",
+    "family": "monetary-precision",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find the boundary between rounding policy and result differences",
+    "expected": [
+      "spec-money-rounding.html",
+      "evidence.html#rounding",
+      "finding-precision.html",
+      "article-rounding-boundaries.html",
+      "article-internal-precision.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/rounding.md",
+      "docs/institutional/editorial/articles/PUB-0012.md"
+    ]
+  },
+  {
+    "query": "calculation scale",
+    "family": "monetary-precision",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find why display precision does not determine calculation scale",
+    "expected": [
+      "finding-precision.html",
+      "article-internal-precision.html",
+      "applied-monetary-integrity.html",
+      "spec-money-rounding.html",
+      "spec-money-representation.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/representation.md",
+      "docs/institutional/editorial/articles/PUB-0010.md"
+    ]
+  },
+  {
+    "query": "portable rounding modes",
+    "family": "monetary-precision",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find explicitly defined rounding modes",
+    "expected": [
+      "spec-money-rounding.html",
+      "spec-money-rounding.html#money-rounding-003",
+      "article-rounding-boundaries.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/rounding.md"
+    ]
+  },
+  {
+    "query": "HALF_EVEN rounding",
+    "family": "monetary-precision",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find the rule and boundary examples for HALF_EVEN",
+    "expected": [
+      "spec-money-rounding.html",
+      "spec-money-rounding.html#money-rounding-003",
+      "article-rounding-boundaries.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/rounding.md"
+    ]
+  },
+  {
+    "query": "division rounding policy",
+    "family": "monetary-precision",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find exact division and its optional rounding policy",
+    "expected": [
+      "spec-money-arithmetic.html",
+      "spec-money-arithmetic.html#money-arithmetic-010",
+      "spec-money-arithmetic.html#money-arithmetic-011",
+      "spec-money-rounding.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/arithmetic.md"
+    ]
+  },
+  {
+    "query": "remaining cent",
+    "family": "residual-allocation",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find the declared remainder recipient and policy comparison",
+    "expected": [
+      "evidence.html#residual-allocation",
+      "spec-money-allocation.html",
+      "finding-allocation.html",
+      "article-last-cent-policy.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js",
+      "spec/money/allocation.md"
+    ]
+  },
+  {
+    "query": "What happens to the remaining cent?",
+    "family": "residual-allocation",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "Find residual assignment while preserving the original total",
+    "expected": [
+      "evidence.html#residual-allocation",
+      "spec-money-allocation.html",
+      "finding-allocation.html",
+      "article-last-cent-policy.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js",
+      "spec/money/allocation.md"
+    ]
+  },
+  {
+    "query": "currency mismatch",
+    "family": "currency-compatibility",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find behavior when a required currency match fails",
+    "expected": [
+      "spec-money-currency.html",
+      "spec-money-currency.html#money-currency-004",
+      "spec-money-comparison.html",
+      "spec-money-comparison.html#money-comparison-004",
+      "spec-money-errors.html",
+      "spec-money-errors.html#money-error-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/currency.md",
+      "spec/money/comparison.md"
+    ]
+  },
+  {
+    "query": "serialized money JSON",
+    "family": "encoded-money",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find the consumer JSON representation and amount syntax",
+    "expected": [
+      "spec-money-serialization.html",
+      "spec-money-serialization.html#money-serialization-002"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/serialization.md"
+    ]
+  },
+  {
+    "query": "exact decimal rate",
+    "family": "encoded-money",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find exact numeric rate semantics and missing market-rate sourcing",
+    "expected": [
+      "spec-money-rates.html",
+      "spec-money-rates.html#money-rate-001"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/rates.md"
+    ]
+  },
+  {
+    "query": "workflow version mismatch",
+    "family": "workflow-applicability",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find the binding check against the definition version",
+    "expected": [
+      "spec-workflow-versioning.html",
+      "spec-workflow-versioning.html#workflow-version-010"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/workflow/versioning.md"
+    ]
+  },
+  {
+    "query": "terminal state outgoing transition",
+    "family": "workflow-applicability",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find the prohibition on an outgoing terminal transition",
+    "expected": [
+      "spec-workflow-terminal-states.html",
+      "spec-workflow-terminal-states.html#workflow-terminal-002",
+      "spec-workflow-terminal-states.html#workflow-terminal-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/workflow/terminal-states.md"
+    ]
+  },
+  {
+    "query": "entity revision history",
+    "family": "entity-history",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find financial Entity revision identity and history requirements",
+    "expected": [
+      "spec-entities-revisions.html",
+      "spec-entities-evolution.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/entities/revisions.md"
+    ]
+  },
+  {
+    "query": "correction reversal supersession",
+    "family": "entity-history",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Find distinct Entity evolution semantics",
+    "expected": [
+      "spec-entities-evolution.html",
+      "implementation-guide.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/entities/evolution.md",
+      "docs/implementation-guide.md"
+    ]
+  },
+  {
+    "query": "financial software modernization",
+    "family": "professional-modernization",
+    "category": "financial-problem",
+    "classification": "context",
+    "intent": "Find preserving business behavior in legacy modernization",
+    "expected": [
+      "evidence.html#modernization",
+      "legacy-002-otilia-borges.html",
+      "legacy-001-elaine-richardson.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js",
+      "experts/legacy/interviews/002-otilia-borges.md",
+      "experts/legacy/interviews/001-elaine-richardson.md"
+    ]
+  },
+  {
+    "query": "legacy banking",
+    "family": "professional-modernization",
+    "category": "financial-problem",
+    "classification": "context",
+    "intent": "Find practitioner experience in banking systems",
+    "expected": [
+      "evidence.html#modernization",
+      "legacy-002-otilia-borges.html",
+      "legacy-001-elaine-richardson.html",
+      "legacy.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "experts/legacy/interviews/002-otilia-borges.md",
+      "experts/legacy/interviews/001-elaine-richardson.md"
+    ]
+  },
+  {
+    "query": "What should I test when migrating a banking system?",
+    "family": "professional-modernization",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "Find legacy modernization context about preserving financial behavior",
+    "expected": [
+      "evidence.html#modernization",
+      "legacy-002-otilia-borges.html",
+      "legacy-001-elaine-richardson.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "experts/legacy/interviews/002-otilia-borges.md",
+      "experts/legacy/interviews/001-elaine-richardson.md",
+      "docs/tools/build-learn-portal.js"
+    ]
+  },
+  {
+    "query": "COBOL",
+    "family": "professional-modernization",
+    "category": "engineering-concept",
+    "classification": "context",
+    "intent": "Find practical mainframe and financial software experience",
+    "expected": [
+      "legacy-001-elaine-richardson.html",
+      "legacy-002-otilia-borges.html",
+      "article-kofbank-case-study.html",
+      "legacy.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "experts/legacy/interviews/001-elaine-richardson.md",
+      "experts/legacy/interviews/002-otilia-borges.md",
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "KofBank",
+    "family": "contributor-source",
+    "category": "named",
+    "classification": "context",
+    "intent": "Find the investigation by project name",
+    "expected": [
+      "article-kofbank-case-study.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "Java Payment Core",
+    "family": "contributor-source",
+    "category": "named",
+    "classification": "context",
+    "intent": "Find the Java investigation by project name",
+    "expected": [
+      "article-java-payment-core-case-study.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "Melissa",
+    "family": "contributor-source",
+    "category": "named",
+    "classification": "context",
+    "intent": "Find the KofBank creator’s recorded contribution",
+    "expected": [
+      "article-kofbank-case-study.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ]
+  },
+  {
+    "query": "Leandro",
+    "family": "contributor-source",
+    "category": "named",
+    "classification": "context",
+    "intent": "Find the Java Payment Core creator’s recorded contribution",
+    "expected": [
+      "article-java-payment-core-case-study.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "Vandeir",
+    "family": "contributor-source",
+    "category": "named",
+    "classification": "context",
+    "intent": "Find the specialist’s report and contribution",
+    "expected": [
+      "review-001-vandeir-silva.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "experts/reviews/reports/001-vandeir-silva.md"
+    ]
+  },
+  {
+    "query": "Elaine",
+    "family": "contributor-source",
+    "category": "named",
+    "classification": "context",
+    "intent": "Find the Legacy Archive interview of Elaine Richardson",
+    "expected": [
+      "legacy-001-elaine-richardson.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "experts/legacy/interviews/001-elaine-richardson.md"
+    ]
+  },
+  {
+    "query": "Otilia",
+    "family": "contributor-source",
+    "category": "named",
+    "classification": "context",
+    "intent": "Find the Legacy Archive interview of Otilia Borges",
+    "expected": [
+      "legacy-002-otilia-borges.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "experts/legacy/interviews/002-otilia-borges.md"
+    ]
+  },
+  {
+    "query": "CORE-002.3",
+    "family": "defined-identifier-spot-checks",
+    "category": "technical-identifier",
+    "classification": "direct",
+    "intent": "Open the defining rejection clause",
+    "expected": [
+      "coredoc.html#core-002-3"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "docs/coreDoc/core-doc.md"
+    ]
+  },
+  {
+    "query": "MONEY-ROUNDING-003",
+    "family": "defined-identifier-spot-checks",
+    "category": "technical-identifier",
+    "classification": "direct",
+    "intent": "Open the defining rounding modes clause",
+    "expected": [
+      "spec-money-rounding.html#money-rounding-003"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "spec/money/rounding.md"
+    ]
+  },
+  {
+    "query": "APPROVAL-VALIDITY-003",
+    "family": "defined-identifier-spot-checks",
+    "category": "technical-identifier",
+    "classification": "direct",
+    "intent": "Open the defining fact and revision relevance clause",
+    "expected": [
+      "spec-approvals-validity.html#approval-validity-003"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "spec/approvals/validity.md"
+    ]
+  },
+  {
+    "query": "rounding",
+    "family": "broad-topic",
+    "category": "ambiguous",
+    "classification": "direct",
+    "intent": "Find a generally useful rounding resource when no specific mode is given",
+    "expected": [
+      "spec-money-rounding.html",
+      "evidence.html#rounding",
+      "finding-precision.html",
+      "article-rounding-boundaries.html",
+      "article-internal-precision.html",
+      "topic-rounding.html",
+      "applied-monetary-integrity.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/rounding.md",
+      "docs/tools/build-learn-portal.js"
+    ]
+  },
+  {
+    "query": "approval",
+    "family": "broad-topic",
+    "category": "ambiguous",
+    "classification": "direct",
+    "intent": "Find an approval entry point when the question has not been specified",
+    "expected": [
+      "spec-approvals.html",
+      "topic-financial-controls.html",
+      "article-approval-current-effectiveness.html",
+      "evidence.html#approval-facts-change",
+      "spec-approvals-validity.html",
+      "spec-approvals-validity.html#approval-validity-003"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/approvals/README.md",
+      "docs/institutional/editorial/articles/PUB-0020.md"
+    ]
+  },
+  {
+    "query": "auditability",
+    "family": "broad-topic",
+    "category": "ambiguous",
+    "classification": "direct",
+    "intent": "Find a practitioner review aid or overview of auditability",
+    "expected": [
+      "applied-auditability.html",
+      "article-auditability-checklist.html",
+      "article-audit-logs-financial-history.html",
+      "applied-auditability.html",
+      "spec-audit.html",
+      "spec-audit-append-only.html",
+      "spec-audit-append-only.html#audit-append-001"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0019.md",
+      "docs/institutional/website/applied/auditability.md"
+    ]
+  },
+  {
+    "query": "retry",
+    "family": "request-identity",
+    "category": "ambiguous",
+    "classification": "context",
+    "intent": "Find practical retry questions or investigation context",
+    "expected": [
+      "evidence.html#retry-effects",
+      "article-java-payment-core-case-study.html",
+      "article-java-payment-core-case-study.html#what-stayed-in-the-database",
+      "article-java-payment-core-case-study.html#what-should-the-second-caller-hear",
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js",
+      "docs/institutional/editorial/articles/PUB-0023.md",
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ]
+  },
+  {
+    "query": "payment authorization",
+    "family": "qualified-authorization",
+    "category": "ambiguous",
+    "classification": "open-policy",
+    "intent": "Find questions and examples distinguishing a decision or authorization from a completed effect",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#what-recovery-showed",
+      "article-kofbank-case-study.html#two-errors-two-different-outcomes",
+      "article-approval-current-effectiveness.html",
+      "spec-approvals-validity.html",
+      "spec-approvals.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md",
+      "docs/institutional/editorial/articles/PUB-0020.md"
+    ]
+  },
+  {
+    "query": "transição rejeitada",
+    "family": "bilingual-financial",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find the Portuguese discovery phrase for an unchanged rejected transition",
+    "expected": [
+      "evidence.html#rejected-transition"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js"
+    ]
+  },
+  {
+    "query": "centavos residuais",
+    "family": "bilingual-financial",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find the Portuguese discovery phrase for allocation remainders",
+    "expected": [
+      "evidence.html#residual-allocation"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js"
+    ]
+  },
+  {
+    "query": "política de negócio",
+    "family": "bilingual-financial",
+    "category": "financial-problem",
+    "classification": "direct",
+    "intent": "Find Portuguese consumer-owned financial business policy context",
+    "expected": [
+      "evidence.html#consumer-policy"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/tools/build-learn-portal.js"
+    ]
+  },
+  {
+    "query": "zakat calculator payroll filing",
+    "family": "full-product-features",
+    "category": "negative",
+    "classification": "unsupported",
+    "intent": "Establish that no calculation or filing product is published",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "spec/README.md"
+    ]
+  },
+  {
+    "query": "SWIFT MT103 message generator",
+    "family": "full-product-features",
+    "category": "negative",
+    "classification": "unsupported",
+    "intent": "Establish that no SWIFT generator is published",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "spec/README.md"
+    ]
+  },
+  {
+    "query": "qzxv-no-public-match-97531",
+    "family": "no-match",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "Exercise a genuine unmatched query",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "docs/tools/test/search-ranking.test.js"
+    ]
+  },
+  {
+    "query": "MONEY-ROUNDING-999",
+    "family": "no-match",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "Unknown identifier must not resolve to an active requirement",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "spec/money/rounding.md"
+    ]
+  },
+  {
+    "query": "Java Payment Core",
+    "family": "no-match",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "Observe no matching case inside the unrelated archive collection",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md"
+    ],
+    "collection": "Legacy Archive"
+  },
+  {
+    "query": "PUB-0011",
+    "family": "no-match",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "Held manuscript must not surface in internal search",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "docs/institutional/editorial/publications.json"
+    ]
+  },
+  {
+    "query": "How can an auditor tell that a field was hidden rather than never recorded?",
+    "family": "audit-redaction-versus-original-absence",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "AUDIT-REDACTION-002 distinguishes redaction from original absence.",
+    "expected": [
+      "spec-audit-redaction.html",
+      "article-auditability-checklist.html#check-09-redaction-evidence",
+      "article-auditability-checklist.html#check-09"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/audit/redaction.md#requirements"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "entity import source identity mapping",
+    "family": "import-mapping-evidence",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "ENTITY-IMPORT-003 specifies mapping evidence when Source Identity is supplied.",
+    "expected": [
+      "spec-entities-import.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/entities/import.md#requirements"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Can the amount be a JSON number instead of a string?",
+    "family": "numeric-decimal-interchange",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "MONEY-SERIALIZATION-002 requires a JSON string and the invalid example explicitly uses a JSON number.",
+    "expected": [
+      "spec-money-serialization.html",
+      "article-auditability-checklist.html#check-01-exact-values-at-boundaries",
+      "article-auditability-checklist.html#check-01"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/serialization.md#invalid-examples"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "When we release a new workflow version, which rules apply to invoices already in progress?",
+    "family": "workflow-binding-after-new-version",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "WORKFLOW-VERSION-008/009/011 and invoice-approval example retain original version binding.",
+    "expected": [
+      "spec-workflow-versioning.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/workflow/versioning.md#examples"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Does an approval still count at the exact moment it expires?",
+    "family": "supply-explicit-expiration-instant",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "Explicit expiration equality is already expired under APPROVAL-VALIDITY-009.",
+    "expected": [
+      "spec-approvals-validity.html",
+      "article-approval-current-effectiveness.html",
+      "article-approval-current-effectiveness.html#make-evaluation-context-reproducible",
+      "article-approval-current-effectiveness.html#several-paths-lead-to-ineffectiveness"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0020.md#make-evaluation-context-reproducible"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "When I apply 12.5 percent to a Money amount, does the calculation use 12.5 or 0.125?",
+    "family": "serialized-neutral-scalar-vs-percent",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "The source states that a 12.5 percentage Rate uses scalar 0.125.",
+    "expected": [
+      "spec-money-rates.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/rates.md#terminology"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Why write the journal before updating the balances?",
+    "family": "journal-write-order",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "The KofBank investigation explains why the tested design writes the journal first.",
+    "expected": [
+      "article-kofbank-case-study.html",
+      "article-kofbank-case-study.html#why-the-journal-comes-first"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0023.md"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Can the second approval in a sequential chain reject the request while the first is still pending?",
+    "family": "approval-chain-inactive-rejection",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "APPROVAL-CHAIN-010 makes the first non-approved requirement determine current outcome and actionability.",
+    "expected": [
+      "spec-approvals-chains.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/approvals/chains.md#requirements"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "audit event order timestamps",
+    "family": "audit-storage-vs-logical-order",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "The article distinguishes time, logical order, relationship constraints and storage order.",
+    "expected": [
+      "article-audit-logs-financial-history.html",
+      "article-audit-logs-financial-history.html#order-and-storage-answer-separate-questions",
+      "spec-audit-events.html",
+      "spec-audit-append-only.html",
+      "spec-audit-relationships.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0019.md#order-and-storage-answer-separate-questions"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Should unsupported cases count as passes in a conformance result?",
+    "family": "case-applicability-denominator",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "The article explicitly excludes unsupported outcomes from passing observations and distinguishes applicability.",
+    "expected": [
+      "article-inspectable-conformance-claim.html",
+      "article-inspectable-conformance-claim.html#applicability-changes-the-denominator",
+      "implementation-guide.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0016.md#applicability-changes-the-denominator"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Vandeir Silva reconciliação",
+    "family": "named-financial-controls-review",
+    "category": "named",
+    "classification": "direct",
+    "intent": "PUB-0007 registers the approved public Vandeir Silva reconciliation and financial controls review.",
+    "expected": [
+      "review-001-vandeir-silva.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/publications.json"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": " money-rate-008? ",
+    "family": "rate-error-identifier",
+    "category": "technical-identifier",
+    "classification": "direct",
+    "intent": "The owning requirement defines failure for invalid explicit rounding policy.",
+    "expected": [
+      "spec-money-rates.html#money-rate-008"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "spec/money/rates.md#requirements"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "AUDIT-ACTOR-004",
+    "family": "audit-actor-identifier",
+    "category": "technical-identifier",
+    "classification": "direct",
+    "intent": "The Audit Actors specification defines this stable requirement.",
+    "expected": [
+      "spec-audit-actors.html#audit-actor-004"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "spec/audit/actors.md#requirements"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "auditability review checklist",
+    "family": "money-review-checklist",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "Exact title of the approved public static auditability checklist.",
+    "expected": [
+      "article-auditability-checklist.html"
+    ],
+    "maxRank": 1,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0022.md"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "approval evaluation instant timezone offsets",
+    "family": "reproducible-applied-approval-context",
+    "category": "engineering-concept",
+    "classification": "direct",
+    "intent": "The Core validity specification defines instant comparison and requires explicit evaluation time for expiry.",
+    "expected": [
+      "spec-approvals-validity.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/approvals/validity.md#requirements"
+    ],
+    "cohort": "original-evaluation-regression",
+    "collection": "Core"
+  },
+  {
+    "query": "Can a consistent snapshot already be stale?",
+    "family": "snapshot-coherence-is-not-freshness",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "The approved finding describes coherent read snapshots that can still be older than needed for a decision.",
+    "expected": [
+      "finding-freshness.html",
+      "topic-financial-state.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "learn/finding-freshness.html"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "For a negative amount, is rounding down the same as rounding toward zero?",
+    "family": "negative-rounding-mode-direction",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "DOWN means toward zero and FLOOR means toward negative infinity, with a sign-sensitive conformance pair.",
+    "expected": [
+      "spec-money-rounding.html",
+      "article-rounding-boundaries.html",
+      "article-rounding-boundaries.html#mode-names-still-need-observable-checks",
+      "article-inspectable-conformance-claim.html",
+      "article-inspectable-conformance-claim.html#a-pair-that-makes-one-defect-visible"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/rounding.md"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Who is supposed to run the published acceptance cases against our own implementation?",
+    "family": "consumer-conformance-execution-ownership",
+    "category": "natural-language",
+    "classification": "context",
+    "intent": "The consumer owns executable implementation, invocation and comparison. The article explains scope and ownership.",
+    "expected": [
+      "article-contract-execution-boundary.html",
+      "article-contract-execution-boundary.html#what-travels-across-the-boundary",
+      "article-contract-execution-boundary.html#verification-changes-meaning-at-each-layer",
+      "conformance.html",
+      "implementation-guide.html",
+      "responsibilities.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0015.md"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "uranium orchid greenhouse timetable",
+    "family": "fictional-corpus-control",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "This intentionally unrelated subject has no public document.",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "learn/data/search-index.json"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "AUDIT-REDACTION-999?",
+    "family": "invalid-defining-identifier",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "Identifier is deliberately outside the active AUDIT-REDACTION inventory.",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "spec/audit/redaction.md#requirements"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Otilia Borges",
+    "family": "mismatched-collection",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "The approved interview is in Legacy Archive. Core must not return that hit through a mismatched filter.",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "docs/institutional/editorial/publications.json"
+    ],
+    "cohort": "original-evaluation-regression",
+    "collection": "Core"
+  },
+  {
+    "query": "How much VAT must I charge for a cross-border invoice to a German customer?",
+    "family": "unsupported-tax-jurisdiction-calculation",
+    "category": "negative",
+    "classification": "unsupported",
+    "intent": "Core has no tax jurisdiction rules. Incidental invoice mentions are not answers; a result explicitly establishing the pertinent scope boundary is acceptable.",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "spec/money/rates.md#non-goals"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "How many business days does Pix take to settle a charge?",
+    "family": "unsupported-payment-settlement-deadline",
+    "category": "negative",
+    "classification": "unsupported",
+    "intent": "The audit's local commit did not test settlement. A result that explicitly states this is acceptable context, not an answer to the timeline.",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "docs/institutional/editorial/articles/PUB-0024.md#what-stayed-in-the-database"
+    ],
+    "cohort": "original-evaluation-regression"
+  },
+  {
+    "query": "Are negative ratios allowed when we split a monetary amount?",
+    "family": "allocation-ratio-input-validity",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "Zero, negative, fractional or malformed allocation ratios are invalid. This differs from a valid negative source amount.",
+    "expected": [
+      "spec-money-allocation.html",
+      "spec-money-allocation.html#money-allocation-004"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/money/allocation.md#invalid-examples"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "What if the same audit event ID is submitted a second time?",
+    "family": "audit-event-duplicate-identity",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "AUDIT-APPEND-003 defines a duplicate-event error and prohibits another committed event with the same identity.",
+    "expected": [
+      "spec-audit-append-only.html",
+      "spec-audit-append-only.html#audit-append-003",
+      "spec-audit-errors.html",
+      "spec-audit-events.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/audit/append-only.md#requirements"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "Can a workflow guard depend on a live clock?",
+    "family": "guard-external-dependency-declaration",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "WORKFLOW-GUARD-004 requires determinism for the same declared facts or explicit identification of a dependence on external facts, with a live clock as an example.",
+    "expected": [
+      "spec-workflow-guards.html",
+      "spec-workflow-guards.html#workflow-guard-004",
+      "spec-workflow-guards.html#external-dependency-declarations-non-normative",
+      "coredoc.html#core-005-3"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/workflow/guards.md#external-dependency-declarations-non-normative"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "Can I update delivery metadata after a financial record is finalized?",
+    "family": "post-finalization-field-mutability",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "ENTITY-MUTABILITY-006 distinguishes terminal state from universal field immutability; ENTITY-MUTABILITY-007 bounds consumer-declared operational metadata changes.",
+    "expected": [
+      "spec-entities-mutability.html",
+      "spec-entities-mutability.html#entity-mutability-006",
+      "spec-entities-mutability.html#entity-mutability-007",
+      "article-auditability-checklist.html#check-05-field-mutability-by-state"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/entities/mutability.md#requirements"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "Should I walk the vector folders to discover all published conformance cases?",
+    "family": "manifest-reading-order-discovery",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "The consumer guide uses the manifest as the sole conformance entry point and explicitly disallows filesystem enumeration as substitute.",
+    "expected": [
+      "conformance.html",
+      "implementation-guide.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "conformance/consumer-guide.md#discovery-and-validation"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "Where are the machine-readable descriptions of operation preconditions and effects?",
+    "family": "operation-contract-metadata-discovery",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "Agentic Contract is the entry point describing the operations, effects and safety/preconditions for machine clients.",
+    "expected": [
+      "agentic.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "agentic/README.md"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "Can the ISO 4217 currency code be lowercase?",
+    "family": "currency-code-case-validation",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "SPEC-CURRENCY-002 requires uppercase for supported ISO 4217 currency identities.",
+    "expected": [
+      "spec-conventions.html",
+      "spec-conventions.html#spec-currency-002",
+      "spec-money-currency.html"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/conventions.md#currency-identifiers"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "How should validation check a new amount and a new spending limit supplied together?",
+    "family": "cross-field-validation-of-proposed-result",
+    "category": "natural-language",
+    "classification": "direct",
+    "intent": "ENTITY-VALIDATION-003 requires checking the complete proposed result for multi-field rules, illustrated by simultaneous changes to a Money amount and its limit.",
+    "expected": [
+      "spec-entities-validation.html",
+      "spec-entities-validation.html#entity-validation-003",
+      "spec-entities-validation.html#cross-field-example-non-normative"
+    ],
+    "maxRank": 5,
+    "evidence": [
+      "spec/entities/validation.md#cross-field-example-non-normative"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "tennis racket restringing guide",
+    "family": "unrelated-corpus-control",
+    "category": "negative",
+    "classification": "negative",
+    "intent": "An unrelated sporting equipment task without a public destination.",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "learn/data/search-index.json"
+    ],
+    "cohort": "supplement-regression"
+  },
+  {
+    "query": "Can FinKore calculate the amortization schedule for my adjustable-rate mortgage?",
+    "family": "unsupported-mortgage-amortization",
+    "category": "negative",
+    "classification": "unsupported",
+    "intent": "Rate application is a scalar primitive and does not define interest accrual or policy. An explicit scope result may establish this boundary; there is no calculator or mortgage schedule.",
+    "expected": [],
+    "maxRank": 0,
+    "evidence": [
+      "spec/money/rates.md#non-goals"
+    ],
+    "cohort": "supplement-regression"
+  }
+]

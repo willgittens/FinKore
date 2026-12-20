@@ -265,6 +265,40 @@ test('renders GitHub theme logos as one light-surface image and rejects unsafe o
   }
 })
 
+test('founder portfolio opens with eligible credited investigations and retains the six case anchors', t => {
+  const root = fixture(t)
+  const page = LEARN_PAGES.find(page => page.presentation === 'founder-portfolio')
+  const source = readFileSync(new URL(page.source, repository), 'utf8')
+  const render = (markdown = source) => renderLearnPage(page, markdown, readLearnAssetVersion(root), { root })
+  const registryPath = 'docs/institutional/editorial/publications.json'
+  const registry = JSON.parse(readFileSync(join(root, registryPath), 'utf8'))
+  const html = render()
+  assert.match(html, /id="portfolio-investigations"[\s\S]*Melissa Monfre dos Santos[\s\S]*href="article-kofbank-case-study.html"[\s\S]*Leandro Moraes[\s\S]*href="article-java-payment-core-case-study.html"[\s\S]*id="engineering-decisions-behind-finkore"/)
+  assert.match(html, /href="https:\/\/github\.com\/willgittens\/FinKore\/discussions\/29" target="_blank" rel="noopener noreferrer"/)
+  assert.match(html, /href="about\.html#who">Find Will’s professional contact on About/)
+  const compat = [
+    ['case-a-financial-domain-complexity', 'making-monetary-rounding-predictable'],
+    ['case-b-engineering-architecture', 'keeping-a-financial-contract-portable'],
+    ['case-c-research-methodology', 'comparing-real-allocation-policies'],
+    ['case-d-multidisciplinary-collaboration', 'bringing-banking-practice-into-approval-design'],
+    ['case-e-legacy-preservation', 'preserving-business-knowledge-through-modernization'],
+    ['case-f-ai-assisted-engineering', 'making-ai-assisted-engineering-reviewable'],
+  ]
+  for (const [anchor, slug] of compat) {
+    assert.ok(html.includes(`id="${anchor}"`), anchor)
+    assert.ok(html.includes(`<h3 id="${slug}">`), slug)
+  }
+  registry.publications.find(record => record.id === 'PUB-0023').visibility = 'restricted'
+  put(root, registryPath, JSON.stringify(registry))
+  const oneCase = render()
+  assert.doesNotMatch(oneCase, /Melissa Monfre dos Santos|id="kofbank"|article-kofbank-case-study/)
+  assert.match(oneCase, /id="portfolio-investigations"[\s\S]*id="java-payment-core"/)
+  registry.publications.find(record => record.id === 'PUB-0024').status = 'withdrawn'
+  put(root, registryPath, JSON.stringify(registry))
+  assert.doesNotMatch(render(), /id="portfolio-investigations"|id="java-payment-core"|discussions\/29/)
+  assert.throws(() => render(source.replace('## Featured engineering investigations', '## Featured investigations')), /portfolio investigation/i)
+})
+
 test('generates registered canonical documents deterministically and checks drift without writing', t => {
   const root = fixture(t)
   assert.throws(() => buildLearnPages(root, { check: true }), /out of date/)
@@ -286,13 +320,19 @@ test('generates registered canonical documents deterministically and checks drif
       assert.match(html, /class="legacy-page /)
       assert.match(html, /href="css\/legacy.css\?v=/)
       assert.doesNotMatch(html, /href="css\/(?:coredoc|documents).css/)
+    } else if (page.presentation === 'engineering-prompts') {
+      assert.match(html, /aria-label="Engineering scenarios"/)
+      assert.match(html, /<article id="engineering-prompt-reader"/)
+      assert.match(html, /<script src="js\/prompts\.js" defer><\/script>/)
+      assert.equal((html.match(/<button\b/g) ?? []).length, 3)
+      assert.doesNotMatch(html, /<form\b/)
     } else {
       assert.match(html, /aria-label="Table of contents"/)
       assert.match(html, /<details class="learn-document-index">/)
     }
     assert.ok(html.includes(`href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer"`))
     assert.doesNotMatch(html, /(?:href|src)="\.\.\//)
-    assert.doesNotMatch(html, /<script|<button|<form/)
+    if (page.presentation !== 'engineering-prompts') assert.doesNotMatch(html, /<script|<button|<form/)
     assert.match(html, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
     buildLearnPages(root)
     assert.equal(readFileSync(join(root, page.output), 'utf8'), html)

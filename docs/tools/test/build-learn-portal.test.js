@@ -7,7 +7,7 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSy
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import vm from 'node:vm'
-import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading,shell} from '../build-learn-portal.js'
+import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading,eligibleQuestionReading,featuredInvestigations,shell} from '../build-learn-portal.js'
 import {LEARN_PAGES,renderLearnMarkdown,renderLearnPage} from '../build-learn-pages.js'
 import {parseCoreDoc,renderReader} from '../build-learn-coredoc.js'
 import {readLearnAssetVersion} from '../build-learn-assets.js'
@@ -51,25 +51,52 @@ test('portal, document, archive and CoreDoc render the same global footer',()=>{
  assert.match(core,/<a class="brand" href="#top"/)
  assert.equal(core.replace('href="#top"','href="index.html"'),expected)
 })
-test('Home offers the architectural journey in its hero while preserving research, Core and prompt controls',t=>{
+test('Home offers investigations and rules first while preserving architecture, research and prompt controls',t=>{
  const root=fixture(t),html=buildPortal(root).outputs.get('learn/index.html')
- const hero=html.slice(html.indexOf('<div class="container home-opening">'),html.indexOf('<!-- BEGIN GENERATED COREDOC INDEX -->'))
+ const hero=html.slice(html.indexOf('<div class="container home-opening">'),html.indexOf('id="featured-investigations"'))
  assert.equal((html.match(/id="architecture-entry"/g)||[]).length,1)
  assert.equal((html.match(/href="architecture.html"/g)||[]).length,1)
  assert.match(hero,/<h1 id="hero-title">Financial software\.<br \/><em>Open to investigation\.<\/em><\/h1>/)
- assert.match(hero,/<p class="opening-links"><a href="evidence.html">Explore evidence<\/a><a href="core.html">Read the contract<\/a><\/p><p class="home-architecture-entry" id="architecture-entry"><strong>Build with FinKore<\/strong> <a class="text-link" href="architecture.html">Explore the architecture/)
+ assert.match(hero,/<p class="opening-links"><a href="#featured-investigations">Explore real investigations<\/a><a href="#core-explorer">Find a financial rule<\/a><\/p><p class="home-architecture-entry" id="architecture-entry"><a class="text-link" href="architecture.html">Build with FinKore/)
  assert.ok(hero.indexOf('id="architecture-entry"')<hero.indexOf('<p class="meta">'))
- assert.match(hero,/src="img\/IndexFinKore.png"/)
+ assert.match(hero,/srcset="img\/home-hero-350\.webp 350w, img\/home-hero-1050\.webp 1050w"/)
+ assert.match(html,/<link rel="preload" href="fonts\/aspekta-variable\.woff2" as="font" type="font\/woff2" crossorigin \/>/)
  assert.match(hero,/FinKore Core 2\.1\.0 stable/)
  assert.equal((html.match(/class="prompt-category"/g)||[]).length,4)
  assert.equal((html.match(/class="prompt-copy"/g)||[]).length,4)
- for(const id of ['prompt-library','core-explorer','founder'])assert.ok(html.includes('id="'+id+'"'))
- assert.ok(html.indexOf('id="core-explorer"')<html.indexOf('class="collection-directory"'))
- assert.ok(html.indexOf('class="collection-directory"')<html.indexOf('id="prompt-library"'))
- const evidence=html.slice(html.indexOf('<h2>Explore the evidence</h2>'),html.indexOf('class="collection-directory"'))
- assert.match(evidence,/<a href="article-kofbank-case-study.html">What a €7 transfer/)
+ const order=['hero-title','featured-investigations','financial-questions','core-explorer','home-legacy','prompt-library','founder']
+ const positions=order.map(id=>html.indexOf('id="'+id+'"'))
+ assert.ok(positions.every((position,index)=>position>(positions[index-1]??-1)))
+ for(const path of ['code-evidence.html','academic.html','legacy.html','reviews.html'])assert.ok(html.includes('href="'+path+'"'))
+ assert.match(html,/id="home-legacy"[\s\S]*?<h3>What the code cannot [\s\S]*?src="img\/bio-Elaine-Richardson.jpg"[\s\S]*?href="legacy-001-elaine-richardson.html"/)
+ const investigations=html.slice(html.indexOf('id="featured-investigations"'),html.indexOf('id="financial-questions"'))
+ assert.match(investigations,/<a href="article-kofbank-case-study.html">What a €7 transfer/)
+ assert.match(investigations,/<a href="article-java-payment-core-case-study.html">What Leandro Moraes/)
  const core=html.slice(html.indexOf('id="core-explorer"'),html.indexOf('<!-- END GENERATED COREDOC INDEX -->'))
  assert.doesNotMatch(core,/architecture-entry|href="architecture.html"/)
+})
+test('Home question links reuse the Evidence titles and the approval path keeps technical and contextual destinations',()=>{
+ const {outputs}=buildPortal(ROOT,{check:true})
+ const home=outputs.get('learn/index.html'),evidence=outputs.get('learn/evidence.html')
+ const questions=home.match(/<ul class="home-question-list"[^>]*>(.*?)<\/ul>/)[1]
+ const anchors=[...questions.matchAll(/<a href="evidence\.html#([^"]+)">([^<]+)<\/a>/g)]
+ assert.deepEqual(anchors.map(([,id])=>id),['retry-effects','approval-facts-change','rejected-transition','residual-allocation','historical-correction','modernization'])
+ for(const [,id,title] of anchors)assert.ok(evidence.includes(`id="${id}"><h3>${title}</h3>`),id)
+ assert.match(home,/href="evidence.html#engineering-questions">Browse all engineering questions/)
+ assert.match(home,/href="knowledge.html">Open Knowledge Explorer/)
+ const approval=evidence.match(/id="approval-facts-change"([\s\S]*?)<\/li>/)[1]
+ const [rules,context]=approval.split('Professional context and discussion')
+ for(const href of ['article-approval-current-effectiveness.html','coredoc.html#core-004-3','spec-approvals-validity.html#approval-validity-003','spec-approvals-decisions.html#approval-decision-003','implementation-guide.html#approval-effectiveness-after-a-fact-change'])assert.ok(rules.includes('href="'+href+'"'),href)
+ for(const href of ['review-001-vandeir-silva.html#er-0001-f07','engineering-prompts.html#prompt-approval-changes','https://github.com/willgittens/FinKore/discussions/34','https://github.com/willgittens/FinKore/issues/12'])assert.ok(context.includes('href="'+href+'"'),href)
+ const article=outputs.get('learn/article-approval-current-effectiveness.html')
+ for(const id of ['approval.validity.stale-revision-not-effective-001','approval.validity.unchanged-relevant-facts-effective-001'])assert.ok(article.includes(id))
+ assert.match(article,/href="[^"]+\/conformance\/approvals\/validity.json"/)
+ const index=JSON.parse(outputs.get('learn/data/search-index.json')).entries
+ const homeRecord=index.find(record=>record.href==='index.html')
+ for(const [,id,title] of anchors){
+  assert.ok(index.some(record=>record.href==='evidence.html#'+id&&record.title===title))
+  assert.ok(!homeRecord.content.includes(title))
+ }
 })
 test('changed mandatory publication input fails before writes and stale outputs remain unchanged in check mode',t=>{
  const root=fixture(t),path='learn/founder.html',before=read(root,path)
@@ -147,6 +174,29 @@ test('search metadata separates defining identifiers, declared metadata and publ
  const glossary=index.entries.find(entry=>entry.href==='architecture.html#financial-domain-contract-layer')
  assert.equal(glossary.keywords,'');assert.ok(glossary.content.length>glossary.excerpt.length)
 })
+test('public search indexes approved article prose and selected real fragments without reusing interview quotes',()=>{
+ const {outputs}=buildPortal(ROOT,{check:true})
+ const entries=JSON.parse(outputs.get('learn/data/search-index.json')).entries
+ const records=new Map(entries.map(entry=>[entry.href,entry]))
+ assert.equal(records.size,entries.length)
+ const java='article-java-payment-core-case-study.html',kofbank='article-kofbank-case-study.html'
+ assert.match(records.get(java).content,/idempotency key/i)
+ assert.match(records.get(java).content,/extra zero was enough/i)
+ assert.match(records.get(kofbank).keywords,/Melissa Monfre dos Santos/)
+ assert.doesNotMatch(records.get(kofbank).content,/So I chose to reverse the order|I separate two questions that often get confused/)
+ assert.doesNotMatch(records.get(java).content,/All public publications|Challenge a claim or suggest a correction/)
+ for(const [href,term] of [[java+'#what-stayed-in-the-database',/one corresponding creation event/i],[kofbank+'#what-recovery-showed',/one debit and one credit/i]]){
+  const [page,fragment]=href.split('#')
+  assert.ok(outputs.get('learn/'+page).includes('id="'+fragment+'"'))
+  assert.match(records.get(href).content,term)
+  assert.equal(records.get(href).collection,records.get(page).collection)
+ }
+ const publications=json(ROOT,'docs/institutional/editorial/publications.json').publications
+ for(const article of publications.filter(article=>article.format==='article'&&article.visibility==='public'&&['approved','published','corrected'].includes(article.status)))assert.ok(records.get(article.href)?.content,article.id)
+ assert.ok(records.get(java).headings.includes('What stayed in the database?'))
+ assert.ok(records.get(kofbank).headings.includes('What recovery showed'))
+ assert.ok(!entries.some(entry=>/PUB-0011|PUB-0013/.test(entry.keywords)))
+})
 test('dangling file/directory symlinks and traversal cannot supply or receive portal content',t=>{
  const root=fixture(t),outside=mkdtempSync(join(tmpdir(),'finkore-portal-outside-'));t.after(()=>rmSync(outside,{recursive:true,force:true}))
  assert.throws(()=>contained(root,'../outside'),/Invalid/)
@@ -159,9 +209,13 @@ function browser(query=''){
  class Element{constructor(tag='div'){this.tagName=tag;this.children=[];this.events={};this.value='';this.options=[];this.textContent=''}append(...children){this.children.push(...children)}replaceChildren(...children){this.children=children}addEventListener(event,fn){this.events[event]=fn}set innerHTML(_){throw new Error('Unsafe HTML assignment')}}
  const ids=Object.fromEntries(['search-form','search-query','search-collection','search-results','search-status'].map(id=>[id,new Element()]));ids['search-collection'].options=[{value:''},{value:'Core'}]
  let resolveFetch,rejectFetch;const promise=new Promise((resolve,reject)=>{resolveFetch=resolve;rejectFetch=reject})
- const context={URLSearchParams,location:{search:query},document:{getElementById:id=>ids[id],createElement:tag=>new Element(tag)},fetch:()=>promise}
+ const location=new URL('https://finkore.dev/search.html'+query),states=[],events={}
+ const context={URL,URLSearchParams,location,history:{pushState(_state,_title,href){
+  location.href=new URL(href,location).href
+  states.push(location.search)
+ }},addEventListener(event,fn){events[event]=fn},document:{getElementById:id=>ids[id],createElement:tag=>new Element(tag)},fetch:()=>promise}
  vm.runInNewContext(read(ROOT,'learn/js/search.js'),context)
- return {ids,load:data=>resolveFetch({ok:true,json:async()=>data}),fail:()=>rejectFetch(new Error('Unavailable'))}
+ return {ids,states,restore(search){location.search=search;events.popstate?.()},load:data=>resolveFetch({ok:true,json:async()=>data}),fail:()=>rejectFetch(new Error('Unavailable'))}
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve))
 test('search keeps browse links stable on arrival and honors URL and queued user requests',async()=>{
@@ -176,6 +230,27 @@ test('search keeps browse links stable on arrival and honors URL and queued user
  }
  const queued=browser();queued.ids['search-query'].value='Money';queued.ids['search-query'].events.input()
  queued.load(index);await flush();assert.equal(queued.ids['search-results'].children.length,1)
+})
+test('search submits and applies filters to the URL and restores browser history without adding entries',async()=>{
+ const b=browser('?q=Money')
+ b.load({schema_version:'1.0.0',entries:[{title:'Money',excerpt:'Money',collection:'Core',keywords:'',href:'spec-money.html'},{title:'KofBank',excerpt:'Transfer',collection:'Institutional',keywords:'',href:'article-kofbank-case-study.html'}]});await flush()
+ b.ids['search-query'].value='KofBank'
+ b.ids['search-query'].events.input()
+ assert.deepEqual(b.states,[])
+ b.ids['search-form'].events.submit({preventDefault(){}})
+ assert.deepEqual(b.states,['?q=KofBank'])
+ b.ids['search-collection'].value='Core'
+ b.ids['search-collection'].events.change()
+ assert.deepEqual(b.states,['?q=KofBank','?q=KofBank&collection=Core'])
+ assert.match(b.ids['search-status'].textContent,/^0 matching/)
+ b.restore('?q=Money')
+ assert.equal(b.ids['search-query'].value,'Money')
+ assert.equal(b.ids['search-collection'].value,'')
+ assert.match(b.ids['search-status'].textContent,/^1 matching/)
+ b.restore('?q=KofBank&collection=Core')
+ assert.equal(b.ids['search-collection'].value,'Core')
+ assert.match(b.ids['search-status'].textContent,/^0 matching/)
+ assert.equal(b.states.length,2)
 })
 test('search loading and failed fetch states cannot become a misleading zero-result count',async()=>{
  const b=browser();b.ids['search-query'].events.input();assert.match(b.ids['search-status'].textContent,/loading/)
@@ -300,6 +375,58 @@ test('KofBank renders the approved narrative with section headings and its closi
  assert.doesNotMatch(html,/<aside\b|Citing this publication|AI assisted the source review/)
 })
 
+test('featured investigations reuse approved case records and keep article fragments conditional on eligibility',()=>{
+ const publications=json(ROOT,'docs/institutional/editorial/publications.json').publications
+ const paths=['article-kofbank-case-study.html','article-java-payment-core-case-study.html']
+ const featured=featuredInvestigations(publications)
+ const homeFeatured=featuredInvestigations(publications,{home:true})
+ assert.equal(featured,featuredInvestigations([...publications].reverse()))
+ const targets=html=>[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1])
+ assert.deepEqual(targets(featured),paths)
+ assert.deepEqual(targets(homeFeatured),paths)
+ assert.match(homeFeatured,/The €7 in the title is illustrative\. In a local KofBank test, the BRL 7\.00 transfer call returned an error after both balances changed/)
+ assert.match(homeFeatured,/one committed charge and its outbox creation event/)
+ for(const name of ['Melissa Monfre dos Santos','Leandro Moraes'])assert.ok(homeFeatured.includes(name))
+ for(const change of [{status:'withdrawn'},{status:'superseded'},{visibility:'review'},{permission:'restricted'},{type:'legacy_interview'}]){
+  const filtered=publications.map(p=>p.id==='PUB-0023'?{...p,...change}:p)
+  assert.deepEqual(targets(featuredInvestigations(filtered)),[paths[1]])
+  assert.deepEqual(targets(featuredInvestigations(filtered,{home:true})),[paths[1]])
+ }
+ const {outputs}=buildPortal(ROOT,{check:true})
+ const home=outputs.get('learn/index.html'),catalogue=outputs.get('learn/publications.html')
+ assert.ok(home.includes(homeFeatured))
+ assert.ok(catalogue.includes(featured))
+ assert.ok(catalogue.indexOf('id="featured-investigations"')<catalogue.indexOf('id="publication-filter"'))
+ const index=JSON.parse(outputs.get('learn/data/search-index.json')).entries
+ for(const href of ['index.html','publications.html']){
+  const page=index.find(entry=>entry.href===href)
+  assert.ok(!page.headings.includes('Featured investigations'))
+ }
+ const evidence=outputs.get('learn/evidence.html')
+ assert.match(evidence,/id="retry-effects"[\s\S]*article-kofbank-case-study\.html#what-recovery-showed/)
+ assert.match(evidence,/id="retry-effects"[\s\S]*article-java-payment-core-case-study\.html#what-stayed-in-the-database/)
+ assert.match(evidence,/id="rejected-transition"[\s\S]*article-kofbank-case-study\.html#two-errors-two-different-outcomes/)
+ assert.match(read(ROOT,'learn/coredoc.html'),/id="core-002-3"[\s\S]*href="evidence\.html#rejected-transition"/)
+
+ const id='PUB-0023',path=paths[0],href=path+'#what-recovery-showed'
+ assert.equal(eligibleQuestionReading(href,id,new Map()),false)
+ const eligible=new Map([[id,{href:path,content:'<h2 id="what-recovery-showed">Recovery</h2>'}]])
+ assert.equal(eligibleQuestionReading(href,id,eligible),true)
+ assert.equal(eligibleQuestionReading(paths[1]+'#what-recovery-showed',id,eligible),false)
+ assert.throws(()=>eligibleQuestionReading(path+'#missing',id,eligible),/Missing public article question fragment/)
+})
+
+test('approval article shows the recorded editorial review while preserving pending technical outcomes',()=>{
+ const {outputs}=buildPortal(ROOT,{check:true})
+ const html=outputs.get('learn/article-approval-current-effectiveness.html')
+ assert.match(html,/The FinKore maintainer approved the article for editorial use/)
+ assert.match(html,/Independent specialist validation and consumer-owned financial execution are outside the evidence presented here/)
+ assert.match(html,/<code>PENDING<\/code>/)
+ assert.doesNotMatch(html,/by this draft|datePublished/)
+ const index=JSON.parse(outputs.get('learn/data/search-index.json')).entries
+ assert.ok(!index.some(record=>/PUB-0011|PUB-0013/.test(record.keywords)))
+})
+
 test('publication metadata derives the canonical release and does not invent finding dates',t=>{
  const root=fixture(t),result=buildPortal(root),manifest=JSON.parse(result.outputs.get('learn/data/publications.json'))
  assert.equal(manifest.schema_version,'1.1.0')
@@ -331,6 +458,14 @@ test('Network offers scoped review and separate reuse choices without publishing
  assert.match(network,/id="scoped-review"/)
  assert.match(network,/review-packages\.md/)
  assert.match(network,/does not automatically authorize quotation/)
+ assert.match(network,/href="https:\/\/github\.com\/willgittens\/FinKore\/issues"/)
+ assert.match(network,/href="https:\/\/github\.com\/willgittens\/FinKore\/discussions\/42"/)
+ assert.match(network,/href="legacy-001-elaine-richardson\.html"/)
+ assert.ok(network.indexOf('Suggest a correction')<network.indexOf('id="club"'))
+ const guide=read(ROOT,'learn/contributing.html')
+ assert.match(guide,/GitHub restricts upstream Pull Request creation to collaborators/)
+ assert.doesNotMatch(guide,/can go straight to a Pull|Anyone may[\s\S]{0,200}submit Pull Requests/)
+
  for(const value of result.outputs.values())assert.doesNotMatch(value,/PRIVATE_FOUNDER_ANNOUNCEMENT_MARKER/)
 })
 
@@ -355,15 +490,27 @@ test('Founder profile cannot inherit authorization from M06 or expose unselected
  assert.throws(()=>buildPortal(root),/asset approval is unavailable/)
 })
 
-test('About owns What/Who/How while Home ends with participation then the existing biography',t=>{
+test('About places the exact locally approved introduction behind its own receipt',t=>{
+ const root=fixture(t),assets='docs/institutional/founder/communication-assets.md'
+ const out=buildPortal(root).outputs,about=out.get('learn/about.html'),home=out.get('learn/index.html')
+ assert.match(about,/id="who"[\s\S]*?Connect on LinkedIn[\s\S]*?I started my career working with COBOL\./)
+ assert.match(about,/I maintain FinKore’s technical direction and bring those contributions together with clear attribution\./)
+ assert.doesNotMatch(home,/I started my career working with COBOL/)
+ writeFileSync(join(root,assets),read(root,assets).replace('I started my career working with COBOL.','I started my career working with COBOL and mainframes.'))
+ assert.throws(()=>buildPortal(root),/About introduction lacks exact local approval/)
+})
+
+test('About owns What/Who/How while Home ends with the existing biography and participation',t=>{
  const root=fixture(t),out=buildPortal(root).outputs,about=out.get('learn/about.html'),home=out.get('learn/index.html')
  for(const id of ['what','who','how'])assert.ok(about.includes('id="'+id+'"'))
  for(const image of ['initiative.jpg','bio-will-gittens.jpg','governance.jpg'])assert.ok(about.includes('img/'+image))
  assert.ok(about.includes('itemid="https://finkore.dev/#initiative"'));assert.ok(about.includes('itemid="https://finkore.dev/founder.html#person"'))
  assert.doesNotMatch(about,/<script\b|<form\b|<input\b|<button\b/)
- assert.ok(home.indexOf('participation split-panel')<home.indexOf('founder-summary'))
+ assert.ok(home.indexOf('founder-summary')<home.indexOf('participation split-panel'))
  const founder=home.slice(home.indexOf('class="section container founder-summary"'))
  assert.match(founder,/<a href="founder-cases.html">Read the engineering cases<\/a>/)
+ assert.match(founder,/<a href="about.html#how">How decisions are made<\/a>/)
+ assert.match(founder,/<a href="network.html">Find a way to contribute<\/a>/)
  assert.doesNotMatch(home,/Visual identity acknowledgment|savoiabarker\.com/)
  assert.ok(home.includes('id="partners"'));assert.ok(about.includes('savoiabarker.com'))
  const entries=JSON.parse(out.get('learn/data/search-index.json')).entries

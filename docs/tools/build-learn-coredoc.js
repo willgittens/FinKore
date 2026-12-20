@@ -167,7 +167,7 @@ ${doc.principles.map(p => `        <section class="core-principle" id="${p.ancho
 ${p.rules.map(r => `          <article class="core-rule" tabindex="-1" id="${anchor(r.id)}" aria-labelledby="${anchor(r.id)}-title">
             <header id="${slug(`${r.id} — ${r.title}`)}"><p class="eyebrow">${r.id}</p><h3 id="${anchor(r.id)}-title">${escape(r.title)}</h3><a class="core-permalink" href="#${anchor(r.id)}" aria-label="Direct link to ${r.id}">Link to this rule <span aria-hidden="true">#</span></a></header>
 ${r.sections.map((s, i) => `            <section class="core-rule-section${i === 0 ? ' core-rule-statement' : ''}"><h4>${escape(s.title)}</h4>${renderMarkdown(s.body)}</section>`).join('\n')}
-            ${history(r)}${related(r.id)}
+            ${history(r)}${related(r.id)}${r.id === 'CORE-002.3' ? '\n            <p class="core-prose"><a href="evidence.html#rejected-transition">Explore investigations and evidence about rejected actions</a></p>' : ''}
             ${ruleNavigation(doc, r)}
           </article>`).join('\n')}
         </section>`).join('\n')}

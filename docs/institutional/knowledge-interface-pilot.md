@@ -359,6 +359,8 @@ run financial cases or establish the formal eighteen-case evaluation. The next
 evaluation decisions for this run were recorded before collection. Later evaluations
 retain the same need for explicit candidate, inputs and controlled source conditions.
 
+<a id="frozen-internal-evaluation-2026-12-10"></a>
+
 ## Frozen internal evaluation — 2026-12-10
 
 [KIF-D04](decision-log.md#kif-d04-approved-local-evaluation-and-prospective-freeze)

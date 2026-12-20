@@ -11,14 +11,41 @@ current execution evidence.
 
 ## Unreleased
 
+### FinKore 2.4.0 — Discovery & Simplification
+
+- Search with financial terms and questions in English or Portuguese. Exact
+  requirement identifiers still open their defining sections directly.
+- Find practical investigations and financial questions from the [FinKore home
+  page](../../learn/index.html). Follow the KofBank recovery and Java Payment Core
+  concurrency investigations from observed effects to the rules, acceptance
+  cases and limits of each claim.
+- See who maintains FinKore in [About](../../learn/about.html), explore the
+  [founder’s engineering portfolio](../../learn/founder-cases.html), and find
+  ways to contribute professional experience or technical feedback through
+  [Network](../../learn/network.html).
+- Use [applied engineering prompts](../../learn/engineering-prompts.html) with
+  linked sources and copyable text. The experimental Money rounding review
+  Skill retains its pinned scope and awaits human review of its trial outcomes.
+- Browse a shorter homepage on mobile with lightweight responsive images and
+  direct links to rules, evidence and prompts.
+
+FinKore Core 2.1.0 remains the stable financial contract. The specification,
+portable acceptance cases, and Agentic operation semantics are unchanged.
+
+The 2026-12-20 npm advisory check reported zero known advisories across the five
+locked development dependencies used by the repository tooling.
+
+## FinKore 2.2.4 — More focused evidence
+
 <a id="finkore-222-complexity-reduction"></a>
 <a id="finkore-221-architectural-positioning-knowledge-interface-pilot"></a>
 <a id="finkore-223-simpler-readers-and-maintenance"></a>
 
-### FinKore 2.2.4 — More focused evidence
-
-This local candidate includes the unreleased work from 2.2.1 through 2.2.3.
-FinKore 2.2.0 remains the latest published project release, under tag `2.2`.
+Project release published on GitHub as **Version 2.2.4**, using tag
+[`2.2.4`](https://github.com/willgittens/FinKore/releases/tag/2.2.4), at
+`2026-12-17T22:36:56Z` (23:36:56 Europe/Berlin). The tag resolves to commit
+`4a61c94da39b73734de7d7385413cb7aad3b216b` and includes development work from
+2.2.1 onward.
 
 - Start from a [financial engineering question](../../learn/evidence.html)
   to find a rule and supporting evidence. Search accepts English and Portuguese

@@ -228,24 +228,24 @@ function localLinkTarget(file, target) {
   }
 }
 
-function githubSlug(value) {
+function githubSlug(value, preserveSpacing) {
   return value
     .trim()
     .toLowerCase()
     .replace(/<[^>]*>/g, '')
     .replace(/[`*_~]/g, '')
     .replace(/[^\p{L}\p{N}\s_-]/gu, '')
-    .replace(/\s+/g, '-')
+    .replace(preserveSpacing ? /\s/g : /\s+/g, '-')
 }
 
-export function markdownAnchors(path) {
+export function markdownAnchors(path, { preserveSpacing = false } = {}) {
   const text = readFileSync(path, 'utf8')
   const anchors = new Set()
   const counts = new Map()
   for (const line of text.split('\n')) {
     const heading = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/)?.[1]
     if (heading !== undefined) {
-      const base = githubSlug(heading)
+      const base = githubSlug(heading, preserveSpacing)
       const count = counts.get(base) ?? 0
       counts.set(base, count + 1)
       anchors.add(count === 0 ? base : `${base}-${count}`)

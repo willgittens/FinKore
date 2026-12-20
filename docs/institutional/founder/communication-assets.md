@@ -306,6 +306,16 @@ technical leadership. This background informs his work on explicit financial
 software behavior and inspectable technical foundations.
 
 
+## BIO-ABOUT — First-person About introduction
+**Approval:** Accepted for local Learn generation on About in the
+[Round 4 founder introduction receipt](../decision-log.md#round-4-founder-introduction).
+
+I started my career working with COBOL. Later, I worked on web applications in banking, on B2B purchasing and payment platforms, and on e-commerce payment integrations. Since 2022, my work has focused on front-end engineering and technical leadership for accounts-payable automation and expense management.
+
+As technologies change, the reasons for financial decisions can get lost. A team modernizing a system still needs to know which facts an approval depended on, what an interrupted transfer recorded, and how to verify the result. I created FinKore to investigate those questions and preserve what experienced practitioners and software authors can teach us about them.
+
+I maintain FinKore’s technical direction and bring those contributions together with clear attribution. Explicit rules and acceptance cases give engineers and AI assistants sources to check and expected results to test in their own systems.
+
 ## BIO-PROFILE — Professional profile integration
 
 **Approval:** Accepted for local adaptation under the founder's explicit professional-profile integration request and supplied material on 2026-11-27; see the [authorization](../decision-log.md#founder-professional-profile-integration).

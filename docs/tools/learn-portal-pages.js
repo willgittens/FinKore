@@ -39,10 +39,20 @@ export const APPLIED_PUBLICATIONS = Object.freeze({
 })
 export const PORTAL_DOCUMENTS = [
   {source:'docs/institutional/architectural-positioning.md',output:'learn/architecture.html',label:'Architecture',title:'Building financial software with FinKore',description:'Use financial rules, research and acceptance cases to guide design, implementation and verification in your own stack.',presentation:'architecture',documentNavigation:false},
-  {source:'docs/institutional/website/prompt-library.md',output:'learn/engineering-prompts.html',label:'Engineering prompts',title:'Source-checking engineering prompts',description:'Three versioned engineering prompts alongside four retained exploration prompts; source checks, privacy and consumer boundaries.',documentNavigation:false},
+  {source:'docs/institutional/website/prompt-library.md',output:'learn/engineering-prompts.html',label:'Engineering prompts',title:'Source-checking engineering prompts',description:'Three versioned engineering prompts alongside four retained exploration prompts; source checks, privacy and consumer boundaries.',presentation:'engineering-prompts',documentNavigation:false},
   {source:'docs/institutional/website/responsibilities.md',output:'learn/responsibilities.html',label:'Responsibility view',title:'Financial software responsibilities',description:'Separate current financial obligations from consumer-owned design, persistence, authorization, integrations and execution.',presentation:'responsibility-view',documentNavigation:false},
   {source:'conformance/README.md',output:'learn/conformance.html',label:'Conformance',title:'Portable acceptance cases',description:'Understand manifest discovery, published cases, traceability and consumer-owned financial execution.',documentNavigation:false},
   {source:'agentic/README.md',output:'learn/agentic.html',label:'Agentic Contract',title:'Operation semantics for machine clients',description:'Explore discoverable operation contracts, effects and safety boundaries without implying an executable agent service.',documentNavigation:false},
   // Keep the registered PUB-0008 title while giving its reader a plain display title.
-  {source:'docs/institutional/founder/engineering-portfolio.md',output:'learn/founder-cases.html',label:'Engineering portfolio',title:'Six demonstrations through inspectable work',readerTitle:'Engineering portfolio',description:'Explore six FinKore engineering cases, from making rounding predictable to reviewing AI-assisted work, with links to the artifacts behind each decision.',documentNavigation:false},
+  {source:'docs/institutional/founder/engineering-portfolio.md',output:'learn/founder-cases.html',label:'Engineering portfolio',title:'Six demonstrations through inspectable work',readerTitle:'Engineering portfolio',description:'Explore six FinKore engineering cases, from making rounding predictable to reviewing AI-assisted work, with links to the artifacts behind each decision.',presentation:'founder-portfolio',tocDepth:3,documentNavigation:false},
 ]
+
+export function isActivePublicArticle(publication) {
+  return publication.format === 'article' && publication.visibility === 'public' &&
+    ['approved', 'published', 'corrected'].includes(publication.status) &&
+    ['cleared', 'existing_public_scope'].includes(publication.permission) && publication.approval?.state === 'recorded'
+}
+
+export function eligibleInvestigations(publications) {
+  return publications.filter(publication => publication.type === 'technical_case_study' && isActivePublicArticle(publication))
+}

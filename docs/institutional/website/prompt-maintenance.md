@@ -7,9 +7,12 @@ The four original Home sections retain their exact wording, headings and copy
 interface; their IDs/revision metadata were first recorded on 2026-12-01, not
 backdated to an invented earlier prompt release. The three applied records add
 objective, audience/context, privacy/limits, source version, revision/history and
-evaluation scope. They are selectable blockquotes in a static reader. Metadata
-stays outside the copied text; there is no new copy control or model connection.
-Home still has four topics/eight controls, with Core initially selected.
+evaluation scope. They are selectable blockquotes in the engineering reader,
+with a dedicated copy action and accessible status for each prompt.
+The clipboard payload is the rendered approved quote, including the source
+URLs and quote-line breaks. Metadata sits outside it. Home keeps four topics
+and eight controls, with Core initially selected, and links to the applied
+reader. Neither reader connects to a model.
 
 The [source adapter](../../tools/learn-prompts.js) checks exact identities, official
 source URLs/files, Core version and any literal requirement/operation IDs. Human
@@ -21,12 +24,11 @@ Source changes require impact review; changed prompt wording/context needs a new
 revision/history entry and applicable renewed approval. Do not refresh dates or
 receipts just to silence drift. Keep prior versions in ordinary Git history.
 
-HTML/manual selection and the canonical Markdown link meet the current need.
-No machine-readable prompt export is selected: it adds a second public format
-without an integration use case. Existing site search metadata is not a second
-prompt-text catalog. No private inputs, provider credentials or responses belong
-in the prompt source. Publication/deployment and external distribution remain
-separate from acceptance of wording.
+Manual selection and the canonical Markdown link remain available with
+JavaScript disabled or clipboard access denied. Use the existing page-specific
+interaction checks for the exact applied controls and Home profile. The reader
+does not collect inputs, read the clipboard, or retain responses. Publication
+and external distribution remain separate from acceptance of wording.
 
 ## Twelve proposed categories and disposition
 

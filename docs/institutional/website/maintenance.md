@@ -89,10 +89,36 @@ visible question and summary in search. Add English or Portuguese search terms
 only where they lead to that question, then run `npm run website:build` and the
 search-ranking tests.
 
-Search first matches every query term after removing common question words.
-When a longer query has no strict matches, the browser can rank records with
-several matching words, giving more weight to titles and keywords. Identifier
-lookups and short topic searches retain their strict behavior.
+Home and Publications reuse the same featured-investigation selection in the
+portal generator. It links eligible active case studies PUB-0023 and PUB-0024
+using their registered titles and credits. Publications uses the registered
+summaries. Home describes the observations from the two local investigations.
+The catalogue and filters remain separate. Research & Evidence may link directly to article sections after the
+generator verifies both the publication's eligibility and the rendered fragment.
+
+
+Search prioritizes defining identifiers and then uses term coverage and the
+strength of the matching field for questions and subjects. It recognizes
+some inflections and uses a small set of lower-weight related financial
+terms. These relationships guide discovery. The linked reader owns the
+financial meaning and its limits. Exact title, subject and heading matches
+carry more weight than incidental text. The regression fixture in
+`docs/tools/test/fixtures/search-relevance.json` records why a destination
+fits a representative query.
+
+Approved public articles contribute bounded text and headings from the
+existing renderer. Selected sections of the two investigations resolve to
+their existing anchors. Withdrawn or superseded articles keep notice
+metadata in search. Participant quotations limited to their article,
+held content, and reader navigation stay out of the indexed article text.
+Technical readers reserve part of their search excerpt for existing examples,
+dependency declarations or conformance discovery guidance. The reader retains
+the complete source and context.
+
+Search runs in the browser. Typing updates results locally. Submitting the
+form or changing the collection records the query in browser history, and
+back/forward restores the earlier search. Empty results show existing
+browse paths. Failure and loading have their own status messages.
 
 `website:build` is deterministic for fixed sources, saved selections and the
 committed cache identifier. The home page's `css/styles.css?v=<identifier>`
@@ -169,29 +195,40 @@ and copies only the selected visible prompt text on visitor request. All prompts
 remain readable without JavaScript; denied clipboard access offers manual
 selection of the prompt text. Its script and eight controls have their own exact
 Home interaction profile. Search has its own profile. The library appears
-after the CoreDoc and evidence introductions.
+after the CoreDoc explorer, evidence collections and Legacy interview.
 The initial topic is FinKore core, with the prompt “How can I use FinKore in my
 project?”. The section uses no illustration.
 
-Home's hero includes the single `architecture-entry` after the research/Core
-links and before the Core status. Its restrained “Explore the architecture” link
-retains the original fragment; the later CoreDoc block no longer duplicates it.
+Home's hero links to the featured investigation section and the generated
+CoreDoc explorer. Its single `architecture-entry` stays below these actions and
+above the Core status. If neither investigation is eligible, the first action
+leads to Publications. The feature keeps Publications' selection, credits and
+destinations. Home uses two editorial columns where space permits.
+The hero preloads the existing local Aspekta font and uses 350 and 1050 px
+WebP sizes derived from the unchanged `learn/img/IndexFinKore.png`. Both sizes
+retain the source proportions and composition. The release checker verifies
+each responsive image URL against local assets.
 
-Home's content order is Hero → Explore the CoreDoc → Four ways into the evidence
-→ Prompt Library → From the Legacy Archive → Find a way to contribute → Founder.
-The selected findings remain available through Research & Evidence; their former
-introduction is not a Home section. The Home visual-identity acknowledgment has been
-removed; source attribution remains in the repository introduction. Preserve original
-fragment compatibility when changing this sequence. The old rounding
-and foundation entry fragments now lead into the CoreDoc index. Edit the portal
-template and regenerate rather than hand-editing `learn/index.html`. Participation's
-extra outer spacing belongs above the banner (5rem desktop, 3rem mobile), with no
-extra bottom margin before Founder.
+The Home template renders the hero, investigations, six financial questions,
+the CoreDoc explorer, the evidence collections with the Legacy interview,
+the prompt library, then founder and participation. The Home question links
+read their titles and fragments from the Evidence directory in
+`build-learn-portal.js`. Keep search excerpts and the connected technical,
+professional and discussion links on their owning records. The approval
+question reaches the approved article and its examples and acceptance cases.
+GitHub Discussion #34 and Issue #12 are allowed on Evidence at their exact
+destinations. The Legacy feature retains Elaine Richardson's approved
+portrait and original interview route. Preserve original fragment
+compatibility when moving these sections, including the old rounding and
+foundation fragments in the generated CoreDoc index. Build from the portal
+template and scoped styles instead of editing `learn/index.html`.
 
-About is a portal composition of approved sources, not another biography or
-governance authority. Edit its selected presentation in `build-learn-portal.js`;
-the accepted personal assets, contributor authority and source restrictions remain
-canonical. Use native details for deeper career/repository material and preserve
+About composes approved sources in `build-learn-portal.js`. Its first-person
+introduction uses BIO-ABOUT and the exact local approval in the decision log.
+Keep the portfolio and professional contact visible before the narrative.
+The portfolio uses the eligibility filter shared with the Home and Publications
+investigations and keeps both the named headings and the original case anchors.
+Use native details for deeper career/repository material and preserve
 What/Who/How and old source fragments. Internal navigation goes directly to About;
 the three exact legacy routes in `ABOUT_ALIASES` provide static refresh/fallback
 only and cannot authorize new redirect destinations or client scripts. Keep them
@@ -199,14 +236,13 @@ out of search/sitemap while validating their callable targets. CSS changes requi
 the complete `learn:build`, followed by deterministic checks and mobile/keyboard/no-JS
 review of both content and compatibility routes. Local generation is not deployment.
 
-The same canonical file owns all seven prompt identities, revisions, metadata and
-texts. The approved `engineering-prompts.html` reader adds three source-checking
-prompts for auditability, changed approval facts and financial AI boundaries.
-Visitors select those texts manually; metadata stays outside the selectable prompt
-blocks. The reader has no script, copy button or model connection. The separate
-Home link was removed at the maintainer's request on 2026-12-06. Search and
-contextual links from PUB-0017, PUB-0018 and PUB-0020 provide discovery
-without changing the original Home texts, script or eight-control profile.
+The same canonical file owns all seven prompt identities, revisions, metadata
+and texts. Home links to the three source-checking prompts for auditability,
+changed approval facts and financial AI boundaries in `engineering-prompts.html`.
+The applied reader copies the approved quote linked to the activated button
+and preserves manual selection. Its three controls have their own exact
+release profile. Home retains the four texts and its eight controls. Search
+and contextual links from PUB-0017, PUB-0018 and PUB-0020 remain available.
 
 Follow [prompt maintenance](prompt-maintenance.md) for category dispositions,
 revision/source checks and the accepted static adversarial rubric. The generator
