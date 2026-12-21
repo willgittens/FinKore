@@ -17,6 +17,12 @@ const searchPage = '/search.html'
 const promptsPage = '/engineering-prompts.html'
 const indexPage = '/index.html'
 const indexRedirectStatuses = [301, 302, 307, 308]
+const httpDeadlineMs = 8000
+const transportTimeouts = new Set(['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'])
+const safeTransportCodes = new Set([
+  ...transportTimeouts, 'EAI_AGAIN', 'ENOTFOUND', 'ECONNREFUSED', 'ECONNRESET', 'ENETUNREACH', 'EHOSTUNREACH',
+  'UND_ERR_SOCKET', 'CERT_HAS_EXPIRED', 'ERR_TLS_CERT_ALTNAME_INVALID', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE',
+])
 const promptsScript = /<script src="(js\/prompts\.[a-f0-9]{64}\.js)" defer><\/script>/
 const searchScript = /<script src="(js\/search\.[a-f0-9]{64}\.js)" data-index="(data\/search-index\.[a-f0-9]{64}\.json)" defer><\/script>/
 const mime = {
@@ -107,29 +113,44 @@ function checkRepresentation(assets, path, response, browser = false) {
 export async function fetchLiveLearnAssets(origin, assets, get = fetch) {
   const results = []
   for (const path of assets.keys()) {
-    let response
-    const options = { credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(8000) }
+    let requestPath = path
+    let readingBody = false
+    const started = performance.now()
+    const options = { credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(httpDeadlineMs) }
     try {
-      response = await get(new URL(path, origin), options)
+      let response = await get(new URL(requestPath, origin), options)
       // A host may redirect the root to its exact same-origin index document.
       const location = response.headers.get('location')
       if (path === '/' && indexRedirectStatuses.includes(response.status) && location &&
           URL.parse(location, origin)?.href === new URL(indexPage, origin).href) {
         await response.body?.cancel().catch(() => {})
-        response = await get(new URL(indexPage, origin), options)
+        requestPath = indexPage
+        response = await get(new URL(requestPath, origin), options)
       }
       if (response.status !== 200) {
         await response.body?.cancel().catch(() => {})
         checkRepresentation(assets, path, { status: response.status })
       }
+      readingBody = true
       const body = Buffer.from(await response.arrayBuffer())
       results.push(checkRepresentation(assets, path, { status: response.status, type: response.headers.get('content-type'), body }))
     } catch (error) {
       if (error instanceof DeliveryError) throw error
-      const timeout = options.signal.aborted || error.name === 'TimeoutError' || error.name === 'AbortError' ||
-        ['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(error.cause?.code)
+      const cause = error?.cause
+      const transportErrors = cause instanceof AggregateError ? cause.errors : []
+      const codes = [...new Set([error, cause, ...transportErrors].map(item => item?.code).filter(code => safeTransportCodes.has(code)))]
+      const deadlineReached = options.signal.aborted
+      const timeout = deadlineReached || ['TimeoutError', 'AbortError'].includes(error?.name) ||
+        codes.some(code => transportTimeouts.has(code))
+      const outcome = timeout ? 'HTTP timed out' : 'HTTP request failed'
+      const stage = readingBody ? 'while reading the HTTP 200 body' : 'before response headers'
+      const elapsed = Math.round(performance.now() - started)
+      const details = requestPath === path ? [] : [`redirect destination ${requestPath}`]
+      if (deadlineReached) details.push(`${httpDeadlineMs} ms verifier deadline reached`)
+      details.push(...codes)
+      const context = details.length ? ` (${details.join(', ')})` : ''
       throw new DeliveryError(timeout ? 'HTTP_TIMEOUT' : 'HTTP_UNAVAILABLE', path,
-        timeout ? 'HTTP timed out waiting for the resource.' : 'HTTP could not retrieve the resource.')
+        `${outcome} ${stage} after ${elapsed} ms${context}.`)
     }
   }
   return results

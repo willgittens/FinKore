@@ -85,9 +85,35 @@ test('live verification classifies failed HTTP responses and rejects unapproved 
   ]) {
     await assert.rejects(fetchLiveLearnAssets(origin, assets, simulate({ [path]: alteration })), { code, path })
   }
-  await assert.rejects(fetchLiveLearnAssets(origin, assets, async () => {
-    throw new DOMException('private upstream text', 'TimeoutError')
-  }), { code: 'HTTP_TIMEOUT', path: '/' })
+})
+
+test('HTTP diagnostics identify connection errors, a redirect destination and a stalled body', async () => {
+  const marker = 'PRIVATE_FIXTURE_SECRET\n::warning::fake'
+  const transportError = new TypeError(marker, { cause: new AggregateError([
+    Object.assign(new Error(marker), { code: 'ETIMEDOUT' }),
+    Object.assign(new Error(marker), { code: 'ENETUNREACH' }),
+    Object.assign(new Error(marker), { code: marker }),
+  ], marker) })
+  const front = new Map([['/', assets.get('/')]])
+  const failures = [
+    [async () => { throw transportError }, /before response headers after \d+ ms \(ETIMEDOUT, ENETUNREACH\)/],
+    [async url => {
+      if (url.pathname === '/') return new Response(null, { status: 308, headers: { Location: '/index.html' } })
+      throw new DOMException(marker, 'TimeoutError')
+    }, /before response headers after \d+ ms \(redirect destination \/index\.html\)/],
+    [async () => new Response(new ReadableStream({
+      start(controller) { controller.error(new DOMException(marker, 'TimeoutError')) },
+    })), /while reading the HTTP 200 body after \d+ ms/],
+  ]
+  for (const [get, detail] of failures) {
+    await assert.rejects(fetchLiveLearnAssets(origin, front, get), error => {
+      assert.equal(error.code, 'HTTP_TIMEOUT')
+      assert.equal(error.path, '/')
+      assert.match(error.message, detail)
+      assert.doesNotMatch(error.message, /PRIVATE_FIXTURE_SECRET|::warning::/)
+      return true
+    })
+  }
 })
 
 test('an accepted root redirect cannot hide an unapproved second hop or a stale destination', async () => {

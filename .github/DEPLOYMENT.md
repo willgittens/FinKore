@@ -215,6 +215,11 @@ When Node succeeds and Chrome receives an access denial, check public hosting
 access from the runner before retrying. Only passed public verification
 completes delivery acceptance.
 
+For an HTTP timeout, use the reported stage, elapsed time and transport code
+to correlate the request with the runner and hosting logs. The verifier
+reports when its eight-second deadline expires. An earlier transport timeout
+can also occur before response headers arrive.
+
 Run the same read-only verification from the exact published checkout with
 Node 24, Chrome and the locked dependencies installed.
 
