@@ -10,11 +10,13 @@ import { appendFileSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
-import { withLiveLearnBrowser } from './live-learn-browser.js'
+import { LiveLearnBrowserError, withLiveLearnBrowser } from './live-learn-browser.js'
 import { readPromptLibrary } from './learn-prompts.js'
 
 const searchPage = '/search.html'
 const promptsPage = '/engineering-prompts.html'
+const indexPage = '/index.html'
+const indexRedirectStatuses = [301, 302, 307, 308]
 const promptsScript = /<script src="(js\/prompts\.[a-f0-9]{64}\.js)" defer><\/script>/
 const searchScript = /<script src="(js\/search\.[a-f0-9]{64}\.js)" data-index="(data\/search-index\.[a-f0-9]{64}\.json)" defer><\/script>/
 const mime = {
@@ -24,12 +26,34 @@ const mime = {
 }
 const hash = body => createHash('sha256').update(body).digest('hex')
 
+const guidance = {
+  HTTP_ACCESS_DENIED: 'Check public hosting access from the verification runner.',
+  HTTP_RATE_LIMITED: 'Check the public host rate limit and retry later.',
+  HTTP_TIMEOUT: 'Check DNS, connectivity and hosting response times.',
+  HTTP_UNAVAILABLE: 'Check public hosting availability and runner connectivity.',
+  HTTP: 'Check that the exact resource was published and is publicly available.',
+  UNEXPECTED_REDIRECT: 'Check the public routing for the requested resource.',
+  CONTENT_TYPE: 'Check the media type configured by the host.',
+  REVISION_MISMATCH: 'Compare the published resource with this checkout and check cache propagation.',
+  INDEX_INCOMPATIBLE: 'Check that Search uses the index paired with this checkout.',
+  BROWSER_STARTUP: 'Check the Chrome executable and runner browser setup.',
+  BROWSER_NAVIGATION: 'Check whether Chrome can open this public page.',
+  BROWSER_RESOURCE_CAPTURE: 'Check resource loading and Chrome DevTools support.',
+  SEARCH_INITIALIZATION: 'Check whether the paired script and index initialize Search.',
+  SEARCH_RELEVANCE: 'Run the full search corpus against the published checkout.',
+  PROMPT_VISIBILITY: 'Check prompt controls and the associated reader in Chrome.',
+  CLIPBOARD_VERIFICATION: 'Check the exact copy payload and accessible status in Chrome.',
+  EXPECTED_TREE: 'Run the Learn build and checks from the exact published checkout.',
+  OPTIONS: 'Check the origin and verifier options.',
+  VERIFIER: 'Check the local verifier setup and the workflow step logs.',
+}
+const external = new Set(['HTTP_ACCESS_DENIED', 'HTTP_RATE_LIMITED', 'HTTP_TIMEOUT', 'HTTP_UNAVAILABLE'])
+
 class DeliveryError extends Error {
   constructor(code, path, detail) {
     super(`${code} ${path}: ${detail}`)
     this.code = code
     this.path = path
-    this.detail = detail
   }
 }
 
@@ -48,7 +72,7 @@ export function readLiveLearnContract(root) {
   require(searchLinks && homeLink && promptsLink?.[1] === homeLink[1], 'EXPECTED_TREE', '/', 'Generate Learn with matching versioned search and prompt assets.')
   const [searchClient, index, promptClient] = [searchLinks[1], searchLinks[2], homeLink[1]].map(path => '/' + path)
   const assets = new Map([
-    ['/', home], ['/index.html', home], [searchPage, search], [promptsPage, prompts],
+    ['/', home], [indexPage, home], [searchPage, search], [promptsPage, prompts],
     ...[searchClient, index, promptClient].map(path => [path, read(path.slice(1))]),
   ])
   for (const path of [searchClient, index, promptClient]) {
@@ -63,8 +87,13 @@ export function readLiveLearnContract(root) {
 
 function checkRepresentation(assets, path, response, browser = false) {
   const label = browser ? 'Chrome' : 'HTTP'
-  require(response, 'INTERACTION', path, `${label} did not request the expected resource.`)
-  require(response.status === 200, 'HTTP', path, `${label} returned status ${response.status}.`)
+  require(response, 'BROWSER_RESOURCE_CAPTURE', path, 'Chrome did not capture the expected resource.')
+  const status = response.status
+  const code = [401, 403].includes(status) ? 'HTTP_ACCESS_DENIED'
+    : status === 429 ? 'HTTP_RATE_LIMITED'
+    : status >= 500 && status <= 599 ? 'HTTP_UNAVAILABLE'
+    : status >= 300 && status < 400 && status !== 304 ? 'UNEXPECTED_REDIRECT' : 'HTTP'
+  require(status === 200, code, path, `${label} expected HTTP 200 and received ${status}.`)
   const kind = path === '/' ? 'html' : path.split('.').at(-1)
   const type = (response.type ?? '').split(';')[0].trim().toLowerCase()
   require(mime[kind].includes(type), 'CONTENT_TYPE', path, `${label} did not return the expected ${kind.toUpperCase()} media type.`)
@@ -78,24 +107,30 @@ function checkRepresentation(assets, path, response, browser = false) {
 export async function fetchLiveLearnAssets(origin, assets, get = fetch) {
   const results = []
   for (const path of assets.keys()) {
-    let response, body
+    let response
+    const options = { credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(8000) }
     try {
-      response = await get(new URL(path, origin), {
-        credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(8000),
-      })
+      response = await get(new URL(path, origin), options)
       // A host may redirect the root to its exact same-origin index document.
-      if (path === '/' && [301, 302, 307, 308].includes(response.status) &&
-          new URL(response.headers.get('location') ?? '', origin).href === new URL('/index.html', origin).href) {
-        await response.body?.cancel()
-        response = await get(new URL('/index.html', origin), {
-          credentials: 'omit', redirect: 'manual', signal: AbortSignal.timeout(8000),
-        })
+      const location = response.headers.get('location')
+      if (path === '/' && indexRedirectStatuses.includes(response.status) && location &&
+          URL.parse(location, origin)?.href === new URL(indexPage, origin).href) {
+        await response.body?.cancel().catch(() => {})
+        response = await get(new URL(indexPage, origin), options)
       }
-      body = Buffer.from(await response.arrayBuffer())
-    } catch {
-      throw new DeliveryError('HTTP', path, 'Request failed or timed out.')
+      if (response.status !== 200) {
+        await response.body?.cancel().catch(() => {})
+        checkRepresentation(assets, path, { status: response.status })
+      }
+      const body = Buffer.from(await response.arrayBuffer())
+      results.push(checkRepresentation(assets, path, { status: response.status, type: response.headers.get('content-type'), body }))
+    } catch (error) {
+      if (error instanceof DeliveryError) throw error
+      const timeout = options.signal.aborted || error.name === 'TimeoutError' || error.name === 'AbortError' ||
+        ['ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT'].includes(error.cause?.code)
+      throw new DeliveryError(timeout ? 'HTTP_TIMEOUT' : 'HTTP_UNAVAILABLE', path,
+        timeout ? 'HTTP timed out waiting for the resource.' : 'HTTP could not retrieve the resource.')
     }
-    results.push(checkRepresentation(assets, path, { status: response.status, type: response.headers.get('content-type'), body }))
   }
   return results
 }
@@ -107,6 +142,7 @@ const smoke = [
   { query: 'CORE-002.3', expected: ['coredoc.html#core-002-3'], maxRank: 1 },
   { query: 'qzxv-no-public-match-97531', expected: [], maxRank: 0 },
 ]
+const mandatoryJavaQueries = ['idempotency', 'idempotency key', 'duplicate charge']
 
 function runQueries(tests) {
   const input = document.getElementById('search-query')
@@ -147,68 +183,107 @@ function queryScores(rows) {
 
 async function probePrompt({ home, label, anchor }) {
   const library = document.getElementById('prompt-library')
+  const visible = element => element && !element.hidden && !element.disabled &&
+    element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && element.getClientRects().length > 0
   let card
   if (home) {
-    const tab = [...library.querySelectorAll('.prompt-category')].find(button => button.textContent.trim() === label)
-    if (!tab || tab.hidden || !tab.getClientRects().length) return { visible: false }
+    const tab = [...(library?.querySelectorAll('.prompt-category') ?? [])].find(button => button.textContent.trim() === label)
+    if (!visible(tab)) return { visible: false }
     tab.click()
     card = document.getElementById(tab.getAttribute('aria-controls'))
   } else card = document.getElementById(anchor)
   const button = card?.querySelector('.prompt-copy')
-  if (!button || button.hidden || !button.getClientRects().length) return { visible: false }
+  if (!visible(button)) return { visible: false }
   globalThis.finkoreProbeWrites.length = 0
   button.click()
   // The intercepted clipboard resolves successfully. Observe the accessible
   // announcement after it resolves instead of granting host clipboard access.
   await Promise.resolve()
   const status = (home ? library : card).querySelector('.prompt-status')
-  return { visible: true, writes: globalThis.finkoreProbeWrites, status: status.textContent.trim() }
+  return {
+    visible: true, writes: globalThis.finkoreProbeWrites, status: status?.textContent.trim(),
+    accessible: status?.getAttribute('role') === 'status' && status.getAttribute('aria-live') === 'polite',
+  }
 }
 
-export async function inspectLiveLearnBrowser(browser, contract, { full = false } = {}) {
+function browserFailure(error, code, path) {
+  if (error instanceof DeliveryError) return error
+  return new DeliveryError(code, path, error instanceof LiveLearnBrowserError
+    ? error.message : 'Chrome check did not complete.')
+}
+
+async function browserCheck(code, path, operation) {
+  try {
+    return await operation()
+  } catch (error) {
+    throw browserFailure(error, code, path)
+  }
+}
+
+export async function inspectLiveLearnBrowser(browser, contract, { full = false, phase = () => {} } = {}) {
   const { assets, searchClient, index, promptClient, fixture, exact, prompts } = contract
-  const verifyBody = async path => checkRepresentation(assets, path, await browser.response(path), true)
+  const capture = (path, wait) => browserCheck('BROWSER_RESOURCE_CAPTURE', path, () => browser.response(path, wait))
+  const verifyBody = async path => checkRepresentation(assets, path, await capture(path), true)
   const open = async path => {
-    require(await browser.navigate(path), 'INTERACTION', path, 'Chrome could not load the expected page.')
-    await verifyBody(path)
+    phase('browser')
+    const loaded = await browserCheck('BROWSER_NAVIGATION', path, () => browser.navigate(path, indexRedirectStatuses))
+    const response = await capture(path, loaded)
+    if (response && response.status !== 200) checkRepresentation(assets, path, response, true)
+    require(loaded, 'BROWSER_NAVIGATION', path, 'Chrome did not finish loading the expected page.')
+    checkRepresentation(assets, path, response, true)
   }
   await open(searchPage)
   await verifyBody(searchClient)
-  require(await browser.waitFor(() => {
+  await verifyBody(index)
+  phase('search')
+  require(await browserCheck('SEARCH_INITIALIZATION', searchPage, () => browser.waitFor(() => {
     const status = document.getElementById('search-status')
     const form = document.getElementById('search-form')
     if (!form || !status) return false
     document.getElementById('search-query').value = 'CORE-002.3'
     form.querySelector('button').click()
     return /^\d+ matching results?\b/.test(status.textContent)
-  }), 'INTERACTION', searchPage, 'Search did not initialize.')
-  await verifyBody(index)
-  const checks = await browser.evaluate(runQueries, smoke)
-  require(checks?.every(row => row.passed), 'INTERACTION', searchPage, 'A mandatory search or result destination failed.')
+  })), 'SEARCH_INITIALIZATION', searchPage, 'Search did not initialize.')
+  const evaluateQueries = tests => browserCheck('SEARCH_RELEVANCE', searchPage, () => browser.evaluate(runQueries, tests))
+  const checks = await evaluateQueries(smoke)
+  require(checks?.length === smoke.length && checks.every(row => row.passed),
+    'SEARCH_RELEVANCE', searchPage, 'A mandatory search or result destination failed.')
 
   let results, scores, canonical
   if (full) {
-    results = await browser.evaluate(runQueries, fixture)
-    require(results?.length === 109, 'INTERACTION', searchPage, 'The 109-case corpus did not run.')
+    results = await evaluateQueries(fixture)
+    require(results?.length === 109, 'SEARCH_RELEVANCE', searchPage, 'The 109-case corpus did not run.')
+    require(mandatoryJavaQueries.every(query => results.some(row => row.query === query && row.passed && row.rank === 1)),
+      'SEARCH_RELEVANCE', searchPage, 'A required exact Java Payment Core result did not rank first.')
     scores = queryScores(results)
     require(scores.all[0] >= 108 && scores.general[0] >= 90 && scores.natural[0] >= 33 &&
-      scores.negative[0] === 13 && scores.identifiers[0] === 5, 'INTERACTION', searchPage, 'Full search acceptance thresholds failed.')
-    const exactRows = await browser.evaluate(runQueries, exact)
+      scores.negative[0] === 13 && scores.identifiers[0] === 5, 'SEARCH_RELEVANCE', searchPage, 'Full search acceptance thresholds failed.')
+    const exactRows = await evaluateQueries(exact)
     canonical = [exactRows?.filter(row => row.passed).length ?? 0, exact.length]
-    require(canonical[0] === canonical[1] && canonical[1] === 466, 'INTERACTION', searchPage, 'A canonical identifier did not resolve first.')
+    require(canonical[0] === canonical[1] && canonical[1] === 466, 'SEARCH_RELEVANCE', searchPage, 'A canonical identifier did not resolve first.')
   }
+  phase('search', 'PASSED')
 
   const promptResults = []
-  for (const [path, records] of [['/index.html', full ? prompts.slice(0, 4) : prompts.slice(0, 1)], [promptsPage, prompts.slice(4)]]) {
+  await open(indexPage)
+  await verifyBody(promptClient)
+  for (const [path, records] of [['/', full ? prompts.slice(0, 4) : prompts.slice(0, 1)], [promptsPage, prompts.slice(4)]]) {
     await open(path)
     await verifyBody(promptClient)
+    if (path === promptsPage) phase('browser', 'PASSED')
+    phase('prompts')
     for (const { id, heading, anchor, text, copyText } of records) {
-      const probe = await browser.evaluate(probePrompt, { home: !anchor, label: heading, anchor })
-      require(probe?.visible && probe.writes.length === 1 && probe.writes[0] === (copyText ?? text) && /^Prompt copied\b/.test(probe.status),
-        'INTERACTION', path, `Visible copy, exact text, or success announcement failed for ${id}.`)
+      const probe = await browserCheck('CLIPBOARD_VERIFICATION', path,
+        () => browser.evaluate(probePrompt, { home: !anchor, label: heading, anchor }))
+      require(probe?.visible, 'PROMPT_VISIBILITY', path, `Copy control is not visible or enabled for ${id}.`)
+      require(probe.writes?.length === 1 && probe.writes[0] === (copyText ?? text),
+        'CLIPBOARD_VERIFICATION', path, `Exact clipboard text did not match for ${id}.`)
+      require(probe.accessible && /^Prompt copied\b/.test(probe.status),
+        'CLIPBOARD_VERIFICATION', path, `Accessible copy success announcement was missing for ${id}.`)
       promptResults.push({ id, passed: true })
     }
   }
+  phase('prompts', 'PASSED')
   return { checks, results, scores, canonical, prompts: promptResults }
 }
 
@@ -233,44 +308,102 @@ function cliOptions(args) {
   return config
 }
 
+const phaseLabels = {
+  setup: 'Verifier setup',
+  http: 'HTTP verification',
+  browser: 'Browser verification',
+  search: 'Search verification',
+  prompts: 'Prompt verification',
+}
+const escapeCommand = text => text.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')
+
 async function main() {
-  const config = cliOptions(process.argv.slice(2))
   const commit = /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? '') ? process.env.GITHUB_SHA : null
-  const contract = readLiveLearnContract(process.cwd())
-  const summarize = line => {
-    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-      `\n## Learn public verification\n\n${commit ? 'Commit: `' + commit + '`\n\n' : ''}${line}\n`)
+  const transfer = process.env.FINKORE_LEARN_TRANSFER === 'success' ? 'COMPLETED'
+    : process.env.FINKORE_LEARN_TRANSFER === 'not-applicable' ? 'NOT APPLICABLE' : 'UNKNOWN'
+  const status = { http: 'NOT RUN', browser: 'NOT RUN', search: 'NOT RUN', prompts: 'NOT RUN' }
+  let active = 'setup', attempt = 0, config
+  const phase = (name, value = 'INCOMPLETE') => {
+    status[name] = value
+    active = name
   }
-  for (let attempt = 1; attempt <= config.attempts; attempt++) {
+  const summarize = (delivery, detail, failure = false) => {
+    if (!process.env.GITHUB_STEP_SUMMARY) return
+    const lines = [
+      '## Learn public verification', '',
+      `- Commit: ${commit ?? 'UNKNOWN'}`,
+      `- Transfer: ${transfer}`, `- Delivery: ${delivery}`,
+      ...Object.entries(status).map(([name, value]) => `- ${phaseLabels[name]}: ${value}`),
+      `- Attempts: ${attempt}${config ? '/' + config.attempts : ''}`,
+      `- Failed phase: ${failure ? phaseLabels[active] : 'NONE'}`, '', detail, '',
+    ]
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n')
+  }
+  const describe = error => `${error.message} ${guidance[error.code]}`
+  const fail = error => {
+    const delivery = external.has(error.code) ? 'INCONCLUSIVE' : 'FAILED'
+    if (active !== 'setup') phase(active, delivery)
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      const count = attempt ? `Attempt ${attempt}/${config.attempts}: ` : ''
+      console.log('::error title=Learn public verification::' + escapeCommand(count + describe(error)))
+    }
+    summarize(delivery, describe(error), true)
+    process.exitCode = 1
+  }
+  let contract
+  try {
+    config = cliOptions(process.argv.slice(2))
+    contract = readLiveLearnContract(process.cwd())
+  } catch (cause) {
+    const error = cause instanceof DeliveryError ? cause
+      : new DeliveryError(config ? 'EXPECTED_TREE' : 'OPTIONS', '/',
+        config ? 'The expected Learn tree could not be read.' : 'Invalid verifier arguments.')
+    console.error(describe(error))
+    fail(error)
+    return
+  }
+  for (attempt = 1; attempt <= config.attempts; attempt++) {
+    for (const name of Object.keys(status)) status[name] = 'NOT RUN'
+    let result
     try {
+      phase('http')
       const assets = await fetchLiveLearnAssets(config.origin, contract.assets)
-      let interaction
-      try {
-        interaction = await withLiveLearnBrowser(config.origin, config.chrome,
-          browser => inspectLiveLearnBrowser(browser, contract, config))
-      } catch (error) {
-        if (error instanceof DeliveryError) throw error
-        throw new DeliveryError('BROWSER', '/', 'Chrome could not complete the read-only interaction checks.')
-      }
-      summarize(`Public verification passed for ${assets.length} resources, ${interaction.checks.length} smoke searches and ${interaction.prompts.length} clipboard actions.`)
-      console.log(JSON.stringify({ commit, attempt, assets, ...interaction }, null, 2))
-      return
-    } catch (error) {
-      if (!(error instanceof DeliveryError)) throw error
-      console.error(`Attempt ${attempt}/${config.attempts}: ${error.message}`)
-      if (attempt === config.attempts) {
-        summarize(`Transfer may have completed. Public verification failed with **${error.code}** at \`${error.path}\`. ${error.detail}`)
-        process.exitCode = 1
+      phase('http', 'PASSED')
+      phase('browser')
+      let entered = false
+      const interaction = await withLiveLearnBrowser(config.origin, config.chrome, browser => {
+        entered = true
+        return inspectLiveLearnBrowser(browser, contract, { ...config, phase })
+      }, contract.assets.keys()).catch(error => {
+        throw browserFailure(error, entered ? 'VERIFIER' : 'BROWSER_STARTUP', '/')
+      })
+      result = { commit, attempt, assets, ...interaction }
+    } catch (cause) {
+      const error = cause instanceof DeliveryError ? cause : new DeliveryError('VERIFIER', '/', 'Verification could not complete.')
+      console.error(`Attempt ${attempt}/${config.attempts}: ${describe(error)}`)
+      if (attempt === config.attempts || error.code === 'HTTP_ACCESS_DENIED') {
+        fail(error)
         return
       }
       await sleep(5000 * attempt)
+      continue
     }
+    let detail = `Verified ${result.assets.length} HTTP resources, ${result.checks.length} smoke searches and ${result.prompts.length} clipboard actions.`
+    if (result.scores) {
+      const { all, general, natural, negative, identifiers } = result.scores
+      detail += `\n\nFull search: corpus ${all.join('/')}, general ${general.join('/')}, natural language ${natural.join('/')}, ` +
+        `negative controls ${negative.join('/')}, technical samples ${identifiers.join('/')}, canonical identifiers ${result.canonical.join('/')}.`
+    }
+    summarize('PASSED', detail)
+    if (process.env.GITHUB_ACTIONS === 'true') console.log(detail)
+    else console.log(JSON.stringify(result, null, 2))
+    return
   }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  main().catch(error => {
-    console.error(error instanceof DeliveryError ? error.message : 'Unable to verify Learn. Check the command options and generated checkout.')
+  main().catch(() => {
+    console.error('Unable to write the Learn verification result.')
     process.exitCode = 1
   })
 }
