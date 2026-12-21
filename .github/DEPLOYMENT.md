@@ -201,9 +201,24 @@ Transfers are not atomic. After a successful real transfer, a separate job check
 public HTTP responses and the resources Chrome actually uses against the same
 commit. The job has no production credentials and skips diagnostic runs. It
 checks search, exact result links and prompt copy with an isolated clipboard
-probe. The workflow summary distinguishes an incomplete transfer, a public
-revision mismatch and an interaction failure. The public job tries at most
-three times to allow for propagation.
+probe. It visits both Home URLs in Chrome with a fresh profile and captures the
+decoded HTTP bytes of the pages and interaction assets before text decoding.
+The same-origin redirect from `/` to `/index.html` is permitted when the final
+document matches the expected bytes.
+
+The public job tries at most three times to allow for propagation. Access
+denial ends the check immediately. The workflow annotation reports a safe
+resource path, failure category and next check. The summaries distinguish
+transfer failure, public verification failure, inconclusive public access and
+verified delivery. Both failed and inconclusive verification exit nonzero.
+When Node succeeds and Chrome receives an access denial, check public hosting
+access from the runner before retrying. Only passed public verification
+completes delivery acceptance.
+
+For an HTTP timeout, use the reported stage, elapsed time and transport code
+to correlate the request with the runner and hosting logs. The verifier
+reports when its eight-second deadline expires. An earlier transport timeout
+can also occur before response headers arrive.
 
 Run the same read-only verification from the exact published checkout with
 Node 24, Chrome and the locked dependencies installed.
@@ -220,6 +235,33 @@ project tag if the public check for the exact revision fails. Check the
 reported path and compare the release files first. The maintainer can re-run
 the reviewed workflow for the accepted commit, or restore content through
 the host's separately managed backup process, then repeat the public check.
+
+## Public verification before merge
+
+Open a pull request from a branch in `willgittens/FinKore` targeting `main`
+with changes in the Learn verification workflow's path filter. GitHub runs
+**Verify Public Learn (Read Only)** on the pull request's synthetic merge
+commit, including when the workflow file is first introduced by the pull
+request. New commits trigger a fresh comparison. This workflow uses a
+GitHub-hosted Ubuntu runner with Node 24 and Chrome and checks only
+`https://finkore.dev/`. The job has read-only repository access and runs
+outside the production Environment.
+
+Open **Compare public Learn before deployment** in the PR checks. Confirm the
+PR head, base and checked-out merge SHAs and the two Learn tree IDs in the
+eligibility summary. Matching trees make the candidate eligible for comparison
+with production. The full public verifier then checks exact resource bytes,
+search and prompt copy. A changed Learn tree produces
+`NOT_APPLICABLE_BEFORE_DEPLOYMENT` and leaves actual delivery verification to
+the post-deployment job. A missing comparison revision fails preparation.
+
+For the verifier hotfix, require a passing run for the current PR head and
+`main` base before merging. If either SHA has advanced, update the PR branch as
+needed and inspect the new run. Treat a Chrome access denial after HTTP passes
+as inconclusive. Use the failed phase and public path to compare runner
+access with local observations, and investigate unexpected byte or interaction
+failures before merging. The production workflow still verifies delivery of the
+actual deployed SHA after transfer.
 
 ## Manual deployment and failures
 

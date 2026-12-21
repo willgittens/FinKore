@@ -340,6 +340,13 @@ jobs:
             echo 'Source: learn/ contents (no enclosing learn directory)'
             echo "Result: $RESULT"
             echo "Read-only diagnostic: $DIAGNOSE_ONLY"
+            if [ "$DIAGNOSE_ONLY" != true ]; then
+              if [ "$RESULT" = success ]; then
+                echo 'Transfer: COMPLETED. Public verification is required for delivery acceptance.'
+              else
+                echo "Transfer: ${RESULT^^}. Public verification did not run."
+              fi
+            fi
             echo 'No remote cleanup or deletion is requested. Transfers are not an atomic site release.'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -369,4 +376,24 @@ jobs:
         run: npm ci --no-audit
 
       - name: Compare live resources and exercise visitors' interactions in Chrome
+        id: compare_delivery
+        env:
+          FINKORE_LEARN_TRANSFER: ${{ needs.deploy.result }}
         run: node docs/tools/check-live-learn.js https://finkore.dev/ --attempts 3
+
+      - name: Summarize a verifier setup failure
+        if: failure() && steps.compare_delivery.outcome == 'skipped'
+        run: |
+          {
+            echo '## Learn public verification'
+            echo
+            echo "- Commit: $GITHUB_SHA"
+            echo '- Transfer: COMPLETED'
+            echo '- Delivery: FAILED'
+            echo '- HTTP verification: NOT RUN'
+            echo '- Browser verification: NOT RUN'
+            echo '- Search verification: NOT RUN'
+            echo '- Prompt verification: NOT RUN'
+            echo '- Attempts: 0'
+            echo '- Failed phase: Verifier setup'
+          } >> "$GITHUB_STEP_SUMMARY"

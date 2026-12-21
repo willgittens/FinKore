@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Verify Public Learn (Read Only)
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+    paths:
+      - '.github/DEPLOYMENT.md'
+      - '.github/workflows/deploy-learn.yml'
+      - '.github/workflows/verify-public-learn.yml'
+      - 'docs/tools/check-public-learn-candidate.sh'
+      - 'docs/tools/check-live-learn.js'
+      - 'docs/tools/live-learn-browser.js'
+      - 'learn/**'
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  verify_public_learn:
+    name: Compare public Learn before deployment
+    if: >-
+      github.repository == 'willgittens/FinKore' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.base.ref.from != null)
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the exact pull request merge commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Compare candidate and base Learn trees
+        id: eligibility
+        env:
+          LEARN_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          LEARN_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash docs/tools/check-public-learn-candidate.sh
+
+      - name: Set up Node.js 24
+        if: steps.eligibility.outputs.eligible == 'true'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Record the verifier runtime
+        if: steps.eligibility.outputs.eligible == 'true'
+        run: |
+          node_version=$(node --version)
+          if ! chrome_version=$(google-chrome --version 2>/dev/null); then
+            echo '::error title=Public Learn verifier setup::BROWSER_STARTUP: google-chrome is unavailable on the runner.'
+            exit 1
+          fi
+          printf '## Verifier runtime\n\n- Node.js: %s\n- Chrome: %s\n' \
+            "$node_version" "$chrome_version" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install locked verification dependencies
+        if: steps.eligibility.outputs.eligible == 'true'
+        run: npm ci --no-audit --ignore-scripts
+
+      - name: Verify the fixed public origin in HTTP and Chrome
+        id: delivery
+        if: steps.eligibility.outputs.eligible == 'true'
+        env:
+          FINKORE_LEARN_TRANSFER: not-applicable
+        run: node docs/tools/check-live-learn.js https://finkore.dev/ --full --attempts 3
+
+      - name: Summarize a verifier setup failure
+        if: failure() && steps.delivery.outcome == 'skipped'
+        run: |
+          {
+            echo '## Learn public verification'
+            echo
+            echo '- Delivery: FAILED'
+            echo '- HTTP verification: NOT RUN'
+            echo '- Browser verification: NOT RUN'
+            echo '- Search verification: NOT RUN'
+            echo '- Prompt verification: NOT RUN'
+            echo '- Attempts: 0'
+            echo '- Failed phase: Verifier preparation (see the failed step)'
+          } >> "$GITHUB_STEP_SUMMARY"

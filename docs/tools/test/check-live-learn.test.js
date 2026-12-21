@@ -2,16 +2,33 @@
 // Tests public delivery verification against controlled local representations.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { fetchLiveLearnAssets, inspectLiveLearnBrowser } from '../check-live-learn.js'
+import { execFile } from 'node:child_process'
+import { once } from 'node:events'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { extname, join, resolve } from 'node:path'
+import { promisify } from 'node:util'
+import { brotliCompressSync, constants as zlibConstants } from 'node:zlib'
+import { fetchLiveLearnAssets, inspectLiveLearnBrowser, readLiveLearnContract } from '../check-live-learn.js'
 
 const origin = 'http://127.0.0.1:8765'
 const entries = [
   ['/', '<main>Learn</main>', 'text/html'],
   ['/index.html', '<main>Learn</main>', 'text/html'],
-  ['/js/search.version.js', 'current script', 'text/javascript'],
+  ['/search.html', '<main>Search</main>', 'text/html'],
+  ['/engineering-prompts.html', '<main>Prompts</main>', 'text/html'],
+  ['/js/search.version.js', 'current search script', 'text/javascript'],
+  ['/js/prompts.version.js', 'current prompt script', 'text/javascript'],
   ['/data/search-index.version.json', '{"entries":[]}', 'application/json'],
 ]
 const assets = new Map(entries.map(([path, body]) => [path, Buffer.from(body)]))
+const searchPage = '/search.html'
+const promptsPage = '/engineering-prompts.html'
+const searchClient = '/js/search.version.js'
+const promptClient = '/js/prompts.version.js'
+const index = '/data/search-index.version.json'
+
 function simulate(change = {}) {
   return async (url, options) => {
     assert.equal(url.origin, origin)
@@ -25,7 +42,7 @@ function simulate(change = {}) {
   }
 }
 
-test('live verification accepts decompressed expected bytes and a redirect from root to the same index', async () => {
+test('live verification accepts the expected bytes and a redirect from root to the same index', async () => {
   const match = await fetchLiveLearnAssets(origin, assets, simulate({ '/': { status: 301, location: '/index.html' } }))
   assert.equal(match.length, entries.length)
   assert.equal(match[0].sha256, match[1].sha256)
@@ -33,51 +50,424 @@ test('live verification accepts decompressed expected bytes and a redirect from 
 
 test('live verification accepts the script media type observed in production', async () => {
   const match = await fetchLiveLearnAssets(origin, assets, simulate({
-    '/js/search.version.js': { type: 'application/x-javascript' },
+    [searchClient]: { type: 'application/x-javascript' },
+    [promptClient]: { type: 'application/x-javascript' },
   }))
-  assert.equal(match.find(row => row.path === '/js/search.version.js').bytes, Buffer.byteLength('current script'))
+  for (const path of [searchClient, promptClient]) {
+    assert.equal(match.find(row => row.path === path).bytes, assets.get(path).length)
+  }
 })
 
-test('live verification distinguishes stale script, incompatible index, missing resource and an HTML error with status 200', async () => {
+test('live verification rejects stale HTML and scripts, an incompatible index and wrong media types', async () => {
   for (const [path, alteration, code] of [
-    ['/js/search.version.js', { body: 'old script' }, 'REVISION_MISMATCH'],
-    ['/data/search-index.version.json', { body: '{"different":true}' }, 'INDEX_INCOMPATIBLE'],
-    ['/js/search.version.js', { status: 404 }, 'HTTP'],
-    ['/data/search-index.version.json', { type: 'text/html', body: '<html>Error</html>' }, 'CONTENT_TYPE'],
-    ['/', { status: 301, location: 'https://other.invalid/' }, 'HTTP'],
+    ['/index.html', { body: '<main>Old release</main>' }, 'REVISION_MISMATCH'],
+    [searchClient, { body: 'old search script' }, 'REVISION_MISMATCH'],
+    [promptClient, { body: 'old prompt script' }, 'REVISION_MISMATCH'],
+    [index, { body: '{"different":true}' }, 'INDEX_INCOMPATIBLE'],
+    [searchClient, { type: 'text/html', body: '<html>Error</html>' }, 'CONTENT_TYPE'],
+    [index, { type: 'text/html', body: '<html>Error</html>' }, 'CONTENT_TYPE'],
+    [searchClient, { type: 'application/x-javascript', body: '<html>Error</html>' }, 'REVISION_MISMATCH'],
   ]) {
     await assert.rejects(fetchLiveLearnAssets(origin, assets, simulate({ [path]: alteration })), { code, path })
   }
 })
 
-test('byte-identical assets still fail delivery if a required prompt cannot copy', async () => {
-  const contract = {
-    assets: new Map([
-      ...assets,
-      ['/search.html', Buffer.from('search')],
-      ['/engineering-prompts.html', Buffer.from('prompts')],
-      ['/js/prompts.version.js', Buffer.from('current prompt script')],
-    ]),
-    searchClient: '/js/search.version.js',
-    index: '/data/search-index.version.json',
-    promptClient: '/js/prompts.version.js',
-    prompts: [
-      { id: 'Home', text: 'home prompt' }, {}, {}, {},
-      { id: 'Applied', anchor: 'prompt-auditability', copyText: 'applied prompt' },
-    ],
+test('live verification classifies failed HTTP responses and rejects unapproved redirects', async () => {
+  for (const [path, alteration, code] of [
+    [searchPage, { status: 403 }, 'HTTP_ACCESS_DENIED'],
+    [searchPage, { status: 429 }, 'HTTP_RATE_LIMITED'],
+    [searchPage, { status: 503 }, 'HTTP_UNAVAILABLE'],
+    [searchClient, { status: 404 }, 'HTTP'],
+    ['/', { status: 301, location: 'https://other.invalid/' }, 'UNEXPECTED_REDIRECT'],
+    ['/', { status: 301, location: '/index.html?different' }, 'UNEXPECTED_REDIRECT'],
+    [searchPage, { status: 302, location: '/index.html' }, 'UNEXPECTED_REDIRECT'],
+    [searchPage, { status: 302 }, 'UNEXPECTED_REDIRECT'],
+  ]) {
+    await assert.rejects(fetchLiveLearnAssets(origin, assets, simulate({ [path]: alteration })), { code, path })
   }
-  const browser = {
+})
+
+test('HTTP diagnostics identify connection errors, a redirect destination and a stalled body', async () => {
+  const marker = 'PRIVATE_FIXTURE_SECRET\n::warning::fake'
+  const transportError = new TypeError(marker, { cause: new AggregateError([
+    Object.assign(new Error(marker), { code: 'ETIMEDOUT' }),
+    Object.assign(new Error(marker), { code: 'ENETUNREACH' }),
+    Object.assign(new Error(marker), { code: marker }),
+  ], marker) })
+  const front = new Map([['/', assets.get('/')]])
+  const failures = [
+    [async () => { throw transportError }, /before response headers after \d+ ms \(ETIMEDOUT, ENETUNREACH\)/],
+    [async url => {
+      if (url.pathname === '/') return new Response(null, { status: 308, headers: { Location: '/index.html' } })
+      throw new DOMException(marker, 'TimeoutError')
+    }, /before response headers after \d+ ms \(redirect destination \/index\.html\)/],
+    [async () => new Response(new ReadableStream({
+      start(controller) { controller.error(new DOMException(marker, 'TimeoutError')) },
+    })), /while reading the HTTP 200 body after \d+ ms/],
+  ]
+  for (const [get, detail] of failures) {
+    await assert.rejects(fetchLiveLearnAssets(origin, front, get), error => {
+      assert.equal(error.code, 'HTTP_TIMEOUT')
+      assert.equal(error.path, '/')
+      assert.match(error.message, detail)
+      assert.doesNotMatch(error.message, /PRIVATE_FIXTURE_SECRET|::warning::/)
+      return true
+    })
+  }
+})
+
+test('an accepted root redirect cannot hide an unapproved second hop or a stale destination', async () => {
+  for (const [destination, code] of [
+    [{ status: 302, location: 'https://other.invalid/' }, 'UNEXPECTED_REDIRECT'],
+    [{ body: '<main>Stale homepage</main>' }, 'REVISION_MISMATCH'],
+  ]) {
+    await assert.rejects(fetchLiveLearnAssets(origin, assets, simulate({
+      '/': { status: 308, location: '/index.html' }, '/index.html': destination,
+    })), { code, path: '/' })
+  }
+})
+
+const interactionContract = {
+  assets, searchClient, index, promptClient,
+  prompts: [
+    { id: 'Home', text: 'home prompt' }, {}, {}, {},
+    { id: 'Applied', anchor: 'prompt-auditability', copyText: 'applied prompt' },
+  ],
+}
+
+function browserFixture({ ready = true, searchPass = true, prompt = {} } = {}) {
+  return {
     navigate: async () => true,
-    response: async path => ({
-      status: 200,
-      type: path.endsWith('.js') ? 'text/javascript' : path.endsWith('.json') ? 'application/json' : 'text/html',
-      body: contract.assets.get(path),
-    }),
-    waitFor: async () => true,
-    evaluate: async (method, input) => {
-      if (Array.isArray(input)) return input.map(() => ({ passed: true }))
-      return input.home ? { visible: true, writes: ['home prompt'], status: 'Prompt copied.' } : { visible: false }
+    response: async path => {
+      const row = entries.find(([candidate]) => candidate === path)
+      return { status: 200, type: row[2], body: assets.get(path) }
+    },
+    waitFor: async () => ready,
+    evaluate: async (_method, input) => {
+      if (Array.isArray(input)) return input.map(() => ({ passed: searchPass }))
+      const result = {
+        visible: true,
+        writes: [input.home ? 'home prompt' : 'applied prompt'],
+        status: 'Prompt copied.',
+        accessible: true,
+      }
+      return input.home ? result : { ...result, ...prompt }
     },
   }
-  await assert.rejects(inspectLiveLearnBrowser(browser, contract), { code: 'INTERACTION', path: '/engineering-prompts.html' })
+}
+
+test('byte-identical browser responses still require initialized search and mandatory rankings', async () => {
+  await assert.rejects(inspectLiveLearnBrowser(browserFixture({ ready: false }), interactionContract),
+    { code: 'SEARCH_INITIALIZATION', path: searchPage })
+  await assert.rejects(inspectLiveLearnBrowser(browserFixture({ searchPass: false }), interactionContract),
+    { code: 'SEARCH_RELEVANCE', path: searchPage })
 })
+
+test('byte-identical browser responses still require visible prompt controls, exact text and a success announcement', async () => {
+  for (const [prompt, code] of [
+    [{ visible: false }, 'PROMPT_VISIBILITY'],
+    [{ writes: ['incorrect text'] }, 'CLIPBOARD_VERIFICATION'],
+    [{ status: '' }, 'CLIPBOARD_VERIFICATION'],
+    [{ accessible: false }, 'CLIPBOARD_VERIFICATION'],
+  ]) {
+    await assert.rejects(inspectLiveLearnBrowser(browserFixture({ prompt }), interactionContract),
+      { code, path: promptsPage })
+  }
+})
+
+const repository = resolve(import.meta.dirname, '../../..')
+const commit = 'a'.repeat(40)
+const chrome = process.env.FINKORE_TEST_CHROME
+const runFile = promisify(execFile)
+
+test('a single miss on a mandatory first-ranked query fails the full corpus gate', async () => {
+  const { fixture, exact } = readLiveLearnContract(repository)
+  const browser = browserFixture()
+  browser.evaluate = async (_method, input) => input.map(row => {
+    const required = row.query === 'idempotency key'
+    return { ...row, rank: required ? 2 : 1, passed: !required }
+  })
+  await assert.rejects(inspectLiveLearnBrowser(browser, { ...interactionContract, fixture, exact }, { full: true }),
+    { code: 'SEARCH_RELEVANCE', path: searchPage })
+})
+
+async function localSite(t, intercept = () => false) {
+  const contract = readLiveLearnContract(repository)
+  const types = { '': 'text/html', '.html': 'text/html', '.js': 'application/x-javascript', '.json': 'application/json' }
+  const compression = { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 1 } }
+  const compressed = new Map([...contract.assets].map(([path, body]) => [path, brotliCompressSync(body, compression)]))
+  const server = createServer((request, response) => {
+    const path = new URL(request.url, origin).pathname
+    if (intercept(path, request, response)) return
+    if (!contract.assets.has(path)) {
+      response.writeHead(404).end()
+      return
+    }
+    const headers = {
+      'Content-Type': types[extname(path)],
+      'Content-Encoding': 'br',
+      'Cache-Control': 'no-store',
+    }
+    response.writeHead(200, headers).end(compressed.get(path))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => new Promise(resolve => server.close(resolve)))
+  return 'http://127.0.0.1:' + server.address().port
+}
+
+async function runVerifier(t, site, args = [], { actions = true, env = {} } = {}) {
+  const temporary = await mkdtemp(join(tmpdir(), 'finkore-live-test-'))
+  t.after(() => rm(temporary, { recursive: true, force: true }))
+  const summaryPath = join(temporary, 'summary.md')
+  const options = {
+    cwd: repository,
+    env: { ...process.env, GITHUB_ACTIONS: String(actions), GITHUB_SHA: commit,
+      GITHUB_STEP_SUMMARY: summaryPath, FINKORE_LEARN_TRANSFER: 'success', ...env },
+    timeout: 35000,
+  }
+  const argv = ['docs/tools/check-live-learn.js', site, ...args]
+  const { code = 0, stdout, stderr } = await runFile(process.execPath, argv, options).catch(error => {
+    if (typeof error.code === 'number') return error
+    throw error
+  })
+  const summary = await readFile(summaryPath, 'utf8')
+  return { code, stdout, diagnostics: stdout + stderr, summary }
+}
+
+test('an access refusal stops retries and emits one safe Actions annotation and an inconclusive summary', async t => {
+  const marker = 'PRIVATE_FIXTURE_SECRET'
+  let requests = 0
+  const site = await localSite(t, (_path, _request, response) => {
+    requests++
+    response.writeHead(403, { 'Content-Type': 'text/html', 'Set-Cookie': 'probe=' + marker })
+      .end(marker + '\n::warning::fake%0Aannotation')
+    return true
+  })
+  const { code, diagnostics, summary } = await runVerifier(t, site, ['--attempts', '3'])
+  assert.equal(code, 1)
+  assert.equal(requests, 1)
+  assert.match(diagnostics, /Attempt 1\/3.*HTTP_ACCESS_DENIED.*\//)
+  assert.match(diagnostics, /HTTP_ACCESS_DENIED.*403/)
+  assert.equal(diagnostics.split('\n').filter(line => line.startsWith('::error')).length, 1)
+  assert.doesNotMatch(diagnostics + summary, /PRIVATE_FIXTURE_SECRET|::warning::|fake%0Aannotation/)
+  for (const label of ['Transfer', 'HTTP verification', 'Browser verification', 'Search verification',
+    'Prompt verification', 'Attempts', 'Failed phase', 'Delivery']) assert.ok(summary.includes(label), label)
+  assert.ok(summary.includes(commit))
+  assert.match(summary, /- Delivery: INCONCLUSIVE/)
+  assert.match(summary, /- Transfer: COMPLETED/)
+  assert.match(summary, /- HTTP verification: INCONCLUSIVE/)
+  assert.match(summary, /- Browser verification: NOT RUN/)
+  assert.match(summary, /- Attempts: 1\/3/)
+  assert.match(summary, /- Failed phase: HTTP verification/)
+})
+
+test('an unexpected redirect never prints a server-supplied target or follows it', async t => {
+  let requests = 0
+  const site = await localSite(t, (_path, _request, response) => {
+    requests++
+    response.writeHead(302, { Location: '/PRIVATE_FIXTURE_SECRET%0A::warning::fake' }).end()
+    return true
+  })
+  const { code, diagnostics, summary } = await runVerifier(t, site)
+  assert.equal(code, 1)
+  assert.equal(requests, 1)
+  assert.match(diagnostics, /UNEXPECTED_REDIRECT/)
+  assert.doesNotMatch(diagnostics + summary, /PRIVATE_FIXTURE_SECRET|::warning::|fake/)
+})
+
+test('persistent HTTP unavailability fails after the requested bounded attempts', async t => {
+  let requests = 0
+  const site = await localSite(t, (_path, _request, response) => {
+    requests++
+    response.writeHead(503).end('Unavailable')
+    return true
+  })
+  const { code, diagnostics, summary } = await runVerifier(t, site, ['--attempts', '2'])
+  assert.equal(code, 1)
+  assert.equal(requests, 2)
+  assert.match(diagnostics, /Attempt 1\/2.*HTTP_UNAVAILABLE/)
+  assert.match(diagnostics, /Attempt 2\/2.*HTTP_UNAVAILABLE/)
+  assert.equal(diagnostics.split('\n').filter(line => line.startsWith('::error')).length, 1)
+  assert.match(summary, /INCONCLUSIVE/)
+})
+
+test('a missing Chrome executable remains a failure after exact HTTP verification', async t => {
+  const site = await localSite(t)
+  const { code, diagnostics, summary } = await runVerifier(t, site,
+    ['--chrome', '/missing/PRIVATE_FIXTURE_CHROME'])
+  assert.equal(code, 1)
+  assert.match(diagnostics, /BROWSER_STARTUP/)
+  assert.doesNotMatch(diagnostics + summary, /PRIVATE_FIXTURE_CHROME/)
+  assert.match(summary, /FAILED/)
+})
+
+test('invalid HTTP content encoding fails before Chrome starts', async t => {
+  const site = await localSite(t, (path, _request, response) => {
+    if (path !== searchPage) return false
+    response.writeHead(200, { 'Content-Type': 'text/html', 'Content-Encoding': 'br' }).end('Invalid Brotli content')
+    return true
+  })
+  const { code, diagnostics, summary } = await runVerifier(t, site)
+  assert.equal(code, 1)
+  assert.match(diagnostics, /HTTP_UNAVAILABLE\s+\/search\.html/)
+  assert.match(summary, /- HTTP verification: INCONCLUSIVE/)
+  assert.match(summary, /- Browser verification: NOT RUN/)
+  assert.doesNotMatch(diagnostics + summary, /Invalid Brotli content/)
+})
+
+test('an unresponsive Chrome fails after exact HTTP verification and cleans up its profile', async t => {
+  const site = await localSite(t)
+  const temporary = await mkdtemp(join(tmpdir(), 'finkore-inert-chrome-'))
+  t.after(() => rm(temporary, { recursive: true, force: true }))
+  const profiles = join(temporary, 'profiles')
+  await mkdir(profiles)
+  const binary = join(temporary, 'chrome')
+  await writeFile(binary, '#!/usr/bin/env node\nsetTimeout(() => {}, 30_000)\n', { mode: 0o700 })
+  const start = performance.now()
+  const { code, diagnostics, summary } = await runVerifier(t, site, ['--chrome', binary], { env: { TMPDIR: profiles } })
+  assert.equal(code, 1)
+  assert.match(diagnostics, /BROWSER_STARTUP.*timed out \(Target\.createTarget\)/)
+  assert.match(summary, /- HTTP verification: PASSED/)
+  assert.match(summary, /- Browser verification: FAILED/)
+  assert.match(summary, /- Search verification: NOT RUN/)
+  assert.match(summary, /- Prompt verification: NOT RUN/)
+  assert.deepEqual(await readdir(profiles), [])
+  assert.ok(performance.now() - start < 23_000, 'cleanup should not wait for a second full CDP command deadline')
+})
+
+test('Chrome rejects denied public Home access even when direct index and HTTP root are correct',
+  { skip: !chrome }, async t => {
+    let rootDocuments = 0
+    const site = await localSite(t, (path, request, response) => {
+      if (path !== '/' || request.headers['sec-fetch-dest'] !== 'document') return false
+      rootDocuments++
+      response.writeHead(403, { 'Content-Type': 'text/html' }).end('<!doctype html><title>Denied</title>')
+      return true
+    })
+    const { code, diagnostics, summary } = await runVerifier(t, site, ['--chrome', chrome])
+    assert.equal(code, 1)
+    assert.equal(rootDocuments, 1)
+    assert.match(diagnostics, /HTTP_ACCESS_DENIED\s+\/.*403/)
+    assert.match(summary, /- HTTP verification: PASSED/)
+    assert.match(summary, /- Browser verification: INCONCLUSIVE/)
+    assert.match(summary, /- Failed phase: Browser verification/)
+  })
+
+test('Chrome identifies browser-only search index access refusal before the search interaction',
+  { skip: !chrome }, async t => {
+    const { index: indexPath } = readLiveLearnContract(repository)
+    let browserIndexRequests = 0
+    const site = await localSite(t, (path, request, response) => {
+      if (path !== indexPath || request.headers['sec-fetch-dest'] !== 'empty') return false
+      browserIndexRequests++
+      response.writeHead(403, { 'Content-Type': 'text/html' }).end('<!doctype html><title>Denied</title>')
+      return true
+    })
+    const { code, diagnostics, summary } = await runVerifier(t, site, ['--chrome', chrome])
+    assert.equal(code, 1)
+    assert.equal(browserIndexRequests, 1)
+    assert.match(diagnostics, /HTTP_ACCESS_DENIED\s+\/data\/search-index\..*403/)
+    assert.match(summary, /INCONCLUSIVE/)
+  })
+
+test('a browser-only UTF-16LE search script fails exact byte verification',
+  { skip: !chrome }, async t => {
+    const { searchClient: scriptPath, assets: expected } = readLiveLearnContract(repository)
+    const script = Buffer.from(expected.get(scriptPath).toString('utf8'), 'utf16le')
+    const site = await localSite(t, (path, request, response) => {
+      if (path !== scriptPath || request.headers['sec-fetch-dest'] !== 'script') return false
+      response.writeHead(200, { 'Content-Type': 'application/x-javascript; charset=utf-16le' }).end(script)
+      return true
+    })
+    const { code, diagnostics } = await runVerifier(t, site, ['--chrome', chrome])
+    assert.equal(code, 1)
+    assert.match(diagnostics, /REVISION_MISMATCH\s+\/js\/search\./)
+  })
+
+test('a cached Home script baseline cannot hide incompatible script bytes on Engineering Prompts',
+  { skip: !chrome }, async t => {
+    const { promptClient: scriptPath, assets: expected } = readLiveLearnContract(repository)
+    let engineeringScripts = 0
+    const site = await localSite(t, (path, request, response) => {
+      if (path !== scriptPath || request.headers['sec-fetch-dest'] !== 'script') return false
+      const engineering = request.headers.referer?.endsWith('/engineering-prompts.html')
+      if (engineering) engineeringScripts++
+      response.writeHead(200, {
+        'Content-Type': 'application/x-javascript',
+        'Cache-Control': 'public, max-age=3600',
+      }).end(engineering ? '// Stale script variant' : expected.get(scriptPath))
+      return true
+    })
+    const { code, diagnostics } = await runVerifier(t, site, ['--chrome', chrome])
+    assert.equal(code, 1)
+    assert.equal(engineeringScripts, 1)
+    assert.match(diagnostics, /REVISION_MISMATCH\s+\/js\/prompts\./)
+  })
+
+test('Chrome rejects a copy control hidden by CSS even when all checked resource bytes match',
+  { skip: !chrome }, async t => {
+    const site = await localSite(t, (path, _request, response) => {
+      if (path !== '/css/styles.css') return false
+      response.writeHead(200, { 'Content-Type': 'text/css' }).end('.prompt-copy { visibility: hidden }')
+      return true
+    })
+    const { code, diagnostics, summary } = await runVerifier(t, site, ['--chrome', chrome])
+    assert.equal(code, 1)
+    assert.match(diagnostics, /PROMPT_VISIBILITY\s+\//)
+    assert.match(summary, /FAILED/)
+  })
+
+test('Chrome verifies exact redirected Home, a delayed search index and all seven copied prompts',
+  { skip: !chrome }, async t => {
+    const { index: indexPath, assets: expected } = readLiveLearnContract(repository)
+    let delayed = false
+    const site = await localSite(t, (path, request, response) => {
+      if (path === '/') {
+        response.writeHead(308, { Location: '/index.html' }).end()
+        return true
+      }
+      if (path === indexPath && request.headers['sec-fetch-dest'] === 'empty') {
+        delayed = true
+        response.writeHead(200, { 'Content-Type': 'application/json' }).flushHeaders()
+        setTimeout(() => response.end(expected.get(indexPath)), 500)
+        return true
+      }
+      return false
+    })
+    const { code, stdout, summary } = await runVerifier(t, site, ['--chrome', chrome, '--full'], { actions: false })
+    assert.equal(code, 0)
+    assert.ok(delayed)
+    const report = JSON.parse(stdout)
+    assert.equal(report.assets.length, 7)
+    assert.ok(report.checks.every(check => check.passed))
+    for (const [group, minimum, total] of [
+      ['all', 108, 109], ['general', 90, 91], ['natural', 33, 34], ['negative', 13, 13], ['identifiers', 5, 5],
+    ]) {
+      assert.equal(report.scores[group][1], total)
+      assert.ok(report.scores[group][0] >= minimum, group)
+    }
+    assert.deepEqual(report.canonical, [466, 466])
+    assert.equal(report.prompts.length, 7)
+    assert.ok(report.prompts.every(prompt => prompt.passed))
+    assert.match(summary, /PASSED/)
+  })
+
+test('temporary delivery unavailability can resolve before Chrome completes verification',
+  { skip: !chrome }, async t => {
+    let rootRequests = 0
+    const site = await localSite(t, (path, request, response) => {
+      if (path !== '/' || request.headers['sec-fetch-dest'] === 'document' || ++rootRequests !== 1) return false
+      response.writeHead(429).end('Try again later')
+      return true
+    })
+    const { code, stdout, diagnostics, summary } = await runVerifier(t, site,
+      ['--chrome', chrome, '--attempts', '2'])
+    assert.equal(code, 0)
+    assert.equal(rootRequests, 2)
+    assert.match(stdout, /Verified 7 HTTP resources, 4 smoke searches and 4 clipboard actions/)
+    assert.match(diagnostics, /Attempt 1\/2.*HTTP_RATE_LIMITED/)
+    assert.doesNotMatch(diagnostics, /^::error/m)
+    assert.match(summary, /PASSED/)
+    assert.match(summary, /- Attempts: 2\/2/)
+  })
