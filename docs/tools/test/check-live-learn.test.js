@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { brotliCompressSync, constants as zlibConstants } from 'node:zlib'
+import { withLiveLearnBrowser } from '../live-learn-browser.js'
 import { fetchLiveLearnAssets, inspectLiveLearnBrowser, readLiveLearnContract } from '../check-live-learn.js'
 
 const origin = 'http://127.0.0.1:8765'
@@ -19,6 +20,7 @@ const entries = [
   ['/search.html', '<main>Search</main>', 'text/html'],
   ['/engineering-prompts.html', '<main>Prompts</main>', 'text/html'],
   ['/js/search.version.js', 'current search script', 'text/javascript'],
+  ['/js/transfer.version.js', 'current case script', 'text/javascript'],
   ['/js/prompts.version.js', 'current prompt script', 'text/javascript'],
   ['/data/search-index.version.json', '{"entries":[]}', 'application/json'],
 ]
@@ -128,7 +130,7 @@ test('an accepted root redirect cannot hide an unapproved second hop or a stale 
 })
 
 const interactionContract = {
-  assets, searchClient, index, promptClient,
+  assets, searchClient, index, promptClient, transferClient: '/js/transfer.version.js',
   prompts: [
     { id: 'Home', text: 'home prompt' }, {}, {}, {},
     { id: 'Applied', anchor: 'prompt-auditability', copyText: 'applied prompt' },
@@ -439,7 +441,7 @@ test('Chrome verifies exact redirected Home, a delayed search index and all seve
     assert.equal(code, 0)
     assert.ok(delayed)
     const report = JSON.parse(stdout)
-    assert.equal(report.assets.length, 7)
+    assert.equal(report.assets.length, 8)
     assert.ok(report.checks.every(check => check.passed))
     for (const [group, minimum, total] of [
       ['all', 108, 109], ['general', 90, 91], ['natural', 33, 34], ['negative', 13, 13], ['identifiers', 5, 5],
@@ -465,9 +467,48 @@ test('temporary delivery unavailability can resolve before Chrome completes veri
       ['--chrome', chrome, '--attempts', '2'])
     assert.equal(code, 0)
     assert.equal(rootRequests, 2)
-    assert.match(stdout, /Verified 7 HTTP resources, 4 smoke searches and 4 clipboard actions/)
+    assert.match(stdout, /Verified 8 HTTP resources, 4 smoke searches and 4 clipboard actions/)
     assert.match(diagnostics, /Attempt 1\/2.*HTTP_RATE_LIMITED/)
     assert.doesNotMatch(diagnostics, /^::error/m)
     assert.match(summary, /PASSED/)
     assert.match(summary, /- Attempts: 2\/2/)
   })
+
+test('Home transfer case keeps retries local, completes and restarts in Chrome', { skip: !chrome }, async t => {
+  const site = await localSite(t)
+  const { assets } = readLiveLearnContract(repository)
+  await withLiveLearnBrowser(site, chrome, async browser => {
+    assert.ok(await browser.navigate('/index.html'))
+    const states = await browser.evaluate(() => {
+      const root = document.querySelector('.transfer')
+      const current = () => root.querySelector('.question:not([hidden])')
+      const answer = i => current().querySelectorAll('button')[i].click()
+      const feedback = () => current().querySelector('[role=status]').textContent
+      const hints = []
+      for (const i of [0, 2]) {
+        answer(i)
+        hints.push(feedback())
+      }
+      answer(1)
+      const second = document.activeElement.textContent
+      for (const i of [0, 1]) {
+        answer(i)
+        hints.push(feedback())
+      }
+      answer(2)
+      const result = document.activeElement.textContent
+      root.querySelector('.restart').click()
+      return { hints, second, result, reset: feedback(), retries: root.querySelectorAll('.retry').length }
+    })
+    assert.deepEqual(states.hints, [
+      'Try again. The total is right. Which account gained €7?',
+      'Try again. €37 plus €13 still makes €50. Look at who paid whom.',
+      'Try again. Ben already has €27. A new transfer could pay him twice.',
+      'Try again. The balances changed. An error alone cannot tell Ana whether the transfer failed.'
+    ])
+    assert.equal(states.second, 'The app reports an error.')
+    assert.equal(states.result, 'Correct. The money moved.')
+    assert.equal(states.reset, 'Select an answer to see what happens next.')
+    assert.equal(states.retries, 0)
+  }, assets.keys())
+})

@@ -51,7 +51,12 @@
       status.textContent = ''
     }
     for (const button of buttons) button.addEventListener('click', () => select(button))
-    select(buttons[0])
+    function selectFragment() {
+      const match = buttons.find(button => '#' + button.getAttribute('aria-controls') === window.location.hash)
+      select(match ?? buttons[0])
+    }
+    selectFragment()
+    window.addEventListener('hashchange', selectFragment)
     categories.hidden = false
     for (const card of cards) enableCopy(card, status)
   } else {

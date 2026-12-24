@@ -16,7 +16,7 @@ import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, G
 import { PORTAL_PATHS, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
-import { readLearnAssetVersion, interactionAssetPath, INTERACTION_ASSETS } from './build-learn-assets.js'
+import { readLearnAssetVersion, interactionAssetPath } from './build-learn-assets.js'
 import { renderArticle } from './render-editorial.js'
 import { readKnowledge } from './learn-knowledge.js'
 import { APPLIED_PROMPTS, readPromptLibrary } from './learn-prompts.js'
@@ -205,7 +205,7 @@ const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 
 
 function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks) {
   const destinations = {
-    'learn/index.html': ['https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
+    'learn/index.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
     'learn/about.html': ['https://finkore.dev', 'https://finkore.dev/architecture.html', 'https://savoiabarker.com/', 'https://www.linkedin.com/in/will-gittens/'],
     'learn/founder.html': ['https://www.linkedin.com/in/will-gittens/'],
     'learn/finding-precision.html': ['https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf'],
@@ -322,7 +322,16 @@ export function hasUnsupportedLearnInteraction(path,text) {
   ]
   const actualPromptControls = [...promptSection.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
   const promptIds = htmlAttributes(promptSection, new Set(['id']))
-  const promptsEnabled = path === 'learn/index.html' && scripts.length === 1 && versionedPrompts &&
+  const transferScript = scripts[1]?.[0]
+  const versionedTransfer = /^<script src="js\/transfer\.[a-f0-9]{64}\.js" defer><\/script>$/.test(transferScript)
+  const core = markup.match(/<section class="policy" id="architecture-entry">[\s\S]*?<\/section>/)?.[0] ?? ''
+  const caseButtons = [...core.matchAll(/<button\b[^>]*>/gi)].map(m => m[0])
+  const caseEnabled = core.includes('<div class="transfer">') ?
+    caseButtons.length === 7 && caseButtons.slice(0, 6).every(tag => tag === '<button type="button" class="answer">') &&
+    caseButtons[6] === '<button type="button" class="restart">' &&
+    core.match(/<p class="feedback" role="status" aria-atomic="true" hidden(?: id="reversal-feedback")?>/g)?.length === 2 :
+    caseButtons.length === 0
+  const promptsEnabled = path === 'learn/index.html' && scripts.length === 2 && versionedPrompts && versionedTransfer && caseEnabled &&
     actualPromptControls.length === promptControls.length && actualPromptControls.every((tag,i) => tag === promptControls[i]) &&
     ['prompt-library','prompt-library-title','prompt-rules','prompt-investigations','prompt-core','prompt-contribute'].every(id => promptIds.filter(value => value === id).length === 1) &&
     promptSection.includes('<div class="prompt-categories" role="group" aria-label="Prompt topics" hidden>') &&
@@ -341,12 +350,13 @@ export function hasUnsupportedLearnInteraction(path,text) {
   const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') :
     publicationsEnabled ? markup.replace(publicationScript, '').replace(publicationSelect, '') :
     engineeringEnabled ? markup.replace(promptScript, '').replace(/<button\b[^>]*>/gi, '') :
-    promptsEnabled ? markup.replace(promptScript, '').replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup
+    promptsEnabled ? markup.replace(promptScript, '').replace(transferScript, '')
+      .replace(core, core.replace(/<button\b[^>]*>/gi, '')).replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup
   return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
 }
 
 function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial, knowledgeLinks } = {}) {
-  // Only the declared CoreDoc, search, Publications and prompt profiles are allowed.
+  // Only the declared CoreDoc, search, Publications, Home and prompt profiles are allowed.
   // Keep inline/other scripts and unrelated controls outside these profiles.
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
   if (hasUnsupportedLearnInteraction(path,text)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
@@ -418,15 +428,16 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
 
 function checkInteractionAssets(files, errors) {
   if (!files.has('learn/sitemap.xml') && !files.has('learn/data/search-index.json')) return
-  const scriptPages = new Map([
+  const scriptPages = [
     ['learn/index.html', 'js/prompts.js'],
+    ['learn/index.html', 'js/transfer.js'],
     ['learn/engineering-prompts.html', 'js/prompts.js'],
     ['learn/search.html', 'js/search.js'],
-  ])
+  ]
   const required = new Map()
   for (const [page, script] of scriptPages) {
     if (!files.has(page)) continue
-    for (const source of script === 'js/search.js' ? INTERACTION_ASSETS.filter(path => path !== 'js/prompts.js') : [script]) {
+    for (const source of script === 'js/search.js' ? [script, 'data/search-index.json'] : [script]) {
       const body = files.get('learn/' + source)
       if (body === undefined) {
         errors.push(`${page}: missing interaction source ${source}`)

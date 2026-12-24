@@ -34,7 +34,7 @@ or [suggest a source or correction](../../CONTRIBUTING.md#contribute-knowledge).
 ## Active research records
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `6ad5b8738be6` (content fingerprint; no financial execution).
+Source snapshot `b1450a99a146` (content fingerprint; no financial execution).
 
 - **239** — [Retained publication identities](../../docs/institutional/metrics/metric-definitions.md#research-publications).
 - **8** — [Works with abstract-only reading](../../docs/institutional/metrics/metric-definitions.md#research-abstract-reviewed).

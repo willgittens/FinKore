@@ -20,8 +20,8 @@ const pages = ['learn/index.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', 'learn/js/prompts.js', 'learn/js/search.js', ...LEARN_PAGES.map(page => page.source),
-    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
+  const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', 'learn/js/prompts.js', 'learn/js/transfer.js', 'learn/js/search.js', ...LEARN_PAGES.map(page => page.source),
+    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
@@ -138,7 +138,7 @@ test('checks reject absent, malformed and mixed CSS versions without modifying o
     writeFileSync(join(root, pages[i]), before)
   }
   for (const replacement of ['invalid', '00000000-0000-4000-8000-000000000001']) {
-    const changed = built[0].replace(`portal.css?v=${version}`, `portal.css?v=${replacement}`)
+    const changed = built[0].replace(`home.css?v=${version}`, `home.css?v=${replacement}`)
     writeFileSync(join(root, pages[0]), changed)
     assert.throws(() => run(root, 'learn:check'), /out of date/)
     assert.equal(readFileSync(join(root, pages[0]), 'utf8'), changed)

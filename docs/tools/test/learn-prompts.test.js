@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
 
-function browser(writeText) {
+function browser(writeText, hash = '') {
   const element = (attributes = {}) => ({
     attributes, hidden: false, events: {}, textContent: '',
     getAttribute(name) { return this.attributes[name] },
@@ -28,11 +28,12 @@ function browser(writeText) {
   }
   let selected
   const selection = {removeAllRanges() {}, addRange(range) { selected = range.card }}
+  const window = {location: {hash}, getSelection: () => selection, addEventListener(event, fn) { this[event] = fn }}
   vm.runInNewContext(readFileSync(new URL('../../../learn/js/prompts.js', import.meta.url), 'utf8'), {
     document: {getElementById: () => library, createRange: () => ({selectNodeContents(card) { this.card = card }})},
-    navigator: {clipboard: {writeText}}, window: {getSelection: () => selection}
+    navigator: {clipboard: {writeText}}, window
   })
-  return {cards, buttons, categories, status, selected: () => selected}
+  return {cards, buttons, categories, status, window, selected: () => selected}
 }
 
 test('topic selection reveals one prompt and copying includes only its visible text', async () => {
@@ -72,4 +73,12 @@ test('a pending copy cannot announce success for a different topic or start a se
   assert.equal(writes, 1)
   finish();await copy
   assert.equal(b.status.textContent, '')
+})
+
+test('direct Home fragments open the requested prompt, including history navigation', () => {
+  const b = browser(async () => {}, '#prompt-contribute')
+  assert.deepEqual(b.cards.filter(card => !card.hidden).map(card => card.id), ['prompt-contribute'])
+  b.window.location.hash = '#prompt-investigations'
+  b.window.hashchange()
+  assert.deepEqual(b.cards.filter(card => !card.hidden).map(card => card.id), ['prompt-investigations'])
 })

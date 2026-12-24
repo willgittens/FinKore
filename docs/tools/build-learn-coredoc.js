@@ -190,7 +190,7 @@ export function renderHomeIndex(doc) {
             <p class="eyebrow">Explore the CoreDoc</p>
             <h2 id="core-explorer-title">Know the principle.<br />Explore the <span class="heading-accent">rule</span>.</h2>
             <p>Start with the question in front of you. Open a principle, choose a rule, and read its reasoning here on the site.</p>
-            <p class="core-index-count">${doc.principles.length} principles <span aria-hidden="true">·</span> ${doc.rules.length} foundational rules</p>
+            <p class="core-index-count">${escape(doc.status)} · ${doc.principles.length} principles <span aria-hidden="true">·</span> ${doc.rules.length} foundational rules</p>
             <p class="core-index-note">These are the CoreDoc foundations. The domain specifications refine them into precise requirements.</p>
             <a class="text-link" href="coredoc.html">Read the complete CoreDoc <span aria-hidden="true">↗</span></a>
           </div>

@@ -383,12 +383,15 @@ external websites or establish their availability. Original portraits and
 attribution remain intact. The former partner presentation is now a restrained
 visual-identity acknowledgment.
 
-Only three pages load JavaScript. CoreDoc permits its exact deferred
+Each interactive page has a specific profile. CoreDoc permits its exact deferred
 `js/coredoc.js` disclosure helper. Search permits its exact deferred
 `js/search.js`, registered same-page GET form, labeled query and collection
-controls, submit button and result/status targets. Home permits only its exact
-deferred `js/prompts.js`, four topic selectors, four copy buttons and the
-registered prompt cards and live status within `#prompt-library`. Copying is
+controls, submit button and result/status targets. Publications has a local category
+filter. Home binds deferred `js/transfer.js` to six choices and a restart
+button in the illustrative transfer case. Home also binds `js/prompts.js`
+to four topic selectors, four copy buttons and the registered prompt cards
+and live status within `#prompt-library`. Engineering Prompts uses the same
+prompt script for its three copy buttons. Copying is
 visitor-initiated and includes only the visible prompt text. Without
 JavaScript all four prompts remain readable. Other pages
 cannot inherit these exceptions. Inline scripts and event handlers, remote resources, tracking,

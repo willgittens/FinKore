@@ -90,9 +90,8 @@ only where they lead to that question, then run `npm run website:build` and the
 search-ranking tests.
 
 Home and Publications reuse the same featured-investigation selection in the
-portal generator. It links eligible active case studies PUB-0023 and PUB-0024
-using their registered titles and credits. Publications uses the registered
-summaries. Home describes the observations from the two local investigations.
+portal generator. It links eligible active case studies PUB-0023 and PUB-0024. Publications uses
+the registered titles, credits and summaries. Home uses short editorial questions.
 The catalogue and filters remain separate. Research & Evidence may link directly to article sections after the
 generator verifies both the publication's eligibility and the rendered fragment.
 
@@ -189,47 +188,47 @@ FinKore blue on white, and a light tint within dark or blue panels. Keep these
 selections in presentation templates; canonical Markdown and technical body
 headings retain their original content and reading hierarchy.
 
-Editorial calls to action use the shared `split-panel` component in `design.css`:
-the Home participation panel and the Founder's contact panel.
-Use a light heading area, a lavender content area with an inclined division,
-blue heading accents and a blue primary button. A second action uses an outlined
-button. The two areas stack on small screens. Apply this component to future
-panels rather than introducing a separate solid-blue banner style; keep the
-original wording, links and anchor IDs in the owning presentation template.
+### Editorial Home
 
-The Home prompt library reads its four non-normative prompts from
-[`prompt-library.md`](prompt-library.md). `learn/js/prompts.js` switches topics
-and copies only the selected visible prompt text on visitor request. All prompts
-remain readable without JavaScript; denied clipboard access offers manual
-selection of the prompt text. Its script and eight controls have their own exact
-Home interaction profile. Search has its own profile. The library appears
-after the CoreDoc explorer, evidence collections and Legacy interview.
-The initial topic is FinKore core, with the prompt “How can I use FinKore in my
-project?”. The section uses no illustration.
+`build-learn-portal.js` supplies the shell, publication eligibility filter,
+compatibility fragments and search summary. `learn-home.js` owns the five
+parts of the edition and `learn/css/home.css` loads only on Home. Change
+the cover, research questions and interview selections in that template.
+The lead links to PUB-0023, where €7 is illustrative and the local test used
+BRL 7.00. The other cover links lead to PUB-0006, PUB-0024 and the published
+allocation comparison. Preserve the difference between author and participant.
 
-Home's hero links to the featured investigation section and the generated
-CoreDoc explorer. Its single `architecture-entry` stays below these actions and
-above the Core status. If neither investigation is eligible, the first action
-leads to Publications. The feature keeps Publications' selection, credits and
-destinations. Home uses two editorial columns where space permits.
-The hero preloads the existing local Aspekta font and uses 350 and 1050 px
-WebP sizes derived from the unchanged `learn/img/IndexFinKore.png`. Both sizes
-retain the source proportions and composition. The release checker verifies
-each responsive image URL against local assets.
+The two attributed sentences from PUB-0005 and PUB-0006 are checked against
+their generated readers. Verify the canonical interviews and applicable reuse
+permissions before publication. Local review of the composition grants no
+participant rights. The search entry uses the Home description to avoid
+duplicating quotations or competing with the original readings.
 
-The Home template renders the hero, investigations, six financial questions,
-the CoreDoc explorer, the evidence collections with the Legacy interview,
-the prompt library, then founder and participation. The Home question links
-read their titles and fragments from the Evidence directory in
-`build-learn-portal.js`. Keep search excerpts and the connected technical,
-professional and discussion links on their owning records. The approval
-question reaches the approved article and its examples and acceptance cases.
-GitHub Discussion #34 and Issue #12 are allowed on Evidence at their exact
-destinations. The Legacy feature retains Elaine Richardson's approved
-portrait and original interview route. Preserve original fragment
-compatibility when moving these sections, including the old rounding and
-foundation fragments in the generated CoreDoc index. Build from the portal
-template and scoped styles instead of editing `learn/index.html`.
+Keep the eight 3:2 WebP illustrations and supplied logo in
+`learn/img/home/`. Use 384 × 256 for thumbnails and 768 × 512 for the larger
+drawings, with a second 384 × 256 source for the lead on narrow screens. The footer
+year belongs to the edition. Update it deliberately so builds stay independent
+of the system clock.
+
+Edit both transfer scenarios and their fixed table rows in `learn-home.js`.
+Each answer with a hint allows an immediate retry. One answer per question
+advances to the next panel. The Home-only `learn/js/transfer.js` reveals
+the buttons, announces hints and moves focus within the case. It retains
+no answers across page loads and sends none to a server. Verify B then C,
+all four hints, restart and the shared PUB-0023 link. With JavaScript off,
+the first scenario, balance table and article link remain available.
+
+Check `index.html#core-explorer` and `index.html#prompt-library` in addition
+to the default edition. Direct fragment navigation reveals the requested
+resource, including the four original prompt targets. The existing eight
+controls and visitor-initiated copy behavior retain their exact Home
+interaction profile. Search runs on its own page. Check mobile navigation
+and keyboard focus on return to `#top`.
+
+### Internal editorial components
+
+The founder contact panel uses the shared `split-panel` component in
+`design.css`. Its heading and action areas stack on small screens.
 
 About composes approved sources in `build-learn-portal.js`. Its first-person
 introduction uses BIO-ABOUT and the exact local approval in the decision log.
@@ -376,7 +375,7 @@ and archive sections use the shared section and heading spacing in
 `design.css`. The first portal section following an opening uses the
 opening's bottom spacing. Nested components retain their own insets.
 
-`renderLearnFooter()` in `learn-presentation.js` owns the global footer for the
+`renderLearnFooter()` in `learn-presentation.js` owns the internal footer for the
 portal, document readers, archives and CoreDoc. Its grid lives in `design.css`.
 Keep source, contribution and return links in the reader or archive template
 that owns them.
@@ -415,7 +414,7 @@ contrast. Keep screenshots outside the published tree.
 
 Context explanations use the shared `readingContext` template in
 `build-learn-portal.js`: `.reading-context.split-panel`, a `.feature-heading` and
-`.feature-summary`, reusing the Home participation panel's light/lavender split
+`.feature-summary`, reusing the shared light/lavender split
 and mobile stacking. Keep the complete text, links, metadata and `scoped-review`
 anchor. These explanatory panels remain separate from the single recommended
 reading block. The Academic Research panel spans the content width below its

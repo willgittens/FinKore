@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url'
 
 const VERSION = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 const HOME = 'learn/index.html'
-export const INTERACTION_ASSETS = ['js/search.js', 'js/prompts.js', 'data/search-index.json']
+export const INTERACTION_ASSETS = ['js/search.js', 'js/prompts.js', 'js/transfer.js', 'data/search-index.json']
 
 export function interactionAssetPath(path, content) {
   const extension = path.lastIndexOf('.')

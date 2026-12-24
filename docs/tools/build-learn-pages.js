@@ -49,17 +49,18 @@ destinations.set('docs/coreDoc/core-doc.md', 'learn/coredoc.html')
 export const GITHUB_PROJECT_URL = 'https://github.com/willgittens/FinKore'
 export const GITHUB_FILE_BASE_URL = `${GITHUB_PROJECT_URL}/blob/main/`
 
-export function renderLearnNavigation({ current } = {}) {
+export function renderLearnNavigation({ current, home = false } = {}) {
   const items = [['evidence','evidence.html','Research & Evidence'],['core','core.html','Core'],['publications','publications.html','Publications'],['about','about.html','About'],['network','network.html','Network'],['search','search.html','Search']]
-  const links = items.map(([id,href,label]) => `<li><a href="${href}"${current === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') + `<li><a href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`
-  return `<nav aria-label="Primary navigation"><ul class="nav-list nav-desktop">${links}</ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list">${links}</ul></details></nav>`
+  const links = mobile => items.filter(([id]) => !(home && mobile && id === 'search')).map(([id,href,label]) => `<li><a href="${href}"${current === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') + `<li><a href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`
+  const search = home ? '<a class="mobile-search" href="search.html">Search</a>' : ''
+  return `<nav aria-label="Primary navigation">${search}<ul class="nav-list nav-desktop">${links(false)}</ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list">${links(true)}</ul></details></nav>`
 }
 
 export function renderExpertsNavigation(current) {
   return `<nav class="experts-navigation" aria-label="Experts navigation">${[['evidence', 'Research & Evidence'], ['code-evidence', 'Code Evidence'], ['academic', 'Academic catalog'], ['research','Research'], ['legacy', 'Legacy'], ['reviews', 'Reviews']].map(([path, label]) => `<a href="${path}.html"${current === path ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`
 }
 
-const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
+export const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 
 export function renderLearnOpenGraph({ title, description, path, type = 'website' }) {
   const url = new URL(path, 'https://finkore.dev/').href

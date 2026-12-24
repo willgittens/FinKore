@@ -23,6 +23,7 @@ const safeTransportCodes = new Set([
   ...transportTimeouts, 'EAI_AGAIN', 'ENOTFOUND', 'ECONNREFUSED', 'ECONNRESET', 'ENETUNREACH', 'EHOSTUNREACH',
   'UND_ERR_SOCKET', 'CERT_HAS_EXPIRED', 'ERR_TLS_CERT_ALTNAME_INVALID', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE',
 ])
+const transferScript = /<script src="(js\/transfer\.[a-f0-9]{64}\.js)" defer><\/script>/
 const promptsScript = /<script src="(js\/prompts\.[a-f0-9]{64}\.js)" defer><\/script>/
 const searchScript = /<script src="(js\/search\.[a-f0-9]{64}\.js)" data-index="(data\/search-index\.[a-f0-9]{64}\.json)" defer><\/script>/
 const mime = {
@@ -75,20 +76,23 @@ export function readLiveLearnContract(root) {
   const searchLinks = searchScript.exec(search.toString('utf8'))
   const homeLink = promptsScript.exec(home.toString('utf8'))
   const promptsLink = promptsScript.exec(prompts.toString('utf8'))
+  const transferLink = transferScript.exec(home.toString('utf8'))
+  require(transferLink, 'EXPECTED_TREE', '/', 'Generate Learn with the versioned Home case script.')
+  const transferClient = '/' + transferLink[1]
   require(searchLinks && homeLink && promptsLink?.[1] === homeLink[1], 'EXPECTED_TREE', '/', 'Generate Learn with matching versioned search and prompt assets.')
   const [searchClient, index, promptClient] = [searchLinks[1], searchLinks[2], homeLink[1]].map(path => '/' + path)
   const assets = new Map([
     ['/', home], [indexPage, home], [searchPage, search], [promptsPage, prompts],
-    ...[searchClient, index, promptClient].map(path => [path, read(path.slice(1))]),
+    ...[searchClient, index, promptClient, transferClient].map(path => [path, read(path.slice(1))]),
   ])
-  for (const path of [searchClient, index, promptClient]) {
+  for (const path of [searchClient, index, promptClient, transferClient]) {
     require(path.split('.')[1] === hash(assets.get(path)), 'EXPECTED_TREE', path, 'Content does not match the filename digest.')
   }
   const fixture = JSON.parse(readFileSync(join(root, 'docs/tools/test/fixtures/search-relevance.json'), 'utf8'))
   const exact = JSON.parse(assets.get(index)).entries.flatMap(entry =>
     entry.identifiers.map(id => ({ query: id, expected: [entry.href], maxRank: 1, category: 'canonical-id' })))
   const promptsModel = readPromptLibrary(root)
-  return { assets, searchClient, index, promptClient, fixture, exact, prompts: promptsModel.records }
+  return { assets, searchClient, index, promptClient, transferClient, fixture, exact, prompts: promptsModel.records }
 }
 
 function checkRepresentation(assets, path, response, browser = false) {
@@ -208,6 +212,7 @@ async function probePrompt({ home, label, anchor }) {
     element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && element.getClientRects().length > 0
   let card
   if (home) {
+    location.hash = 'prompt-library'
     const tab = [...(library?.querySelectorAll('.prompt-category') ?? [])].find(button => button.textContent.trim() === label)
     if (!visible(tab)) return { visible: false }
     tab.click()
@@ -242,7 +247,7 @@ async function browserCheck(code, path, operation) {
 }
 
 export async function inspectLiveLearnBrowser(browser, contract, { full = false, phase = () => {} } = {}) {
-  const { assets, searchClient, index, promptClient, fixture, exact, prompts } = contract
+  const { assets, searchClient, index, promptClient, transferClient, fixture, exact, prompts } = contract
   const capture = (path, wait) => browserCheck('BROWSER_RESOURCE_CAPTURE', path, () => browser.response(path, wait))
   const verifyBody = async path => checkRepresentation(assets, path, await capture(path), true)
   const open = async path => {
@@ -287,6 +292,7 @@ export async function inspectLiveLearnBrowser(browser, contract, { full = false,
 
   const promptResults = []
   await open(indexPage)
+  await verifyBody(transferClient)
   await verifyBody(promptClient)
   for (const [path, records] of [['/', full ? prompts.slice(0, 4) : prompts.slice(0, 1)], [promptsPage, prompts.slice(4)]]) {
     await open(path)

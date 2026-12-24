@@ -18,13 +18,21 @@ The repository contains npm dependencies under `node_modules/` and package-lock 
 
 ## Learn Typography
 
-The Learn home page and CoreDoc reader bundle the unmodified Aspekta variable
+The internal Learn readers, including CoreDoc, bundle the unmodified Aspekta variable
 font in [learn/fonts/aspekta-variable.woff2](./learn/fonts/aspekta-variable.woff2),
 sourced from the [Aspekta repository](https://github.com/ivodolenc/aspekta/tree/cd08efde1a0484c3626818ac59a6933e59f71531/packages/fonts/variable).
 Copyright (c) 2025 Ivo Dolenc, with Reserved Font Name "Aspekta". The font is
 distributed under the SIL Open Font License 1.1; the original copyright and
 license are retained in [learn/fonts/OFL.txt](./learn/fonts/OFL.txt).
-Both pages load this font locally without a font CDN.
+
+The editorial Home uses local Latin WOFF2 subsets distributed by Fontsource
+under the SIL Open Font License 1.1. The files retain the upstream notices.
+
+| Family | Fontsource package | Notice |
+| --- | --- | --- |
+| DM Sans | `@fontsource-variable/dm-sans` 5.3.1 | [DM Sans Project Authors](learn/fonts/dm-sans-OFL.txt) |
+| Inter | `@fontsource-variable/inter` 5.3.2 | [Inter Project Authors](learn/fonts/inter-OFL.txt) |
+| DM Mono | `@fontsource/dm-mono` 5.3.1 | [DM Mono Project Authors](learn/fonts/dm-mono-OFL.txt) |
 
 ## Requires Legal/License Review
 

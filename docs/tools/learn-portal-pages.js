@@ -13,7 +13,7 @@ export const ABOUT_ALIASES=Object.freeze({
 export const aboutHref=href=>{const [path,fragment]=href.split('#');const target=ABOUT_ALIASES['learn/'+path];return target?(fragment&&path==='founder.html'?'about.html#'+fragment:target):href}
 export const KNOWLEDGE_PAGE=Object.freeze({path:'learn/knowledge.html',title:'Knowledge Explorer',description:'Trace links from public evidence to financial obligations, acceptance cases and related reading.',kind:'knowledge'})
 export const PORTAL_PAGES = [
-  ['index.html','Financial software, open to investigation','Open financial domain knowledge, explicit rules and portable acceptance cases for software engineers and AI agents.','home'],
+  ['index.html','Financial software, open to investigation','Independent research, interviews and verifiable rules for financial software.','home'],
   ['evidence.html','Research & Evidence','Explore financial engineering choices through code observations, academic readings and professional accounts.','evidence'],
   ['code-evidence.html','What real implementations choose','Explore pinned software editions, scoped readings and selected comparisons of financial behavior.','code'],
   ['academic.html','Read the argument. Keep the context.','Find selected studies on financial software, read the authors’ arguments and see what FinKore examined.','academic'],
@@ -46,6 +46,8 @@ export const PORTAL_DOCUMENTS = [
   // Keep the registered PUB-0008 title while giving its reader a plain display title.
   {source:'docs/institutional/founder/engineering-portfolio.md',output:'learn/founder-cases.html',label:'Engineering portfolio',title:'Six demonstrations through inspectable work',readerTitle:'Engineering portfolio',description:'Explore six FinKore engineering cases, from making rounding predictable to reviewing AI-assisted work, with links to the artifacts behind each decision.',presentation:'founder-portfolio',tocDepth:3,documentNavigation:false},
 ]
+
+export const eligibleReadings=publications=>publications.filter(p=>p.visibility==='public'&&['approved','published','corrected'].includes(p.status)&&['cleared','existing_public_scope'].includes(p.permission))
 
 export function isActivePublicArticle(publication) {
   return publication.format === 'article' && publication.visibility === 'public' &&

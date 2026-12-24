@@ -134,12 +134,12 @@ scope and uncertainty and cannot introduce answer collection through a build.
 
 Primary navigation: **Research & Evidence · Core · Publications · About · Network
 · Search · GitHub**. About leads to the initiative, founder, governance, method
-and transparency through visible contextual links. Footer routes expose method,
+and transparency through visible contextual links. Internal footers expose method,
 governance, transparency, contribution, licensing and privacy.
 
 | Page type | Available routes and responsibility |
 | --- | --- |
-| Institutional opening | `index.html` leads from investigations and financial questions to CoreDoc, the evidence collections and Legacy, exploration prompts, founder and participation. Source attribution remains in the repository introduction. |
+| Institutional opening | `index.html` leads from a KofBank case study to research, interviews and a two-step transfer case. The footer links to readers, the maintainer and participation. Source attribution remains in the repository introduction. |
 | Engineering prompts | `engineering-prompts.html` presents three applied prompts with explicit copy actions, manual selection, technical references and the experimental local rounding pilot. Home links to it from the four retained exploration prompts. All seven texts come from the [canonical library](prompt-library.md). |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
@@ -173,7 +173,7 @@ implementation guidance remains available.
 | Founder | About uses the accepted biographies and selected contribution IDs. The [portfolio source](../founder/engineering-portfolio.md) introduces eligible investigations with attribution and keeps the [six original case records](../founder/case-studies.md) as the evidence behind the decisions. Professional-opportunity drafts and unrelated personal material are excluded. |
 | Engineering prompts | The [prompt library](prompt-library.md) owns all seven texts and revisions. The reader presents the three applied texts with copy controls, source links and scenario context. [Prompt maintenance](prompt-maintenance.md) records fidelity and permission checks. |
 | Governance | Accepted `docs/governance/README.md` sections; detailed policies remain linked. Roles do not imply staffed departments or independent assurance. |
-| Interviews and reviews | Existing explicitly registered canonical Markdown and original approval controls. No new specialist profile, quotation extraction or participant reuse. |
+| Interviews and reviews | Existing explicitly registered canonical Markdown and original approval controls. The Home selections below link each quoted sentence to the full interview. Further reuse needs separate review. |
 
 The saved projection contains whitelisted public fields, not entire source
 files. Code's selected historical explanation and its `not_executed` status are
@@ -275,14 +275,16 @@ record design acceptance separately from pending deployment authorization.
 
 ## Homepage presentation
 
-The Home portal leads with a direct route to featured investigations and a
-direct route to the CoreDoc explorer. The Publications page and Home share the
-same eligible investigation selection. A short set of Home question links
-points to the existing Research & Evidence questions, which retain their
-individual search records and links to rules, cases and professional context.
-CoreDoc, the evidence collections and the Legacy interview feature come
-before the existing prompt library. The maintainer introduction and
-participation close the page as separate destinations.
+The editorial Home uses the cover, Research & Evidence, Legacy Archive,
+FinKore Core and navigation footer in that order. The cover and Publications
+share the eligible investigation records. The Core section asks the reader to check
+the direction of a transfer and then consider a separate interruption. Its
+illustrative balances and local feedback point back to the same KofBank
+article as the cover. The internal footer stays separate.
+
+The original CoreDoc explorer and four exploration prompts remain available
+through their existing fragments. Follow the [Home maintenance instructions](maintenance.md#editorial-home)
+when updating the selection or checking these links.
 
 ## Internal presentation — 2026-12-06
 
