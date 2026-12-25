@@ -137,7 +137,7 @@ test('metadata and recommended reading escape payloads without permitting execut
 test('public article dates follow actual source records and About uses accepted identity',()=>{
  const f=fixture();for(const p of publicEditorial(ROOT).publications.filter(p=>p.format==='article')){
   const html=f.pages.get('learn/'+p.href);assert.ok(html.includes('itemprop="author"'))
-  assert.match(html,/<div class="container article-layout(?: article-layout--narrative)?"><article class="prose">/,p.href)
+  assert.match(html,/<div class="reading">\s*<article id="story" class="prose" tabindex="-1">/,p.href)
   assert.doesNotMatch(html,/aria-label="Article topics"/,p.href)
   assert.equal(html.includes('itemprop="datePublished"'),Boolean(p.publication_date))
   assert.equal(html.includes('itemprop="dateModified"'),Boolean(p.revision_date))

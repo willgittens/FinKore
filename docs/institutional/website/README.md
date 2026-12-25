@@ -280,7 +280,7 @@ FinKore Core and navigation footer in that order. The cover and Publications
 share the eligible investigation records. The Core section asks the reader to check
 the direction of a transfer and then consider a separate interruption. Its
 illustrative balances and local feedback point back to the same KofBank
-article as the cover. The internal footer stays separate.
+article as the cover. The A1 article readers share the edition footer.
 
 The original CoreDoc explorer and four exploration prompts remain available
 through their existing fragments. Follow the [Home maintenance instructions](maintenance.md#editorial-home)
@@ -288,7 +288,9 @@ when updating the selection or checking these links.
 
 ## Internal presentation — 2026-12-06
 
-Internal pages omit breadcrumb navigation and BreadcrumbList metadata. Section top
+The [article readers](maintenance.md#article-readers) show the publication
+path and illustrate related reading. Other internal pages omit breadcrumb
+navigation. Internal pages omit BreadcrumbList metadata. Section top
 padding is zero, while Home retains its approved spacing. Existing page indexes,
 source fragments and primary navigation remain available.
 
@@ -296,8 +298,9 @@ source fragments and primary navigation remain available.
 `.reading-note` template: heading, grouped responsive reading cards, original link
 labels/descriptions/attribution and scope note. Each page contains at most one such
 block. Core/Evidence consolidate Applied knowledge and professional
-accounts; Publications retains its complete publication index without this block; other existing contextual reading selections and article relationships
-use the same renderer. Corrections, supersession, review guidance and metric limits
+accounts. Publications retains its complete publication index without this block.
+The A1 template renders registered article relationships directly.
+Corrections, supersession, review guidance and metric limits
 remain distinct visible content, rather than recommendation components. Source
 permissions, publication identities and financial semantics are unchanged.
 

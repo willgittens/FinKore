@@ -1,0 +1,469 @@
+{
+  "001": {
+    "intro": "A call on a Friday afternoon brought her into programming. Years later, she still remembers the error message that took a day to find.",
+    "teaser": "Elaine Richardson on testing and finding a way back",
+    "chapters": [
+      {
+        "id": "friday-call",
+        "title": "The Friday call",
+        "passages": [
+          "luck"
+        ],
+        "copy": "In 1984, Elaine Richardson was managing a pizza restaurant. She had applied for a trainee programmer role at ACCESS and thought the opportunity had passed. Then a place opened up on Friday afternoon.",
+        "scene": null,
+        "note": null
+      },
+      {
+        "id": "testing",
+        "title": "Testing at scale",
+        "passages": [
+          "scale"
+        ],
+        "copy": "Her first job took her straight into financial transaction processing. She remembers the size of the test in accounts.",
+        "scene": "tests",
+        "note": {
+          "passage": "scale",
+          "title": "Which account is missing?",
+          "body": "Imagine a payment scheduled for the day an account closes. What would you expect to see on the statement?",
+          "goal": 2
+        },
+        "startParagraph": 4
+      },
+      {
+        "id": "readable-cobol",
+        "title": "Readable COBOL",
+        "passages": [
+          "cobol"
+        ],
+        "copy": "For Elaine, the names of fields and paragraphs tell the next developer what the program is doing.",
+        "scene": "readable",
+        "note": {
+          "passage": "cobol",
+          "title": "Read it out loud.",
+          "body": "Could a colleague follow the decision from the paragraph names alone? Try it with a rule your team changed recently.",
+          "goal": 5
+        }
+      },
+      {
+        "id": "way-back",
+        "title": "A way back",
+        "passages": [
+          "back"
+        ],
+        "copy": "Elaine describes adding new capabilities around existing systems. When asked about replacing one, she would start small.",
+        "scene": "recovery",
+        "note": {
+          "passage": "back",
+          "title": "What would prove it worked?",
+          "body": "Imagine switching back after a partial change. Which balances, pending operations and records would you compare?",
+          "goal": 3
+        }
+      },
+      {
+        "id": "missing-answer",
+        "title": "The missing answer",
+        "passages": [
+          "errors",
+          "number"
+        ],
+        "copy": "Elaine spent much of a day trying to get a system to produce an error message. At last she had a number. She opened the manual.",
+        "scene": "manual",
+        "note": {
+          "passage": "number",
+          "title": "Can the next person act?",
+          "body": "Take the last error your team shipped. Can a customer tell what to do next? Can the person on call trace the failed operation?",
+          "goal": 1
+        }
+      },
+      {
+        "id": "last-thought",
+        "title": "One last thought",
+        "passages": [
+          "assumptions"
+        ],
+        "copy": "",
+        "scene": "book",
+        "note": null,
+        "startParagraph": 3
+      }
+    ],
+    "extra": "test",
+    "sequence": [
+      "The test",
+      "The call",
+      "The course"
+    ],
+    "scenes": [
+      {
+        "art": "terminal",
+        "title": "At the terminal",
+        "alt": "A programmer working at a terminal beside tape drives.",
+        "caption": "Elaine remembers going straight into financial transaction processing.",
+        "passage": "scale"
+      },
+      {
+        "art": "aptitude",
+        "title": "The aptitude test",
+        "alt": "A stopwatch beside an aptitude test.",
+        "caption": "There were thirty questions. The clock gave each applicant fifteen minutes.",
+        "passage": "test"
+      },
+      {
+        "art": "friday",
+        "title": "The Friday call",
+        "alt": "A telephone rings beside a slice of pizza.",
+        "caption": "Elaine was managing a pizza restaurant. A place opened up on the training course.",
+        "passage": "luck"
+      },
+      {
+        "art": "monday",
+        "title": "Monday morning",
+        "alt": "Trainees at terminals during a programming class.",
+        "caption": "By Monday morning she had started the course.",
+        "passage": "luck"
+      },
+      {
+        "art": "tests",
+        "title": "A basic test pack",
+        "alt": "A magnifying glass and two pencils beside a thick stack of printouts.",
+        "caption": "The size of the test pack is a memory of the work, not a measure of how many paths it covered.",
+        "passage": "scale"
+      },
+      {
+        "art": "readable",
+        "title": "Writing for a colleague",
+        "alt": "A computer terminal beside programming books.",
+        "caption": "A paragraph name can help the next person follow the business decision.",
+        "passage": "cobol"
+      },
+      {
+        "art": "recovery",
+        "title": "Before the switch",
+        "alt": "A backup tape in front of two tape drives.",
+        "caption": "Elaine would choose one segment and rehearse how to recover it before going live.",
+        "passage": "back"
+      },
+      {
+        "art": "manual",
+        "title": "The call at night",
+        "alt": "A phone and open manual under a blue desk lamp beside a line printer.",
+        "caption": "An error number is useful only if someone can find out what it means.",
+        "passage": "number"
+      },
+      {
+        "art": "book",
+        "title": "The last word",
+        "alt": "An open book beside a blue cup, under a crescent moon.",
+        "caption": "What has the team taken for granted about the data?",
+        "passage": "assumptions"
+      }
+    ],
+    "passages": {
+      "luck": {
+        "label": "First steps",
+        "answer": 1,
+        "quote": "I started my career as a developer by blind luck.",
+        "accent": "blind luck.",
+        "goal": 0
+      },
+      "test": {
+        "label": "The aptitude test",
+        "answer": 1,
+        "quote": "This was a 30-question test to be completed in 15 minutes.",
+        "accent": "15 minutes.",
+        "goal": 0
+      },
+      "scale": {
+        "label": "Testing at scale",
+        "answer": 1,
+        "quote": "I remember a basic test pack being a minimum of 40,000 accounts.",
+        "accent": "40,000 accounts.",
+        "goal": 2
+      },
+      "cobol": {
+        "label": "Readable COBOL",
+        "answer": 3,
+        "quote": "Good COBOL code should be able to be read by anyone.",
+        "accent": "anyone.",
+        "goal": 1
+      },
+      "errors": {
+        "label": "Error handling",
+        "answer": 5,
+        "quote": "Make your error handling meaningful.",
+        "accent": "meaningful.",
+        "goal": 0
+      },
+      "number": {
+        "label": "The missing answer",
+        "answer": 5,
+        "quote": "And when I did get an error number, the manual claimed it was “reserved for future releases”.",
+        "accent": "“reserved for future releases”.",
+        "goal": 1
+      },
+      "back": {
+        "label": "A way back",
+        "answer": 4,
+        "quote": "If I was asked to advise on such (and I couldn’t talk them out of it), I would suggest identifying one discrete segment of the system that could be replaced, working on that alone, and being 100% certain that you have a proven rollback plan before attempting any go live.",
+        "accent": "proven rollback plan",
+        "goal": 3
+      },
+      "assumptions": {
+        "label": "Assumptions",
+        "answer": 5,
+        "quote": "A last thought – your code can be brilliant, you can be running on the best software and the newest environment, but if your assumptions are wrong, or your data is rubbish, so is what you’ve built.",
+        "accent": "your assumptions are wrong, or your data is rubbish",
+        "goal": 5
+      }
+    },
+    "pair": [
+      "cobol",
+      "errors"
+    ],
+    "goals": [
+      {
+        "passage": "luck",
+        "question": "What can we learn from Elaine’s first steps in programming?"
+      },
+      {
+        "passage": "number",
+        "question": "How would an engineer investigate that error today?"
+      },
+      {
+        "passage": "scale",
+        "question": "Which rare case might a large test pack miss?"
+      },
+      {
+        "passage": "back",
+        "question": "How could we prove a rollback worked?"
+      },
+      {
+        "passage": "cobol",
+        "question": "How do these two passages connect?"
+      },
+      {
+        "passage": "assumptions",
+        "question": "Which assumption about our data should we test first?"
+      }
+    ],
+    "riddle": "They don’t. All that detail about borders and ownership distracts from one word, “survivors”.",
+    "leadParagraphs": 1
+  },
+  "002": {
+    "intro": "Otilia was studying data processing at fourteen. Years later, a change to Brazil’s banking rules gave her team one weekend to rewrite COBOL programs.",
+    "teaser": "Otilia Borges on changing banking software during the Collor Plan",
+    "chapters": [
+      {
+        "id": "school",
+        "title": "Straight into banking",
+        "passages": [
+          "school"
+        ],
+        "copy": "At Fundação Bradesco, data processing was part of the school day. The next step was a job in a bank’s data processing department.",
+        "scene": null,
+        "note": null
+      },
+      {
+        "id": "collor",
+        "title": "The Collor Plan",
+        "passages": [
+          "weekend",
+          "monday"
+        ],
+        "copy": "In 1990, Otilia recalls, the Collor Plan changed how much money customers could access. Her team had until the banks reopened to change several programs.",
+        "scene": null,
+        "note": {
+          "passage": "monday",
+          "title": "Before the doors open",
+          "body": "Imagine a rule changing over a weekend. What would you check on the first account a customer sees on Monday?",
+          "goal": 3
+        }
+      },
+      {
+        "id": "counter",
+        "title": "The page counter",
+        "passages": [
+          "paper"
+        ],
+        "copy": "In a separate story, Otilia describes a report due the next day. A program counted the printed lines but missed the reset at the start of each new page.",
+        "scene": "printer",
+        "note": {
+          "passage": "paper",
+          "title": "Turn the page.",
+          "body": "Try a report with one more line than fits on a page. Where should the next heading, first line and footer appear?",
+          "goal": 2
+        }
+      },
+      {
+        "id": "business-rules",
+        "title": "The rules in the code",
+        "passages": [
+          "rules"
+        ],
+        "copy": "Some business decisions remain visible only in source code. The people who could explain the reasons may no longer be there.",
+        "scene": "rules",
+        "note": {
+          "passage": "rules",
+          "title": "Follow one decision.",
+          "body": "Pick a decision in an old program. What would you show a colleague to demonstrate that the replacement makes the same choice?",
+          "goal": 1
+        }
+      },
+      {
+        "id": "learning",
+        "title": "Learning how to learn",
+        "passages": [
+          "validation",
+          "learning"
+        ],
+        "copy": "Otilia uses AI in modernization work. Her advice to a new developer starts with understanding the business behind the code.",
+        "scene": null,
+        "note": {
+          "passage": "validation",
+          "title": "Check the result.",
+          "body": "Pick one change suggested by an AI tool. Which business rule would you check first? Who could confirm the expected result?",
+          "goal": 5
+        }
+      }
+    ],
+    "extra": "bank",
+    "sequence": [
+      "The classroom",
+      "The bank",
+      "The deadline"
+    ],
+    "scenes": [
+      {
+        "art": "brazil",
+        "title": "At the keyboard",
+        "alt": "A terminal and a programming notebook beside a window overlooking a Brazilian city.",
+        "caption": "Otilia recalls working with COBOL and Assembler early in her career.",
+        "passage": "bank"
+      },
+      {
+        "art": "school",
+        "title": "Learning data processing",
+        "alt": "A notebook with a flowchart, textbooks and a pencil on a school desk.",
+        "caption": "Data processing at fourteen.",
+        "passage": "school"
+      },
+      {
+        "art": "mainframes",
+        "title": "A bank’s computer room",
+        "alt": "Mainframe cabinets and a tray of punched cards in a computer room.",
+        "caption": "COBOL and Assembler at the bank.",
+        "passage": "bank"
+      },
+      {
+        "art": "weekend",
+        "title": "A weekend deadline",
+        "alt": "A calendar with a circled day beside a phone and newspaper.",
+        "caption": "New rules before Monday.",
+        "passage": "monday"
+      },
+      {
+        "art": "printer",
+        "title": "The runaway report",
+        "alt": "A line printer spilling continuous paper into a heap.",
+        "caption": "A missed reset changed the layout of an entire printed report.",
+        "passage": "paper"
+      },
+      {
+        "art": "rules",
+        "title": "Reading the old rules",
+        "alt": "A laptop beside an open binder of decision diagrams and tables.",
+        "caption": "A new program still needs to preserve the original business decisions.",
+        "passage": "rules"
+      }
+    ],
+    "passages": {
+      "school": {
+        "label": "Data processing at fourteen",
+        "answer": 1,
+        "quote": "I started my journey in technology when I was just 14 years old, studying Data Processing at Fundação Bradesco, a technical high school in Brazil.",
+        "accent": "14 years old",
+        "goal": 0
+      },
+      "bank": {
+        "label": "The first job",
+        "answer": 1,
+        "quote": "At just 16 or 17 years old, we were already working with COBOL and Assembler in a major Brazilian bank.",
+        "accent": "COBOL and Assembler",
+        "goal": 1
+      },
+      "weekend": {
+        "label": "One weekend",
+        "answer": 2,
+        "quote": "In just one weekend, we had to modify several COBOL programs to implement these new rules across the banking systems.",
+        "accent": "one weekend",
+        "goal": 1
+      },
+      "monday": {
+        "label": "Monday morning",
+        "answer": 2,
+        "quote": "We had very little time to make all these changes, and everything had to be ready when the banks reopened on Monday.",
+        "accent": "reopened on Monday.",
+        "goal": 3
+      },
+      "paper": {
+        "label": "The page counter",
+        "answer": 3,
+        "quote": "The result? More than 1,000 sheets of paper were printed continuously, without proper page breaks, headers, or footers!",
+        "accent": "1,000 sheets of paper",
+        "goal": 2
+      },
+      "rules": {
+        "label": "Business knowledge",
+        "answer": 4,
+        "quote": "The technology can change, but the business knowledge must survive.",
+        "accent": "business knowledge must survive.",
+        "goal": 1
+      },
+      "validation": {
+        "label": "Validation",
+        "answer": 5,
+        "quote": "You cannot validate something you don't understand!",
+        "accent": "don't understand!",
+        "goal": 0
+      },
+      "learning": {
+        "label": "Keep learning",
+        "answer": 5,
+        "quote": "My message to the next generation is simple: Don't just learn a programming language. Learn how to learn. And never stop studying!",
+        "accent": "Learn how to learn.",
+        "goal": 5
+      }
+    },
+    "pair": [
+      "paper",
+      "rules"
+    ],
+    "goals": [
+      {
+        "passage": "validation",
+        "question": "Why does understanding the business matter when reviewing AI output?"
+      },
+      {
+        "passage": "rules",
+        "question": "How might a team uncover hidden business rules today?"
+      },
+      {
+        "passage": "paper",
+        "question": "Which tests could catch the missing counter reset?"
+      },
+      {
+        "passage": "monday",
+        "question": "How could a team rehearse reversing a weekend change?"
+      },
+      {
+        "passage": "paper",
+        "question": "How do these two passages connect?"
+      },
+      {
+        "passage": "learning",
+        "question": "How can we share the knowledge needed to review a change?"
+      }
+    ],
+    "leadParagraphs": 2
+  }
+}

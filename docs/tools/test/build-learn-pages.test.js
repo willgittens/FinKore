@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, GITHUB_FILE_BASE_URL, buildLearnPages, learnLink, renderLearnMarkdown, renderLearnPage } from '../build-learn-pages.js'
+import { interviewTranscript } from '../learn-interviews.js'
 import { validateReleaseContent } from '../check-release-content.js'
 import { readLearnAssetVersion, refreshLearnAssetVersion } from '../build-learn-assets.js'
 import { decorateArchitectureDiagrams, decorateArchitecturePilotNavigation, renderArchitectureOverview } from '../learn-architecture.js'
@@ -149,13 +150,13 @@ test('editorial interview rendering retains every question, response, omission n
   const markdown = readFileSync(new URL(page.source, repository), 'utf8')
   const doc = renderLearnMarkdown(markdown, page.source)
   const html = renderLearnPage(page, markdown, '00000000-0000-4000-8000-000000000001')
-  const story = html.match(/<article class="legacy-story"[^>]*>([\s\S]*?)<\/article>/)[1]
   const canonical = doc.html.slice(doc.html.indexOf('<h2'))
-  const normalize = text => text.replace(/<section class="legacy-(?:conversation|question)">|<\/section>/g, '').replace(/>\s+</g, '><').trim()
-  assert.equal(normalize(story), normalize(canonical))
+  const prose = interviewTranscript(html)
+  const normalize = text => text.replace(/>\s+</g, '><').trim()
+  assert.equal(normalize(prose), normalize(canonical))
   const preamble = doc.html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/, '').split('<h2')[0]
   assert.ok(html.includes(preamble))
-  assert.match(html, /id="finkore-legacy-archive-interview-001">Elaine Richardson<\/h1>/)
+  assert.match(html, /id="finkore-legacy-archive-interview-001">Elaine <em>Richardson<\/em><\/h1>/)
   assert.match(html, /New to FinKore\?/)
   assert.throws(() => renderLearnPage(page, markdown.replace(page.interview.quote, 'Changed response.'), '00000000-0000-4000-8000-000000000001'), /quotation differs/)
   assert.throws(() => renderLearnPage(page, markdown.replace(page.interview.featureQuote, 'Changed financial excerpt.'), '00000000-0000-4000-8000-000000000001'), /quotation differs/)
@@ -326,7 +327,13 @@ test('generates registered canonical documents deterministically and checks drif
     const source = readFileSync(join(root, page.source), 'utf8')
     const html = readFileSync(join(root, page.output), 'utf8')
     assert.equal(html, renderLearnPage(page, source, readLearnAssetVersion(root)))
-    if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') {
+    if (page.presentation === 'legacy-interview') {
+      assert.match(html, /<body class="interview-page">/)
+      assert.match(html, /href="css\/interview.css\?v=/)
+      assert.doesNotMatch(html, /href="css\/(?:legacy|coredoc|documents).css|<form/)
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/interview.js">'])
+      assert.match(html, /<button type="button" data-js class="primary" id="quick">Copy prompt<\/button>/)
+    } else if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') {
       assert.match(html, /class="legacy-page /)
       assert.match(html, /href="css\/legacy.css\?v=/)
       assert.doesNotMatch(html, /href="css\/(?:coredoc|documents).css/)
@@ -342,7 +349,7 @@ test('generates registered canonical documents deterministically and checks drif
     }
     assert.ok(html.includes(`href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer"`))
     assert.doesNotMatch(html, /(?:href|src)="\.\.\//)
-    if (page.presentation !== 'engineering-prompts') assert.doesNotMatch(html, /<script|<button|<form/)
+    if (!['engineering-prompts','legacy-interview'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
     assert.match(html, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
     buildLearnPages(root)
     assert.equal(readFileSync(join(root, page.output), 'utf8'), html)

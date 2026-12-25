@@ -383,7 +383,12 @@ external websites or establish their availability. Original portraits and
 attribution remain intact. The former partner presentation is now a restrained
 visual-identity acknowledgment.
 
-Each interactive page has a specific profile. CoreDoc permits its exact deferred
+Each interactive page has a specific profile. Registered interview pages permit
+`js/interview.js` only with the exact reader generated from the public source
+and its approved selections. Public article readers permit
+`js/article.js` with the exact generated reader for their registry entry.
+Article search, prompt composition, passage selection, record inspection and
+checklists run locally. CoreDoc permits its exact deferred
 `js/coredoc.js` disclosure helper. Search permits its exact deferred
 `js/search.js`, registered same-page GET form, labeled query and collection
 controls, submit button and result/status targets. Publications has a local category
@@ -464,23 +469,20 @@ update the archive's Markdown index, then run `npm run website:build`
 and `npm run verify` commands. The invitation in `experts/legacy/INTERVIEW-TEMPLATE.md`
 is not a published reader. Keep interview wording and confidentiality notes in
 the canonical Markdown; editorial summaries on Network remain separate.
-The archive and interviews use dedicated editorial templates and
-`learn/css/legacy.css`, with a collection entry point, interview features,
-topic labels, and a brief introduction to FinKore for new readers. They do not
-use the normative document reader's navigation or stylesheet. The archive
+The archive uses `learn/css/legacy.css` for the collection entry point,
+interview features, topic labels and introduction to FinKore. It
 reformats its approved index into interview features, preserves its other
 sections and anchors, and moves the repository-storage explanation into the
-source disclosure. Interview readers preserve every question, response,
-editorial note and anchor, with a comfortable reading column, chapter links,
-question headings that wrap naturally across the available width,
-and a native mobile disclosure. Publication metadata remains available in a
-separate disclosure. Editorial introductions, chapter labels, an optional local
-`portrait` image path (relative to `learn/`), and exact pull quotes are registered
-with each interview. Interview portraits appear in the heading's first block,
-in a column to the left of the interviewee's information, and stack above it
-on smaller screens. Use square 600 × 600 assets with
+source disclosure. The [illustrated interviews](../institutional/website/maintenance.md#interview-readers)
+use the edition header and footer with `learn/css/interview.css`. The reading
+column presents all questions and responses in their original order, with
+inline highlights, editorial notes, anchors and publication details. Only
+the secondary question index is collapsed. Editorial introductions, chapter labels,
+an optional local `portrait` path (relative to `learn/`) and exact pull quotes
+are registered with each interview. For portraits in the full transcript,
+use square 600 × 600 assets with
 the interviewee's name as alternative text. Both the archive card's
-`featureQuote` and the interview page's `quote` must focus on financial systems,
+`featureQuote` and the registered search `quote` must focus on financial systems,
 financial rules, transactions, or operational risk in finance, using the
 interviewee's original words. They may use the same excerpt or different
 excerpts with that financial focus; do not rewrite a general software

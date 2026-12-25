@@ -1,0 +1,1406 @@
+{
+  "PUB-0009": {
+    "name": "Allocation",
+    "art": "cent",
+    "accent": "last cent",
+    "method": "The article reconstructs the allocation from integer base shares and compares the recipient rules against the pinned MoneyPHP reading.",
+    "limits": "This positive example is a reconstruction. It establishes neither universal fairness nor execution results for every calculator.",
+    "reference": "spec-money-allocation.html",
+    "referenceTitle": "How does declared order affect the remainder?",
+    "next": "PUB-0012",
+    "checklist": [
+      "Record the input currency, scale and recipient order.",
+      "Identify the integer base shares and the remaining unit.",
+      "Compare each recipient under both rules.",
+      "Check total conservation and the unchanged source amount separately."
+    ],
+    "facts": [
+      "At scale 2, the base shares of 10.00 USD in a 3:2:1 split are 5.00, 3.33 and 1.66. One cent remains.",
+      "Core assigns the remaining unit to the first declared position here. Ranking fractional losses instead would give it to the third. Both totals are 10.00 USD.",
+      "The selected MoneyPHP v4.9.0 reading ranks computed fractional losses and uses supplied order for equal scores. Intermediate precision limits that observation."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "How can a split add up but give the last cent to the wrong person?",
+        "instructions": "Walk through the two recipient lists.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "Can one allocation example reveal how MoneyPHP handles every split?",
+        "instructions": "Consider ties, calculator precision and other input ranges.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          2
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How can I test who gets the last cent in a split?",
+        "instructions": "Compare each position as well as the conserved total and original input.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where could my application lose the declared recipient order?",
+        "instructions": "Follow ordering and unit conversion through storage and allocation.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "label": "Trace the residual cent",
+        "question": "Who loses the largest fraction when 10.00 USD is split in a 3:2:1 ratio?",
+        "instructions": "Reconstruct base units and compare the two assignments. Identify a distinguishing reorder test.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "Who should decide which recipient gets the last cent?",
+        "instructions": "Give each role a preserved total and two different recipient lists to reconcile.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      }
+    ],
+    "pause": "Can the total be right while the wrong person gets a cent?"
+  },
+  "PUB-0010": {
+    "name": "Precision",
+    "art": "balance",
+    "accent": "display setting",
+    "method": "The reading compares the passage on printed page 86 with the arithmetic and rounding requirements.",
+    "limits": "This is a selected passage review. The underlying equations and worked calculations were not independently validated.",
+    "reference": "spec-money-arithmetic.html",
+    "referenceTitle": "When must a calculation remain exact?",
+    "next": "PUB-0012",
+    "checklist": [
+      "Identify the unit exchanged between systems.",
+      "Trace precision through intermediate calculations.",
+      "Locate the explicit rounding decision.",
+      "Compare the displayed result with the value retained."
+    ],
+    "facts": [
+      "The reviewed paper proposes a common currency quantum while permitting higher accuracy for internal calculations on page 86.",
+      "The calculation precision, the point of deliberate rounding and the displayed amount are separate choices. A two-place display alone cannot specify them.",
+      "The FinKore reading covers selected passages in REV-0001. It does not evaluate the complete model."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why keep extra decimal places when prices display only two?",
+        "instructions": "Explain where extra internal precision can matter.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "Can a paper on currency precision validate an entire payment architecture?",
+        "instructions": "Distinguish the paper’s proposal from the limited reading.",
+        "facts": [
+          0,
+          2
+        ],
+        "sources": [
+          0,
+          3
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How can a test expose premature precision loss?",
+        "instructions": "Contrast display formatting with an exact intermediate value and an explicit rounding step.",
+        "facts": [
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where does my system conflate currency and calculation scale?",
+        "instructions": "Map each precision decision from input to display.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          2
+        ]
+      },
+      {
+        "label": "Trace a precision boundary",
+        "question": "Where could a payment first lose precision between two systems?",
+        "instructions": "Trace one synthetic input across two interfaces. Propose an observation on either side of the suspected boundary.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "How should two systems agree on the monetary unit they exchange?",
+        "instructions": "Assign ownership for calculation, transmission and presentation.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      }
+    ],
+    "pause": "What can two displayed decimals hide?"
+  },
+  "PUB-0012": {
+    "name": "Rounding",
+    "art": "cent",
+    "accent": "when to round",
+    "method": "Two short sequences keep the scale and tie rule constant and vary the point of rounding.",
+    "limits": "The sequences are educational. They establish no invoice or tax policy and describe no deployment.",
+    "reference": "spec-money-rounding.html",
+    "referenceTitle": "What does the rounding mode control?",
+    "next": "PUB-0009",
+    "checklist": [
+      "Record the exact inputs and currency.",
+      "Name the scale and rounding mode.",
+      "Mark the point of rounding in each sequence.",
+      "Compare both final amounts and the intermediate observations."
+    ],
+    "facts": [
+      "Two exact inputs are 0.005 EUR each. Both sequences use HALF_UP at scale 2.",
+      "Rounding each input first yields 0.02 EUR in total. Rounding the exact sum of 0.010 EUR gives 0.01 EUR.",
+      "Exact arithmetic and an explicitly requested reduction in precision are distinct operations."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why can rounding each line give a different total than rounding once?",
+        "instructions": "Follow both sequences with the tie rule held fixed.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "Does a one-cent rounding difference prove a defect?",
+        "instructions": "Identify the missing business rule and try an input that hides the difference.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "Which inputs expose a change from line rounding to total rounding?",
+        "instructions": "Check intermediate values and final amounts for both sequences.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where is rounding introduced in my calculation pipeline?",
+        "instructions": "Map arithmetic, persistence and display conversions.",
+        "facts": [
+          0,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Move the rounding point",
+        "question": "How does rounding two €0.005 items separately affect the HALF_UP total?",
+        "instructions": "Show both paths step by step and propose a contrasting non-tie input.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "Who chooses between rounding each line and rounding a total?",
+        "instructions": "Compare two proposed policies and name the evidence needed to approve one.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      }
+    ],
+    "pause": "How can the same rounding mode give two totals?"
+  },
+  "PUB-0014": {
+    "name": "Research method",
+    "art": "research",
+    "accent": "“not supported”",
+    "method": "The review goes back to the recorded passage and asks which lifecycle conditions it actually establishes.",
+    "limits": "The missing lifecycle context limits the proposed conflict claim. No destructive edit or production incident has been established.",
+    "reference": "methodology.html",
+    "referenceTitle": "How does FinKore assess evidence?",
+    "next": "PUB-0016",
+    "checklist": [
+      "Locate the original passage.",
+      "Separate the reported action from the proposed inference.",
+      "Check lifecycle state and preservation of earlier versions.",
+      "Record what evidence could change the decision."
+    ],
+    "facts": [
+      "REV-0011 / EVD-0011 describes editing a record without establishing whether it had been committed or whether earlier versions were kept.",
+      "The proposed conflict with preserved committed history was marked not_supported. That describes the inference, not the credibility of the source."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why is editing a record insufficient evidence of lost history?",
+        "instructions": "Contrast a draft edit with a change to committed history.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "What evidence would show that editing a record erased committed history?",
+        "instructions": "Test the conflict claim against matched lifecycle conditions.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          2
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How could reviewers test a claim of destructive editing?",
+        "instructions": "Specify hypothetical draft and committed-record cases. Keep them separate from reported facts.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where does my system distinguish drafts from committed records?",
+        "instructions": "Map draft ownership, commitment and the retrieval of previous versions.",
+        "facts": [
+          0
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Investigate a missing lifecycle fact",
+        "question": "How can I tell whether an edited record was already committed?",
+        "instructions": "Construct two compatible interpretations and identify the observation that separates them.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "When should we withhold a claim that two financial rules conflict?",
+        "instructions": "Assign source review, lifecycle clarification and a follow-up decision.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      }
+    ],
+    "pause": "Why is editing a record insufficient evidence of lost history?"
+  },
+  "PUB-0015": {
+    "name": "Contract design",
+    "art": "counter",
+    "accent": "execution to its consumers",
+    "method": "The article traces one architecture decision through the recorded case, consumer guide and integration guidance.",
+    "limits": "The account describes repository responsibilities. It supplies no execution result, certification or exclusive authorship claim.",
+    "reference": "implementation-guide.html",
+    "referenceTitle": "What does a consumer need to implement?",
+    "next": "PUB-0016",
+    "checklist": [
+      "Identify the governing requirement.",
+      "Locate the portable input and expected observation.",
+      "Name who translates and invokes the implementation.",
+      "Separate artifact validation from execution evidence."
+    ],
+    "facts": [
+      "FinKore publishes requirements, portable cases, traceability and canonical operation semantics. The repository removed the financial implementations and runner.",
+      "Consumers own invocation, translation, normalized observations, comparison and reporting for their own implementations.",
+      "Validating a published artifact does not demonstrate that a consumer executed it."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "How can FinKore publish acceptance cases without a test runner?",
+        "instructions": "Follow one case from author to consumer.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "What does verifying a specification prove about an implementation?",
+        "instructions": "Challenge the step from validated artifacts to an implementation claim.",
+        "facts": [
+          0,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How would a consumer detect a mistranslated conformance case?",
+        "instructions": "Specify observable checks for translation, invocation and comparison.",
+        "facts": [
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          3
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Who runs conformance cases and records results in my system?",
+        "instructions": "Map domain service, integration and reporting responsibilities.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Follow a case across the boundary",
+        "question": "What evidence connects a portable case to an actual test result?",
+        "instructions": "Trace a case from the manifest to a hypothetical consumer comparison. Label each missing execution artifact.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          3
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "Who should investigate an unexpected conformance result?",
+        "instructions": "Allocate ownership for the source, translation and comparison checks.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      }
+    ],
+    "pause": "Why can published expectations exist without a runner?"
+  },
+  "PUB-0016": {
+    "name": "Conformance",
+    "art": "research",
+    "accent": "inspectable?",
+    "method": "The article pairs two negative division cases, then examines which observations a consumer would need to report.",
+    "limits": "Published expectations provide no consumer run or certification. This pair distinguishes one particular substitution.",
+    "reference": "conformance.html",
+    "referenceTitle": "Which cases support a claim?",
+    "next": "PUB-0015",
+    "checklist": [
+      "Name the contract version and case IDs.",
+      "Justify applicability and exclusions.",
+      "Compare expected and observed signed amounts.",
+      "List failures and unsupported cases separately."
+    ],
+    "facts": [
+      "For −1 USD divided by 3 at scale 2 the published DOWN case expects −0.33 USD and FLOOR expects −0.34 USD.",
+      "The vectors contain expected observations. Consumers still need to show what was invoked, which cases applied and what was observed.",
+      "An unsupported case or an infrastructure failure is not a passing observation."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why can a pass percentage hide a missed rounding defect?",
+        "instructions": "Compare the negative-input cases with a positive-only check.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "What could invalidate a conformance coverage claim?",
+        "instructions": "Look for exclusions, unsupported cases and mode substitution.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How can I catch FLOOR replacing DOWN for negative amounts?",
+        "instructions": "Use the negative pair and distinguish expectations from actual observations.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where could my adapter change a rounding mode?",
+        "instructions": "Trace labels through invocation, normalization and reporting.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          2
+        ]
+      },
+      {
+        "label": "Inspect the denominator",
+        "question": "Which cases belong in the denominator of a conformance pass rate?",
+        "instructions": "Propose a scoped report separating exclusions, failures and unsupported cases. Explain the evidence needed for each.",
+        "facts": [
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "What evidence should we request before accepting a conformance pass rate?",
+        "instructions": "Challenge a hypothetical report with the paired cases and an exclusion.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          2
+        ]
+      }
+    ],
+    "pause": "Why can a pass percentage hide a missed rounding defect?"
+  },
+  "PUB-0017": {
+    "name": "Auditability",
+    "art": "research",
+    "accent": "auditability",
+    "method": "The guide traces a duplicate identity from the Audit specification to the published observation and then to consumer responsibilities.",
+    "limits": "The case describes logical history. It proves neither storage durability nor the effectiveness of an audit program.",
+    "reference": "spec-audit-append-only.html",
+    "referenceTitle": "What must remain after rejection?",
+    "next": "PUB-0019",
+    "checklist": [
+      "Locate the original event and subject.",
+      "Identify the repeated identity.",
+      "Compare the rejection with the resulting logical history.",
+      "Name the owner of the storage and recovery evidence."
+    ],
+    "facts": [
+      "In audit.event.duplicate-identity-001 an existing logical event already uses evt-1042. The same identity is submitted again.",
+      "The portable expectation is FINKORE_AUDIT_DUPLICATE_EVENT and unchanged logical history. The consumer must supply implementation evidence.",
+      "A diagnostic log alone need not identify the financial occurrence or show that committed history survived."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "What should remain after the same event ID arrives twice?",
+        "instructions": "Describe the error and the history as separate observations.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          2,
+          3
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "Could a correct error hide a change to audit history?",
+        "instructions": "Compare an error-only assertion with a before-and-after history check.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          3
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How would a test catch an extra audit event after rejection?",
+        "instructions": "Name the duplicate identity, expected error and unchanged event list.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          2,
+          3
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where is audit event identity enforced in my system?",
+        "instructions": "Map logical history, persistence, retry coordination and evidence ownership.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Investigate a duplicate event",
+        "question": "What distinguishes a repeated audit event from a later correction?",
+        "instructions": "Trace identity and links. Design one rejection check and one history-preserving correction check.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "How can we reconstruct audit history after a duplicate request?",
+        "instructions": "Assign responsibility for the original event, response and storage evidence.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          2
+        ]
+      }
+    ],
+    "pause": "What should remain after the same event ID arrives twice?"
+  },
+  "PUB-0018": {
+    "name": "Money",
+    "art": "cent",
+    "accent": "Monetary integrity",
+    "method": "The guide follows the published equal-allocation example through its exact input, output positions and preservation requirements.",
+    "limits": "This is a portable expectation. Business policy, consumer execution and settlement require separate evidence.",
+    "reference": "spec-money-allocation.html",
+    "referenceTitle": "How are residual units assigned?",
+    "next": "PUB-0012",
+    "checklist": [
+      "Confirm the exact amount and currency.",
+      "Identify the target scale and position order.",
+      "Compare the residual recipient and total.",
+      "Verify the original operand remains unchanged."
+    ],
+    "facts": [
+      "The equal-remainder case allocates 10.00 USD to three equal positions at explicit scale 2.",
+      "The published ordered amounts are 3.34 USD, 3.33 USD and 3.33 USD. The original amount is unchanged.",
+      "Core uses declared order for residual units. That rule alone does not choose a fair business ordering or a universal scale."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why might the first of three people get 3.34 USD when splitting 10.00 USD equally?",
+        "instructions": "Explain the smallest unit and declared order.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          2,
+          3
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "Could a total-only test pass the wrong allocation?",
+        "instructions": "Propose a different recipient and compare the observable guarantees.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          2,
+          3
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "What must an allocation test check besides the sum?",
+        "instructions": "Check currency, order, exact amounts and input preservation.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where does my system choose the order of recipients?",
+        "instructions": "Map amount representation and ownership of the ordering decision.",
+        "facts": [
+          0,
+          2
+        ],
+        "sources": [
+          1,
+          3
+        ]
+      },
+      {
+        "label": "Investigate the first share",
+        "question": "How can reordering recipients change who gets the extra cent?",
+        "instructions": "Trace one synthetic permutation and propose a test for accidental sorting.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          2,
+          3
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "Who should approve the rule for distributing leftover cents?",
+        "instructions": "Discuss the technical rule and the separate justification for recipient ordering.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          3
+        ]
+      }
+    ],
+    "pause": "Why does the first position receive 3.34 USD?"
+  },
+  "PUB-0019": {
+    "name": "History",
+    "art": "research",
+    "accent": "financial audit history",
+    "method": "The comparison follows an invoice event through a valid correction and a second case with a missing target.",
+    "limits": "These are synthetic records and expected observations. They provide no production incident history, legal opinion or assurance about storage.",
+    "reference": "spec-audit-events.html",
+    "referenceTitle": "What identifies a recorded occurrence?",
+    "next": "PUB-0017",
+    "checklist": [
+      "Identify the invoice and occurrence.",
+      "Follow the correction back to its target.",
+      "Check that both events and the link remain.",
+      "Inspect the history after a missing-target rejection."
+    ],
+    "facts": [
+      "A success response for invoice inv-10 cannot by itself establish the logical history of the invoice.",
+      "The correction example appends evt-correction with a CORRECTS relationship to evt-original. Both events and their link remain visible.",
+      "With the target changed to evt-missing, the companion case expects FINKORE_AUDIT_INVALID_EVENT and unchanged history."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why does a successful invoice correction need a separate audit trail?",
+        "instructions": "Compare a service response with the linked events.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "When could a diagnostic log provide better evidence than an audit record?",
+        "instructions": "Assess the fields and missing links, independent of labels.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How can I detect a partially recorded invoice correction?",
+        "instructions": "Pair a valid append with the missing-target rejection and inspect both histories.",
+        "facts": [
+          1,
+          2
+        ],
+        "sources": [
+          1
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Who preserves links between corrections and original events in my system?",
+        "instructions": "Map the producer, history store and authorized reader.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          2
+        ]
+      },
+      {
+        "label": "Trace a correction",
+        "question": "How can a reviewer trace a correction to its original event?",
+        "instructions": "Reconstruct the target and relationship. Test preservation of both events and rejection of an unknown target.",
+        "facts": [
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "What evidence should support show when an invoice changes?",
+        "instructions": "Choose the minimum occurrence, correction and access evidence for a synthetic invoice.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      }
+    ],
+    "pause": "How is a successful request different from a preserved correction?"
+  },
+  "PUB-0020": {
+    "name": "Approvals",
+    "art": "balance",
+    "accent": "stop being effective?",
+    "method": "The article compares a stale invoice revision with the control case and traces the relevant facts supplied by the caller.",
+    "limits": "The caller declares relevant facts. This example cannot decide which changes require fresh approval in another business.",
+    "reference": "spec-approvals-validity.html",
+    "referenceTitle": "How is a Decision evaluated?",
+    "next": "PUB-0019",
+    "checklist": [
+      "List the declared relevant facts.",
+      "Compare revision and amount with the approved basis.",
+      "Identify the evaluation instant and lifecycle events.",
+      "Read the historical Decision separately from the Requirement outcome."
+    ],
+    "facts": [
+      "Invoice inv-42 was approved at revision 3 for 9000.00 EUR. Its current facts show revision 4 at the same amount. The caller declared both paths relevant.",
+      "The previous Decision remains APPROVED in history. The expected Requirement outcome is PENDING because the revision differs.",
+      "Withdrawal, expiration and supersession can also affect current effectiveness. A reproducible check needs the applicable history and evaluation context."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "How can an approved invoice still need review?",
+        "instructions": "Distinguish the historical Decision from the current Requirement.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "Is the same amount enough to reuse an invoice approval?",
+        "instructions": "Compare declared fact sets and the effect of missing context.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How can I detect reuse of a stale invoice approval?",
+        "instructions": "Compare changed and unchanged relevant facts. Inspect the original history in both.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where does my system record which facts an approval depends on?",
+        "instructions": "Identify owners for relevant paths, lifecycle events and evaluation time.",
+        "facts": [
+          0,
+          2
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      },
+      {
+        "label": "Investigate a stale approval",
+        "question": "Can an invoice revision invalidate approval without changing the amount?",
+        "instructions": "Reconstruct the stale comparison and propose a control with the same revision. Preserve the earlier Decision.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "Who decides whether a revised invoice needs fresh approval?",
+        "instructions": "Assign responsibility for the relevance policy, evidence and user-facing state.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          2
+        ]
+      }
+    ],
+    "pause": "How can an approved invoice still need review?"
+  },
+  "PUB-0022": {
+    "name": "Evidence review",
+    "art": "research",
+    "accent": "review checklist",
+    "method": "The worksheet links sixteen unscored questions to sources and owners. This team exercise only tracks preparation steps. Keep the actual answers offline.",
+    "limits": "Completion gives no audit opinion, certification or conformance verdict. Use only synthetic examples and keep evidence locators private.",
+    "reference": "spec-audit-events.html",
+    "referenceTitle": "Which facts belong in an event?",
+    "next": "PUB-0017",
+    "checklist": [
+      "Choose one question and a synthetic scenario.",
+      "Identify the governing source and version.",
+      "Separate unavailable evidence from unresolved applicability.",
+      "Assign a follow-up owner without recording private answers here."
+    ],
+    "facts": [
+      "The worksheet starts each of sixteen unscored questions as Not assessed. Unknown applies when evidence is unavailable. Needs clarification covers unresolved meaning or applicability.",
+      "Evidence located identifies a scoped artifact. It does not establish that an obligation is satisfied.",
+      "An exclusion requires an applicability rationale. The worksheet asks for scope, limitation, owner and next action in private notes."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Does finding an audit record prove what happened?",
+        "instructions": "Explain the difference between finding an artifact and assessing its scope.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "Could a completed audit checklist give false confidence?",
+        "instructions": "Compare missing evidence with a justified exclusion.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How can a reviewer test whether audit evidence was classified correctly?",
+        "instructions": "Use hypothetical unavailable, ambiguous and located evidence. Avoid scores.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where should ownership of audit evidence sit?",
+        "instructions": "Map source, observation, review and escalation. Use abstract roles only.",
+        "facts": [
+          1,
+          2
+        ],
+        "sources": [
+          0
+        ]
+      },
+      {
+        "label": "Investigate an unknown",
+        "question": "When should an audit question stay marked Unknown?",
+        "instructions": "Separate missing evidence from uncertainty about meaning. Give a follow-up and a test for unjustified exclusion.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "How can we investigate one unresolved audit question in fifteen minutes?",
+        "instructions": "Agree on one synthetic question, evidence scope, owner and next action without collecting answers.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0
+        ]
+      }
+    ],
+    "pause": "What does locating evidence actually prove?"
+  },
+  "PUB-0023": {
+    "name": "KofBank",
+    "art": "transfer",
+    "accent": "€7 transfer",
+    "person": "Melissa Monfre dos Santos",
+    "method": "The local study used synthetic accounts. The author compared the transaction stage, balances and postings after controlled stops. The integration source was reviewed separately.",
+    "limits": "The €7 illustration represents a BRL 7.00 lab transfer. The linked project tests use different inputs. The local study covered stops between steps. Power loss during a write and the deployed HTTP path were outside its scope.",
+    "feature": "recovery",
+    "next": "PUB-0024",
+    "reference": "coredoc.html#core-002-3",
+    "referenceTitle": "What should a rejected request leave behind?",
+    "checklist": [
+      "Find the original request and its transaction ID.",
+      "Compare both balances with the intended amount and direction.",
+      "Check the journal, posting rows and recorded stage.",
+      "Run recovery again in a test environment and compare the results."
+    ],
+    "facts": [
+      "KofBank is an open-source banking core created by Melissa Monfre dos Santos. Kof coordinates calls. COBOL controls financial transitions. The local study used synthetic accounts. The €7 headline illustrates a test in Brazilian reais.",
+      "Three separate R$7 transfers were interrupted deliberately. Each returned code 90 while still marked authorized. After the journal (J) only the journal existed, balances were unchanged and there were zero posting rows. After the balance update (B) the balances had moved once but there were zero posting rows. After the postings (P) the balances had moved once and two posting rows existed. For each original reference, recovery reached posted with one journal group and two posting rows. Final changes were −R$7 and +R$7. Another recovery run left the balances and posting rows unchanged. Interruptions inside individual writes were not tested.",
+      "A separate attempt to post before authorization returned code 20, preserving the validated state, balances and absence of posting records. The FinKore rejection rule CORE-002.3 addresses preservation of relevant state on rejection, subject to exceptions explicitly defined by governing rules.",
+      "Six concurrent create calls with one request identity returned a single distinct transaction ID and produced one stored record. In a separate test, 12 distinct identities produced 12 stored records. These were create-stage checks. A replay after posting preserved balances and posting rows. Reusing the create ID with a changed amount returned conflict code 26.",
+      "In a separate R$100 reversal, the original completed transaction remained visible. A new compensating record with a distinct ID linked back to it. Its postings moved the amounts in the opposite direction.",
+      "The Kof facade describes integer cents in the source reviewed. At the raw COBOL boundary, input 100 with BRL moved R$100. The equivalent value in cents would be R$1. The deployed end-to-end HTTP path was not exercised. This is a question about the unit contract, not evidence of a customer incident."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why could KofBank return code 90 even after money moved?",
+        "instructions": "Compare what the app reports, what the accounts show and what the journal records. Explain the difference between rejection and interruption.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "What could a crash during a write reveal about KofBank recovery?",
+        "instructions": "Use a table to separate the three deliberate stops from a power loss, partial write or crash during checkpoint recording. Explain what you would need to observe to change your mind.",
+        "facts": [
+          0,
+          1,
+          3
+        ],
+        "sources": [
+          2,
+          1
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "How can I prove that running transfer recovery twice moves money only once?",
+        "instructions": "Cover each stop in a separate row, plus rejection before authorization and a repeated request. Specify the original identity, the known state, before and after account deltas, expected row counts where supported and a second recovery run.",
+        "facts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "sources": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where should my application decide whether to retry a transfer?",
+        "instructions": "Compare the caller, integration layer and ledger. Identify where request identity, amount units and recovery ownership should be explicit. Use my answers to sketch a responsibility table and expose unverified assumptions. Do not request private code, identifiers, logs or customer information.",
+        "facts": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "sources": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "label": "Investigate a reversal",
+        "question": "How can I trace a reversed payment back to the original transfer?",
+        "instructions": "Reconstruct the payment and compensating transaction as a checklist. Distinguish cancellation, recovery and compensation. Explain why a restored balance alone is insufficient. Give one example of a missing link an auditor could detect and a test for preservation of the original facts. Keep the KofBank example distinct from the scope of the FinKore rule.",
+        "facts": [
+          0,
+          1,
+          4
+        ],
+        "sources": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "How should we handle a transfer error after a customer was debited?",
+        "instructions": "Start with the error message alone. Reveal the journal, balances and posting rows in stages. Give each role one decision, identify the evidence needed before taking it and close with three acceptance criteria. Separate what the lab observed from proposed product policy.",
+        "facts": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "sources": [
+          5,
+          2
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "Journal design",
+        "href": "https://github.com/melmonfre/kofbank/blob/cf9e12b20e3c379d7560561806adc0c11536d3d4/adr/0003-journal-first.md"
+      },
+      {
+        "title": "Recovery routine",
+        "href": "https://github.com/melmonfre/kofbank/blob/cf9e12b20e3c379d7560561806adc0c11536d3d4/cobol/transactions/BTXNRCV.cbl#L95-L223"
+      },
+      {
+        "title": "Recovery tests",
+        "href": "https://github.com/melmonfre/kofbank/blob/cf9e12b20e3c379d7560561806adc0c11536d3d4/tests/run.sh#L3397-L3427"
+      },
+      {
+        "title": "Rejection in CoreDoc",
+        "href": "https://github.com/willgittens/FinKore/blob/364f7872ef69dcae4799373b0eefe60b089be7e1/docs/coreDoc/core-doc.md#L262-L291"
+      },
+      {
+        "title": "Workflow transitions",
+        "href": "https://github.com/willgittens/FinKore/blob/364f7872ef69dcae4799373b0eefe60b089be7e1/conformance/workflow/transitions.json#L372-L437"
+      },
+      {
+        "title": "Integration contract",
+        "href": "https://github.com/melmonfre/kofbank/blob/cf9e12b20e3c379d7560561806adc0c11536d3d4/docs/kof-integration.md#L22-L50"
+      },
+      {
+        "title": "Kof facade",
+        "href": "https://github.com/melmonfre/kofbank/blob/cf9e12b20e3c379d7560561806adc0c11536d3d4/tools/kof/facade/Bff.kf#L308-L359"
+      },
+      {
+        "title": "COBOL amount input",
+        "href": "https://github.com/melmonfre/kofbank/blob/cf9e12b20e3c379d7560561806adc0c11536d3d4/cobol/transactions/BTXNCLI.cbl#L191-L194"
+      },
+      {
+        "title": "Reversal routine",
+        "href": "https://github.com/melmonfre/kofbank/blob/cf9e12b20e3c379d7560561806adc0c11536d3d4/cobol/transactions/BTXNREV.cbl#L75-L179"
+      },
+      {
+        "title": "History in CoreDoc",
+        "href": "https://github.com/willgittens/FinKore/blob/364f7872ef69dcae4799373b0eefe60b089be7e1/docs/coreDoc/core-doc.md#L400-L430"
+      },
+      {
+        "title": "Entity evolution",
+        "href": "https://github.com/willgittens/FinKore/blob/364f7872ef69dcae4799373b0eefe60b089be7e1/conformance/entities/evolution.json#L221-L384"
+      }
+    ]
+  },
+  "PUB-0024": {
+    "name": "Java Payment Core",
+    "art": "counter",
+    "accent": "what counts as a charge",
+    "method": "The local audit held a database lock until both requests reached the insert. It compared the HTTP responses, committed charge, outbox event and counter across two rounds with fresh databases.",
+    "limits": "These checks cover the tested Java revision and local PostgreSQL commit. Event delivery, Pix settlement and production traffic were outside the investigation.",
+    "reference": "coredoc.html#core-002-3",
+    "referenceTitle": "What should a rejected request preserve?",
+    "next": "PUB-0023",
+    "checklist": [
+      "Compare the key and request fields for the two callers.",
+      "Match both responses to the surviving charge ID and amount.",
+      "Look for the winning outbox event and any trace of the losing write.",
+      "Compare the counter delta with the committed charge count."
+    ],
+    "facts": [
+      "Two competing requests reached the insert with one idempotency key and amounts of 104.11 and 104.12 reais. One received 201 and the other 422. Which amount won varied.",
+      "PostgreSQL retained the winning charge and its one creation event. The other transaction rolled back. The charges_created_total counter increased by two because it advanced before commit. This difference appeared in two fresh local rounds.",
+      "For equal amounts the service returned 201 and 200 with the same charge ID. The losing transaction could look up the winner after rollback.",
+      "100.0 and 100.00 each represent 10,000 centavos here. Reusing the key with a different spelling produced a conflict. The request fingerprint uses the original decimal string while storage uses a normalized value."
+    ],
+    "goals": [
+      {
+        "label": "Explain this case",
+        "question": "Why did Java Payment Core count two charges when only one was saved?",
+        "instructions": "Trace the increment, the rollback and the surviving event separately.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          4,
+          6
+        ]
+      },
+      {
+        "label": "Challenge the findings",
+        "question": "How could I rule out rollback as the cause of an extra counter increment?",
+        "instructions": "Compare observations before and after commit, including a control with a single request.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          4,
+          6
+        ]
+      },
+      {
+        "label": "Write acceptance tests",
+        "question": "What should callers see when they reuse a payment key with different amounts?",
+        "instructions": "Check both outcomes, winner identity and the absence of an orphan event. Treat the observed metric separately from its intended definition.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          1,
+          4,
+          6
+        ]
+      },
+      {
+        "label": "Review my architecture",
+        "question": "Where should my service count committed charges?",
+        "instructions": "Map the transaction, replay lookup, outbox and monitoring responsibilities.",
+        "facts": [
+          0,
+          1,
+          2
+        ],
+        "sources": [
+          4,
+          6
+        ]
+      },
+      {
+        "label": "Investigate a duplicate request",
+        "question": "Should 100.0 and 100.00 produce the same result for a repeated payment request?",
+        "instructions": "Contrast representation with numerical equality. Propose a same-key replay test and a changed-amount control. Make the API assumption explicit.",
+        "facts": [
+          2,
+          3
+        ],
+        "sources": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "label": "Discuss with my team",
+        "question": "Should a charge dashboard count requests or committed charges?",
+        "instructions": "Reveal the counter first, then the responses, database and outbox. Agree on a metric definition and escalation path.",
+        "facts": [
+          0,
+          1
+        ],
+        "sources": [
+          0,
+          6
+        ]
+      }
+    ],
+    "pause": "Why did the counter say two when only one charge survived?",
+    "person": "Leandro Moraes",
+    "feature": "counter"
+  }
+}

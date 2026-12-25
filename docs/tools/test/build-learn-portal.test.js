@@ -376,7 +376,8 @@ test('KofBank renders the approved narrative with section headings and its closi
  assert.equal(html,read(ROOT,path))
  const manuscript='docs/institutional/editorial/articles/PUB-0023.md'
  const approved=renderLearnMarkdown(read(ROOT,manuscript),manuscript).html.replace(/^<h1\b[^>]*>[^\n]*<\/h1>\n/,'')
- const reading=html.match(/<article class="prose">([\s\S]*?)<p><a href="publications\.html">All public publications<\/a>/)[1]
+ const reading=html.match(/<article id="story" class="prose" tabindex="-1">([\s\S]*?)\n        <p class="scope">/)[1]
+   .replace(/<div class="editorial-break">[\s\S]*?<\/div>\n(?=<h2 id=)/g,'')
  const headings=[...reading.matchAll(/<h2 id="([^"]+)">[^<]+<\/h2>\n/g)]
  assert.deepEqual(headings.map(match=>match[1]),[
   'who-decides-when-money-has-moved',
@@ -386,9 +387,9 @@ test('KofBank renders the approved narrative with section headings and its closi
   'what-to-verify-in-a-transfer-test'
  ])
  assert.equal(reading.replace(/<h2\b[^>]*>[^<]+<\/h2>\n/g,'').replace('<p class="meta article-editorial-credit">','<p>'),approved)
- assert.match(html,/class="container article-layout article-layout--narrative"/)
+ assert.match(html,/class="article-reader"/)
  assert.match(reading,/<p class="meta article-editorial-credit">The €7 is an editorial illustration\./)
- assert.doesNotMatch(html,/<aside\b|Citing this publication|AI assisted the source review/)
+ assert.doesNotMatch(html,/Citing this publication|AI assisted the source review/)
 })
 
 test('featured investigations reuse approved case records and keep article fragments conditional on eligibility',()=>{

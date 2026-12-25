@@ -264,6 +264,9 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/legacy-001-elaine-richardson.html': ['https://www.linkedin.com/in/elainecrichardson/'],
     'learn/legacy-002-otilia-borges.html': ['https://www.linkedin.com/in/otilia-borges-33a19a1b/'],
   }
+  if (LEARN_PAGES.some(p => p.presentation === 'legacy-interview' && p.output === path)) {
+    destinations[path] = [...(destinations[path] ?? []), GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/']
+  }
   const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href === GITHUB_PROJECT_URL
   const fileLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href.startsWith(GITHUB_FILE_BASE_URL) &&
     /^[^?#]+(?:#[^?]*)?$/.test(href.slice(GITHUB_FILE_BASE_URL.length))
@@ -285,12 +288,33 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     tokens.includes('noopener') && tokens.includes('noreferrer')
 }
 
-export function hasUnsupportedLearnInteraction(path,text) {
+export function hasUnsupportedLearnInteraction(path,text,articleBody,root=process.cwd()) {
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
   const refresh = [...markup.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).filter(tag=>htmlAttributes(tag,new Set(['http-equiv'])).some(v=>v.toLowerCase()==='refresh'))
   const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
+  const interview = LEARN_PAGES.find(p => p.presentation === 'legacy-interview' && p.output === path)
+  if (interview) {
+    if (scripts.length !== 1 || scripts[0][0] !== '<script type="module" src="js/interview.js"></script>') return true
+    if (!existsSync(join(root, interview.source))) return true
+    const source = readFileSync(join(root, interview.source),'utf8')
+    return text !== renderLearnPage(interview, source, readLearnAssetVersion(root), {root})
+  }
+  // The article exception covers only the exact registered reader. Arbitrary
+  // controls outside the reader or edits to its generated controls fail closed.
+  const articleScript = '<script type="module" src="js/article.js"></script>'
+  if (scripts.length === 1 && scripts[0][0] === articleScript) {
+    if (articleBody === undefined) {
+      const records = publicEditorial(process.cwd()).publications
+      const record = records.find(p => p.format === 'article' && path === 'learn/' + p.href)
+      if (record) articleBody = renderArticle(process.cwd(), record, records).body
+    }
+    if (!articleBody?.startsWith('<div class="article-reader">') ||
+        !markup.includes('<main id="main">' + articleBody + '</main>')) return true
+    return /<(?:script|form|input|button|select|textarea)\b/i.test(markup.replace(articleBody, '').replace(articleScript, '')) ||
+      /\son\w+\s*=|<form\b/i.test(markup)
+  }
   const readerScript = '<script src="js/coredoc.js" defer></script>'
   const readerEnabled = path === 'learn/coredoc.html' && scripts.length === 1 &&
     scripts[0][0] === readerScript && htmlAttributes(markup, new Set(['id'])).includes('core-mobile-index')
@@ -356,10 +380,10 @@ export function hasUnsupportedLearnInteraction(path,text) {
 }
 
 function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial, knowledgeLinks } = {}) {
-  // Only the declared CoreDoc, search, Publications, Home and prompt profiles are allowed.
+  // Only the declared CoreDoc, search, Publications, Home, interview, article and prompt profiles are allowed.
   // Keep inline/other scripts and unrelated controls outside these profiles.
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
-  if (hasUnsupportedLearnInteraction(path,text)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
+  if (hasUnsupportedLearnInteraction(path,text,editorial?.readers.get(path) ?? null,root)) errors.push(`${path}: interactive HTML is outside the supported Learn profile`)
   // A cited study's version is bibliographic data, not the site's release status.
   // This narrow exclusion applies only to the version field of the exactly
   // synchronized Research reader; placeholders elsewhere still fail.
@@ -457,7 +481,22 @@ function checkInteractionAssets(files, errors) {
 export function validateReleaseContent(repositoryRoot = process.cwd()) {
   if(existsSync(join(repositoryRoot,'learn/engineering-prompts.html')))readPromptLibrary(repositoryRoot)
   const publications = existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json')) ? publicEditorial(repositoryRoot).publications : []
-  const editorial = publications.length ? {routes:new Set(editorialRoutes(repositoryRoot)),citations:new Map(publications.filter(p=>p.format==='article').map(p=>['learn/'+p.href,new Set(p.external_sources)]))} : {routes:new Set(),citations:new Map()}
+  const editorial = {routes: new Set(publications.length ? editorialRoutes(repositoryRoot) : []), citations: new Map(), readers: new Map()}
+  for (const article of publications.filter(p => p.format === 'article')) {
+    const path = 'learn/' + article.href
+    const {body} = renderArticle(repositoryRoot, article, publications)
+    editorial.readers.set(path, body)
+    const citations = new Set(article.external_sources)
+    if (body.startsWith('<div class="article-reader">')) {
+      citations.add(GITHUB_PROJECT_URL + '/discussions')
+      citations.add('https://www.linkedin.com/in/will-gittens/')
+      // The generator checks supplemental source locators against the
+      // manuscript's registered repository and revision before rendering.
+      const notes = body.match(/<section class="sources">([\s\S]*?)<\/section>/)?.[1] ?? ''
+      for (const href of htmlAttributes(notes, new Set(['href']))) citations.add(href)
+    }
+    editorial.citations.set(path, citations)
+  }
   if (existsSync(join(repositoryRoot, 'docs/institutional/editorial/publications.json'))) validatePublicEditorialSources(repositoryRoot)
   const knowledgeLinks=new Set()
   if (existsSync(join(repositoryRoot, 'learn/knowledge.html'))) {

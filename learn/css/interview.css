@@ -1,0 +1,218 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* Individual Legacy Archive conversations. The edition shell uses home.css. */
+.interview-page {
+  --ink: #17181b;
+  --blue: #2025ff;
+  --accent: var(--blue);
+  --orange: #ff3811;
+  --muted: #4e586b;
+  --line: #cdd1dc;
+  --tint: #f4f6ff;
+  --font-sans: Inter, Arial, sans-serif;
+  --headline: "DM Sans", var(--font-sans);
+  --mono: "DM Mono", monospace;
+  --gutter: clamp(1.25rem, 4.0625vw, 3.25rem);
+  --space: clamp(2rem, 3.25vw, 2.75rem);
+  font: 1rem/1.52 var(--font-sans);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.interview-page a { text-decoration: none; }
+.interview-page .nav-desktop > li:last-child a { background: var(--blue); color: white; border-radius: 2rem; }
+.interview-page .nav-toggle { border-radius: 2rem; }
+.interview-page .nav-mobile .nav-list { grid-template-columns: minmax(0,1fr); }
+.interview-page .rubric {
+  color: var(--muted);
+  font: 700 .7rem/1.32 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.interview { width: min(73.5rem,100% - var(--gutter)*2); margin: auto; }
+.interview[data-ready] #prompt .fallback, .interview [hidden][hidden], .interview:not([data-ready]) [data-js] { display: none; }
+.interview :is(section,div,figure,nav,aside,li,label,details,button) { min-width: 0; }
+.interview img { display: block; width: 100%; height: auto; }
+.interview :is(h1,h2,h3), [data-quote] {
+  margin: 0;
+  color: var(--ink);
+  font: 710 clamp(1.625rem,2.7vw,2.15rem)/1.12 var(--headline);
+  letter-spacing: -.048em;
+  text-wrap: initial;
+  max-width: none;
+}
+.interview h3 { font-size: 1.5rem; }
+.interview :is(a,button,summary) {
+  color: var(--blue);
+  font-weight: 680;
+  font-size: .94rem;
+  cursor: pointer;
+}
+.interview button { font-family: inherit; letter-spacing: inherit; border: 0; background: none; padding: 0; text-align: left; min-height: 2.25rem; overflow-wrap: anywhere; }
+.interview-page :is(a,button,summary):hover { text-decoration: underline; }
+.interview-page :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.interview button:disabled { opacity: .5; cursor: default; }
+.interview .primary, .interview #selection {
+  border-radius: 2rem;
+  background: var(--blue);
+  color: white;
+  padding: .8rem 1rem;
+  line-height: 1.22;
+}
+.interview .primary:hover { background: #1015d2; }
+.interview small { display: block; font-size: .8125rem; color: var(--muted); }
+.interview small:not(:empty) { margin-top: .75rem; }
+.trail, .tools, .actions, .credits, #tray:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.trail, .actions { justify-content: space-between; }
+.trail { border-bottom: 2px solid var(--ink); padding: .75rem 0; word-spacing: .25rem; }
+.trail, .trail :is(a,button) { font-size: .8125rem; }
+.trail nav a { color: var(--ink); }
+.profile, .row, .film, .settings, .pair, .next, .next > a { display: grid; }
+.profile { grid-template-columns: 46% 50%; align-items: center; gap: 4%; padding-block: 2.25rem; }
+.profile h1 { font-size: clamp(3.75rem,7.8vw,6.25rem); letter-spacing: -.06em; line-height: .96; margin: 1rem 0 1.25rem; }
+.profile h1 em { display: block; }
+.profile h1 em, [data-quote] mark { background: transparent; font-style: normal; color: var(--blue); }
+.profile p:not(.rubric) { font-size: clamp(1.2rem,1.8vw,1.5rem); line-height: 1.44; color: var(--muted); }
+.profile .byline { display: block; margin-top: 1.625rem; font-size: .875rem; }
+.row, .film, .next, .credits { padding-block: var(--space); border-top: 1px solid var(--line); }
+.row { grid-template-columns: 65% 30%; gap: 5%; }
+.row > :nth-child(2) { border-left: 1px solid var(--line); padding-left: clamp(1rem,2.5vw,2rem); }
+.row h2, .next h2, .inside h2 { margin: 1rem 0 1.25rem; }
+.row p:not(.rubric) { font-size: 1.0625rem; line-height: 1.6; color: #30394a; }
+[data-quote] { display: block; margin: 1.15rem 0 .25rem; line-height: 1.16; font-size: clamp(1.6rem,2.7vw,2.15rem); text-wrap: pretty; }
+[data-quote]::before { content: '“'; color: var(--blue); }
+[data-quote]::after { content: '”'; color: var(--blue); }
+.lead [data-quote] { font-size: clamp(2rem,3.5vw,2.875rem); }
+.last [data-quote] { font-size: clamp(2rem,3.35vw,2.75rem); }
+.row .tools { margin: .25rem 0 1rem; }
+.tools [aria-pressed=true] { color: var(--ink); text-decoration: underline; }
+.contents a { display: flex; gap: 1rem; align-items: baseline; color: var(--ink); padding-block: .75rem; border-bottom: 1px solid var(--line); }
+.contents a:last-child { color: var(--blue); border: none; }
+.contents span, .film span, .legacy-mobile-index span { flex: none; font: 1rem/1.2 var(--mono); color: var(--blue); }
+.interview .art { display: block; position: relative; cursor: zoom-in; }
+.art::after { content: '⤢'; position: absolute; bottom: .4rem; right: .4rem; background: white; padding: 0 .25rem; }
+.film { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3%; }
+.film figcaption { display: flex; gap: .75rem; margin-top: .875rem; font-size: .875rem; color: var(--muted); }
+.film b { display: block; color: var(--ink); font: 700 1.18rem/1.2 var(--headline); margin-bottom: .25rem; }
+.bridge [data-quote] { border-left: 3px solid var(--blue); padding-left: 1.25rem; font-size: clamp(1.5rem,2.4vw,2rem); }
+.bridge details { margin-top: 1rem; }
+.bridge details p { margin-top: .5rem; }
+.rail .art { width: min(100%,17rem); margin: 0 auto 1.5rem; }
+.note { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.note h3 { margin: .875rem 0 .75rem; }
+.note h3 a { color: inherit; font: inherit; }
+.row .note p:not(.rubric) { font-size: .98rem; line-height: 1.5; }
+.note button { margin-top: .5rem; }
+.last .rail { display: flex; align-items: center; }
+.last .art { margin: auto; }
+.row .signature { font-weight: bold; color: var(--ink); }
+.interview #prompt { border-top: 2px solid var(--blue); border-left: none; background: var(--tint); padding: 1.5rem 1.25rem; align-self: start; }
+#prompt h2, .workshop section:nth-child(2) h2 { font-size: 1.72rem; }
+#prompt .tools { margin: .75rem 0 0; gap: .75rem; }
+#prompt .tools button { font-size: .875rem; }
+.interview label { display: block; color: var(--muted); font-weight: 680; font-size: .84rem; }
+.interview :is(select,textarea,input) {
+  display: block; width: 100%; min-width: 0; margin-top: .45rem; border: 1px solid #acb6ce;
+  padding: .75rem; font: 1rem/1.42 var(--font-sans); background: white; color: var(--ink); border-radius: .375rem;
+}
+.interview select { font-size: .925rem; font-weight: 600; }
+.interview textarea { resize: vertical; }
+.interview #question, .interview #draft, .pair p, #excerpt {
+  background: white; padding: .85rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--blue);
+  border-radius: .375rem; margin: 1rem 0; font: italic 1rem/1.5 var(--font-sans);
+}
+/* Keep the original questions and responses in one continuous reading column. */
+.legacy-story .answer { max-width: 46rem; }
+.legacy-story .answer > p { font-size: 1.125rem; line-height: 1.62; letter-spacing: -.012em; }
+.answer p + p { margin-top: 1em; }
+.answer h3 { font-size: clamp(1.25rem,1.8vw,1.5rem); line-height: 1.3; letter-spacing: -.03em; margin: 1rem 0; }
+.answer p + h3 { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 2rem; }
+.answer #the-interview { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.answer a { font-size: inherit; }
+.answer hr { height: 0; border: 0; margin: 0; }
+.closing .answer h2 { font-size: 1.5rem; margin-top: 0; }
+.closing .answer hr + h2:not(:first-of-type) { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 2rem; }
+.closing .legacy-record p { font-size: .925rem; }
+.legacy-record blockquote { margin: 1rem 0; }
+@media (min-width: 54.01rem) and (min-height: 44rem) {
+  .legacy-story .rail { position: sticky; top: 2rem; align-self: start; }
+  .legacy-story .last:has(.art) .rail { align-self: center; }
+}
+.legacy-mobile-index a { display: flex; gap: .875rem; padding: .5rem 0; }
+.legacy-record .legacy-portrait { float: right; width: min(32%,9rem); border-radius: 50%; margin: 0 0 .75rem .75rem; }
+.settings, .pair { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .875rem 1.25rem; margin: 1.25rem 0; }
+.pair p, .row .pair p:not(.rubric) { font-size: 1rem; margin: .875rem 0 0; background: var(--tint); }
+.interview [data-task] { width: 100%; border-bottom: 1px solid var(--line); padding-block: .75rem; }
+.credits { color: var(--muted); font-size: .875rem; padding-block: 1.25rem; }
+.credits a { font-size: inherit; }
+.next { grid-template-columns: 1fr 1fr; gap: 2.25rem; border-block: 2px solid var(--ink); }
+.next > a { grid-template-columns: 65% 32%; gap: 3%; align-items: center; }
+.next > a + a { border-left: 1px solid var(--line); padding-left: 2.25rem; }
+.next h2 { font-size: clamp(1.375rem,2.1vw,1.7rem); margin: .75rem 0; }
+.resources { padding-top: 1rem; }
+.resources a { display: inline-block; margin: 1rem 1rem 0 0; }
+.interview dialog { border: 0; border-top: 4px solid var(--blue); padding: 0; margin: auto; color: var(--ink); width: min(46rem,96%); max-height: 94dvh; overscroll-behavior: contain; }
+.interview dialog::backdrop { background: rgb(26 33 53 / 55%); }
+.inside { padding: clamp(1rem,3vw,2rem); }
+.inside .close { float: right; font-size: 1.8rem; color: var(--ink); padding-inline: .5rem; }
+#excerpt { background: var(--tint); font-style: normal; }
+#excerpt p { max-height: 10rem; overflow: auto; white-space: pre-wrap; margin-top: .5rem; }
+#remove { float: right; }
+.inside .actions { flex-direction: row; margin-top: .875rem; }
+#gallery img { max-height: 45dvh; object-fit: contain; margin-top: 1rem; }
+#related { margin: 1rem 0; font: 670 1.25rem/1.25 var(--headline); }
+#gallery .actions button { padding: .4rem; min-height: 2.75rem; }
+#prev, #next { min-width: 2.75rem; font-size: 1.4rem; }
+#tray, #selection { position: fixed; bottom: 1rem; z-index: 4; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); }
+#tray { padding: .35rem 1rem; background: white; border: 1px solid var(--blue); border-radius: 1.5rem; font-size: .875rem; justify-content: center; }
+#selection.above { top: 1rem; bottom: auto; }
+.interview:has(#selection:not([hidden])) #tray { display: none; }
+@media (max-width: 68rem) {
+  .row { grid-template-columns: minmax(0,1fr) 18rem; gap: 1.5rem; }
+  .row > :nth-child(2) { padding-left: 1.25rem; }
+}
+@media (max-width: 54rem) {
+  .row, .next { display: block; }
+  .row > :nth-child(2), .next > a + a { border: 0; padding: 0; margin-top: 1.5rem; }
+  .row > .rail:empty { display: none; }
+  .rail .art { float: right; width: 34%; margin: 1rem 0 .5rem 1rem; }
+  .rail { display: flow-root; }
+  .last .rail .art { float: none; width: min(100%,18rem); margin: auto; }
+  .next > a + a, .workshop > section + section { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .next img { max-width: 10rem; justify-self: end; }
+  .profile h1 { font-size: clamp(3rem,7.7vw,4.2rem); }
+  .contents { columns: 2; column-gap: 1rem; }
+  .contents a { break-inside: avoid; }
+  #tray:not([hidden]) { position: static; transform: none; margin: .5rem auto; padding: .375rem .75rem; font-size: .8125rem; gap: .5rem; max-width: 100%; }
+  #tray button { font-size: .8rem; }
+}
+@media (max-width: 42rem) {
+  .profile { display: flex; flex-direction: column-reverse; gap: 1.5rem; padding-block: 2rem; align-items: start; }
+  .profile h1 { font-size: clamp(2.75rem,13vw,4.25rem); }
+  .profile .art { width: 95%; margin: auto; }
+  .trail { word-spacing: normal; gap: .125rem .625rem; }
+  .trail, .trail :is(a,button) { font-size: .78rem; }
+  .film { gap: .625rem; }
+  .film figcaption { display: block; font-size: .78rem; margin-top: .375rem; }
+  .film b { font-size: .95rem; }
+  .film span { font-size: .8125rem; }
+  .film .art::after { bottom: 0; right: 0; font-size: .75rem; }
+  .contents { columns: 1; }
+  .contents a { padding-block: .5rem; }
+  .row h2 { font-size: 1.5rem; margin: .75rem 0; }
+  .row p:not(.rubric), .legacy-story .answer > p { font-size: 1.025rem; }
+  .interview [data-quote] { font-size: 1.65rem; }
+  .interview .lead [data-quote], .interview .last [data-quote] { font-size: 1.85rem; }
+  .pair, .settings { grid-template-columns: minmax(0,1fr); }
+  .row .tools { gap: .5rem .75rem; }
+  .tools button { font-size: .875rem; min-height: 2.75rem; }
+  .interview :is(select,textarea) { font-size: 1rem; }
+  .inside .actions { gap: .5rem; }
+  #gallery .actions { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; gap: .25rem; }
+  #gallery .actions button { padding-inline: 0; text-align: center; }
+  #gallery #ask-scene { font-size: .875rem; }
+  #selection { font-size: .85rem; }
+}
+@media print {
+  .interview [data-js], #tray, #selection, .art::after, .edition-header, .edition-footer { display: none; }
+  .row, .profile { break-inside: avoid; }
+}
+

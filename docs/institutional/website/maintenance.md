@@ -192,7 +192,8 @@ headings retain their original content and reading hierarchy.
 
 `build-learn-portal.js` supplies the shell, publication eligibility filter,
 compatibility fragments and search summary. `learn-home.js` owns the five
-parts of the edition and `learn/css/home.css` loads only on Home. Change
+parts of the edition. The A1 readers reuse the header, footer and local
+fonts from `learn/css/home.css`. Change
 the cover, research questions and interview selections in that template.
 The lead links to PUB-0023, where €7 is illustrative and the local test used
 BRL 7.00. The other cover links lead to PUB-0006, PUB-0024 and the published
@@ -426,11 +427,52 @@ Its complete guidance, original link and `scoped-review` anchor remain. Publicat
 omits recommended reading; its complete publication index and topic navigation
 remain the discovery paths. Core and Research & Evidence retain Applied knowledge.
 
-Editorial publications use a single reading column, capped at 50rem and aligned
-with the article header. The Publications listing and topic pages provide topic
-navigation. Other internal portal articles fill their assigned grid columns.
-Paragraphs, headings and nested prose use the article's available content width.
-Padding retains the inner inset. Preserve local table scrolling.
+### Interview readers
+
+Register each approved interview in the archive and Learn page catalog. Add its
+number to [the interview guide](interviews.json). Keep the original questions,
+answers, credit and privacy notes in the canonical Markdown. The generator
+checks each highlighted quotation against a public answer by one-based question
+order. Use stable passage keys for reading notes, gallery links, goals and
+comparison pairs. Keep editorial interpretation separate from testimony.
+
+Render the entire approved conversation in the main reading column, including
+follow-ups and omission notices. Preserve the original questions as headings.
+The first highlighted passage of each chapter identifies its source answer.
+Use `startParagraph` to begin inside an answer and `leadParagraphs` to position
+the opening sequence after the specified number of paragraphs. Both counts
+start at one. Verify that every highlighted passage falls inside its chapter
+and that no interaction is needed to read the complete text.
+
+The first scene opens the interview and the next three form the illustrated
+sequence. Reference the remaining scenes by chapter. Supply local WebP artwork
+in `learn/img/interviews/` at 768 × 512 and a `-384` variant at 384 × 256.
+Review captions, alt text and rights before rebuilding with `npm run website:build`.
+Check old fragments, the full transcript without JavaScript, and gallery and
+prompt controls on desktop and mobile. The interview module keeps selections
+and drafts in memory. Search indexes the approved transcript independently of
+the editorial selections and controls.
+
+### Article readers
+
+The portal renders eligible article records with `article-reader.js`, including
+the two Applied knowledge guides. Keep manuscript text, authors, relationships
+and dates in the existing editorial workflow. The reader pairs prose with a
+margin for navigation, prompts and sources. Preserve local table scrolling.
+The static HTML includes a selectable prompt and every documented record state.
+Only these pages load `learn/css/article.css` and `learn/js/article.js`. Drafts
+and selected passages stay in memory until navigation or reload.
+
+For a new article, follow [editorial maintenance](../editorial/maintenance.md)
+and add its PUB key to [reader guides](../editorial/reader-guides.json).
+Use PUB-0012 as a short example. Choose an exact title phrase for `accent`,
+local artwork, a pause, method, limits, related reading and a checklist.
+Write six goals in the existing order with a distinct subject for the fifth.
+For example, `"facts": [0, 2], "sources": [1]` selects the first and third
+facts and the second source note. By default notes follow the first six
+distinct manuscript links in order. Check that the selected citations support
+each goal after any manuscript edits. Run `npm run website:build`,
+`npm run learn:check` and `node --test docs/tools/test/article-reader.test.js`.
 
 ## Architecture presentation
 
