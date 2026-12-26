@@ -37,8 +37,8 @@ test('renders every canonical principle and rule with unchanged obligations and 
   assert.doesNotMatch(html, /(?:href|src)="\.\.\//)
   assert.match(html, /href="#core-002-1"/)
   assert.match(html, /<header id="core-0012-exact-calculation-and-explicit-rounding">/)
-  assert.match(html, /<script src="js\/coredoc.js" defer><\/script>/)
-  assert.doesNotMatch(html, /<button\b/)
+  assert.match(html, /<script type="module" src="js\/coredoc.js"><\/script>/)
+  assert.doesNotMatch(html.split('<!-- CoreDoc source -->')[1], /<button\b/)
 })
 
 test('builds deterministically and detects drift in source, reader and home without modifying them in check mode', t => {

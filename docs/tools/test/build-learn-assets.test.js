@@ -21,7 +21,7 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', 'learn/js/prompts.js', 'learn/js/transfer.js', 'learn/js/search.js', ...LEARN_PAGES.map(page => page.source),
-    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-interviews.js', 'docs/tools/learn-article-index.js', 'learn/js/article-collection.js', 'docs/tools/learn-legacy-index.js', 'learn/js/legacy-index.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/article-reader.js', 'learn/js/article.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
+    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/learn-coredoc-edition.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-interviews.js', 'docs/tools/learn-core.js', 'learn/js/core-view.js', 'learn/js/core-guide.js', 'docs/tools/learn-research.js', 'learn/js/evidence-prompts.js', 'docs/tools/learn-article-index.js', 'learn/js/article-collection.js', 'docs/tools/learn-legacy-index.js', 'learn/js/legacy-index.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/article-reader.js', 'learn/js/article.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
@@ -115,8 +115,10 @@ test('each full build changes every page CSS URL, even with unchanged sources; c
   assert.notEqual(secondVersion, firstVersion)
   for (const [i, html] of second.entries()) {
     const urls = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1])
-    const editorial = i < 2 || pages[i] === 'learn/network.html' || LEARN_PAGES.some(page => page.output === pages[i] && page.presentation?.startsWith('legacy-'))
-    assert.equal(urls.length, editorial ? 3 : 4, pages[i])
+    const editorial = i === 0 || pages[i] === 'learn/network.html' || LEARN_PAGES.some(page => page.output === pages[i] && page.presentation?.startsWith('legacy-'))
+    if (pages[i] === 'learn/coredoc.html') {
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','design','home','coredoc-edition'].map(name => 'css/'+name+'.css'))
+    } else assert.equal(urls.length, editorial ? 3 : 4, pages[i])
     for (const url of urls) assert.ok(url.endsWith(`?v=${secondVersion}`), `${pages[i]}: ${url}`)
     assert.equal(html.replaceAll(secondVersion, ''), first[i].replaceAll(firstVersion, ''), pages[i])
   }

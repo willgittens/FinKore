@@ -11,9 +11,9 @@ import { pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import { markdownAnchors } from './check-doc-links.js'
-import { buildLearnCoreDoc } from './build-learn-coredoc.js'
+import { buildLearnCoreDoc, readerFromSource } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
-import { publicationBody, shell } from './build-learn-portal.js'
+import { coreBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
 import { PORTAL_PATHS, PORTAL_PAGES, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
@@ -265,7 +265,10 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/legacy-001-elaine-richardson.html': ['https://www.linkedin.com/in/elainecrichardson/'],
     'learn/legacy-002-otilia-borges.html': ['https://www.linkedin.com/in/otilia-borges-33a19a1b/'],
   }
-  if (path === 'learn/publications.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
+  if (path === 'learn/evidence.html') {
+    destinations[path].push(...destinations['learn/research.html'], GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/')
+  }
+  if (path === 'learn/publications.html' || path === 'learn/core.html' || path === 'learn/coredoc.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
     destinations[path] = [...(destinations[path] ?? []), GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/']
   }
   const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href === GITHUB_PROJECT_URL
@@ -273,7 +276,7 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     /^[^?#]+(?:#[^?]*)?$/.test(href.slice(GITHUB_FILE_BASE_URL.length))
   const discussionLink = ['learn/network.html', 'learn/reviews.html'].includes(path) && href.startsWith(`${GITHUB_PROJECT_URL}/discussions/`) &&
     /^[1-9]\d*$/.test(href.slice(`${GITHUB_PROJECT_URL}/discussions/`.length))
-  const codeLink = ['learn/coredoc.html', 'learn/finding-allocation.html'].includes(path) && codeLinks?.has(href)
+  const codeLink = ['learn/coredoc.html', 'learn/finding-allocation.html', 'learn/evidence.html'].includes(path) && codeLinks?.has(href)
   if (!/^<a\b/i.test(tag) || !(projectLink || fileLink || discussionLink || codeLink || destinations[path]?.includes(href) || editorial?.citations.get(path)?.has(href))) return false
   const targets = htmlAttributes(tag, new Set(['target']))
   const relationships = htmlAttributes(tag, new Set(['rel']))
@@ -295,6 +298,12 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
+  if (['learn/core.html','learn/evidence.html'].includes(path) && scripts.length) {
+    if (!existsSync(join(root, 'docs/institutional/editorial/publications.json'))) return true
+    const page = PORTAL_PAGES.find(p => p.path === path)
+    const body = page.kind === 'core' ? coreBody(publicEditorial(root)) : evidenceBody(root,publicEditorial(root))
+    return text !== shell(page, body, readLearnAssetVersion(root))
+  }
   if (path === 'learn/publications.html') {
     if (!existsSync(join(root, 'docs/institutional/editorial/publications.json'))) return true
     const page = PORTAL_PAGES.find(p => p.path === path)
@@ -321,6 +330,10 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
         !markup.includes('<main id="main">' + articleBody + '</main>')) return true
     return /<(?:script|form|input|button|select|textarea)\b/i.test(markup.replace(articleBody, '').replace(articleScript, '')) ||
       /\son\w+\s*=|<form\b/i.test(markup)
+  }
+  if (path === 'learn/coredoc.html' && scripts.some(([tag]) => tag.includes('type="module"'))) {
+    if (!existsSync(join(root, 'docs/coreDoc/core-doc.md'))) return true
+    return text !== readerFromSource(root)
   }
   const readerScript = '<script src="js/coredoc.js" defer></script>'
   const readerEnabled = path === 'learn/coredoc.html' && scripts.length === 1 &&
@@ -492,6 +505,9 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
       // manuscript's registered repository and revision before rendering.
       const notes = body.match(/<section class="sources">([\s\S]*?)<\/section>/)?.[1] ?? ''
       for (const href of htmlAttributes(notes, new Set(['href']))) citations.add(href)
+    }
+    if (article.id === 'PUB-0023') {
+      editorial.citations.set('learn/evidence.html', new Set([...citations].filter(href=>href.includes('/tests/run.sh#'))))
     }
     editorial.citations.set(path, citations)
   }

@@ -5,7 +5,9 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior, modify normative metadata, or assess conformance.
  */
-import {renderLearnCollectionImage,renderLearnHeading,renderLearnFooter} from './learn-presentation.js'
+import {renderLearnCollectionImage,renderLearnHeading} from './learn-presentation.js'
+import {homeLogo,homeFooter} from './learn-home.js'
+import {allocationSources,edition,resources} from './learn-coredoc-edition.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -112,7 +114,7 @@ function ruleNavigation(doc, rule) {
   return `<nav class="core-rule-navigation" aria-label="Reading navigation for ${rule.id}">${prev ? `<a href="#${anchor(prev.id)}"><span>← Previous rule · ${prev.id}</span>${escape(prev.title)}</a>` : '<a href="#top"><span>← CoreDoc</span>Back to the overview</a>'}${next ? `<a href="#${anchor(next.id)}"><span>Next rule · ${next.id} →</span>${escape(next.title)}</a>` : '<a href="index.html#core-explorer"><span>Continue exploring →</span>Return to the home index</a>'}</nav>`
 }
 
-export function renderReader(doc, assetVersion, { evidence, clauses } = {}) {
+export function renderReader(doc, assetVersion, { evidence, clauses, vectors=[] } = {}) {
   const nav = navigation(doc)
   const related = id => {
     const html = clauses?.has(id) ? renderRelatedEvidence(id, clauses.get(id), evidence) : ''
@@ -135,27 +137,28 @@ export function renderReader(doc, assetVersion, { evidence, clauses } = {}) {
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/coredoc.css" />
   <link rel="stylesheet" href="css/design.css" />
-  <script src="js/coredoc.js" defer></script>
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/coredoc-edition.css" />
+  <script type="module" src="js/coredoc.js"></script>
 </head>
-<body id="top" class="core-reader">
+<body class="doc-edition">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-layout">
-      <a class="brand" href="index.html" aria-label="FinKore home">
-        <img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" />
-      </a>
-      ${renderLearnNavigation({ current: 'coredoc' })}
-    </div>
+  <header id="top" tabindex="-1" class="edition-header">
+    <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
+    ${renderLearnNavigation({home:true,current:'core'})}
   </header>
   <main id="main">
+    ${edition(doc,vectors,renderMarkdown)}
+    <details id="original" class="core-reader"><summary>Original text · Complete CoreDoc</summary>
+    <!-- CoreDoc source -->
     <header class="container core-reader-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">The principles behind the rules</p>
-      <h1>${renderLearnHeading('FinKore CoreDoc')}<span class="accent">.</span></h1>
+      <h2>${renderLearnHeading('FinKore CoreDoc')}<span class="accent">.</span></h2>
       <p class="core-reader-lead">${doc.principles.length} principles. ${doc.rules.length} foundational rules. Start with a question and follow the reasoning.</p>
       <p class="core-version">${escape(doc.status)} <span aria-hidden="true">·</span> Document date: ${escape(doc.date)}</p>
       <div class="actions"><a class="button" href="#${anchor(doc.rules[0].id)}">Start with the first rule <span aria-hidden="true">↓</span></a><a class="text-link" href="${GITHUB_FILE_BASE_URL}${SOURCE}" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>
-      </div>${renderLearnCollectionImage('core')}</div>
+      </div>${renderLearnCollectionImage('core').replace('<img ', '<img loading="lazy" ')}</div>
     </header>
     <div class="container core-reader-layout">
       <aside class="core-sidebar"><nav aria-label="CoreDoc table of contents"><p class="eyebrow">On this page</p>${nav}</nav></aside>
@@ -175,8 +178,11 @@ ${r.sections.map((s, i) => `            <section class="core-rule-section${i ===
         <a class="text-link core-back-top" href="#top">Back to the CoreDoc overview ↑</a>
       </div>
     </div>
+    <!-- End CoreDoc source -->
+    ${resources()}
+    </details>
   </main>
-  ${renderLearnFooter({ backToTop: true })}
+  ${homeFooter()}
 </body>
 </html>
 `, assetVersion)
@@ -205,6 +211,12 @@ ${doc.principles.map(p => `            <details class="core-index-item">
       ${END}`
 }
 
+export function readerFromSource(root, source = readFileSync(resolve(root,SOURCE),'utf8')) {
+  return renderReader(parseCoreDoc(source),readLearnAssetVersion(root),{
+    evidence:loadLearnEvidence(root),clauses:requirementClauses(source,SOURCE),vectors:allocationSources(root)
+  })
+}
+
 export function buildLearnCoreDoc(root = process.cwd(), { check = false } = {}) {
   const source = readFileSync(resolve(root, SOURCE), 'utf8')
   const doc = parseCoreDoc(source)
@@ -212,7 +224,7 @@ export function buildLearnCoreDoc(root = process.cwd(), { check = false } = {}) 
   if (home.split(START).length !== 2 || home.split(END).length !== 2 || home.indexOf(END) < home.indexOf(START)) throw new Error('learn/index.html: missing or duplicate generated CoreDoc index markers')
   const assetVersion = readLearnAssetVersion(root)
   const nextHome = versionLearnStylesheets(home.slice(0, home.indexOf(START)) + renderHomeIndex(doc) + home.slice(home.indexOf(END) + END.length), assetVersion)
-  const reader = renderReader(doc, assetVersion, { evidence: loadLearnEvidence(root), clauses: requirementClauses(source, SOURCE) })
+  const reader = readerFromSource(root,source)
   if (check) {
     if (!existsSync(resolve(root, READER)) || readFileSync(resolve(root, READER), 'utf8') !== reader || home !== nextHome) throw new Error('Learn CoreDoc is out of date. Run npm run learn:build and review the generated changes.')
   } else {

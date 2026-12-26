@@ -157,8 +157,9 @@ fitted proportionally on white. `renderLearnCollectionImage` in
 `learn-presentation.js` supplies the directory thumbnails. The Legacy Archive
 opening uses the selected interview scene described below. Original source
 images remain available for later edits.
-The Research & Evidence opening uses `research-evidence.jpg`, converted from
-`Tab1.webp` onto the same proportion-preserving white canvas.
+The Research & Evidence opening reuses the article index and research artwork.
+Its investigation and challenge use paired 768 × 512 and 384 × 256 WebP files
+in `learn/img/evidence/`. The directory artwork remains available for links.
 The Publications opening uses the lead article's illustration. The directory
 artwork `publications.jpg` remains available for collection links.
 The Initiative and Network openings use `initiative.jpg` and `network.jpg`,
@@ -176,8 +177,21 @@ and `FIN02.png` with the same dimensions, proportional fit and white background.
 All registered specification readers share `specification.jpg` from `A1.png`.
 Agentic and Conformance use `agentic-contract.jpg` from `A2.png` and
 `conformance.jpg` from `A3.png`, with the same 1402 × 1122 white canvas.
-Core and CoreDoc share the original `Infog-FinKore.png` at 900 × 675 pixels;
-their image metadata is maintained together in `learn-presentation.js`.
+The complete CoreDoc retains the original `Infog-FinKore.png` at 900 × 675 pixels.
+Maintain the editorial opening in `learn-coredoc-edition.js`, with responsive
+art in `img/coredoc/`. Keep the full generated source and its fragment IDs
+inside the reader. Search indexes that source. The browser reads the same
+sections for navigation and quotations. Review the examples in `doc-lab.js`
+separately from records selected through `conformance/manifest.json`. The lab
+compares answers locally. It does not execute a consumer implementation.
+The ordered reading list, attempts and drafts last until reload.
+Core uses local illustrations from the editorial collections and `img/core/`.
+Maintain its static opening and reading paths in `learn-core.js` and the
+browser examples, guide and prompt composer in `learn/js/core*.js`. Keep the
+contract directory as the search projection and preserve its deep links.
+The illustrative policies belong to this reader only. Validate guide links
+against the published clauses and vectors. Saved runs and edited prompts live
+in memory until reload. No data goes to an AI service.
 The Founder cases reader uses `founder-cases.jpg`, converted from `A1.webp`
 onto the same 1402 × 1122 pixel white canvas, with proportional fit and no crop.
 
@@ -531,3 +545,20 @@ corpus on GitHub. It is generated separately from the accepted chapter text and
 retains local/read-only scope and pending human outcome review. Maintain these
 links as discovery of existing documentation, without presenting an official
 consumer Skill release or replacing the evaluated candidate.
+
+### Research & Evidence
+
+`docs/tools/learn-research.js` combines the checked public projection with the
+saved historical comparisons, approved case studies and selected Legacy material.
+Keep links to formal reviews separate from comparison records. Use the existing
+selection workflow to change publication eligibility. Check both citations in
+multi-paper considerations and preserve the original reading and execution status.
+Group by publication, pinned software edition, investigation or interview.
+Distinct origins alone cannot establish independence.
+
+The controls in `learn/js/evidence.js` read the static notes. Check the recovery
+table against the published KofBank guide when changing `evidence-prompts.js`.
+The linked upstream test uses different inputs. Check the opening selection,
+excerpts, draft recovery, challenge preview, clipboard fallback and plain-text
+download in a local browser. Keep the existing question anchors and global
+search text stable. Run `npm run website:build` and `npm run learn:check`.
