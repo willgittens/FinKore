@@ -14,7 +14,7 @@ its own authorization.
 
 The runtime remains static HTML, CSS, local images and fonts. CoreDoc's
 editorial reader and local exercises, Search, the prompt readers, the article and interview
-listings, Research & Evidence, Core and the Publications category filter load
+listings, Research & Evidence, Core, the Specifications index and the Publications category filter load
 page-specific JavaScript. Core uses synthetic local examples, including a bill
 split in integer cents. There is no framework, application server, database, analytics
 or new production dependency. Node 24 maintains artifacts; it is not a hosting
@@ -145,7 +145,7 @@ governance, transparency, contribution, licensing and privacy.
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
 | Professional archive | Existing `legacy.html`, two interview readers, `reviews.html` and existing specialist report. Original narratives and approval boundaries remain. |
-| Technical foundation | `core.html`, `coredoc.html`, `specification.html`, 47 specification readers, `conformance.html`, `agentic.html`, existing starting/implementation guidance and `releases.html`. |
+| Technical foundation | `core.html`, `coredoc.html`, `specification.html`, 46 individual specification readers, `conformance.html`, `agentic.html`, existing starting/implementation guidance and `releases.html`. |
 | Institutional reference | `about.html#what` / `#who` / `#how`, `methodology.html`, `transparency.html`, `network.html`, contribution and licensing readers. The three superseded institutional URLs remain compatibility routes. |
 | Founder | `about.html#who` has the approved first-person introduction, professional contact and deeper career material. `founder-cases.html` leads with eligible investigations, then the six engineering cases. |
 | Discovery and site information | `publications.html`, `search.html`, `privacy.html`; `feed.xml`, `sitemap.xml`, `robots.txt`, public search and publication JSON. |

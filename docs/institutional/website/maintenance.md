@@ -174,7 +174,18 @@ from `OPT5.png`, `OPT4.png`, `OPT3.png`, `OPT1.png` and `OPT2.png` onto the same
 The Governance, Methodology and Transparency openings use `governance.jpg`,
 `methodology.jpg` and `transparency.jpg`, converted from `FIN03.png`, `FIN01.png`
 and `FIN02.png` with the same dimensions, proportional fit and white background.
-All registered specification readers share `specification.jpg` from `A1.png`.
+Individual specification readers share `specification.jpg` from `A1.png`.
+The Specifications index pre-renders its illustrated opening and grouped reader links
+with `learn/js/spec-view.js`, using `learn/img/specifications` and existing local artwork.
+The enhanced reader includes source excerpts, chapter links and requirements. For
+documents with direct vectors, the first case in manifest order supplies an example
+when there is no editorial exercise. It represents only its declared requirements.
+The portal build generates `data/specifications.json` from registered readers, CoreDoc
+references and manifest-listed vectors. It preserves exact vector tokens in
+`data/specification-cases.json`, loaded on demand. The original index remains
+the source for global search. Editorial exercises and the local prompt editor
+live in `learn/js/spec*.js`. Keep illustrative results distinct from published
+vectors. No reader input is submitted or persisted.
 Agentic and Conformance use `agentic-contract.jpg` from `A2.png` and
 `conformance.jpg` from `A3.png`, with the same 1402 × 1122 white canvas.
 The complete CoreDoc retains the original `Infog-FinKore.png` at 900 × 675 pixels.

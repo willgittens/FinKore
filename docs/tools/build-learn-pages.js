@@ -8,7 +8,7 @@
 import {archiveModel,archiveReader} from './learn-legacy-index.js'
 import {interviewReader} from './learn-interviews.js'
 import {homeLogo,homeFooter} from './learn-home.js'
-import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
+import {projectResources,renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
 import { renderArchitectureIllustration, renderArchitectureOverview, decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from './learn-architecture.js'
 import {createHash} from 'node:crypto'
 import {readPromptLibrary} from './learn-prompts.js'
@@ -16,6 +16,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readLearnAssetVersion, versionLearnStylesheets, interactionAssetPath } from './build-learn-assets.js'
+import {specificationOpening} from '../../learn/js/spec-view.js'
 import { SPECIFICATION_PAGES } from './learn-specifications.js'
 import { PORTAL_DOCUMENTS, APPLIED_PUBLICATIONS, aboutHref, eligibleInvestigations, isActivePublicArticle } from './learn-portal-pages.js'
 import { decorateSpecification, loadLearnEvidence } from './learn-evidence.js'
@@ -641,6 +642,52 @@ function engineeringPromptReader(model, doc, source, root) {
   return {navigation,body}
 }
 
+function specificationIndex(source) {
+  const {content,directory}=specificationOpening(SPECIFICATION_PAGES)
+  return `  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/coredoc-edition.css" />
+  <link rel="stylesheet" href="css/specifications.css" />
+  <script type="module" src="js/specifications.js"></script>
+</head>
+<body class="doc-edition">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="top" tabindex="-1" class="edition-header">
+    <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
+    ${renderLearnNavigation({home:true,current:'core'})}
+  </header>
+  <main id="main">
+    <div class="doc-page" id="specifications">
+      <div class="bar mast"><h1>Specifications<span>.</span></h1>
+        <nav class="row" aria-label="Reader shortcuts"><a href="#original" data-action="find">Find a spec</a><a href="#domains">Domains ↓</a><a href="#ask">Ask your AI ↓</a></nav>
+      </div>
+      <div class="spread opening"><div>
+        <p class="rubric">Field guide　 /　 Five domains</p>
+        <h2>What must your<br>software <span>do?</span></h2>
+        <p>From a principle in CoreDoc to the exact result on a receipt. Pick a domain, follow a case and check your own output.</p>
+        <div class="row"><a class="pill primary" href="#original" data-action="find">Search specifications ↗</a><a href="#practice" data-action="start" class="dark">Try two cents ↓</a></div>
+      </div><img src="img/specifications/cover.webp" srcset="img/specifications/cover-384.webp 384w, img/specifications/cover.webp 1152w" sizes="(max-width:700px) 85vw, 45vw" width="1152" height="768" alt="A machine sorts coins into separate trays on an open technical manual." fetchpriority="high" /></div>
+      <p id="doc-feedback" role="status"></p>
+      ${content}
+      <div class="bar under"><a href="#original">Full specification index &amp; references ↓</a>
+        <div class="row"><a href="coredoc.html">CoreDoc ↗</a><a href="${GITHUB_FILE_BASE_URL}spec/README.md" target="_blank" rel="noopener noreferrer">Specifications ↗</a><a href="conformance.html">Conformance ↗</a></div></div>
+      <dialog aria-labelledby="modal-heading"></dialog>
+    </div>
+    <section id="original" aria-labelledby="all-readers">
+      <h2 id="all-readers">Specifications by <span>domain</span></h2>
+      <nav class="reader-list" aria-label="All specifications">${directory}</nav>
+      <details id="original-text"><summary>Read the original specification index</summary>
+      <!-- Specification source -->${source.replace('<h1 ', '<h2 ').replace('</h1>', '</h2>')}<!-- End specification source -->
+      <div class="doc-resources">${projectResources()}</div>
+      </details>
+    </section>
+  </main>
+  ${homeFooter()}
+</body>
+</html>
+`
+}
+
+
 export function renderLearnPage(page, markdown, assetVersion, { evidence, root = process.cwd() } = {}) {
   const portfolio = page.presentation === 'founder-portfolio'
   const doc = renderLearnMarkdown(portfolio ? portfolioMarkdown(root, markdown) : markdown, page.source)
@@ -661,7 +708,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
   const imageKind = page.presentation === 'specification' ? 'specification' : DOCUMENT_IMAGES[page.output]
   const portfolioActions = portfolio ? `<div class="actions opening-links">${doc.headings.some(h => h.id === 'featured-engineering-investigations') ? '<a href="#featured-engineering-investigations">Explore the investigations</a>' : ''}<a href="#engineering-decisions-behind-finkore">Inspect the engineering decisions</a></div>` : ''
   const navigation = (architecture ? '<a class="core-nav-intro" href="#where-finkore-fits">Where FinKore fits</a>\n' : '') + doc.headings.filter(h => h.level >= 2 && h.level <= (page.tocDepth ?? 2)).map(h => `<a class="core-nav-intro${h.level === 3 ? ' learn-nav-question' : ''}" href="#${escapeHtml(h.id)}">${escapeHtml(h.title)}</a>`).join('\n')
-  return versionLearnStylesheets(`<!doctype html>
+  const head=`<!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <!-- Generated from ${page.source} by npm run learn:build. Do not edit this file directly. -->
 <html lang="en">
@@ -674,19 +721,8 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
   ${renderLearnOpenGraph({ title: readerTitle, description: page.description, path: posix.basename(page.output) })}
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/coredoc.css" />
-  <link rel="stylesheet" href="css/documents.css" />
-  <link rel="stylesheet" href="css/design.css" />${engineering ? `\n  <script src="${promptScript}" defer></script>` : ''}
-</head>
-<body id="top" class="core-reader learn-document"${architecture ? ' itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html"' : ''}>${architecture ? '\n  <meta itemprop="url" content="https://finkore.dev/architecture.html" />' : ''}
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-layout">
-      <a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>
-      ${renderLearnNavigation({ current: page.presentation === 'specification' ? 'specification' : page.output === 'learn/where-to-start.html' ? 'start' : undefined })}
-    </div>
-  </header>
-  <main id="main">
+`
+  const content=`
     <header class="container core-reader-heading${architecture ? ' architecture-heading' : ''}">
       <div class="reader-opening"><div>
       <p class="eyebrow">${escapeHtml(page.label)}</p>
@@ -713,7 +749,21 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>
     </div>`}${architecture ? '\n    </details>' : ''}
-  </main>
+`
+  if(page.output==='learn/specification.html') return versionLearnStylesheets(head+specificationIndex(content),assetVersion)
+  return versionLearnStylesheets(head+`  <link rel="stylesheet" href="css/coredoc.css" />
+  <link rel="stylesheet" href="css/documents.css" />
+  <link rel="stylesheet" href="css/design.css" />${engineering ? `\n  <script src="${promptScript}" defer></script>` : ''}
+</head>
+<body id="top" class="core-reader learn-document"${architecture ? ' itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html"' : ''}>${architecture ? '\n  <meta itemprop="url" content="https://finkore.dev/architecture.html" />' : ''}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-layout">
+      <a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>
+      ${renderLearnNavigation({ current: page.presentation === 'specification' ? 'specification' : page.output === 'learn/where-to-start.html' ? 'start' : undefined })}
+    </div>
+  </header>
+  <main id="main">${content}  </main>
   ${renderLearnFooter()}
 </body>
 </html>

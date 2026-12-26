@@ -355,7 +355,10 @@ test('generates registered canonical documents deterministically and checks drif
     }
     assert.ok(html.includes(`href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer"`))
     assert.doesNotMatch(html, /(?:href|src)="\.\.\//)
-    if (!['engineering-prompts','legacy-interview','legacy-archive'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
+    if (page.output === 'learn/specification.html') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/specifications.js">'])
+      assert.doesNotMatch(html, /<button|<form/)
+    } else if (!['engineering-prompts','legacy-interview','legacy-archive'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
     assert.match(html, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
     buildLearnPages(root)
     assert.equal(readFileSync(join(root, page.output), 'utf8'), html)

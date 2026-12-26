@@ -6,6 +6,7 @@
  * nothing. It does not define or execute financial behavior and cannot grant
  * participant consent, publication permission or independent validation.
  */
+import {specificationData} from './learn-spec-index.js'
 import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync,existsSync,mkdirSync,realpathSync,lstatSync,readdirSync,unlinkSync} from 'node:fs'
 import {resolve,relative,dirname,isAbsolute,basename} from 'node:path'
@@ -540,6 +541,7 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
   const withoutFeature=main.replace(/<section\b[^>]*id="(?:featured-investigations|financial-questions|portfolio-investigations)"[^>]*>[\s\S]*?<\/section>/g,'')
    .replace(/<a class="core-nav-intro(?: learn-nav-question)?" href="#(?:featured-engineering-investigations|kofbank|java-payment-core)">[^<]*<\/a>/g,'')
   const searchable=path==='learn/index.html'?p.description
+   :path==='learn/specification.html'?main.match(/<!-- Specification source -->([\s\S]*?)<!-- End specification source -->/)?.[1]??main
    :path==='learn/coredoc.html'?main.match(/<!-- CoreDoc source -->([\s\S]*?)<!-- End CoreDoc source -->/)?.[1]??main
    :path==='learn/core.html'?opening('core',p.title,p.description,{image:renderLearnCollectionImage('core')})+coreDirectory(editorial.publications)
    :path==='learn/publications.html'?publicationSearchText(p,editorial)
@@ -654,6 +656,9 @@ export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
  const entries=searchEntries(outputs,root,editorial,articles)
  const index=serialize({schema_version:'1.1.0',entries})
  outputs.set('learn/data/search-index.json',index)
+ const {catalog,cases}=specificationData(root)
+ outputs.set('learn/data/specifications.json',JSON.stringify(catalog)+'\n')
+ outputs.set('learn/data/specification-cases.json',JSON.stringify(cases)+'\n')
  const unused=bindInteractionAssets(root,outputs,index,{check})
  const routes=[...new Set([...PORTAL_PATHS,...LEARN_PAGES.map(p=>p.output),'learn/coredoc.html',privacy.path,...extraRoutes])].sort()
  outputs.set('learn/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.filter(p=>!ABOUT_ALIASES[p]).map(p=>`<url><loc>https://finkore.dev/${p==='learn/index.html'?'':basename(p)}</loc></url>`).join('')}</urlset>\n`)

@@ -1,0 +1,156 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* The entry reader shares CoreDoc's typography, controls, dialog and mobile navigation. */
+.doc-page .opening { grid-template-columns: 52fr 48fr; padding-block: 1.65rem; }
+.doc-page .opening img { max-width: 34rem; }
+.doc-page .opening h2 { font-size: clamp(2.8rem,5.65vw,4.55rem); }
+.doc-page #reading h2 { font-size: clamp(1.9rem,3.3vw,2.7rem); }
+.doc-page #reading .nearby button { color: #30394a; font-size: .86rem; }
+.doc-page #reading .nearby [aria-pressed=true], .doc-page .presets [aria-pressed=true] { color: var(--blue); }
+.doc-page .headline { text-align: center; padding: 1.85rem 0 1.6rem; }
+.doc-page .headline .rubric { justify-content: center; }
+.doc-page .headline h3 { font-size: clamp(2.4rem,4.8vw,3.85rem); margin-block: .7rem; }
+.doc-page .headline p:not(.rubric) { font-size: 1.21rem; max-width: 46rem; margin-inline: auto; }
+.doc-page .triptych { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--line); }
+.doc-page .triptych .scene { text-align: left; padding: 1.6rem 1.9rem; display: flex; flex-direction: column; border-bottom: 3px solid transparent; color: #30394a; font: 1rem/1.45 var(--font-sans); position: relative; }
+.doc-page .triptych .scene + .scene { border-left: 1px solid var(--line); }
+.doc-page .triptych .scene + .scene::before { content: '→'; position: absolute; top: 46%; left: 0; transform: translateX(-50%); background: white; color: var(--blue); font: 2rem var(--headline); }
+.doc-page .triptych .scene[aria-pressed=true] { border-bottom-color: var(--blue); }
+.doc-page .triptych img { height: clamp(9rem,14.7vw,12rem); margin-block: 1rem; }
+.doc-page .triptych strong { display: block; font: 710 clamp(1.45rem,2.36vw,1.9rem)/1.12 var(--headline); color: var(--ink); letter-spacing: -.05em; margin-bottom: .65rem; }
+.doc-page .triptych .scene[aria-pressed=true] strong { color: var(--blue); }
+.doc-page .interpret { display: grid; grid-template-columns: 23% 1fr auto; align-items: center; gap: 1.5rem; padding-block: 1.45rem; }
+.doc-page .interpret p { margin: 0; }
+.doc-page .shares { margin: 0; padding-block: 1.3rem; }
+.doc-page .shares div { flex: 1; padding-inline: .5rem; font-weight: 630; }
+.doc-page .shares div + div { border-left: 1px solid var(--line); }
+.doc-page .shares strong { margin-top: .5rem; font-size: clamp(1rem,1.75vw,1.4rem); }
+.doc-page .outputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); background: #f9faff; border-block: 1px solid var(--line); margin-bottom: .55rem; }
+.doc-page .outputs>div { padding: clamp(1rem,2vw,1.6rem); }
+.doc-page .outputs>div+div { color: var(--blue); background: var(--tint); border-left: 1px solid var(--line); }
+.doc-page .outputs .amount { font: clamp(1.4rem,2.95vw,2.35rem)/1.12 var(--mono); letter-spacing: -.055em; }
+.doc-page .manual { gap: .7rem; }
+.doc-page .manual label { flex: 1 1 6rem; }
+.doc-page .manual + small { margin-top: .8rem; }
+.doc-page .outputs textarea,.doc-page pre { font: .9rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.doc-page pre { padding: .8rem; background: var(--tint); color: var(--ink); }
+.doc-page .result { padding-block: 1rem; gap: 1rem 2rem; }
+.doc-page .result img { margin: 0; width: 9.5rem; }
+.doc-page .scope { margin-bottom: 1.1rem; }
+.doc-page .checks { flex: 0 1 21rem; }
+.doc-page .checks .bar { font-size: .9rem; border-bottom: 1px solid var(--line); padding-block: .4rem; }
+.doc-page .decision { padding-bottom: 0; }
+.doc-page .decision>div+div { padding: 1.5rem; background: var(--tint); }
+.doc-page .decision button { display: block; margin-top: 1rem; text-align: left; }
+.doc-page #across img { height: clamp(10rem,17vw,14rem); margin-block: 1.4rem; }
+.doc-page #across .columns h3 { font-size: clamp(2rem,3.3vw,2.65rem); max-width: 25rem; }
+.doc-page #across .under strong { font: 680 1.55rem/1.15 var(--headline); letter-spacing: -.035em; }
+.doc-page .presets button { color: var(--ink); font-size: .85rem; }
+.doc-page #ask .spread { grid-template-columns: 60fr 40fr; }
+.doc-page #ask img { max-width: 22rem; }
+.doc-page #ask .chips:last-child button { padding: .5rem .72rem; }
+.doc-page .mobile-preview,.doc-page #problem:empty { display: none; }
+.doc-page dialog :is(input,textarea,button,select,summary) { scroll-margin-block: 8rem 1rem; }
+.doc-page dialog #results button { text-align: left; }
+.doc-page dialog #comparison td { white-space: pre-wrap; }
+.doc-page dialog #picks .row { gap: .45rem; }
+.doc-page dialog :is(p,h3) { margin-block: .9rem; }
+.doc-page dialog .rubric { margin-block: 0; }
+.doc-page #review p { white-space: pre-wrap; }
+.doc-edition:has(dialog[open]) { overflow: hidden; }
+#original .learn-document-links { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; padding-block: 1rem; }
+#original :is(a,summary) { color: var(--blue); }
+#original :is(.core-sidebar,.reader-opening>img,.reader-opening>figure) { display: none; }
+#original .core-table { overflow: auto; }
+#original .core-prose { max-width: 48rem; margin-inline: auto; }
+#original :is(p,h2,li) { margin-block: 1rem; }
+#original h2 { font-size: 2rem; }
+#original img { max-width: 100%; height: auto; }
+#original th,#original td { padding: .55rem; text-align: left; border: 1px solid var(--line); }
+@media(max-width:950px) {
+  .doc-page .triptych .scene { padding: 1rem; }
+  .doc-page .triptych .rubric { font-size: .62rem; }
+  .doc-page .mobile-preview { display: block; }
+}
+@media(max-width:700px) {
+  .doc-edition { --gutter: clamp(1rem,6.65vw,1.65rem); }
+  .doc-page .opening,.doc-page #ask .spread,.doc-page .triptych,.doc-page .interpret,.doc-page .outputs { grid-template-columns: minmax(0,1fr); }
+  .doc-page .opening { gap: .5rem; padding-top: 1rem; }
+  .doc-page .opening img { max-width: 17rem; }
+  .doc-page .opening h2 { font-size: clamp(2rem,10vw,3.2rem); }
+  .doc-page .rubric { font-size: .61rem; }
+  .doc-page .headline { padding-block: 1.55rem; }
+  .doc-page .headline h3 { font-size: clamp(2rem,9.3vw,3rem); }
+  .doc-page .headline p:not(.rubric) { font-size: 1.02rem; }
+  .doc-page .triptych .scene { display: grid; grid-template-columns: 34% 1fr; gap: .8rem; padding: 1rem 0; font-size: .92rem; }
+  .doc-page .triptych .scene+.scene { border-left: 0; border-top: 1px solid var(--line); }
+  .doc-page .triptych .scene+.scene::before { display: none; }
+  .doc-page .triptych .rubric { grid-column: 1/-1; }
+  .doc-page .triptych img { height: auto; margin: auto; }
+  .doc-page .interpret { justify-items: start; gap: .65rem; padding-block: .85rem; }
+  .doc-page .shares { display: block; padding-block: .25rem; }
+  .doc-page .shares div { display: flex; justify-content: space-between; padding: .65rem 0; flex-wrap: wrap; gap: .4rem; }
+  .doc-page .shares strong { margin: 0; }
+  .doc-page .shares div+div,.doc-page .outputs>div+div { border-left: none; border-top: 1px solid var(--line); }
+  .doc-page .outputs .amount { font-size: clamp(1.35rem,6.2vw,1.82rem); }
+  .doc-page .result img { width: 6rem; }
+  .doc-page .result>div:first-child { flex-basis: 13rem; }
+  .doc-page .decision>div+div { padding: 1rem; }
+  .doc-page #across img { height: 10rem; }
+  .doc-page #ask img { max-width: 14rem; }
+  .doc-page .presets .rubric { width: 100%; }
+  .doc-page .presets button { font-size: .8rem; }
+  .doc-page .experiment h3 { font-size: 1.65rem; }
+  .doc-page .outputs+div { gap: .3rem; }
+  .doc-page .outputs+div button { font-size: .77rem; }
+}
+@media(max-height:500px) { .doc-page .dialog-heading { position: static; } }
+
+.doc-page .reading-text { padding-top: .9rem; }
+.doc-page dialog #selection .row { flex-shrink: 0; }
+#original { overflow-wrap: anywhere; }
+.doc-page #comparison th { text-transform: capitalize; }
+.doc-page #comparison td { font-size: .88rem; }
+.doc-page .outputs pre { padding-inline: 0; background: none; }
+.doc-page .outputs textarea { min-height: 27rem; display: block; }
+.doc-page .outputs label { display: block; margin-top: .6rem; }
+@media(max-width:700px) {
+  .doc-page .result>div:first-child { flex-basis: 100%; }
+  .doc-page .result img { display: none; }
+  .doc-page .outputs textarea { min-height: 17rem; }
+  .doc-page #comparison td { font-size: .8rem; }
+  .doc-page #comparison table, .doc-page #comparison tbody { display: block; }
+  .doc-page #comparison thead { position: absolute; clip-path: inset(50%); }
+  .doc-page #comparison tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem; }
+  .doc-page #comparison th { grid-column: 1/-1; }
+  .doc-page #comparison td::before { display: block; font-weight: bold; content: "A"; }
+  .doc-page #comparison td+td::before { content: "B"; }
+}
+
+/* Canonical reading paths stay available with or without the interactive module. */
+#original { border-top: 2px solid var(--ink); padding-bottom: 1.6rem; }
+#original #all-readers { font: 710 clamp(1.65rem,2.4vw,2rem)/1.1 var(--headline); letter-spacing: -.05em; margin-block: 1.3rem; }
+#all-readers span { color: var(--blue); }
+.reader-domain { display: grid; grid-template-columns: 25% 1fr; align-items: baseline; border-top: 1px solid var(--line); padding-block: 1.15rem; }
+.reader-domain h3 { margin: 0; font: 680 1.2rem/1.3 var(--headline); letter-spacing: -.035em; }
+.reader-domain>div { display: flex; flex-wrap: wrap; gap: .75rem 1.35rem; }
+.reader-domain a { font: 560 .94rem/1.6 var(--font-sans); }
+.reader-domain a:hover { text-decoration: underline; }
+#original-text>summary { border-top: 1px solid var(--line); cursor: pointer; font-weight: 650; padding-block: 1rem; }
+.doc-page .reading-text pre { max-height: 22rem; overflow: auto; }
+.doc-page .clauses { margin-top: .8rem; }
+.doc-page #reading .clauses p { font-size: 1rem; }
+.doc-page .sample { padding-block: 1.65rem; }
+.doc-page .sample h3 { margin-block: .9rem; }
+.doc-page .sample .outputs { margin-block: 1rem; }
+.doc-page .sample pre { max-height: 25rem; overflow: auto; }
+.doc-page .chapter-links { padding-block: 1rem; gap: .65rem 1.3rem; }
+.doc-page .context h3 { font-size: clamp(2rem,4vw,3rem); }
+.doc-page .context img { max-width: 22rem; }
+.doc-page #cases details button { text-align: left; }
+.doc-page #cases details small { padding-bottom: .8rem; }
+@media(max-width:700px) {
+  .reader-domain { grid-template-columns: 1fr; gap: .85rem; }
+  .reader-domain>div { gap: .55rem 1rem; }
+  .reader-domain a { font-size: .88rem; }
+  .doc-page .context img { max-width: 13rem; }
+}
