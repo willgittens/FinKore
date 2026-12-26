@@ -1,0 +1,157 @@
+{
+  "topics": {
+    "jobs": "First jobs",
+    "cobol": "COBOL",
+    "assembler": "Assembler",
+    "collor": "Collor Plan",
+    "testing": "Testing",
+    "errors": "Error handling",
+    "migration": "Migration",
+    "school": "Education"
+  },
+  "profiles": {
+    "001": {
+      "person": "elaine-richardson",
+      "summary": "A phone call on a Friday changed Elaine’s plans for Monday. She went on to test financial systems and still remembers the error message that took most of a day to find.",
+      "cover": "testing",
+      "art": "interviews/terminal",
+      "alt": "A programmer at a terminal next to two tape drives"
+    },
+    "002": {
+      "person": "otilia-borges",
+      "summary": "Otilia was still a teenager when she began working on banking software in Brazil. She remembers what it took to change those systems during the Collor Plan.",
+      "cover": "assembler",
+      "art": "legacy/bank",
+      "alt": "A programmer at a terminal in a Brazilian bank"
+    }
+  },
+  "excerpts": [
+    {
+      "id": "first-call",
+      "interview": "001",
+      "answer": 1,
+      "label": "First jobs",
+      "topics": [
+        "jobs"
+      ],
+      "quote": "I started my career as a developer by blind luck.",
+      "accent": "blind luck.",
+      "context": "Elaine was managing a pizza restaurant when a Friday phone call opened up a place on a programming course.",
+      "art": "interviews/friday",
+      "alt": "A pizza restaurant, a ringing phone and a pen"
+    },
+    {
+      "id": "assembler",
+      "interview": "002",
+      "answer": 1,
+      "label": "COBOL & Assembler",
+      "topics": [
+        "cobol",
+        "assembler"
+      ],
+      "quote": "At just 16 or 17 years old, we were already working with COBOL and Assembler in a major Brazilian bank.",
+      "accent": "16 or 17 years old",
+      "context": "Otilia recalls writing banking software as a teenager alongside other young programmers.",
+      "art": "legacy/bank",
+      "alt": "A programmer at a terminal in a Brazilian bank"
+    },
+    {
+      "id": "testing",
+      "interview": "001",
+      "answer": 1,
+      "label": "Testing",
+      "topics": [
+        "testing"
+      ],
+      "quote": "I remember a basic test pack being a minimum of 40,000 accounts.",
+      "accent": "40,000 accounts.",
+      "context": "Elaine remembers the size of one test pack. The excerpt does not specify which exceptions were covered.",
+      "art": "interviews/tests",
+      "alt": "A stack of printouts and a magnifying glass"
+    },
+    {
+      "id": "school",
+      "interview": "002",
+      "answer": 1,
+      "label": "Education",
+      "topics": [
+        "school"
+      ],
+      "quote": "I started my journey in technology when I was just 14 years old, studying Data Processing at Fundação Bradesco, a technical high school in Brazil.",
+      "accent": "14 years old",
+      "context": "Otilia began studying data processing in Brazil before working at a bank.",
+      "art": "legacy/classroom",
+      "alt": "A data processing classroom with an open textbook"
+    },
+    {
+      "id": "readable",
+      "interview": "001",
+      "answer": 3,
+      "label": "Readable COBOL",
+      "topics": [
+        "cobol"
+      ],
+      "quote": "Good COBOL code should be able to be read by anyone.",
+      "accent": "anyone.",
+      "context": "Elaine recommends meaningful names and control flow that a colleague can follow.",
+      "art": "interviews/readable",
+      "alt": "Reference books beside a computer terminal"
+    },
+    {
+      "id": "collor",
+      "interview": "002",
+      "answer": 2,
+      "label": "Collor Plan",
+      "topics": [
+        "collor"
+      ],
+      "quote": "One of the biggest challenges of my career was during the Collor Plan in Brazil, back in 1990.",
+      "accent": "Collor Plan",
+      "context": "Otilia identifies the Collor Plan as a professional challenge. This is an excerpt. It does not specify the procedures followed by her team.",
+      "art": "legacy/passbook",
+      "alt": "A savings passbook on the counter of a Brazilian bank"
+    },
+    {
+      "id": "errors",
+      "interview": "001",
+      "answer": 5,
+      "label": "Error handling",
+      "topics": [
+        "errors"
+      ],
+      "quote": "Make your error handling meaningful.",
+      "accent": "meaningful.",
+      "context": "Elaine recalls looking up an error number and finding no useful explanation in the manual.",
+      "art": "interviews/book",
+      "alt": "A manual open beside a coffee mug"
+    },
+    {
+      "id": "bradesco",
+      "interview": "002",
+      "answer": 1,
+      "label": "First jobs",
+      "topics": [
+        "jobs"
+      ],
+      "quote": "At that time, students who completed the Data Processing program at Fundação Bradesco would start working at Banco Bradesco's Data Processing Department, usually at the age of 16 or 17.",
+      "accent": "Banco Bradesco",
+      "context": "Otilia describes a route from a technical school to a bank’s data processing department.",
+      "art": "interviews/brazil",
+      "alt": "A notebook beside an early computer terminal"
+    },
+    {
+      "id": "migration",
+      "interview": "001",
+      "answer": 4,
+      "label": "Migration",
+      "topics": [
+        "migration"
+      ],
+      "quote": "The idea of replacing an entire financial system fills me with terror, so it’s not something I’ve tried.",
+      "accent": "financial system",
+      "context": "Elaine distinguishes replacing an entire system from changing one small part with a proven way back.",
+      "art": "legacy/return",
+      "alt": "A tape cabinet and a magnetic reel with a return arrow"
+    }
+  ]
+}

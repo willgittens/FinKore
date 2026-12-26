@@ -13,7 +13,8 @@ import { gunzipSync } from 'node:zlib'
 import { markdownAnchors } from './check-doc-links.js'
 import { buildLearnCoreDoc } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
-import { PORTAL_PATHS, ABOUT_ALIASES } from './learn-portal-pages.js'
+import { publicationBody, shell } from './build-learn-portal.js'
+import { PORTAL_PATHS, PORTAL_PAGES, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
 import { readLearnAssetVersion, interactionAssetPath } from './build-learn-assets.js'
@@ -264,7 +265,7 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/legacy-001-elaine-richardson.html': ['https://www.linkedin.com/in/elainecrichardson/'],
     'learn/legacy-002-otilia-borges.html': ['https://www.linkedin.com/in/otilia-borges-33a19a1b/'],
   }
-  if (LEARN_PAGES.some(p => p.presentation === 'legacy-interview' && p.output === path)) {
+  if (path === 'learn/publications.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
     destinations[path] = [...(destinations[path] ?? []), GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/']
   }
   const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href === GITHUB_PROJECT_URL
@@ -294,9 +295,15 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
-  const interview = LEARN_PAGES.find(p => p.presentation === 'legacy-interview' && p.output === path)
+  if (path === 'learn/publications.html') {
+    if (!existsSync(join(root, 'docs/institutional/editorial/publications.json'))) return true
+    const page = PORTAL_PAGES.find(p => p.path === path)
+    return text !== shell(page, publicationBody(root, publicEditorial(root)), readLearnAssetVersion(root))
+  }
+  const interview = LEARN_PAGES.find(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)
   if (interview) {
-    if (scripts.length !== 1 || scripts[0][0] !== '<script type="module" src="js/interview.js"></script>') return true
+    const module = interview.presentation==='legacy-archive' ? 'legacy-index' : 'interview'
+    if (scripts.length !== 1 || scripts[0][0] !== `<script type="module" src="js/${module}.js"></script>`) return true
     if (!existsSync(join(root, interview.source))) return true
     const source = readFileSync(join(root, interview.source),'utf8')
     return text !== renderLearnPage(interview, source, readLearnAssetVersion(root), {root})
@@ -326,14 +333,6 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
     controls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding" />' &&
     controls[2] === '<select id="search-collection" name="collection">' && controls[3] === '<button type="submit">' &&
     ['search-form','search-query','search-collection','search-status','search-results'].every(id => htmlAttributes(markup,new Set(['id'])).includes(id))
-  const publicationScript = '<script src="js/publications.js" defer></script>'
-  const publicationSelect = '<select id="publication-category" aria-controls="publication-results">'
-  const publicationsEnabled = path === 'learn/publications.html' && scripts.length === 1 &&
-    scripts[0][0] === publicationScript && controls.length === 1 && controls[0] === publicationSelect &&
-    markup.includes('<div id="publication-filter" class="publication-filter" hidden>') &&
-    markup.includes('<label for="publication-category">Filter by category</label>') &&
-    markup.includes('<p id="publication-filter-status" class="meta" role="status">') &&
-    markup.includes('<div class="editorial-list" id="publication-results">')
   const promptScript = scripts[0]?.[0]
   const versionedPrompts = /^<script src="js\/prompts\.[a-f0-9]{64}\.js" defer><\/script>$/.test(promptScript)
   const promptSection = markup.match(/<section class="container prompt-library" id="prompt-library" aria-labelledby="prompt-library-title">[\s\S]*?<\/section>/)?.[0] ?? ''
@@ -372,7 +371,6 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
         [anchor,body,status].every(id => engineeringIds.filter(value => value === id).length === 1)
     })
   const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') :
-    publicationsEnabled ? markup.replace(publicationScript, '').replace(publicationSelect, '') :
     engineeringEnabled ? markup.replace(promptScript, '').replace(/<button\b[^>]*>/gi, '') :
     promptsEnabled ? markup.replace(promptScript, '').replace(transferScript, '')
       .replace(core, core.replace(/<button\b[^>]*>/gi, '')).replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup

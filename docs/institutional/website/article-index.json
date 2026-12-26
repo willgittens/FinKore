@@ -1,0 +1,99 @@
+{
+  "topics": {
+    "Money": ["money", "rounding", "allocation"],
+    "Payments": [],
+    "Approvals": [],
+    "Audit": [],
+    "COBOL": [],
+    "Testing": ["verification"],
+    "Architecture": ["architecture", "conformance"],
+    "Research": ["research-methods", "academic-research"]
+  },
+  "editions": {
+    "All": ["PUB-0009", "PUB-0018", "PUB-0012", "PUB-0023", "PUB-0024"],
+    "Money": ["PUB-0009", "PUB-0012", "PUB-0010", "PUB-0018", "PUB-0024"],
+    "Payments": ["PUB-0023", "PUB-0024", "PUB-0019", "PUB-0017", "PUB-0022"],
+    "Approvals": ["PUB-0020", "PUB-0022", "PUB-0019", "PUB-0017", "PUB-0016"],
+    "Audit": ["PUB-0019", "PUB-0017", "PUB-0022", "PUB-0020", "PUB-0023"],
+    "COBOL": ["PUB-0023", "PUB-0017", "PUB-0024", "PUB-0019", "PUB-0015"],
+    "Testing": ["PUB-0016", "PUB-0023", "PUB-0024", "PUB-0012", "PUB-0014"],
+    "Architecture": ["PUB-0015", "PUB-0016", "PUB-0019", "PUB-0023", "PUB-0024"],
+    "Research": ["PUB-0014", "PUB-0010", "PUB-0016", "PUB-0015", "PUB-0009"]
+  },
+  "notes": {
+    "PUB-0009": {
+      "art": "envelopes",
+      "alt": "A hand holds the last coin above three envelopes",
+      "bridge": "Look past the total to see who receives the remainder.",
+      "example": "split"
+    },
+    "PUB-0018": {
+      "art": "articles/cent",
+      "alt": "A hand adds a coin to one of three stacks",
+      "bridge": "Follow the remainder back to the currency, precision and policy behind it."
+    },
+    "PUB-0012": {
+      "art": "receipt",
+      "alt": "A pen circles an amount on a receipt beside a calculator",
+      "bridge": "Move the rounding step and see why the total can change."
+    },
+    "PUB-0023": {
+      "topics": ["Payments", "COBOL"],
+      "art": "home/transfer",
+      "alt": "Two phones linked by a euro transfer",
+      "bridge": "Follow a failed response into the journal and both accounts.",
+      "project": "KofBank"
+    },
+    "PUB-0024": {
+      "topics": ["Payments"],
+      "art": "register",
+      "alt": "A mechanical register prints two slips",
+      "bridge": "Compare the request counter with the charges that reached the database.",
+      "project": "java-payment-core"
+    },
+    "PUB-0010": {
+      "art": "scales",
+      "alt": "Two stacks of coins on a balance with one coin still in the air",
+      "bridge": "Check the digits that disappear when an amount reaches the screen."
+    },
+    "PUB-0020": {
+      "topics": ["Approvals", "Audit"],
+      "art": "approval",
+      "alt": "Two colleagues review the same document",
+      "bridge": "Check which version of the facts the original approval covered."
+    },
+    "PUB-0019": {
+      "topics": ["Audit"],
+      "art": "ledger",
+      "alt": "A reviewer checks a receipt against a ledger",
+      "bridge": "Find the record that explains what changed after a correction."
+    },
+    "PUB-0017": {
+      "topics": ["Audit"],
+      "art": "history",
+      "alt": "An arrow links two entries across a ledger",
+      "bridge": "Trace a change from the request to the evidence a reviewer can inspect."
+    },
+    "PUB-0022": {
+      "topics": ["Audit", "Approvals"],
+      "art": "checklist",
+      "alt": "Two checked reports separated by a red pencil",
+      "bridge": "Turn missing evidence into questions for the next review."
+    },
+    "PUB-0016": {
+      "art": "inspection",
+      "alt": "A magnifying glass in front of a laptop and coins",
+      "bridge": "Ask which cases ran and what evidence supports the result."
+    },
+    "PUB-0015": {
+      "art": "articles/counter",
+      "alt": "An engineer studies two paths on a monitor",
+      "bridge": "Separate what a contract promises from how a team runs its checks."
+    },
+    "PUB-0014": {
+      "art": "articles/research",
+      "alt": "An open book and a magnifying glass beside a stack of reports",
+      "bridge": "See why a plausible conclusion can fail when context is missing."
+    }
+  }
+}

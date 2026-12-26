@@ -383,7 +383,8 @@ external websites or establish their availability. Original portraits and
 attribution remain intact. The former partner presentation is now a restrained
 visual-identity acknowledgment.
 
-Each interactive page has a specific profile. Registered interview pages permit
+Each interactive page has a specific profile. The Legacy Archive permits
+`js/legacy-index.js` only on its generated listing. Registered interview pages permit
 `js/interview.js` only with the exact reader generated from the public source
 and its approved selections. Public article readers permit
 `js/article.js` with the exact generated reader for their registry entry.
@@ -391,8 +392,9 @@ Article search, prompt composition, passage selection, record inspection and
 checklists run locally. CoreDoc permits its exact deferred
 `js/coredoc.js` disclosure helper. Search permits its exact deferred
 `js/search.js`, registered same-page GET form, labeled query and collection
-controls, submit button and result/status targets. Publications has a local category
-filter. Home binds deferred `js/transfer.js` to six choices and a restart
+controls, submit button and result/status targets. Publications permits the
+exact generated [article listing](../institutional/website/maintenance.md#article-listing)
+with its local prompt editor and directory filter. Home binds deferred `js/transfer.js` to six choices and a restart
 button in the illustrative transfer case. Home also binds `js/prompts.js`
 to four topic selectors, four copy buttons and the registered prompt cards
 and live status within `#prompt-library`. Engineering Prompts uses the same
@@ -469,11 +471,11 @@ update the archive's Markdown index, then run `npm run website:build`
 and `npm run verify` commands. The invitation in `experts/legacy/INTERVIEW-TEMPLATE.md`
 is not a published reader. Keep interview wording and confidentiality notes in
 the canonical Markdown; editorial summaries on Network remain separate.
-The archive uses `learn/css/legacy.css` for the collection entry point,
-interview features, topic labels and introduction to FinKore. It
-reformats its approved index into interview features, preserves its other
-sections and anchors, and moves the repository-storage explanation into the
-source disclosure. The [illustrated interviews](../institutional/website/maintenance.md#interview-readers)
+The [archive listing](../institutional/website/maintenance.md#legacy-archive-listing)
+uses `learn-legacy-index.js` and `learn/css/legacy-index.css`. It validates
+the public catalog, answer excerpts and local artwork. The participation
+disclosure retains the archive background, existing anchors and source link.
+The [illustrated interviews](../institutional/website/maintenance.md#interview-readers)
 use the edition header and footer with `learn/css/interview.css`. The reading
 column presents all questions and responses in their original order, with
 inline highlights, editorial notes, anchors and publication details. Only
@@ -481,7 +483,7 @@ the secondary question index is collapsed. Editorial introductions, chapter labe
 an optional local `portrait` path (relative to `learn/`) and exact pull quotes
 are registered with each interview. For portraits in the full transcript,
 use square 600 × 600 assets with
-the interviewee's name as alternative text. Both the archive card's
+the interviewee's name as alternative text. Both the archive search entry's
 `featureQuote` and the registered search `quote` must focus on financial systems,
 financial rules, transactions, or operational risk in finance, using the
 interviewee's original words. They may use the same excerpt or different
@@ -524,7 +526,7 @@ anchors `#contributors`, `#legacy` and `#expert-review` remain navigation target
 areas and discussion destinations. The build shares primary navigation, Experts
 navigation and stylesheet versions across these pages.
 
-Reviews uses the same archive and reading layout as Legacy, extended by
+Reviews uses the shared `learn/css/legacy.css` layout, extended by
 `learn/css/reviews.css`. Its report cards link to explicitly registered canonical
 reports in `experts/reviews/reports/`; directory discovery never publishes a draft.
 The report reader preserves the full biography, analysis, scope, translated
@@ -535,7 +537,7 @@ collection index and review its editorial selection before building. Editorial
 publication does not establish participant authorization or specialist sign-off;
 those source states remain distinct and unchanged.
 
-The Research reader follows Legacy's editorial design. Its canonical publication
+The Research reader uses the shared collection layout. Its canonical publication
 source is `learn/research.md`, an explicitly curated selection from the existing
 research review. It preserves review/evidence IDs, exact attributed excerpts,
 study links, version and page/section locators, reading extent, editorial benefit,

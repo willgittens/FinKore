@@ -21,7 +21,7 @@ function fixture(t, { publication = false } = {}) {
   t.after(() => rmSync(root, { recursive: true, force: true }))
   for (const page of LEARN_PAGES) put(root, page.source, readFileSync(new URL(page.source, repository), 'utf8'))
   // The registered prompt reader validates its complete approved financial-source set.
-  for (const path of ['docs/coreDoc', 'agentic']) cpSync(new URL(path, repository), join(root, path), { recursive: true })
+  for (const path of ['docs/coreDoc', 'agentic', 'learn/img/interviews', 'learn/img/legacy']) cpSync(new URL(path, repository), join(root, path), { recursive: true })
   put(root, 'learn/js/prompts.js', readFileSync(new URL('learn/js/prompts.js', repository), 'utf8'))
   put(root, 'docs/institutional/decision-log.md', readFileSync(new URL('docs/institutional/decision-log.md', repository), 'utf8'))
   put(root, 'docs/institutional/editorial/publications.json', readFileSync(new URL('docs/institutional/editorial/publications.json', repository), 'utf8'))
@@ -333,7 +333,13 @@ test('generates registered canonical documents deterministically and checks drif
       assert.doesNotMatch(html, /href="css\/(?:legacy|coredoc|documents).css|<form/)
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/interview.js">'])
       assert.match(html, /<button type="button" data-js class="primary" id="quick">Copy prompt<\/button>/)
-    } else if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') {
+    } else if (page.presentation === 'legacy-archive') {
+      assert.match(html, /<body class="legacy-index-page">/)
+      assert.match(html, /href="css\/legacy-index.css\?v=/)
+      assert.doesNotMatch(html, /href="css\/(?:legacy|coredoc|documents|interview).css|<form/)
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/legacy-index.js">'])
+      assert.match(html, /<button type="button" data-js id="compare-visible">/)
+    } else if ( page.presentation?.startsWith('review-') || page.presentation === 'research-archive') {
       assert.match(html, /class="legacy-page /)
       assert.match(html, /href="css\/legacy.css\?v=/)
       assert.doesNotMatch(html, /href="css\/(?:coredoc|documents).css/)
@@ -349,7 +355,7 @@ test('generates registered canonical documents deterministically and checks drif
     }
     assert.ok(html.includes(`href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer"`))
     assert.doesNotMatch(html, /(?:href|src)="\.\.\//)
-    if (!['engineering-prompts','legacy-interview'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
+    if (!['engineering-prompts','legacy-interview','legacy-archive'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
     assert.match(html, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
     buildLearnPages(root)
     assert.equal(readFileSync(join(root, page.output), 'utf8'), html)

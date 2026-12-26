@@ -89,10 +89,9 @@ visible question and summary in search. Add English or Portuguese search terms
 only where they lead to that question, then run `npm run website:build` and the
 search-ranking tests.
 
-Home and Publications reuse the same featured-investigation selection in the
-portal generator. It links eligible active case studies PUB-0023 and PUB-0024. Publications uses
-the registered titles, credits and summaries. Home uses short editorial questions.
-The catalogue and filters remain separate. Research & Evidence may link directly to article sections after the
+Home and the general Publications edition feature the eligible case studies
+PUB-0023 and PUB-0024. Publications uses the registered titles, credits and
+summaries. Home uses short editorial questions. Research & Evidence may link directly to article sections after the
 generator verifies both the publication's eligibility and the rendered fragment.
 
 
@@ -155,12 +154,13 @@ illustrations use `code-evidence.jpg`, `academic-research.jpg`,
 `legacy-archive.jpg` and `expert-reviews.jpg` under `learn/img/`. Their
 1402 × 1122 pixel canvases match `IndexFinKore.png`; square source artwork is
 fitted proportionally on white. `renderLearnCollectionImage` in
-`learn-presentation.js` keeps each collection's opening and directory thumbnails
-on the same asset. Original source images remain available for later edits.
+`learn-presentation.js` supplies the directory thumbnails. The Legacy Archive
+opening uses the selected interview scene described below. Original source
+images remain available for later edits.
 The Research & Evidence opening uses `research-evidence.jpg`, converted from
 `Tab1.webp` onto the same proportion-preserving white canvas.
-The Publications opening uses `publications.jpg`, converted from `tab2.webp`
-with the same dimensions and proportional fit.
+The Publications opening uses the lead article's illustration. The directory
+artwork `publications.jpg` remains available for collection links.
 The Initiative and Network openings use `initiative.jpg` and `network.jpg`,
 converted from `Tab4.webp` and `Tab3.webp` with the same canvas dimensions.
 The contribution reader and its Network card share `contributing.jpg`, converted
@@ -307,10 +307,10 @@ for manuscript preparation, the isolated local preview, human approval receipts,
 source freshness and distribution drafts. New articles are not discovered or
 published from directories. Existing public identities and routes remain intact.
 
-The Publications listing uses the registered publication type for its category
-filter. All listing entries are readable without JavaScript. The left column
-uses existing Learn illustrations or the registered interview portrait when
-available. Project updates remain discoverable through Releases and RSS.
+The [article listing](#article-listing) opens Publications. Other public records,
+subject routes and RSS remain in the directory below the index, with a separate
+category filter and the original source credits. All entries are readable
+without JavaScript. Project updates remain discoverable through Releases and RSS.
 
 The public manifest is version 1.1.0, retaining legacy entry IDs and adding
 publication identity, attribution, topic and correction metadata. Unknown dates
@@ -427,6 +427,22 @@ Its complete guidance, original link and `scoped-review` anchor remain. Publicat
 omits recommended reading; its complete publication index and topic navigation
 remain the discovery paths. Core and Research & Evidence retain Applied knowledge.
 
+### Legacy Archive listing
+
+For each registered public interview, add its profile and selected passages to
+[the archive guide](legacy-index.json). Reuse the same person identifier for
+repeat interviews. Each passage needs a stable key, its one-based answer number,
+verbatim text, highlighted words, topic identifiers and separate editorial
+context. Set the profile cover to a passage from that interview. The order of
+the excerpts sets the sequence in the opening gallery. Supply both illustration
+sizes described below in `learn/img/legacy/` or reuse approved interview art.
+
+Run `npm run website:build` and check `legacy.html` with and without JavaScript.
+Verify that each excerpt opens the right question, that changing the visible
+quotes updates the comparison, and that prompt drafts stay local to the page.
+The global search index uses the registered interview summaries and feature
+quotes independently of the listing filters.
+
 ### Interview readers
 
 Register each approved interview in the archive and Learn page catalog. Add its
@@ -452,6 +468,26 @@ Check old fragments, the full transcript without JavaScript, and gallery and
 prompt controls on desktop and mobile. The interview module keeps selections
 and drafts in memory. Search indexes the approved transcript independently of
 the editorial selections and controls.
+
+### Article listing
+
+`learn-article-index.js` builds the single article index from active, approved
+public article readers and their registered guides. The [edition guide](article-index.json)
+adds optional topic mappings, preferred reading order, artwork and connecting
+text. A publication needs no listing entry to appear. Only active public IDs
+can become sources. Keep opening extracts short and free of participant speech.
+Check the article link, authorship, separate participant credit and caption.
+Use local 3:2 WebP artwork with a 384-pixel variant where available. Leave the
+illustration unset for a typographic presentation.
+
+The route loads `article-index.css` and `article-index.js`. The latter imports
+`article-collection.js` for the same ordering and markup used at build time.
+The three equal-split illustrations are fixed hypothetical examples. The
+published allocation article retains its own weighted example. Test all three
+choices and confirm unrelated prompts omit that scenario. Check automatic
+and manual source selection, excerpts, draft recovery and export on desktop
+and mobile. Global search continues to index the complete publication directory
+independently of the changing edition.
 
 ### Article readers
 

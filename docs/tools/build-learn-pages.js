@@ -5,6 +5,7 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior.
  */
+import {archiveModel,archiveReader} from './learn-legacy-index.js'
 import {interviewReader} from './learn-interviews.js'
 import {homeLogo,homeFooter} from './learn-home.js'
 import {renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
@@ -268,35 +269,29 @@ function legacyWelcome() {
   </div></section>`
 }
 
-function renderLegacyArchive(doc) {
+function renderLegacyArchive(page, doc, root) {
   const { introduction, sections } = legacySections(doc)
   const find = id => {
     const section = sections.find(section => section.id === id)
     if (!section) throw new Error(`Missing Legacy Archive section: ${id}`)
     return section
   }
-  const catalogue = find('interviews')
-  let indexedInterviews = 0
-  const cards = catalogue.body.replace(/<div class="core-table"><table>[\s\S]*?<tbody>([\s\S]*?)<\/tbody><\/table><\/div>/, (_, rows) => {
-    return `<div class="legacy-interviews">${[...rows.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(row => {
+  const registered = LEARN_PAGES.filter(p=>p.presentation==='legacy-interview')
+  const rows = new Set()
+  const catalogue = find('interviews').body.replace(/<div class="core-table"><table>[\s\S]*?<tbody>([\s\S]*?)<\/tbody><\/table><\/div>/, (_, table) => {
+    for (const row of table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
       const cells = [...row[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(cell => cell[1])
       const destination = cells[0]?.match(/href="([^"]+)"/)?.[1]
-      const page = LEARN_PAGES.find(page => page.presentation === 'legacy-interview' && posix.basename(page.output) === destination)
-      if (!page || cells.length !== 3 || cells[1] !== escapeHtml(page.interview.name)) throw new Error('Legacy index must reference registered interviews and their approved names')
-      indexedInterviews++
-      const interview = page.interview
-      if (cells[2].toLowerCase() !== escapeHtml(interview.topics.join(', ').toLowerCase())) throw new Error('Legacy index topics differ from the registered editorial topics')
-      return `<article class="legacy-feature" aria-labelledby="interview-${escapeHtml(interview.number)}">
-        <div class="legacy-feature-art" aria-hidden="true"><span>FinKore<br />Legacy Archive</span><span class="legacy-feature-number">${escapeHtml(interview.number)}</span><span>Stories worth keeping.</span></div>
-        <div class="legacy-feature-copy"><p class="eyebrow">The conversation / No. ${escapeHtml(interview.number)}</p><h3 id="interview-${escapeHtml(interview.number)}"><a href="${escapeHtml(destination)}">${cells[1]}</a></h3><p class="legacy-feature-intro">${escapeHtml(interview.introduction)}</p>${legacyTags(interview.topics)}
-        <blockquote><p>“${escapeHtml(interview.featureQuote)}”</p><cite>${cells[1]}</cite></blockquote>
-        <a class="button" href="${escapeHtml(destination)}">Read the interview <span aria-hidden="true">→</span></a></div>
-      </article>`
-    }).join('')}</div>`
+      const entry = registered.find(p=>posix.basename(p.output)===destination)
+      if (!entry || rows.has(entry) || cells.length!==3 || cells[1]!==escapeHtml(entry.interview.name)) throw new Error('Legacy index must reference registered interviews and their approved names')
+      if (cells[2].toLowerCase() !== escapeHtml(entry.interview.topics.join(', ').toLowerCase())) throw new Error('Legacy index topics differ from the registered editorial topics')
+      rows.add(entry)
+    }
+    return ''
   })
-  if (!indexedInterviews) throw new Error('Legacy Archive requires an approved interview index')
-  // Keep the repository-storage explanation with the source link, away from the reading entry point.
-  const storageNote = cards.match(/^<p>Interviews are kept as individual Markdown files in [\s\S]*?<\/p>\n/)?.[0] ?? ''
+  if (rows.size!==registered.length) throw new Error('Legacy Archive requires an approved interview index')
+  const discussion = find('share-your-story').body.match(/href="(https:\/\/github\.com\/[^"]+\/discussions\/\d+)"/)?.[1]
+  if (!discussion) throw new Error('Missing Legacy Archive participation link')
   const otherSections = sections.filter(section => !['interviews', 'why-this-archive-exists'].includes(section.id)).map(section => {
     let body = section.body
     if (section.id === 'editorial-principles') {
@@ -307,19 +302,13 @@ function renderLegacyArchive(doc) {
       if (section.id === 'share-your-story') body = body.replace('<p>Start with the ', '<p>The GitHub discussion is public. Start with the ')
       body = `<div class="legacy-prose">${body}</div>`
     }
-    return `<section class="legacy-section legacy-${section.id}"><div class="container"><h2 id="${section.id}">${section.title}</h2>${body}</div></section>`
+    return `<section class="legacy-section legacy-${section.id}"><div class="container"><h2 id="${section.id==='share-your-story'?'participation':section.id}">${section.title}</h2>${body}</div></section>`
   }).join('\n')
-  return `<header class="legacy-archive-hero"><div class="container">
-
-    ${renderExpertsNavigation('legacy')}
-    <p class="eyebrow">An oral history of financial software</p>
-    <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">The people behind<br /><span>financial software.</span></h1><div><p class="legacy-deck">Real stories from the people who built and maintained financial software.</p><p>Careers, unexpected incidents, difficult decisions, and lessons that deserve to outlive the systems themselves.</p><div class="actions"><a class="button" href="#interviews">Meet the people <span aria-hidden="true">↓</span></a><a class="text-link" href="#share-your-story">Share your story <span aria-hidden="true">↗</span></a></div></div>${renderLearnCollectionImage('legacy')}</div>
-  </div></header>
-  <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="interviews">${renderLearnHeading('Conversations worth keeping.')}</h2></div><p>In their own words.<br />For the next generation.</p></div>${cards.slice(storageNote.length)}</div></section>
-  <section class="legacy-section legacy-purpose"><div class="container legacy-purpose-layout"><div><p class="eyebrow">More than a record of the past</p><h2 id="why-this-archive-exists">${find('why-this-archive-exists').title}</h2><div class="legacy-prose">${introduction}</div></div><div class="legacy-prose">${find('why-this-archive-exists').body}</div></div></section>
-  ${otherSections}
-  <div class="container legacy-source"><details><summary>About the archive source</summary>${storageNote}</details></div>
-  ${legacyWelcome()}`
+  const notes = `${renderExpertsNavigation('legacy')}
+    <div class="archive-notes">${catalogue}</div>
+    <h2 id="why-this-archive-exists">${find('why-this-archive-exists').title}</h2>
+    ${introduction}${find('why-this-archive-exists').body}${otherSections}${legacyWelcome()}`
+  return archiveReader(page,doc,archiveModel([...rows],root),notes,discussion)
 }
 
 function renderResearchArchive(doc) {
@@ -450,12 +439,12 @@ function renderReviewReport(page, markdown, doc) {
   <div class="legacy-reading-main"><details class="legacy-mobile-index"><summary>In this report</summary><nav aria-label="Mobile report navigation">${contents}</nav></details><article class="legacy-story review-story" aria-label="${escapeHtml(doc.title)}">${body}</article><div class="legacy-reading-end"><p class="eyebrow">Continue exploring</p><h2>Follow the principle behind the experience.</h2><div class="actions"><a class="button" href="coredoc.html">Explore CoreDoc</a><a class="text-link" href="reviews.html#reports">Back to Reviews</a></div></div></div></div>`
 }
 
-function renderLegacyPage(page, markdown, doc, assetVersion) {
+function renderLegacyPage(page, markdown, doc, assetVersion, root) {
   const research = page.presentation === 'research-archive'
   const reviews = page.presentation.startsWith('review-')
-  const original = research ? renderResearchArchive(doc) : page.presentation === 'review-archive' ? renderReviewArchive(doc) : page.presentation === 'review-report' ? renderReviewReport(page, markdown, doc) : page.presentation === 'legacy-archive' ? renderLegacyArchive(doc) : renderLegacyInterview(page, markdown, doc)
+  const original = research ? renderResearchArchive(doc) : page.presentation === 'review-archive' ? renderReviewArchive(doc) : page.presentation === 'review-report' ? renderReviewReport(page, markdown, doc) : page.presentation === 'legacy-archive' ? renderLegacyArchive(page,doc,root) : renderLegacyInterview(page, markdown, doc)
   const content = original
-  const interview = page.presentation === 'legacy-interview'
+  const edition = {'legacy-interview':'interview','legacy-archive':'legacy-index'}[page.presentation]
   const head = `<!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <!-- Generated from ${page.source} by npm run learn:build. Do not edit this file directly. -->
@@ -466,9 +455,9 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
   ${renderLearnOpenGraph({ title: `${page.title ?? page.label} — FinKore`, description: page.description, path: posix.basename(page.output) })}
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
   <link rel="stylesheet" href="css/styles.css" />`
-  if (interview) return versionLearnStylesheets(`${head}<link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/interview.css" /><script type="module" src="js/interview.js"></script>
-</head><body class="interview-page">
+  if (edition) return versionLearnStylesheets(`${head}<link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/${edition}.css" /><script type="module" src="js/${edition}.js"></script>
+</head><body class="${edition}-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="top" class="edition-header" tabindex="-1">
     <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
@@ -483,7 +472,7 @@ function renderLegacyPage(page, markdown, doc, assetVersion) {
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="container header-layout"><a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>${renderLearnNavigation()}</div></header>
   <main id="main">${content}</main>
-  <div class="container legacy-colophon"><a href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source ↗</a>${page.presentation==='legacy-archive'?'<a href="network.html#legacy">Contribute to the Legacy Archive</a>':page.presentation==='review-report'?'<a href="reviews.html#reports">All reviews</a>':''}<a href="#top">Back to the top ↑</a></div>
+  <div class="container legacy-colophon"><a href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source ↗</a>${page.presentation==='review-report'?'<a href="reviews.html#reports">All reviews</a>':''}<a href="#top">Back to the top ↑</a></div>
   ${renderLearnFooter()}
 </body></html>`, assetVersion)
 }
@@ -668,7 +657,7 @@ export function renderLearnPage(page, markdown, assetVersion, { evidence, root =
   if (page.presentation === 'responsibility-view') doc.html = doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable responsibility table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">')
   if (architecture) doc.html = decorateArchitectureDiagrams(doc.html.replaceAll('<div class="core-table">', '<div class="core-table" tabindex="0" role="region" aria-label="Scrollable architectural reference table">').replaceAll('<pre>', '<pre tabindex="0" role="region" aria-label="Responsibility diagram; explanation follows">'))
   if (architecture) doc.html = decorateArchitecturePilotNavigation(doc.html, GITHUB_FILE_BASE_URL)
-  if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') return renderLegacyPage(page, markdown, doc, assetVersion)
+  if (page.presentation?.startsWith('legacy-') || page.presentation?.startsWith('review-') || page.presentation === 'research-archive') return renderLegacyPage(page, markdown, doc, assetVersion, root)
   const imageKind = page.presentation === 'specification' ? 'specification' : DOCUMENT_IMAGES[page.output]
   const portfolioActions = portfolio ? `<div class="actions opening-links">${doc.headings.some(h => h.id === 'featured-engineering-investigations') ? '<a href="#featured-engineering-investigations">Explore the investigations</a>' : ''}<a href="#engineering-decisions-behind-finkore">Inspect the engineering decisions</a></div>` : ''
   const navigation = (architecture ? '<a class="core-nav-intro" href="#where-finkore-fits">Where FinKore fits</a>\n' : '') + doc.headings.filter(h => h.level >= 2 && h.level <= (page.tocDepth ?? 2)).map(h => `<a class="core-nav-intro${h.level === 3 ? ' learn-nav-question' : ''}" href="#${escapeHtml(h.id)}">${escapeHtml(h.title)}</a>`).join('\n')

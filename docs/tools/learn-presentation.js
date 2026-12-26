@@ -6,20 +6,24 @@
  */
 import { aboutHref } from './learn-portal-pages.js'
 
-export function renderLearnFooter({ backToTop = false } = {}) {
-  const brandHref = backToTop ? '#top' : 'index.html'
-  return `<footer class="site-footer">
-  <div class="container footer-layout">
-    <a class="brand" href="${brandHref}"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a>
-    <p>Financial software knowledge.<br />Open to investigation.</p>
-    <nav aria-label="Project resources">
+export function projectResources() {
+  return `<nav aria-label="Project resources">
       <a href="methodology.html">Methodology</a>
       <a href="${aboutHref('governance.html')}">Governance</a>
       <a href="transparency.html">Transparency</a>
       <a href="contributing.html">Contribute</a>
       <a href="licensing.html">Licensing</a>
       <a href="privacy.html">Privacy</a>
-    </nav>
+    </nav>`
+}
+
+export function renderLearnFooter({ backToTop = false } = {}) {
+  const brandHref = backToTop ? '#top' : 'index.html'
+  return `<footer class="site-footer">
+  <div class="container footer-layout">
+    <a class="brand" href="${brandHref}"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a>
+    <p>Financial software knowledge.<br />Open to investigation.</p>
+    ${projectResources()}
   </div>
 </footer>`
 }

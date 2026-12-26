@@ -7,12 +7,12 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSy
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
 import vm from 'node:vm'
-import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading,eligibleQuestionReading,featuredInvestigations,shell} from '../build-learn-portal.js'
+import {buildPortal,createPublicProjection,validateProjection,contained,PROJECTION,SELECTION,appliedReading,eligibleQuestionReading,shell} from '../build-learn-portal.js'
 import {renderHome} from '../learn-home.js'
 import {LEARN_PAGES,renderLearnMarkdown,renderLearnPage} from '../build-learn-pages.js'
 import {parseCoreDoc,renderReader} from '../build-learn-coredoc.js'
 import {readLearnAssetVersion} from '../build-learn-assets.js'
-import {PORTAL_PAGES} from '../learn-portal-pages.js'
+import {PORTAL_PAGES,eligibleInvestigations} from '../learn-portal-pages.js'
 import {previewServer} from '../preview-learn.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
 const ROOT=resolve(import.meta.dirname,'../../..')
@@ -34,7 +34,7 @@ test('normal rendering is deterministic and works without optional research/code
  assert.equal(a.outputs.get('learn/founder.html').includes('Selected content'),false)
  for(const page of PORTAL_PAGES){const html=a.outputs.get(page.path);assert.equal((html.match(/<h1\b/g)??[]).length,1,page.path);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,page.path)}
 })
-test('internal portal, document, archive and CoreDoc render the same global footer',()=>{
+test('internal readers and the editorial archive each reuse their global footer',()=>{
  const version=readLearnAssetVersion(ROOT)
  const footer=html=>{
   const matches=[...html.matchAll(/<footer class="site-footer">[\s\S]*?<\/footer>/g)]
@@ -44,10 +44,13 @@ test('internal portal, document, archive and CoreDoc render the same global foot
  const corePage=PORTAL_PAGES.find(p=>p.kind==='core')
  const expected=footer(shell(corePage,'',version))
  assert.equal((expected.match(/<a href="/g)??[]).length,6)
- for(const output of ['learn/where-to-start.html','learn/legacy.html']){
-  const page=LEARN_PAGES.find(p=>p.output===output)
-  assert.equal(footer(renderLearnPage(page,read(ROOT,page.source),version)),expected)
- }
+ const archive=LEARN_PAGES.find(p=>p.presentation==='legacy-archive')
+ const rendered=renderLearnPage(archive,read(ROOT,archive.source),version)
+ const edition=html=>html.match(/<footer class="edition-footer">[\s\S]*?<\/footer>/g)
+ assert.equal(edition(rendered).length,1)
+ assert.deepEqual(edition(rendered),edition(read(ROOT,'learn/index.html')))
+ const document=LEARN_PAGES.find(p=>p.output==='learn/where-to-start.html')
+ assert.equal(footer(renderLearnPage(document,read(ROOT,document.source),version)),expected)
  const core=footer(renderReader(parseCoreDoc(read(ROOT,'docs/coreDoc/core-doc.md')),version))
  assert.match(core,/<a class="brand" href="#top"/)
  assert.equal(core.replace('href="#top"','href="index.html"'),expected)
@@ -395,6 +398,7 @@ test('KofBank renders the approved narrative with section headings and its closi
 test('featured investigations reuse approved case records and keep article fragments conditional on eligibility',()=>{
  const publications=json(ROOT,'docs/institutional/editorial/publications.json').publications
  const paths=['article-kofbank-case-study.html','article-java-payment-core-case-study.html']
+ const featuredInvestigations=records=>paths.filter(path=>eligibleInvestigations(records).some(p=>p.href===path))
  const featured=featuredInvestigations(publications)
  const homeEdition=records=>renderHome(records,href=>read(ROOT,'learn/'+href),'')
  const edition=homeEdition(publications)
@@ -403,14 +407,14 @@ test('featured investigations reuse approved case records and keep article fragm
   const restricted=publications.map(p=>p.id===id?{...p,permission:'restricted'}:p)
   assert.throws(()=>homeEdition(restricted),new RegExp('Ineligible Home selection: '+id))
  }
- assert.equal(featured,featuredInvestigations([...publications].reverse()))
+ assert.deepEqual(featured,featuredInvestigations([...publications].reverse()))
  const targets=html=>[...html.matchAll(/href="([^"]+)"/g)].map(match=>match[1])
- assert.deepEqual(targets(featured),paths)
+ assert.deepEqual(featured,paths)
  for(const path of paths)assert.ok(targets(edition).includes(path))
  for(const name of ['Melissa Monfre dos Santos','Leandro Moraes'])assert.ok(edition.includes(name))
  for(const change of [{status:'withdrawn'},{status:'superseded'},{visibility:'review'},{permission:'restricted'},{type:'legacy_interview'}]){
   const filtered=publications.map(p=>p.id==='PUB-0023'?{...p,...change}:p)
-  assert.deepEqual(targets(featuredInvestigations(filtered)),[paths[1]])
+  assert.deepEqual(featuredInvestigations(filtered),[paths[1]])
   const fallback=homeEdition(filtered)
   assert.ok(!fallback.includes(paths[0])&&fallback.includes(paths[1]))
   assert.doesNotMatch(fallback,/Melissa Monfre|KofBank|transfer €7/)
@@ -419,7 +423,9 @@ test('featured investigations reuse approved case records and keep article fragm
  const {outputs}=buildPortal(ROOT,{check:true})
  const home=outputs.get('learn/index.html'),catalogue=outputs.get('learn/publications.html')
  for(const path of paths)assert.ok(targets(home).includes(path))
- assert.ok(catalogue.includes(featured))
+ const picks=catalogue.match(/<section id="featured-investigations">([\s\S]*?)<\/section>/)[1]
+ assert.deepEqual([...new Set(targets(picks).filter(path=>path.startsWith('article-')))],featured)
+ assert.ok(picks.includes('Explore these two articles with Ask your AI'))
  assert.ok(catalogue.indexOf('id="featured-investigations"')<catalogue.indexOf('id="publication-filter"'))
  const index=JSON.parse(outputs.get('learn/data/search-index.json')).entries
  for(const href of ['index.html','publications.html']){

@@ -21,14 +21,14 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', 'learn/js/prompts.js', 'learn/js/transfer.js', 'learn/js/search.js', ...LEARN_PAGES.map(page => page.source),
-    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-interviews.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/article-reader.js', 'learn/js/article.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
+    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-interviews.js', 'docs/tools/learn-article-index.js', 'learn/js/article-collection.js', 'docs/tools/learn-legacy-index.js', 'learn/js/legacy-index.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/article-reader.js', 'learn/js/article.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
   }
   // Public portal rendering uses explicitly selected documents and a saved public
   // projection. Raw optional catalogs remain outside normative verification.
-  for (const path of ['docs/institutional','docs/governance','conformance','agentic','learn/data']) {
+  for (const path of ['docs/institutional','docs/governance','conformance','agentic','learn/data','learn/img/legacy','learn/img/interviews','learn/img/home','learn/img/articles','learn/img/article-index']) {
     cpSync(new URL(path, repository), join(root,path), {recursive:true})
   }
   symlinkSync(new URL('node_modules', repository), join(root, 'node_modules'), 'dir')
@@ -212,7 +212,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   // and topics. Retain the registered public subgraph, excluding held drafts.
   const editorial=JSON.parse(readFileSync(join(root,'docs/institutional/editorial/publications.json'),'utf8'))
   const publicArticles=editorial.publications.filter(p=>p.format==='article'&&p.visibility==='public')
-  const articleDestinations=[...publicArticles.map(p=>p.href),...new Set(editorial.publications.filter(p=>p.visibility==='public').flatMap(p=>p.topics).map(id=>'topic-'+id+'.html'))]
+  const articleDestinations=['publications.html',...publicArticles.map(p=>p.href),...new Set(editorial.publications.filter(p=>p.visibility==='public').flatMap(p=>p.topics).map(id=>'topic-'+id+'.html'))]
   for (const path of articleDestinations) {
     writeFileSync(join(root,'learn',path),versionLearnStylesheets(readFileSync(new URL('learn/'+path,repository),'utf8'),readLearnAssetVersion(root)))
   }
