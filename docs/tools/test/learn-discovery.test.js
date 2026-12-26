@@ -22,13 +22,14 @@ test('all registered generator families satisfy discovery metadata and are reach
  const f=fixture(),result=validate(f);assert.equal(result.pages,f.options.routes.length);assert.equal(result.reachable,result.pages-Object.keys(ABOUT_ALIASES).length)
 })
 
-test('architecture is discoverable as a WebPage without article dates or a new runtime',()=>{
+test('architecture is discoverable as a WebPage without article dates and with its isolated local module',()=>{
  const f=fixture(),html=f.pages.get('learn/architecture.html')
  assert.ok(f.pages.get('learn/index.html').includes('href="architecture.html"'))
  assert.ok(f.pages.get('learn/core.html').includes('href="architecture.html"'))
  assert.ok(f.pages.get('learn/evidence.html').includes('href="architecture.html"'))
  assert.match(html,/schema.org\/WebPage/)
- assert.doesNotMatch(html,/<script\b|datePublished|SoftwareApplication/)
+ assert.deepEqual(html.match(/<script\b[^>]*>/g),['<script type="module" src="js/architecture.js">'])
+ assert.doesNotMatch(html,/datePublished|SoftwareApplication/)
  const index=JSON.parse(read('learn/data/search-index.json'))
  assert.ok(index.entries.some(e=>e.href==='architecture.html'))
  assert.ok(index.entries.some(e=>e.href==='architecture.html#financial-domain-contract-layer'))

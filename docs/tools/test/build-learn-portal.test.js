@@ -534,9 +534,11 @@ test('About places the exact locally approved introduction behind its own receip
 test('About owns What/Who/How while Home ends with the navigation footer',t=>{
  const root=fixture(t),out=buildPortal(root).outputs,about=out.get('learn/about.html'),home=out.get('learn/index.html')
  for(const id of ['what','who','how'])assert.ok(about.includes('id="'+id+'"'))
- for(const image of ['initiative.jpg','bio-will-gittens.jpg','governance.jpg'])assert.ok(about.includes('img/'+image))
+ for(const image of ['about/ledger.webp','bio-will-gittens.jpg','about/desk.webp'])assert.ok(about.includes('img/'+image))
  assert.ok(about.includes('itemid="https://finkore.dev/#initiative"'));assert.ok(about.includes('itemid="https://finkore.dev/founder.html#person"'))
- assert.doesNotMatch(about,/<script\b|<form\b|<input\b|<button\b/)
+ assert.deepEqual(about.match(/<script\b[^>]*>/g),['<script src="js/about-prompts.js" defer>','<script src="js/about.js" defer>'])
+ assert.doesNotMatch(about,/<form\b|<iframe\b/)
+ assert.ok(about.includes('<footer class="edition-footer">'))
  assert.doesNotMatch(home,/founder-summary|participation split-panel|class="site-footer"/)
  assert.match(home,/<header id="top" tabindex="-1"/)
  const footer=home.split('<footer class="edition-footer">')[1]

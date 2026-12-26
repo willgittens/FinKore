@@ -76,7 +76,7 @@ focus, shared navigation and the document foundation. `portal.css` owns discover
 and institutional layouts; `legacy.css` owns archive/interview reading;
 `documents.css`, `coredoc.css` and `reviews.css` retain specialized readers.
 Older `network.css` remains as a compatible local asset but the new generated
-Network uses portal styles. Do not edit generated pages to tune presentation.
+Network uses the edition header, footer and scoped `network-edition.css`. Do not edit generated pages to tune presentation.
 
 A finding has an inspectable evidence profile, readable source/consideration
 body, source links, uncertainty and related questions. A metric has a counting

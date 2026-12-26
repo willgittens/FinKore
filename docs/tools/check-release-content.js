@@ -13,7 +13,8 @@ import { gunzipSync } from 'node:zlib'
 import { markdownAnchors } from './check-doc-links.js'
 import { buildLearnCoreDoc, readerFromSource } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
-import { coreBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
+import {searchPage} from './learn-search.js'
+import { renderNetwork, aboutContent, coreBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
 import { PORTAL_PATHS, PORTAL_PAGES, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
@@ -207,7 +208,7 @@ const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 
 function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks) {
   const destinations = {
     'learn/index.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
-    'learn/about.html': ['https://finkore.dev', 'https://finkore.dev/architecture.html', 'https://savoiabarker.com/', 'https://www.linkedin.com/in/will-gittens/'],
+    'learn/about.html': ['https://github.com/willgittens', `${GITHUB_PROJECT_URL}/discussions`, 'https://finkore.dev', 'https://finkore.dev/architecture.html', 'https://savoiabarker.com/', 'https://www.linkedin.com/in/will-gittens/'],
     'learn/founder.html': ['https://www.linkedin.com/in/will-gittens/'],
     'learn/finding-precision.html': ['https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf'],
     'learn/finding-freshness.html': ['https://www.usenix.org/events/osdi10/tech/full_papers/Ports.pdf'],
@@ -217,7 +218,8 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/contributing.html': [`${GITHUB_PROJECT_URL}/issues`, `${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/discussions/42`],
     'learn/evidence.html': [`${GITHUB_PROJECT_URL}/discussions/34`, `${GITHUB_PROJECT_URL}/issues/12`],
     'learn/founder-cases.html': [`${GITHUB_PROJECT_URL}/discussions/29`],
-    'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/issues`],
+    'learn/search.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/'],
+    'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/issues`, 'https://www.linkedin.com/in/will-gittens/'],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
     // Exact terminology references in the accepted architecture chapter only.
     'learn/architecture.html': [
@@ -268,7 +270,7 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
   if (path === 'learn/evidence.html') {
     destinations[path].push(...destinations['learn/research.html'], GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/')
   }
-  if (path === 'learn/publications.html' || path === 'learn/core.html' || path === 'learn/coredoc.html' || path === 'learn/specification.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
+  if (path === 'learn/publications.html' || path === 'learn/core.html' || path === 'learn/coredoc.html' || path === 'learn/agentic.html' || path === 'learn/architecture.html' || path === 'learn/specification.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
     destinations[path] = [...(destinations[path] ?? []), GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/']
   }
   const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href === GITHUB_PROJECT_URL
@@ -298,10 +300,33 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
-  if (path === 'learn/specification.html') {
+  if (path === 'learn/specification.html' || path === 'learn/architecture.html' || path === 'learn/agentic.html') {
     const page = LEARN_PAGES.find(p => p.output === path)
     if (!existsSync(join(root,page.source))) return true
-    return text !== renderLearnPage(page,readFileSync(join(root,page.source),'utf8'),readLearnAssetVersion(root),{root})
+    try {
+      return text !== renderLearnPage(page,readFileSync(join(root,page.source),'utf8'),readLearnAssetVersion(root),{root})
+    } catch (error) {
+      // The synchronization pass reports invalid chapter receipts and readings.
+      // Deny the interaction without aborting diagnostics for the other pages.
+      if (page.presentation === 'architecture' || path === 'learn/agentic.html') return true
+      throw error
+    }
+  }
+  if (path === 'learn/network.html' && scripts.length) {
+    try {
+      return text !== renderNetwork(root)
+    } catch {
+      return true
+    }
+  }
+  if (path === 'learn/about.html' && scripts.length) {
+    const page = PORTAL_PAGES.find(p => p.path === path)
+    try {
+      return text !== shell(page, aboutContent(root), readLearnAssetVersion(root))
+    } catch {
+      // Only a complete, approved profile may enable the interactive reader.
+      return true
+    }
   }
   if (['learn/core.html','learn/evidence.html'].includes(path) && scripts.length) {
     if (!existsSync(join(root, 'docs/institutional/editorial/publications.json'))) return true
@@ -346,11 +371,12 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   const searchScript = scripts[0]?.[0]
   const versionedSearch = /^<script src="js\/search\.[a-f0-9]{64}\.js" data-index="data\/search-index\.[a-f0-9]{64}\.json" defer><\/script>$/.test(searchScript)
   const controls = [...markup.matchAll(/<(?:form|input|button|select|textarea)\b[^>]*>/gi)].map(m => m[0])
-  const searchEnabled = path === 'learn/search.html' && scripts.length === 1 && versionedSearch &&
-    controls.length === 4 && controls[0] === '<form id="search-form" role="search" action="search.html" method="get">' &&
-    controls[1] === '<input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding" />' &&
-    controls[2] === '<select id="search-collection" name="collection">' && controls[3] === '<button type="submit">' &&
-    ['search-form','search-query','search-collection','search-status','search-results'].every(id => htmlAttributes(markup,new Set(['id'])).includes(id))
+  if (path === 'learn/search.html') {
+    if (scripts.length !== 1 || !versionedSearch || !markup.includes('<form id="search-form"')) return true
+    const page = PORTAL_PAGES.find(p => p.path === path)
+    const expected = shell(page, searchPage(), readLearnAssetVersion(root))
+    return text !== expected.replace('<script src="js/search.js" defer></script>', searchScript)
+  }
   const promptScript = scripts[0]?.[0]
   const versionedPrompts = /^<script src="js\/prompts\.[a-f0-9]{64}\.js" defer><\/script>$/.test(promptScript)
   const promptSection = markup.match(/<section class="container prompt-library" id="prompt-library" aria-labelledby="prompt-library-title">[\s\S]*?<\/section>/)?.[0] ?? ''
@@ -388,7 +414,7 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
         section.includes(`<p class="prompt-status" id="${status}" role="status" aria-live="polite">`) &&
         [anchor,body,status].every(id => engineeringIds.filter(value => value === id).length === 1)
     })
-  const unsupported = readerEnabled ? markup.replace(readerScript, '') : searchEnabled ? markup.replace(searchScript, '').replace(/<(?:form|input|button|select)\b[^>]*>/gi, '') :
+  const unsupported = readerEnabled ? markup.replace(readerScript, '') :
     engineeringEnabled ? markup.replace(promptScript, '').replace(/<button\b[^>]*>/gi, '') :
     promptsEnabled ? markup.replace(promptScript, '').replace(transferScript, '')
       .replace(core, core.replace(/<button\b[^>]*>/gi, '')).replace(promptSection, promptSection.replace(/<button\b[^>]*>/gi, '')) : markup

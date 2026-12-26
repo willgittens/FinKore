@@ -5,6 +5,9 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior.
  */
+import {opening as agenticOpening} from '../../learn/js/agentic-view.js'
+import {operations as moneySelection} from '../../learn/js/agentic-guide.js'
+import {opening as architectureOpening} from '../../learn/js/architecture-view.js'
 import {archiveModel,archiveReader} from './learn-legacy-index.js'
 import {interviewReader} from './learn-interviews.js'
 import {homeLogo,homeFooter} from './learn-home.js'
@@ -642,6 +645,51 @@ function engineeringPromptReader(model, doc, source, root) {
   return {navigation,body}
 }
 
+function operationDirectory(root) {
+  const registry=readFileSync(resolve(root,'agentic/operations.md'),'utf8')
+  const ids=[...registry.matchAll(/^## `(finkore\.[a-z.]+)`$/gm)].map(m=>m[1])
+  for(const {id} of moneySelection) {
+    if(!ids.includes(id)) throw Error('Unregistered Agentic reading: '+id)
+  }
+  const links=ids.map(id=>`<a href="${GITHUB_FILE_BASE_URL}agentic/operations.md#${id.replaceAll('.','')}" target="_blank" rel="noopener noreferrer">${id} ↗</a>`)
+  return `<nav class="operation-directory" aria-label="All canonical operations">${links.join('')}</nav>`
+}
+
+function technicalIndex(source, directory='') {
+  const agentic=Boolean(directory)
+  const edition=agentic?'agentic':'architecture'
+  const title=agentic?'Agentic':'Architecture'
+  const summary=agentic?'All canonical operations &amp; full Agentic Contract':'Where FinKore fits · Architecture overview &amp; full technical reference'
+  const technical=source.replace('<h1 ', '<h2 ').replace(' itemprop="name"','').replace('</h1>', '</h2>')
+  return `  <link rel="stylesheet" href="css/coredoc.css" />
+  <link rel="stylesheet" href="css/documents.css" />
+  <link rel="stylesheet" href="css/design.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/coredoc-edition.css" />
+  <link rel="stylesheet" href="css/${edition}.css" />
+  <script type="module" src="js/${edition}.js"></script>
+</head>
+${agentic?'<body class="doc-edition">' : `<body class="doc-edition" itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html">
+  <meta itemprop="url" content="https://finkore.dev/architecture.html" />`}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="top" tabindex="-1" class="edition-header">
+    <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
+    ${renderLearnNavigation({home:true,current:'core'})}
+  </header>
+  <main id="main">
+    ${agentic?agenticOpening():architectureOpening()}
+    <details id="original" class="core-reader learn-document">
+      <summary>${summary}</summary>${directory}
+      <!-- ${title} source -->${technical}<!-- End ${edition} source -->
+    </details>
+  </main>
+  ${homeFooter()}
+</body>
+</html>
+`
+}
+
+
 function specificationIndex(source) {
   const {content,directory}=specificationOpening(SPECIFICATION_PAGES)
   return `  <link rel="stylesheet" href="css/home.css" />
@@ -750,12 +798,14 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
       </div>
     </div>`}${architecture ? '\n    </details>' : ''}
 `
+  if(architecture) return versionLearnStylesheets(head+technicalIndex(content),assetVersion)
+  if(page.output==='learn/agentic.html') return versionLearnStylesheets(head+technicalIndex(content,operationDirectory(root)),assetVersion)
   if(page.output==='learn/specification.html') return versionLearnStylesheets(head+specificationIndex(content),assetVersion)
   return versionLearnStylesheets(head+`  <link rel="stylesheet" href="css/coredoc.css" />
   <link rel="stylesheet" href="css/documents.css" />
   <link rel="stylesheet" href="css/design.css" />${engineering ? `\n  <script src="${promptScript}" defer></script>` : ''}
 </head>
-<body id="top" class="core-reader learn-document"${architecture ? ' itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html"' : ''}>${architecture ? '\n  <meta itemprop="url" content="https://finkore.dev/architecture.html" />' : ''}
+<body id="top" class="core-reader learn-document">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-layout">
@@ -776,7 +826,7 @@ export function buildLearnPages(root = process.cwd(), { check = false } = {}) {
   const outputs = LEARN_PAGES.map(page => [page.output, renderLearnPage(page, readFileSync(resolve(root, page.source), 'utf8'), assetVersion, { evidence, root })])
   for (const path of LEARN_EDITORIAL_PAGES) {
     const html = readFileSync(resolve(root, path), 'utf8')
-    const next = html.replace(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/, renderLearnNavigation({ home: path === 'learn/index.html', current: path === 'learn/network.html' ? 'network' : undefined })).replace(/<nav class="experts-navigation" aria-label="Experts navigation">[\s\S]*?<\/nav>/, renderExpertsNavigation(path === 'learn/reviews.html' ? 'reviews' : undefined)).replace(/href="([^"]+)"/g, (match, href) => {
+    const next = html.replace(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/, renderLearnNavigation({ home: true, current: path === 'learn/network.html' ? 'network' : undefined })).replace(/<nav class="experts-navigation" aria-label="Experts navigation">[\s\S]*?<\/nav>/, renderExpertsNavigation(path === 'learn/reviews.html' ? 'reviews' : undefined)).replace(/href="([^"]+)"/g, (match, href) => {
       if (/^[a-z][a-z0-9+.-]*:|^#|^\//i.test(href)) return match
       return learnLink(path, href) !== href ? linkAttributes(path, href) : match
     })

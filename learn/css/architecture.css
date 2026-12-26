@@ -1,0 +1,148 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* Architecture only. The edition shell, type, controls and footer are shared. */
+#architecture .announce-only { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#architecture .spread { grid-template-columns: 47fr 53fr; gap: 2rem; }
+#architecture .spread img { max-width: none; }
+#architecture .opening h2 { font-size: clamp(3.2rem,6.35vw,5.1rem); }
+#architecture .spread p:not(.rubric) { font-size: clamp(1.05rem,1.65vw,1.35rem); }
+#architecture .mast a:not(:last-child) { color: var(--ink); }
+#architecture .mast a:last-child { color: var(--blue); }
+#architecture #ask .rule { border-top-color: var(--ink); }
+#architecture .pill:not(.primary) { padding: .55rem .85rem; font-size: .86rem; }
+#architecture .pill.primary { padding: .82rem 1.33rem; }
+#architecture small { margin-top: .55rem; }
+#architecture :is(.summary,.trace,.columns,.lane) p:not(.rubric) { font-size: clamp(1rem,1.4vw,1.14rem); }
+#architecture :is(.summary,.trace,.columns,.lane) h3 { margin-top: .75rem; }
+#architecture :is(.lane,.summary) { display: grid; align-items: center; }
+#architecture .lane { grid-template-columns: 1fr 4rem 1fr; position: relative; border-bottom: 1px solid var(--line); }
+#architecture .lane>div { padding: 1.65rem 2.2rem; }
+#architecture .lane h3 { font-size: clamp(1.35rem,2.1vw,1.7rem); }
+#architecture .lane h3+p { margin-top: .45rem; }
+#architecture .lane:not(.labels)::before {
+  content: ""; height: 100%; position: absolute; left: 50%; border-left: 1px dashed #9098a9;
+}
+#architecture .lane button {
+  position: relative; justify-self: center; width: 3.25rem; height: 3.25rem;
+  background: white; font-size: 1.55rem; border-radius: 50%; border: 1px solid var(--blue);
+}
+#architecture .lane button[aria-pressed=true] { background: var(--blue); color: white; }
+#architecture .labels { text-align: center; background: var(--tint); padding: 1rem 0; font: 700 1.5rem/1.2 var(--headline); letter-spacing: -.05em; }
+#architecture .labels b:last-child { color: var(--blue); }
+#architecture .labels small { margin: 0; font: .78rem var(--mono); text-transform: uppercase; }
+#architecture .reverse .lane:not(.labels) { direction: rtl; }
+#architecture .reverse .lane>* { direction: ltr; }
+#architecture .summary { grid-template-columns: 39fr 61fr; gap: 2rem; background: var(--tint); padding: 1.65rem; margin-bottom: 2.2rem; }
+#architecture .summary strong { font: 700 1.35rem var(--headline); }
+#architecture .summary .row { margin-top: .65rem; }
+#architecture #case { border-top: 2px solid; padding-block: 2.6rem 1.5rem; }
+#architecture .case-title { text-align: center; }
+#architecture .case-title .rubric { justify-content: center; }
+#architecture .case-title h2 { font-size: clamp(2.5rem,5.5vw,4.35rem); }
+#architecture .case-title p:last-child { font-size: 1.3rem; max-width: 37rem; margin-inline: auto; }
+#architecture #case .spread { padding-bottom: 1rem; gap: clamp(2rem,5vw,4.6rem); }
+#architecture #case .row { margin-top: .65rem; }
+#architecture #case .presets { gap: .35rem; margin-top: 0; }
+#architecture .sellers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 1.1rem 0; margin: 1.2rem 0; border-block: 1px solid var(--line); }
+#architecture .sellers>div+div { border-left: 1px solid var(--line); padding-left: 1.3rem; }
+#architecture .sellers b { display: block; color: var(--blue); font: 700 3rem/1.25 var(--headline); letter-spacing: -.06em; }
+#architecture .sellers b:has(+.row [data-action=restore]) { font-size: 1.25rem; line-height: 3; }
+#architecture .sellers .row { gap: .45rem; }
+#architecture .sellers .pill { font-size: 1.2rem; width: 2.3rem; padding: 0; min-height: 2.3rem; }
+#architecture [aria-disabled=true] { color: var(--muted); cursor: default; }
+#architecture #payout h3 { font-size: 1.6rem; }
+#architecture #payout h3+p { font-size: 1.05rem; margin-top: .45rem; }
+#architecture #flow .under { border-top: 0; }
+#architecture #flow .under b { font-family: var(--mono); color: var(--blue); }
+#architecture .track { display: grid; align-items: center; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 1rem; color: var(--blue); }
+#architecture .track>span,.map-controls b { font-size: 1.6rem; }
+#architecture .track button {
+  height: 100%; text-align: left; padding: 1.15rem; display: grid; gap: .75rem; border-radius: .35rem;
+  border: 1px solid #aeb5c4; color: var(--ink);
+}
+#architecture .track strong { font: 700 clamp(1.2rem,2.05vw,1.7rem) var(--headline); letter-spacing: -.05em; }
+#architecture .track small { font-family: var(--mono); text-transform: uppercase; margin: 0; }
+#architecture .track button span { color: var(--blue); font-weight: 500; font-size: .84rem; }
+#architecture .track button[aria-pressed=true] { border-color: var(--blue); border-bottom-width: 4px; background: var(--tint); color: var(--blue); }
+#architecture .trace { display: grid; grid-template-columns: 32fr 68fr; align-items: center; gap: 3rem; margin-top: 1.8rem; border-top: 1px solid var(--line); padding-block: 2.25rem; }
+#architecture .trace img { max-width: 21rem; }
+#architecture .map-controls { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: end; gap: 1.2rem; padding-block: 1.6rem; }
+#architecture .map-controls b { color: var(--blue); }
+#architecture .map-controls select { font-weight: 640; }
+#architecture .beside { margin-top: 0; border: 0; grid-template-columns: 28fr 47fr 25fr; }
+#architecture .route { text-align: center; font-weight: 700; border-left: 1px solid var(--line); }
+#architecture .route b { color: var(--blue); }
+#architecture .route small { font-family: var(--mono); margin-block: .6rem; color: var(--blue); }
+#architecture .route button { display: block; margin: .55rem auto 0; }
+#architecture #ask { padding-bottom: 1.3rem; }
+#architecture #ask .spread { grid-template-columns: 60fr 40fr; }
+#architecture .chips { gap: .45rem; }
+#architecture fieldset { margin: 1.25rem 0 0; border: none; padding: 0; font-weight: 650; font-size: .92rem; }
+#architecture legend { padding: 0; }
+#architecture .tick { display: flex; gap: .55rem; align-items: baseline; font-weight: 500; cursor: pointer; }
+#architecture .tick input { margin-top: 0; accent-color: var(--blue); }
+#architecture #path .grid { gap: .4rem; margin-top: .45rem; }
+#architecture #path .tick { font-size: .85rem; }
+#architecture dialog { width: min(52rem,96%); }
+#architecture dialog:has(.composer) { width: min(69rem,96%); }
+#architecture dialog :is(button,input,textarea,select) { scroll-margin-block: 5rem 1rem; }
+#architecture #route { color: var(--blue); }
+#architecture #pair-fields, #architecture #pair-table { margin-block: 1.2rem; }
+#architecture #pair-table :is(td,th) { padding-block: .55rem; }
+#architecture #draft { min-height: 38vh; }
+#architecture #controls .row { gap: .55rem; }
+#architecture:not([data-ready]) .lane button,#architecture:not([data-ready]) .track button { pointer-events: none; }
+#original .architecture-heading h2 { font-size: clamp(2.25rem,4.4vw,3.8rem); max-width: 20ch; line-height: 1.05; }
+@media(max-width:1024px) {
+  #architecture .track { gap: .4rem; }
+  #architecture .track button { padding: .75rem; }
+  #architecture .lane>div { padding: 1.2rem; }
+  #architecture .sellers>div+div { padding-left: .55rem; }
+  #architecture .trace { gap: 1.3rem; }
+}
+@media(max-width:800px) {
+  #architecture .track { grid-template-columns: 1fr; }
+  #architecture .track button { grid-template-columns: 55fr 45fr; align-items: center; gap: .3rem; padding: .95rem; }
+  #architecture .track small { grid-column: 1; }
+  #architecture .track button span { grid-area: 1/2/3/3; text-align: right; }
+  #architecture .track>span { transform: rotate(90deg); justify-self: center; line-height: .8; }
+  #architecture #case .presets { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:700px) {
+  #architecture .mast nav { gap: .32rem; justify-content: flex-start; }
+  #architecture .mast a { font-size: clamp(.72rem,3vw,.85rem); }
+  #architecture :is(.spread,.summary,.trace,.map-controls),#architecture #ask .spread { grid-template-columns: 1fr; gap: 1.2rem; }
+  #architecture .opening h2 { font-size: 10.1vw; }
+  #architecture .spread p:not(.rubric), #architecture .case-title p:last-child { font-size: 1.08rem; }
+  #architecture .opening img { grid-row: 2; }
+  #architecture .labels { font-size: clamp(.85rem,4.2vw,1.35rem); grid-template-columns: 1fr auto 1fr; }
+  #architecture .labels small { font-size: .63rem; }
+  #architecture .lane:not(.labels) { grid-template-columns: 1fr; }
+  #architecture .lane>div { padding: 1.35rem 0; }
+  #architecture .lane button { transform: rotate(90deg); width: 2.65rem; height: 2.65rem; }
+  #architecture .reverse .lane button { transform: rotate(-90deg); }
+  #architecture .lane:not(.labels)::before,#architecture .map-controls b { display: none; }
+  #architecture .summary { padding: 1.2rem; margin-bottom: 1.6rem; gap: .55rem; }
+  #architecture .summary h3 { font-size: 1.35rem; }
+  #architecture #case { padding-top: 1.8rem; }
+  #architecture .case-title span { display: block; }
+  #architecture .case-title h2 { font-size: 10.1vw; }
+  #architecture #case .spread { gap: 1.4rem; }
+  #architecture .sellers b { font-size: 2.35rem; }
+  #architecture .sellers small { font-size: .74rem; }
+  #architecture .sellers .row { gap: .2rem; }
+  #architecture .sellers .pill { width: 2.1rem; min-height: 2.1rem; }
+  #architecture .trace { padding-block: 1.4rem; }
+  #architecture .trace img { max-width: 14rem; }
+  #architecture .map-controls button { justify-self: start; }
+  #architecture .route { border: 0; }
+  #architecture #ask img { grid-row: 1; max-width: 18rem; }
+  #architecture #ask h3 { font-size: 9vw; }
+  #architecture .chips .pill { font-size: .79rem; padding-inline: .62rem; }
+  #architecture dialog .dialog-heading { gap: .5rem; }
+  #architecture .dialog-heading h2 { font-size: 1.3rem; flex: 1; }
+}
+@media(max-width:370px) {
+  #architecture .sellers small { font-size: .66rem; }
+  #architecture #case .presets button { padding-inline: .35rem; }
+  #architecture #pair-table :is(td,th) { font-size: .7rem; }
+}

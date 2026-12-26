@@ -1,0 +1,178 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* Agentic edition. Navigation, typography, dialogs and footer use the local edition styles. */
+#agentic .announce-only { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+#agentic .mast a:not(:last-child) { color: var(--ink); }
+#agentic .spread { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 2.45rem; }
+#agentic .spread img { max-width: 36rem; }
+#agentic .spread h2 { font-size: clamp(3rem,5.55vw,4.45rem); }
+#agentic .spread h2 span { display: block; }
+#agentic .spread p:not(.rubric) { font-size: clamp(1.05rem,1.66vw,1.35rem); }
+#agentic .spread .row { margin-top: 1.15rem; }
+#agentic .bar.rule { border-top-color: var(--ink); }
+#agentic .rule .pill,#agentic .choices .pill,#agentic dialog .pill { font-size: .86rem; padding: .55rem .85rem; }
+#agentic .pill.primary { padding: .84rem 1.3rem; }
+#agentic code { background: transparent; padding: 0; color: var(--blue); font: 1.13rem/1.35 var(--mono); overflow-wrap: anywhere; white-space: normal; }
+#agentic .rubric+code { display: block; margin-top: 1rem; }
+#agentic code+h3 { margin-top: .8rem; }
+#agentic :is(.detail,.receipt,.trace,.columns,.explain,#definition) p:not(.rubric,.sample) { font-size: clamp(1rem,1.4vw,1.15rem); }
+#agentic .index-list { display: grid; grid-template-columns: 47fr 53fr; padding: 1.45rem 0 2.3rem; gap: 3.5rem; }
+#agentic .node { display: grid; gap: .45rem; text-align: left; width: 100%; color: var(--ink); border: 1px solid #b8c0ce; border-radius: .32rem; padding: 1rem; }
+#agentic .node[aria-pressed=true] { border-color: var(--blue); background: var(--tint); color: var(--blue); border-bottom-width: 4px; }
+#agentic .node b { font: 700 clamp(1.28rem,2.1vw,1.72rem)/1.2 var(--headline); letter-spacing: -.045em; }
+#agentic .node small { text-transform: uppercase; font: .78rem var(--mono); letter-spacing: .03em; }
+#agentic .verbs button { grid-template-columns: 37fr 55fr auto; align-items: center; padding: .62rem .8rem; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+#agentic .verbs b { font-size: 1.29rem; }
+#agentic .verbs span { color: var(--muted); font-weight: 450; }
+#agentic .verbs strong { color: var(--blue); font-size: 1.2rem; }
+#agentic .verbs button[aria-pressed=true] { box-shadow: inset 3px 0 var(--blue); }
+#definition { padding-top: 1rem; }
+#agentic #definition h3, #agentic .detail h3, #agentic .receipt h3 { font-size: clamp(2rem,3vw,2.4rem); }
+#agentic .sample { padding: .85rem; background: var(--tint); font: 1.04rem/1.35 var(--mono); color: var(--ink); }
+#agentic .track { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: center; padding-block: 1.7rem; gap: 1rem; color: var(--blue); }
+#agentic .track>span { font-size: 1.65rem; }
+#agentic .explain { display: grid; grid-template-columns: 40fr 60fr; gap: 3rem; border-top: 1px solid var(--line); align-items: start; padding: 2rem 0; }
+#agentic .explain .row { margin-top: .7rem; }
+#agentic .selectors { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1.2rem; align-items: end; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+#agentic .selectors select { font-weight: 650; }
+#agentic .contrast,#agentic #ask .spread { grid-template-columns: 60fr 40fr; padding-block: 1.5rem; }
+#agentic .contrast h3,#agentic #ask h3 { font-size: clamp(2.15rem,4vw,3.3rem); }
+#agentic .contrast img { max-width: 23rem; }
+#agentic .contrast p:not(.rubric),#agentic #ask .spread p:not(.rubric) { font-size: 1.15rem; }
+#agentic thead { background: white; }
+#agentic :is(td,th) { vertical-align: top; font-size: 1.03rem; }
+#agentic th { font-size: .91rem; font-weight: 620; }
+#agentic .comparison { border-top: 1.5px solid var(--ink); }
+#agentic .comparison th:first-child { width: 19%; }
+#agentic .comparison code { font-size: 1rem; }
+#agentic caption { caption-side: bottom; text-align: left; color: var(--muted); font-size: .87rem; padding: .85rem 0 1.75rem; }
+#agentic .feature { border-top: 2px solid var(--ink); }
+#agentic #request { gap: 4rem; }
+#agentic #request h2 { font-size: clamp(3.1rem,6.7vw,5.4rem); }
+#agentic .columns { border-top: 0; padding-block: 2rem; }
+#agentic .candidate { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+#agentic .candidate code { font-size: .96rem; }
+#agentic .choices { gap: .45rem; }
+#agentic .columns p.feedback { color: var(--muted); font-size: .9rem; }
+#agentic .decision { text-align: center; padding-block: 2rem; }
+#agentic .decision>b { display: inline-block; padding: .65rem 1.5rem; background: var(--ink); color: white; border-radius: 2rem; }
+#agentic .fork { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; padding-top: 3rem; }
+#agentic .fork::before, #agentic .fork::after { content: ""; position: absolute; pointer-events: none; }
+#agentic .fork::before { top: 0; left: 50%; height: 3rem; border-left: 1px solid var(--blue); }
+#agentic .fork::after { inset: 1.5rem calc((100% - 4rem)/6) auto; height: 1.5rem; border: 1px solid var(--blue); border-bottom: none; }
+#agentic .fork button { text-align: center; padding: 1rem .75rem; font-size: 1.05rem; }
+#agentic .fork span { font: .94rem var(--mono); color: var(--blue); }
+#agentic #specifications>div:first-child { text-align: center; margin-top: 2.25rem; }
+#agentic #specifications .rubric:first-child { justify-content: center; }
+#agentic #specifications>div:first-child p:last-child { max-width: 42rem; margin-inline: auto; font-size: 1.32rem; }
+#agentic #specifications .spread { grid-template-columns: 45fr 55fr; padding-block: 1.8rem; }
+#agentic #specifications .spread .rubric { justify-content: start; }
+#agentic #specifications .spread h3 { font-size: clamp(1.9rem,3vw,2.4rem); }
+#agentic #specifications .spread p:not(.rubric) { font-size: 1.13rem; }
+#agentic .facts { display: grid; grid-template-columns: 37fr 25fr 38fr; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+#agentic .facts>div+div { border-left: 1px solid var(--line); padding-left: 2rem; }
+#agentic .facts code { font-size: clamp(1.15rem,2vw,1.64rem); }
+#agentic .trace { display: grid; grid-template-columns: 34fr 66fr; gap: 3rem; align-items: center; padding-block: 1.8rem; }
+#agentic .trace>div>span { display: block; text-align: center; color: var(--blue); }
+#agentic .trace b { font-size: 1.32rem; }
+#agentic .detail { background: var(--tint); padding: 2rem; }
+#agentic details { margin-bottom: 1rem; }
+#agentic summary { padding-block: .8rem; }
+#agentic .matrix-table.selected-0 td:nth-child(2),#agentic .matrix-table.selected-1 td:nth-child(3),#agentic .changed { background: var(--tint); color: var(--blue); }
+#agentic #matrix>.bar:not(.rule) { padding-block: 1.55rem; }
+#agentic #matrix>.bar>p { max-width: 36rem; }
+#agentic .receipt-title { border-bottom: 1px solid var(--line); padding-block: 1.4rem; }
+#agentic .receipt { display: grid; grid-template-columns: 52fr 48fr; gap: 4rem; padding-block: 2rem; align-items: center; }
+#agentic .receipt td { font: 1.18rem var(--mono); }
+#agentic .receipt tfoot { border-block: 2px solid; }
+#agentic .receipt tfoot :is(td,th) { border: 0; }
+#agentic #checks>small { margin: -1rem 0 1.5rem; }
+#agentic #ask img { max-width: 27rem; }
+#agentic .order { color: var(--blue); margin-block: .75rem; }
+#agentic .chips { gap: .45rem; padding-block: 1.5rem; }
+#agentic .chips .pill { padding-inline: .78rem; }
+#agentic .brief { display: grid; grid-template-columns: 60fr 40fr; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+#agentic dialog:not(:has(.composer)) { width: min(52rem,96%); }
+#agentic dialog table th { width: 25%; }
+#agentic dialog :is(td,th) { padding-block: .55rem; }
+#agentic dialog :is(button,input,textarea,select) { scroll-margin-block: 5rem 1rem; }
+#agentic dialog .row { gap: .55rem; }
+#agentic fieldset { border: none; min-width: 0; padding: 0; margin: 1rem 0; font-size: .9rem; font-weight: 650; }
+#agentic .options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; margin-block: .6rem; }
+#agentic .tick { display: flex; gap: .35rem; align-items: baseline; font-weight: 500; font-size: .85rem; }
+#agentic .tick input { margin-top: 0; accent-color: var(--blue); }
+#agentic .options .tick { margin: 0; }
+#agentic #draft { min-height: 41vh; }
+.operation-directory { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; font: 1rem var(--mono); padding-block: 1rem; }
+.operation-directory a { color: var(--blue); }
+@media(max-width:980px) {
+  #agentic .index-list,#agentic #request,#agentic .spread,#agentic .receipt { gap: 1.5rem; }
+  #agentic .track { gap: .48rem; }
+  #agentic .track .node { padding-inline: .65rem; }
+  #agentic .node b { font-size: 1.1rem; }
+  #agentic .verbs button { padding-inline: .45rem; }
+  #agentic .fork { gap: .6rem; }
+  #agentic .fork::after { margin-inline: .46rem; }
+  #agentic .facts>div+div { padding-left: .75rem; }
+}
+@media(max-width:700px) {
+  #agentic .mast nav { justify-content: flex-start; gap: .45rem .7rem; }
+  #agentic .mast a { font-size: .77rem; }
+  #agentic :is(.spread,.index-list,.explain,.selectors,.trace,.receipt,.facts,.brief),#agentic #ask .spread,#agentic #specifications .spread,.operation-directory { grid-template-columns: minmax(0,1fr); gap: 1.15rem; }
+  #agentic .spread { padding-block: 1.5rem; }
+  #agentic .spread h2,#agentic #request h2 { font-size: 10vw; }
+  #agentic .spread h2 span { display: inline; }
+  #agentic .opening h2 span { display: block; }
+  #agentic .spread p:not(.rubric),#agentic #specifications>div:first-child p:last-child { font-size: 1.07rem; }
+  #agentic .spread img,#agentic #ask .spread img { grid-row: 1; max-width: 23rem; }
+  #agentic .opening img,#agentic .feature:not(#request) img { grid-row: 2; }
+  #agentic .verbs button { padding: .62rem .35rem; }
+  #agentic .verbs span { font-size: .82rem; }
+  #agentic #definition { padding-top: .5rem; }
+  #agentic .rule .row { gap: .35rem; }
+  #agentic .rule .pill { padding-inline: .68rem; font-size: .78rem; }
+  #agentic .track { grid-template-columns: 1fr; gap: .3rem; }
+  #agentic .track>span { transform: rotate(90deg); line-height: .8; justify-self: center; }
+  #agentic .track button,#agentic .trace button { display: flex; align-items: center; justify-content: space-between; padding: 1rem .75rem; }
+  #agentic .track b,#agentic .trace b { text-align: right; }
+  #agentic .track small,#agentic .trace small { font-size: .68rem; text-align: left; }
+  #agentic .explain { padding: 1.4rem 0; gap: .65rem; }
+  #agentic .selectors button { justify-self: start; }
+  #agentic .contrast img { max-width: 15rem; }
+  #agentic .comparison :is(thead,tbody) { display: block; }
+  #agentic .comparison tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .25rem .75rem; border-bottom: 1px solid var(--line); padding-block: .8rem; }
+  #agentic .comparison th:first-child { grid-column: 1/-1; width: auto; }
+  #agentic .comparison :is(td,th) { padding: 0; border: 0; font-size: .9rem; }
+  #agentic .comparison code { font-size: .8rem; }
+  #agentic .comparison td::before { content: "A · "; font-weight: 700; }
+  #agentic .comparison td+td::before { content: "B · "; }
+  #agentic .columns { padding-block: 1.6rem; }
+  #agentic .fork { grid-template-columns: 1fr; padding: 1rem 0 0 1.6rem; }
+  #agentic .fork::after { display: none; }
+  #agentic .fork::before { left: .6rem; top: 0; height: calc(100% - 2.4rem); }
+  #agentic .fork button { position: relative; padding: .78rem; }
+  #agentic .fork button::before { content: ""; position: absolute; left: -1.1rem; top: 50%; width: 1.1rem; border-top: 1px solid var(--blue); }
+  #agentic .decision>b { width: 100%; padding-inline: .5rem; }
+  #agentic .facts>div+div { border: 0; padding-left: 0; }
+  #agentic .facts code { margin-top: .35rem; font-size: 1.25rem; }
+  #agentic .detail { padding: 1.2rem; }
+  #agentic .trace { gap: 1.2rem; }
+  #agentic .matrix-table :is(td,th),#agentic .receipt :is(td,th) { padding: .65rem .25rem; font-size: .83rem; }
+  #agentic .receipt td { font-size: 1rem; }
+  #agentic .brief img { max-width: 13rem; }
+  #agentic dialog .dialog-heading { gap: .5rem; }
+  #agentic .dialog-heading h2 { font-size: 1.3rem; flex: 1; }
+  #agentic .options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #agentic .chips .pill { padding-inline: .6rem; font-size: .8rem; }
+}
+#agentic #ask h3 { text-wrap: balance; }
+#agentic .explain .rubric+h3 { margin-top: .55rem; }
+@media(max-width:700px) {
+  #agentic #proposal .rule .row { display: grid; width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #agentic #specifications h2 span { display: block; }
+  #agentic .mast nav { justify-content: space-between; gap: .32rem; }
+  #agentic .mast a { font-size: clamp(.72rem,2.95vw,.85rem); }
+}
+@media(min-width:951px) {
+  #agentic .composer { grid-template-columns: 45fr 55fr; }
+  #agentic .composer .grid { grid-template-columns: 43fr 57fr; }
+}

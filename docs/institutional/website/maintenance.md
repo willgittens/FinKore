@@ -113,10 +113,28 @@ Technical readers reserve part of their search excerpt for existing examples,
 dependency declarations or conformance discovery guidance. The reader retains
 the complete source and context.
 
-Search runs in the browser. Typing updates results locally. Submitting the
-form or changing the collection records the query in browser history, and
-back/forward restores the earlier search. Empty results show existing
-browse paths. Failure and loading have their own status messages.
+Search runs in the browser. The original form parameters `q` and `collection`
+remain public. Repeated `type` and `topic` parameters select multiple facets.
+Scope, match mode, source and ordering use `scope`, `match`, `origin` and
+`sort`. Typing updates results locally. Submission or a filter change adds a
+history entry. The notebook and prompt drafts live only in page memory.
+Clipboard and text downloads require a reader action.
+
+`docs/tools/learn-search.js` supplies the exact Search shell content, reading
+paths and comparison pairs. Its archive metadata extends the existing index
+from eligible publications, selected Research records, registered editions,
+linked discussions and the Specifications catalog. Keep vector inputs and
+expectations in their existing reader. The two-cent illustration is separate
+from the declared-order vector. External origin describes the catalogued
+study or software edition even when Open leads to its local citation.
+General discovery pages remain available outside the seven type filters.
+
+When changing a guide or pairing, cite the stable public identities in
+`paths` or `pairings` and check source permissions, scope and shared origins.
+Run `npm run website:build` and the Search ranking tests. Set
+`FINKORE_TEST_CHROME` to a local Chrome executable to include the browser
+test. Check the versioned index size against the delivery verifier budget.
+The interaction profile compares the full Search document to its generator.
 
 The Home, Search and Engineering Prompts readers bind their interaction scripts
 to filenames derived from SHA-256 of their exact bytes. Search also binds the
@@ -162,9 +180,9 @@ Its investigation and challenge use paired 768 × 512 and 384 × 256 WebP files
 in `learn/img/evidence/`. The directory artwork remains available for links.
 The Publications opening uses the lead article's illustration. The directory
 artwork `publications.jpg` remains available for collection links.
-The Initiative and Network openings use `initiative.jpg` and `network.jpg`,
+The earlier Initiative and Network artwork remains available as `initiative.jpg` and `network.jpg`,
 converted from `Tab4.webp` and `Tab3.webp` with the same canvas dimensions.
-The contribution reader and its Network card share `contributing.jpg`, converted
+The contribution reader uses `contributing.jpg`, converted
 from `tab6.webp` with the same dimensions and proportional fit.
 The starting guide, repository overview, licensing, implementation guide and
 release reader openings use `where-to-start.jpg`, `about.jpg`, `licensing.jpg`,
@@ -186,7 +204,17 @@ references and manifest-listed vectors. It preserves exact vector tokens in
 the source for global search. Editorial exercises and the local prompt editor
 live in `learn/js/spec*.js`. Keep illustrative results distinct from published
 vectors. No reader input is submitted or persisted.
-Agentic and Conformance use `agentic-contract.jpg` from `A2.png` and
+
+The Agentic edition uses the local `agentic-*.js` reading guides, shared CoreDoc
+examples and `img/agentic/` art. Keep the selection of Money verbs separate
+from the full directory derived from `agentic/operations.md`. Compare its
+links and requirement IDs with the registry and Specifications. The two
+allocation exercises link to related manifest-listed vectors with distinct
+inputs. The conversion request illustrates the currency boundary of rate
+application. Preserve the full contract and its fragments for global search.
+Drafts and guided conversations last until reload.
+
+The original Agentic and Conformance readers use `agentic-contract.jpg` from `A2.png` and
 `conformance.jpg` from `A3.png`, with the same 1402 × 1122 white canvas.
 The complete CoreDoc retains the original `Infog-FinKore.png` at 900 × 675 pixels.
 Maintain the editorial opening in `learn-coredoc-edition.js`, with responsive
@@ -256,7 +284,20 @@ and keyboard focus on return to `#top`.
 The founder contact panel uses the shared `split-panel` component in
 `design.css`. Its heading and action areas stack on small screens.
 
-About composes approved sources in `build-learn-portal.js`. Its first-person
+About composes approved sources in `build-learn-portal.js`. Maintain the reading
+selections and prompts in `learn/js/about-guide.js` and `about-prompts.js`.
+Match changes to interview or case links against the approved public records.
+Keep the editorial example separate from the published declared-order case.
+Check all six selectors, topic order, draft recovery, local copy and export,
+the legacy fragment destinations and the complete text without scripting.
+Open the generated file directly as well as over HTTP. Keep the two About scripts
+deferred and independent of module imports so both paths can initialize. If a
+script fails to load, the page must display all readings in order without
+reserving space for unavailable controls. Set FINKORE_TEST_CHROME to the
+Chrome executable to include the direct-file regression test.
+Run `node --test docs/tools/test/learn-about-edition.test.js` after rebuilding.
+
+The first-person
 introduction uses BIO-ABOUT and the exact local approval in the decision log.
 Keep the portfolio and professional contact visible before the narrative.
 The portfolio uses the eligibility filter shared with the Home and Publications
@@ -452,6 +493,33 @@ Its complete guidance, original link and `scoped-review` anchor remain. Publicat
 omits recommended reading; its complete publication index and topic navigation
 remain the discovery paths. Core and Research & Evidence retain Applied knowledge.
 
+### Network questions
+
+Edit [network-questions.json](network-questions.json) and retain schema version 1.
+Set `featuredId` to a published ID such as `"migration"`. The order of `items`
+defines the picker and Next question. An unavailable feature falls back to the
+first published item. With no published item, independent participation, stories,
+interviews and public channels remain available.
+
+To add a question, copy a complete item and give it an unused permanent
+lowercase ID with optional digits and hyphens. Keep `published` false until the
+text, illustration and source are approved. Edit the headline, its exact
+accented suffix, preview, scenario, question, explanation and claim. Set
+`art.file` relative to `learn/img/` without the extension. Supply the original
+768 × 512 and `-384` 384 × 256 WebP files and an accurate alt. Set `source`
+and `ref` to the verified destination and label. Remove any copied `related`,
+`discussion` or `testQuestion` unless applicable. Without a specific thread,
+the general discussion channel is used.
+
+Give the prompt topic a label and notes. Optional `topic.order` affects only
+the topic picker. Write the four perspectives, `test` and `research`. The
+rule review derives from the claim and the discussion from the scenario
+and selected perspective. Once eligible, set `published` true. Rebuild with
+`npm run website:build`, run `node --test docs/tools/test/learn-network-edition.test.js`
+and check `network.html?question=migration#featured` with the new ID using
+`npm run website:preview`. Verify direct-file access, keyboard use and the
+no-script reading. Never put personal text into the URL or question data.
+
 ### Legacy Archive listing
 
 For each registered public interview, add its profile and selected passages to
@@ -536,6 +604,16 @@ each goal after any manuscript edits. Run `npm run website:build`,
 `npm run learn:check` and `node --test docs/tools/test/article-reader.test.js`.
 
 ## Architecture presentation
+
+The page generator renders the editorial opening from
+`learn/js/architecture-view.js` and keeps the accepted chapter, diagrams and
+search text inside the technical disclosure. The local Architecture module
+enhances the handoffs, payout comparisons, layer paths and prompt editor.
+Keep the two-cent exercise aligned with CoreDoc's editorial example and
+separate from the published declared-order vector. Payouts, checklist and
+drafts live in memory until reload. Check the interaction through the loopback
+preview and confirm the technical reference also works without scripting.
+
 
 `learn-architecture.js` renders the introduction and references the local
 `learn/img/architecture-reference.jpg` illustration. Maintain the image's

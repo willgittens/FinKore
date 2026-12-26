@@ -321,3 +321,78 @@ test('normalized matching and title/fragment tie-breaking remain deterministic u
   assert.deepEqual(forward.search('CAFE policy').map(entry => entry.href), expected)
   assert.deepEqual(reversed.search('café policy').map(entry => entry.href), expected)
 })
+
+test('Search paths and pairings resolve public sources and every published vector', () => {
+  const {metadata,extra,checks,paths,pairings}=index.archive
+  const owners=new Set(index.entries.flatMap(e=>e.identifiers))
+  const ids=new Set([...owners,...Object.values(metadata).map(e=>e.uid)])
+  for(const href of Object.keys(metadata))assert.ok(index.entries.some(e=>e.href===href),href)
+  for(const e of extra){
+    assert.ok(!ids.has(e.uid),e.uid)
+    ids.add(e.uid)
+    if(e.kind==='Discussions'){
+      assert.ok(['network','reviews'].some(page=>(generated.get('learn/'+page+'.html')??readFileSync(join(temporaryRoot,'learn',page+'.html'),'utf8')).includes(e.href)),e.href)
+    }else assertTarget(e.href)
+  }
+  const specs=JSON.parse(generated.get('learn/data/specifications.json'))
+  assert.deepEqual(checks.map(row=>row[0]).sort(),Object.keys(specs.vectors).sort())
+  for(const [id,operation,path,refs,summary] of checks){
+    assert.ok(summary&&operation&&path&&!ids.has(id))
+    ids.add(id)
+    assert.deepEqual(refs,specs.vectors[id].requirements)
+    for(const ref of refs)assert.ok(owners.has(ref),ref)
+  }
+  assert.equal(paths.length,3)
+  assert.equal(pairings.length,4)
+  for(const path of paths){
+    assert.equal(path.steps.length,4)
+    for(const id of path.steps.flatMap(step=>step[2]))assert.ok(ids.has(id),id)
+  }
+  for(const id of pairings.flatMap(pair=>pair[3]))assert.ok(ids.has(id),id)
+  assert.ok(Buffer.byteLength(generated.get('learn/data/search-index.json'))<2_000_000)
+  const allocation=specs.vectors['money.allocate.ratio.declared-order-001'].example
+  assert.deepEqual(allocation.input.allocation.ratios,[3,2,1])
+  assert.deepEqual(allocation.expected.value.map(x=>x.amount),['5.01','3.33','1.66'])
+  assert.ok(!ids.has('money.allocate.ratio.early-residual-positions-001'))
+})
+
+test('Search in Chrome keeps the notebook independent of temporary cross-source prompts', {skip:!process.env.FINKORE_TEST_CHROME}, async t=>{
+  const {previewServer}=await import('../preview-learn.js')
+  const {withLiveLearnBrowser}=await import('../live-learn-browser.js')
+  const server=previewServer(join(repository,'learn'))
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  t.after(()=>server.close())
+  await withLiveLearnBrowser('http://127.0.0.1:'+server.address().port,process.env.FINKORE_TEST_CHROME,async browser=>{
+    assert.ok(await browser.navigate('/search.html'))
+    assert.ok(await browser.waitFor(()=>!!document.querySelector('#archive[data-loaded]')))
+    const result=await browser.evaluate(()=>{
+      const q=selector=>document.querySelector(selector)
+      const search=value=>{
+        q('#search-query').value=value
+        q('#search-form').requestSubmit()
+        return q('article h2 a')?.getAttribute('href')
+      }
+      const href=search('  OTÍLIA   Borges ')
+      q('article [data-do=select]').click()
+      const spec=search('spec/money/allocation.md')
+      q('article [data-do=select]').click()
+      const vector=search('money.allocate.ratio.declared-order-001')
+      q('[data-do=pair]').click()
+      const prompt=q('#draft').value
+      q('#draft').value='Local draft'
+      q('#draft').dispatchEvent(new Event('input',{bubbles:true}))
+      q('[data-option=links]').click()
+      const withoutLinks=q('#draft').value
+      q('[data-option=links]').click()
+      return {href,spec,vector,prompt,withoutLinks,restored:q('#draft').value,count:q('[data-count]').textContent,url:location.search}
+    })
+    assert.equal(result.href,'legacy-002-otilia-borges.html')
+    assert.equal(result.spec,'spec-money-allocation.html')
+    assert.equal(result.vector,'specification.html?case=money.allocate.ratio.declared-order-001#cases')
+    assert.match(result.prompt,/Shared origin/)
+    assert.doesNotMatch(result.withoutLinks,/https:|Otilia/)
+    assert.equal(result.restored,'Local draft')
+    assert.equal(result.count,'2')
+    assert.equal(result.url,'?q=money.allocate.ratio.declared-order-001')
+  },['/search.html'])
+})

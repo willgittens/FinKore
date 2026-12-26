@@ -27,21 +27,74 @@
   <link rel="stylesheet" href="css/coredoc.css?v=9ec87280-226c-4376-8322-0de435cd161f" />
   <link rel="stylesheet" href="css/documents.css?v=9ec87280-226c-4376-8322-0de435cd161f" />
   <link rel="stylesheet" href="css/design.css?v=9ec87280-226c-4376-8322-0de435cd161f" />
+  <link rel="stylesheet" href="css/home.css?v=9ec87280-226c-4376-8322-0de435cd161f" />
+  <link rel="stylesheet" href="css/coredoc-edition.css?v=9ec87280-226c-4376-8322-0de435cd161f" />
+  <link rel="stylesheet" href="css/architecture.css?v=9ec87280-226c-4376-8322-0de435cd161f" />
+  <script type="module" src="js/architecture.js"></script>
 </head>
-<body id="top" class="core-reader learn-document" itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html">
+<body class="doc-edition" itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html">
   <meta itemprop="url" content="https://finkore.dev/architecture.html" />
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-layout">
-      <a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>
-      <nav aria-label="Primary navigation"><ul class="nav-list nav-desktop"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="about.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="search.html">Search</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="about.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="search.html">Search</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></details></nav>
-    </div>
+  <header id="top" tabindex="-1" class="edition-header">
+    <a href="index.html" aria-label="FinKore home"><img src="img/home/logo.webp" alt="FinKore" width="1013" height="226" /></a>
+    <nav aria-label="Primary navigation"><a class="mobile-search" href="search.html">Search</a><ul class="nav-list nav-desktop"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html" aria-current="page">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="about.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="search.html">Search</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list"><li><a href="evidence.html">Research & Evidence</a></li><li><a href="core.html" aria-current="page">Core</a></li><li><a href="publications.html">Publications</a></li><li><a href="about.html">About</a></li><li><a href="network.html">Network</a></li><li><a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></details></nav>
   </header>
   <main id="main">
+    <div class="doc-page" id="architecture">
+    <div class="bar mast"><h1 itemprop="name">Architecture<span>.</span></h1>
+    <nav class="row" aria-label="Reader shortcuts"><a href="#handoffs">Handoffs ↓</a><a href="#case">Try the case ↓</a><a href="#layers">Layer map ↓</a><a href="#ask">Ask your AI ↗</a></nav></div>
+    <div class="spread opening"><div><p class="rubric">Inside the contract　 /　 Field notes</p>
+    <h2>Who builds <span>what?</span></h2>
+    <p>FinKore defines how a financial operation should behave. Your team writes the code and runs the tests. Follow two cents across that boundary.</p>
+    <div class="row"><a class="pill primary" href="#handoffs">See the handoff ↓</a><button type="button" data-js data-action="review" data-value="" class="">Plan a review ↗</button></div></div><img src="img/architecture/opening.webp" srcset="img/architecture/opening-384.webp 384w, img/architecture/opening.webp 768w" sizes="(max-width:700px) 95vw, 46vw" width="768" height="512" alt="Two engineers compare a blueprint with the work on their laptop." fetchpriority="high" /></div>
+    <section id="handoffs"><div class="bar rule"><h2>Two sides of <span>one contract</span></h2><div class="row"><button type="button" data-js data-action="back" data-value="0" class="pill" aria-pressed="true">Read forward</button><button type="button" data-js data-action="back" data-value="1" class="pill" aria-pressed="false">Trace back</button></div></div><div class="lanes">
+    <div class="lane labels"><b>FinKore publishes</b><small>Handoff</small><b>Your team owns</b></div>
+    <div class="lane"><div><p class="rubric">CoreDoc</p><h3>A business rule</h3><p>Every cent in the original amount must survive the split.</p></div><button type="button" disabled data-action="handoff" data-value="0" aria-label="Explore CoreDoc to Product" aria-pressed="true"><span aria-hidden="true">→</span></button><div><p class="rubric">Product</p><h3>A product decision</h3><p>Decide whether this policy fits the promise made to sellers.</p></div></div><div class="lane"><div><p class="rubric">Specifications</p><h3>An allocation rule</h3><p>The rule assigns the leftover cents in a specified order.</p></div><button type="button" disabled data-action="handoff" data-value="1" aria-label="Explore Specifications to Engineering" aria-pressed="false"><span aria-hidden="true">→</span></button><div><p class="rubric">Engineering</p><h3>A function you own</h3><p>Keep the recipient order intact in the language your team uses.</p></div></div><div class="lane"><div><p class="rubric">Conformance</p><h3>A portable case</h3><p>One example pairs the input with the expected amounts.</p></div><button type="button" disabled data-action="handoff" data-value="2" aria-label="Explore Conformance to Testing" aria-pressed="false"><span aria-hidden="true">→</span></button><div><p class="rubric">Testing</p><h3>An observed result</h3><p>Run your operation in your own suite and capture what comes back.</p></div></div></div>
+    <div class="summary" id="handoff"><div><p class="rubric">CoreDoc → Product</p>
+    <h3>What must stay true?</h3></div><div><p>A product owner can check the promise in plain language. Preserving the total is essential, but it does not tell Ana or Ben who gets a cent.</p>
+    <div class="row"><a href="coredoc.html#core-001-4">CORE-001.4 ↗</a><button type="button" data-js data-action="ask" data-value="handoff" class="">Ask about this handoff ↗</button><button type="button" data-js data-action="next" data-value="" class="">Next step →</button></div></div></div></section>
+    <section id="case"><div class="case-title"><p class="rubric">Try the contract　 /　 Money allocation</p>
+    <h2>Two cents. <span>Three sellers.</span></h2><p>Ana, Ben and Cam share USD 0.02 in a 2 : 1 : 2 ratio. Try a different payout and follow what changes.</p></div>
+    <div class="spread"><img src="img/architecture/market.webp" srcset="img/architecture/market-384.webp 384w, img/architecture/market.webp 768w" sizes="(max-width:700px) 95vw, 46vw" width="768" height="512" alt="Coins change hands at a market stall." loading="lazy" /><div><div id="payout"><div class="row presets"><button type="button" data-js data-action="preset" data-value="0" class="pill" aria-pressed="true">Split the cents</button><button type="button" data-js data-action="preset" data-value="1" class="pill" aria-pressed="false">Both to Ana</button><button type="button" data-js data-action="preset" data-value="2" class="pill" aria-pressed="false">Drop the zero</button><button type="button" data-js data-action="preset" data-value="3" class="pill" aria-pressed="false">Extra cent</button></div>
+    <div class="sellers"><div><small>Ana · 2 shares</small><b>1¢</b><div class="row"><button type="button" data-js class="pill" data-action="adjust" data-value="0" data-step="-1" aria-label="Remove one cent from Ana" aria-disabled="false">−</button><button type="button" data-js class="pill" data-action="adjust" data-value="0" data-step="1" aria-label="Add one cent to Ana" aria-disabled="false">+</button></div></div><div><small>Ben · 1 share</small><b>1¢</b><div class="row"><button type="button" data-js class="pill" data-action="adjust" data-value="1" data-step="-1" aria-label="Remove one cent from Ben" aria-disabled="false">−</button><button type="button" data-js class="pill" data-action="adjust" data-value="1" data-step="1" aria-label="Add one cent to Ben" aria-disabled="false">+</button></div></div><div><small>Cam · 2 shares</small><b>0¢</b><div class="row"><button type="button" data-js class="pill" data-action="adjust" data-value="2" data-step="-1" aria-label="Remove one cent from Cam" aria-disabled="true">−</button><button type="button" data-js class="pill" data-action="adjust" data-value="2" data-step="1" aria-label="Add one cent to Cam" aria-disabled="false">+</button></div></div></div>
+    <h3>Two cents in. Two cents out.</h3><p>Ana and Ben each get a cent. Cam keeps a place in the result, even with zero.</p><small>2¢ total · 3/3 positions · Ordered amounts match</small></div>
+    <div class="row"><button type="button" data-js data-action="save" data-value="" class="">Save payout +</button><button type="button" data-js data-action="pair" data-value="" class="">Compare A / B ↗</button><button type="button" data-js data-action="reset" data-value="" class="">Reset</button></div>
+    <small id="history">Local simulation · 0 saved in this tab until reload.</small></div></div>
+    <details><summary>Example, limits &amp; published case</summary>
+    <p>At scale 2, the expected USD amounts are 0.01, 0.01 and 0.00. The 0–9¢ controls are illustrative. Local simulation of amounts, order and count only. Your team must run its own code and observe status, currencies and the original operand.</p>
+    <p>The two-cent exercise is editorial. The <a href="https://github.com/willgittens/FinKore/blob/main/conformance/money/allocation.json" target="_blank" rel="noopener noreferrer">published allocation cases ↗</a> include a separate example of declared order using USD 10.00 and weights [3, 2, 1].</p></details></section>
+    <section id="flow"><div class="bar rule"><h2>Follow <span>the money</span></h2><div class="row"><button type="button" data-js data-action="reverse" data-value="0" class="pill" aria-pressed="true">Rule to result</button><button type="button" data-js data-action="reverse" data-value="1" class="pill" aria-pressed="false">Result to rule</button></div></div><div class="bar under"><div>Selected payout　<b>1¢ / 1¢ / 0¢</b></div><button type="button" data-js data-action="ask" data-value="split" class="">Investigate this split ↗</button></div>
+   <div class="track"><button type="button" disabled data-action="step" data-value="0" aria-pressed="true">
+   <small>01　 /　 Principle</small><strong>CoreDoc</strong><span>✓ Total preserved</span></button><span aria-hidden="true">→</span><button type="button" disabled data-action="step" data-value="1" aria-pressed="false">
+   <small>02　 /　 Rule</small><strong>Specifications</strong><span>✓ Amounts match</span></button><span aria-hidden="true">→</span><button type="button" disabled data-action="step" data-value="2" aria-pressed="false">
+   <small>03　 /　 Portable case</small><strong>Conformance</strong><span>✓ Count matches</span></button><span aria-hidden="true">→</span><button type="button" disabled data-action="step" data-value="3" aria-pressed="false">
+   <small>04　 /　 Execution</small><strong>Your system</strong><span>Illustration only</span></button></div>
+   <div class="trace"><img src="img/architecture/book.webp" srcset="img/architecture/book-384.webp 384w, img/architecture/book.webp 768w" sizes="(max-width:700px) 95vw, 46vw" width="768" height="512" alt="Two coins linked to the pages of a book." loading="lazy" /><div>
+   <p class="rubric">CoreDoc / 1 out of 4</p><h3>Preserve the total.</h3><p><strong>What must stay true?</strong> The source holds 2¢. The selected payments add up to 2¢. The sum agrees. Now check who received the money.</p>
+   <div class="row"><a href="coredoc.html#core-001-4">CORE-001.4 ↗</a><button type="button" data-js data-action="advance" data-value="" class="">Next layer →</button><button type="button" data-js data-action="ask" data-value="flow" class="">Map this flow ↗</button></div></div></div></section>
+    <section id="layers"><div class="bar rule"><h2>What connects <span>two layers?</span></h2><div class="row"><button type="button" data-js data-action="swap" data-value="" class="">Swap direction ⇄</button></div></div><div class="map-controls" data-js><label>From<select id="from"><option value="0">CoreDoc</option><option value="1" selected>Specifications</option><option value="2" disabled>Conformance</option><option value="3">Your system</option><option value="4">Agentic</option><option value="5">Research &amp; Evidence</option></select></label><b aria-hidden="true">→</b><label>To<select id="to"><option value="0">CoreDoc</option><option value="1" disabled>Specifications</option><option value="2" selected>Conformance</option><option value="3">Your system</option><option value="4">Agentic</option><option value="5">Research &amp; Evidence</option></select></label><button type="button" data-js data-action="ask" data-value="compare" class="pill primary">Compare with AI ↗</button></div>
+    <div class="columns"><div><p class="rubric">Specifications / Rule</p><h3>Who gets the spare cents?</h3><p>With weights 2, 1, 2 the exact shares are 0.8¢, 0.4¢ and 0.8¢. After taking whole cents, distribute the two remaining cents to the first two positions in order.</p><div class="row"><a href="spec-money-allocation.html#money-allocation-010">Money / Allocation ↗</a></div></div><div><p class="rubric">Conformance / Portable case</p><h3>What can we actually check?</h3><p>For USD 0.02 and weights [2, 1, 2], expect [0.01, 0.01, 0.00] in USD. Keep the third position and check the original amount and currency after the call.</p><div class="row"><a href="conformance.html">See conformance cases ↗</a></div></div></div>
+    <div class="summary"><strong>Specifications → Conformance</strong><p>The allocation rule assigns the leftover cents. The example fixes the weights and records the exact ordered amounts to expect.</p></div></section>
+    <section id="beside"><div class="bar rule"><h2>Beside <span>the contract</span></h2><div class="row"><button type="button" data-js data-action="side" data-value="0" class="pill" aria-pressed="true">Agentic</button><button type="button" data-js data-action="side" data-value="1" class="pill" aria-pressed="false">Evidence</button></div></div><div class="trace beside"><img src="img/architecture/train.webp" srcset="img/architecture/train-384.webp 384w, img/architecture/train.webp 768w" sizes="(max-width:700px) 95vw, 46vw" width="768" height="512" alt="A train carrying coins approaches a junction." loading="lazy" /><div><p class="rubric">Agentic / Operation description</p><h3>What does an agent need?</h3><p>The canonical operation description gives an agent a common vocabulary for the operation. Read the corresponding rule for its meaning and use the case to check an implementation.</p>
+    <div class="row"><a href="https://github.com/willgittens/FinKore/blob/main/agentic/operations.md" target="_blank" rel="noopener noreferrer">Inspect Agentic ↗</a><button type="button" data-js data-action="ask" data-value="side" class="">Explore Agentic ↗</button></div></div>
+    <div class="route"><b>Agentic</b><small>describes ↓</small>Operation<small>governed by ↓</small>
+    <a href="spec-money-allocation.html">Specifications ↗</a><button type="button" data-js data-action="connect" data-value="" class="">Compare layers ↑</button></div></div></section>
+    <section id="ask"><div class="bar rule"><h2>Ask <span>your AI</span></h2><div class="row"><button type="button" data-js data-action="edit" data-value="layers" class="">Choose layers ↗</button></div></div><div class="spread"><div><p class="rubric">CoreDoc → Your system</p><h3>Which decisions still belong to my team?</h3>
+    <p>Assign one concrete review question to product, engineering and testing. Prioritize unchecked items where supplied.</p>
+    <div class="row"><button type="button" data-js class="pill primary" data-action="quick">Copy prompt</button><button type="button" data-js data-action="edit" data-value="" class="">Review &amp; edit →</button></div>
+    <small>Prepared locally. Copy a prompt into your preferred AI assistant.</small></div><img src="img/architecture/review.webp" srcset="img/architecture/review-384.webp 384w, img/architecture/review.webp 768w" sizes="(max-width:700px) 95vw, 46vw" width="768" height="512" alt="The engineers return to the laptop to review a receipt." loading="lazy" /></div>
+    <div class="row chips"><button type="button" data-js data-action="goal" data-value="0" class="pill" aria-pressed="false">Explain a layer</button><button type="button" data-js data-action="goal" data-value="1" class="pill" aria-pressed="false">Compare layers</button><button type="button" data-js data-action="goal" data-value="2" class="pill" aria-pressed="false">Follow the money</button><button type="button" data-js data-action="goal" data-value="3" class="pill" aria-pressed="false">Map the flow</button><button type="button" data-js data-action="goal" data-value="4" class="pill" aria-pressed="true">Plan a review</button><button type="button" data-js data-action="goal" data-value="5" class="pill" aria-pressed="false">Challenge the finding</button><button type="button" data-js data-action="goal" data-value="6" class="pill" aria-pressed="false">Explore Agentic</button><button type="button" data-js data-action="goal" data-value="7" class="pill" aria-pressed="false">Check the evidence</button></div>
+    <div class="row"><button type="button" data-js data-action="edit" data-value="goal" class="">All 16 investigations ↗</button><button type="button" data-js data-action="pair" data-value="" class="">Compare payouts ↗</button></div></section>
+    <div class="bar under"><b>Read the sources</b><div class="row"><a href="coredoc.html">CoreDoc ↗</a><a href="specification.html">Specifications ↗</a><a href="conformance.html">Conformance ↗</a><a href="agentic.html">Agentic ↗</a></div></div>
+    <p id="doc-feedback" role="status"></p><dialog aria-labelledby="modal-heading"></dialog>
+  </div>
+    <details id="original" class="core-reader learn-document">
+      <summary>Where FinKore fits · Architecture overview &amp; full technical reference</summary>
+      <!-- Architecture source -->
     <header class="container core-reader-heading architecture-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">Architecture</p>
-      <h1 id="building-financial-software-with-finkore" itemprop="name">Build financial software on <span class="heading-accent">shared knowledge</span></h1>
+      <h2 id="building-financial-software-with-finkore">Build financial software on <span class="heading-accent">shared knowledge</span></h2>
       <p class="core-reader-lead">Use financial rules, research and acceptance cases to guide design, implementation and verification in your own stack.</p>
       <div class="actions opening-links"><a href="#rounding-example">See the rounding example</a><a href="#executive-summary">Open the technical reference</a></div>
       </div><figure class="architecture-illustration">
@@ -348,20 +401,42 @@ No FinKore executable component is required in either runtime.</code></pre></det
       </div>
     </div>
     </details>
+<!-- End architecture source -->
+    </details>
   </main>
-  <footer class="site-footer">
-  <div class="container footer-layout">
-    <a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a>
-    <p>Financial software knowledge.<br />Open to investigation.</p>
-    <nav aria-label="Project resources">
-      <a href="methodology.html">Methodology</a>
-      <a href="about.html#how">Governance</a>
-      <a href="transparency.html">Transparency</a>
-      <a href="contributing.html">Contribute</a>
-      <a href="licensing.html">Licensing</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
-  </div>
-</footer>
+  <footer class="edition-footer">
+    <div class="footer-columns">
+      <div id="founder">
+        <a href="#top" aria-label="FinKore home"><img src="img/home/logo.webp" alt="FinKore" width="1013" height="226" /></a>
+        <p>Independent research into financial software and the people who build it.</p>
+        <p>Maintained by <strong>Will Gittens</strong></p>
+      </div>
+      <nav aria-label="Read"><h2 class="rubric">Read</h2>
+        <a href="publications.html">Publications</a>
+        <a href="evidence.html">Research &amp; Evidence</a>
+        <a href="legacy.html">Legacy Archive</a>
+        <a href="core.html">FinKore Core</a>
+      </nav>
+      <nav aria-label="About"><h2 class="rubric">About</h2>
+        <a href="about.html">About FinKore</a>
+        <a href="about.html#who">Meet the maintainer</a>
+        <a href="network.html">Contributor network</a>
+      </nav>
+      <nav aria-label="Participate"><h2 class="rubric">Participate</h2>
+        <a href="legacy.html#share-your-story">Share your story</a>
+        <a href="network.html#scoped-review">Review a rule</a>
+        <a href="https://github.com/willgittens/FinKore/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions ↗</a>
+      </nav>
+    </div>
+    <div class="colophon">
+      <p>© 2026 FinKore</p>
+      <nav aria-label="Site links">
+        <a href="search.html">Search</a>
+        <a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/will-gittens/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </nav>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

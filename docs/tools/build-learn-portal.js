@@ -6,6 +6,7 @@
  * nothing. It does not define or execute financial behavior and cannot grant
  * participant consent, publication permission or independent validation.
  */
+import {searchPage,searchArchive} from './learn-search.js'
 import {specificationData} from './learn-spec-index.js'
 import {createHash} from 'node:crypto'
 import {readFileSync,writeFileSync,existsSync,mkdirSync,realpathSync,lstatSync,readdirSync,unlinkSync} from 'node:fs'
@@ -19,6 +20,9 @@ import {readLearnAssetVersion,versionLearnStylesheets,interactionAssetPath,INTER
 import {compactCodePublication,recordHash} from './code-evidence-publication.js'
 import {loadLearnEvidence,requirementClauses} from './learn-evidence.js'
 import {publicEditorial,publicPublication,publicationFeed,rejectStaleEditorialOutputs,canonicalRelease} from './editorial-publications.js'
+import {study} from '../../learn/js/about-guide.js'
+import {networkPage,networkModel} from './learn-network.js'
+import {aboutPage} from '../../learn/js/about-view.js'
 import {corePage} from './learn-core.js'
 import {researchPage} from './learn-research.js'
 import {articleIndex,articleModel} from './learn-article-index.js'
@@ -139,11 +143,11 @@ function distribution(root,id){
  const total=Object.values(m.value).reduce((a,b)=>a+b,0)
  return `<div class="distribution" aria-hidden="true">${Object.entries(m.value).filter(([,v])=>v).map(([label,v],i)=>`<span class="segment segment-${i}" style="width:${total?v/total*100:0}%"></span>`).join('')}</div><ul class="distribution-key">${Object.entries(m.value).map(([label,v])=>`<li><span>${escape(label.replaceAll('_',' '))}</span> <strong>${v}</strong></li>`).join('')}</ul>`
 }
-function header(current){
- if(current==='home'||current==='article'||current==='evidence'||current==='core')return `<a class="skip-link" href="#main">Skip to content</a>
+function header(current,about){
+ if(about||current==='home'||current==='article'||current==='evidence'||current==='core'||current==='network'||current==='search')return `<a class="skip-link" href="#main">Skip to content</a>
   <header id="top" tabindex="-1" class="edition-header">
     <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
-    ${renderLearnNavigation({home:true,current:current==='article'?'publications':current==='evidence'||current==='core'?current:undefined})}
+    ${renderLearnNavigation({home:true,current:about?'about':current==='article'?'publications':current==='evidence'||current==='core'||current==='network'||current==='search'?current:undefined})}
   </header>`
  return `<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-layout"><a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>${renderLearnNavigation({current})}</div></header>`}
 export function shell(page,body,version){
@@ -153,11 +157,13 @@ export function shell(page,body,version){
  const reader=page.kind==='article' && body.startsWith('<div class="article-reader">')
  const evidence=page.kind==='evidence'
  const core=page.kind==='core'
- const script=core?'<script type="module" src="js/core.js"></script>':evidence?'<script type="module" src="js/evidence.js"></script>':listing?'<script src="js/publications.js" defer></script><script type="module" src="js/article-index.js"></script>':reader?'<script type="module" src="js/article.js"></script>':scripts.map(name=>'<script src="js/'+name+'.js" defer></script>').join('')
- const home=page.kind==='home'||reader||listing||evidence||core
- const layout=core ? ['home','core'] : evidence ? ['home','evidence'] : listing ? ['home','article-index'] : reader ? ['home','article'] : home ? ['design','home'] : ['portal','design']
+ const about=page.path==='learn/about.html'
+ const network=page.kind==='network'
+ const script=network?'<script src="js/network-prompts.js" defer></script><script src="js/network.js" defer></script>':about?'<script src="js/about-prompts.js" defer></script><script src="js/about.js" defer></script>':core?'<script type="module" src="js/core.js"></script>':evidence?'<script type="module" src="js/evidence.js"></script>':listing?'<script src="js/publications.js" defer></script><script type="module" src="js/article-index.js"></script>':reader?'<script type="module" src="js/article.js"></script>':scripts.map(name=>'<script src="js/'+name+'.js" defer></script>').join('')
+ const home=page.kind==='home'||reader||listing||evidence||core||about||network||page.kind==='search'
+ const layout=page.kind==='search' ? ['home','search-edition'] : network ? ['home','network-edition'] : about ? ['home','about'] : core ? ['home','core'] : evidence ? ['home','evidence'] : listing ? ['home','article-index'] : reader ? ['home','article'] : home ? ['design','home'] : ['portal','design']
  const styles=layout.map(name=>`<link rel="stylesheet" href="css/${name}.css" />`).join('')
- return versionLearnStylesheets(`<!doctype html>\n<!-- SPDX-License-Identifier: MPL-2.0 -->\n<!-- Generated by docs/tools/build-learn-portal.js; edit selected canonical sources. -->\n<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#ffffff" /><title>${escape(page.title)} — FinKore</title><meta name="description" content="${escape(page.description)}" />${renderLearnOpenGraph({title:page.title+' — FinKore',description:page.description,path:page.kind==='home'?'':canonicalPath,type:page.kind==='article'?'article':'website'})}${alias?`<meta name="robots" content="noindex, follow" /><meta http-equiv="refresh" content="0; url=${alias}" />`:""}<link rel="icon" type="image/png" href="img/Finkore_Favicon.png" /><link rel="stylesheet" href="css/styles.css" />${styles}<link rel="alternate" type="application/rss+xml" title="FinKore publications" href="feed.xml" />${script}</head><body${home?'':' id="top"'} class="portal-page portal-${page.kind}" itemscope itemtype="https://schema.org/WebSite" itemid="https://finkore.dev/#website"><meta itemprop="name" content="FinKore" /><meta itemprop="url" content="https://finkore.dev/" />${header(listing?'article':page.kind==='article'&&!reader?'notice':page.kind)}<main id="main">${body}</main>${home?homeFooter():renderLearnFooter()}</body></html>\n`,version)
+ return versionLearnStylesheets(`<!doctype html>\n<!-- SPDX-License-Identifier: MPL-2.0 -->\n<!-- Generated by docs/tools/build-learn-portal.js; edit selected canonical sources. -->\n<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#ffffff" /><title>${escape(page.title)} — FinKore</title><meta name="description" content="${escape(page.description)}" />${renderLearnOpenGraph({title:page.title+' — FinKore',description:page.description,path:page.kind==='home'?'':canonicalPath,type:page.kind==='article'?'article':'website'})}${alias?`<meta name="robots" content="noindex, follow" /><meta http-equiv="refresh" content="0; url=${alias}" />`:""}<link rel="icon" type="image/png" href="img/Finkore_Favicon.png" /><link rel="stylesheet" href="css/styles.css" />${styles}<link rel="alternate" type="application/rss+xml" title="FinKore publications" href="feed.xml" />${script}</head><body${home?'':' id="top"'} class="portal-page portal-${page.kind}" itemscope itemtype="https://schema.org/WebSite" itemid="https://finkore.dev/#website"><meta itemprop="name" content="FinKore" /><meta itemprop="url" content="https://finkore.dev/" />${header(listing?'article':page.kind==='article'&&!reader?'notice':page.kind,about)}<main id="main">${body}</main>${home?homeFooter():renderLearnFooter()}</body></html>\n`,version)
 }
 
 function directory(editorial,entries){
@@ -363,7 +369,7 @@ function findingPage(root,page,selected,content){
  const profile=`<dl class="evidence-profile"><div><dt>Canonical identity</dt><dd>${escape(s.id)}</dd></div><div><dt>Review status</dt><dd>${escape(s.status.replaceAll('_',' '))}</dd></div><div><dt>Source scope</dt><dd>${escape(s.kind==='code'?`${s.project} ${s.version}, pinned edition`:s.reading_extent)}</dd></div><div><dt>Independent validation</dt><dd>Not established by this publication</dd></div></dl>`
  return opening('Finding / '+f.topic,f.title,f.question,{visual:false})+`<div class="container article-layout"><aside>${profile}<p>${link('methodology.html','How to read this evidence')}</p></aside><article class="prose">${eyebrow(s.kind==='code'?'Selected historical publication':'Attributed source and editorial consideration')}<h2>${escape(s.title)}</h2><p class="meta">${escape(s.status.replaceAll('_',' '))} · ${escape(s.kind==='research'?s.reading_extent:'Pinned, scoped implementation comparison')}</p>${body}<section class="evidence-limit"><h2>Keep the boundary in view</h2><p>${escape(s.limits)}</p>${s.kind==='code'?`<p>This selected interpretation records ${escape(s.execution_status.replaceAll('_',' '))}. Later execution summaries are separate historical observations; this page does not refresh or merge them.</p>`:''}</section><h2>Inspect the source</h2><p>${repoLink(s.source_path,'Canonical evidence record')}${s.kind==='research'?` · ${link(s.href,'Complete published consideration')}`:''}</p>${s.kind==='code'?`<p>Commit <code>${escape(s.commit_sha)}</code>; source investigation and publication are distinct from financial acceptance.</p><ul>${s.functions.map(f=>`<li>${external(f.href,f.name)}</li>`).join('')}</ul>`:''}<h2>Related questions</h2><p>${link(s.kind==='code'?'finding-precision.html':'finding-allocation.html',s.kind==='code'?'How does calculation scale affect monetary meaning?':'Which policy chooses a residual recipient?')}</p><p class="meta">Editorial relationship: a shared question about explicit policy, not an additional accepted normative binding.</p><p>${link('evidence.html','Return to Research & Evidence')}</p></article></div>`
 }
-function aboutContent(root,selected){
+function aboutSources(root,selected){
  const assetPath='docs/institutional/founder/communication-assets.md',missionPath='docs/institutional/mission-vision-values.md',mission=text(root,missionPath),portfolioPath='docs/institutional/knowledge-inventory/founder-contributions.md',portfolio=text(root,portfolioPath)
  const introduction=biography(root,'BIO-ABOUT')
  const introductionReceipt=section(text(root,'docs/institutional/decision-log.md'),'## Round 4 founder introduction')
@@ -380,11 +386,57 @@ function aboutContent(root,selected){
  })
  const repository=renderLearnMarkdown(text(root,'README.md'),'README.md').html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/,'<span id="finkore" aria-hidden="true"></span>')
  const steps=['Gather evidence','Review the claim','Record the decision','Verify and publish with permission','Reopen when evidence changes']
- return `<header class="container portal-opening design-hero about-opening" itemscope itemtype="https://schema.org/Organization" itemid="https://finkore.dev/#initiative"><meta itemprop="name" content="FinKore" /><meta itemprop="url" content="https://finkore.dev/" /><meta itemprop="sameAs" content="https://github.com/willgittens/FinKore" /><div>${eyebrow('About FinKore')}<h1>Financial software.<br /><span class="heading-accent">Open to investigation.</span></h1><p class="portal-lead">Who maintains FinKore, how we investigate financial software, and how to contribute.</p><nav class="about-jump-links" aria-label="About sections">${link('about.html#what','What we do')}${link('about.html#who','Who is involved')}${link('about.html#how','How we work')}</nav></div>${renderLearnCollectionImage('about')}</header>
- <section class="container section about-overview" id="what"><div class="section-intro"><h2>What FinKore does</h2></div><div class="about-introduction">${prose(section(text(root,'docs/institutional/positioning.md'),'## Identity').split('\n\n')[0],'docs/institutional/positioning.md')}</div><div class="institutional-areas about-areas"><article><span class="about-number" aria-hidden="true">01</span><h3>Experts</h3><p>Study software implementations, read research and preserve professional experience.</p>${link('evidence.html','Explore evidence')}</article><article><span class="about-number" aria-hidden="true">02</span><h3>Core</h3><p>Define financial rules and publish cases engineers can run in their own systems.</p>${link('core.html','Explore the contract')}</article><article><span class="about-number" aria-hidden="true">03</span><h3>Network</h3><p>Share a source, suggest a correction or join a discussion.</p>${link('network.html','Contribute a perspective')}</article></div><div class="about-purpose"><div><h3>Our mission</h3>${prose(section(mission,'## Mission').split('\n\n')[0],missionPath)}</div><div><h3>Our vision</h3>${prose(section(mission,'## Vision').split('\n\n')[0],missionPath)}</div></div></section>
- <section class="about-people" id="who"><div class="container section about-story"><figure class="about-portrait"><img src="img/bio-will-gittens.jpg" alt="Will Gittens, Founder and Lead Maintainer of FinKore" width="600" height="750" loading="lazy" decoding="async" /></figure><div itemscope itemtype="https://schema.org/Person" itemid="https://finkore.dev/founder.html#person"><meta itemprop="url" content="https://finkore.dev/about.html#who" /><h2>FinKore’s founder</h2><h3 itemprop="name">Will Gittens</h3><p class="meta">Founder and Lead Maintainer</p><p class="opening-links">${link('founder-cases.html','Read the engineering portfolio')}${external('https://www.linkedin.com/in/will-gittens/','Connect on LinkedIn').replace('<a ', '<a itemprop="sameAs" ')}</p><div class="about-introduction">${prose(introduction,assetPath)}</div><div class="about-deeper"><details id="professional-journey"><summary id="career-title">Professional background</summary>${prose(biography(root,'BIO-FINANCE-FIRST'),assetPath)}<div id="expertise"><h3 id="expertise-title">Current focus</h3>${profile('Introduction')}<div class="about-focus">${focus.map(heading=>`<article><h4>${escape(heading)}</h4>${profile(heading)}</article>`).join('')}</div>${profile('FinKore connection')}</div></details><details id="work"><summary id="work-title">Engineering cases</summary><ul class="link-directory">${entries.map(e=>`<li id="${e.id.toLowerCase()}">${link(e.href,e.title)}</li>`).join('')}</ul><p>${repoLink(portfolioPath,'Complete contribution portfolio')}</p></details></div></div></div><div class="container about-community"><h3>Contributors and sources</h3><p>Software authors, researchers, experienced engineers and financial specialists retain credit for their contributions. Professional accounts and scoped consultation do not establish whole-Core validation.</p><p>${link('legacy.html','Preserved professional experience')}${link('reviews.html','Scoped specialist perspectives')}</p></div></section>
- <section class="container section about-how" id="how"><div class="about-story about-story-how"><div><h2>How FinKore reviews changes</h2><p>Will Gittens makes final decisions on changes under the contributor policy. The review depends on what the change affects.</p><p>${link('methodology.html','Follow the research method')}${link('contributing.html','Read the contributor policy')}</p></div>${renderLearnCollectionImage('governance').replace(' decoding=', ' loading="lazy" decoding=')}</div><ol class="about-process">${steps.map((step,i)=>`<li><span class="about-number" aria-hidden="true">0${i+1}</span><p>${escape(step)}</p></li>`).join('')}</ol><div class="about-policy"><p>The maintainer sets the research agenda. Source authors and specialist contributors retain credit for their work.</p><p>${repoLink('docs/governance/README.md','Full governance guide')}${repoLink('docs/governance/independence-and-continuity.md','Independence and continuity')}${link('transparency.html','Metrics and their limits')}</p></div></section>
- <section class="container section participation split-panel about-connect" id="connect"><div class="feature-heading"><h2 id="connect-title">Bring a perspective.<br />Challenge an <span class="heading-accent">assumption</span>.</h2></div><div class="feature-summary"><p>Share a source, point out a gap or describe an engineering decision from your own experience.</p><p>${link('network.html','Find a way to contribute')}</p></div></section><div class="container about-reference"><details><summary>Repository introduction and technical scope</summary><div class="prose">${repository}</div></details></div>`
+ const identity=`<h3>What FinKore does</h3>
+   ${prose(section(text(root,'docs/institutional/positioning.md'),'## Identity').split('\n\n')[0],'docs/institutional/positioning.md')}
+   <div class="responsibility"><span>01</span><h4>Experts</h4>Study software implementations, read research and preserve professional experience. ${link('evidence.html','Explore evidence')}</div>
+   <div class="responsibility"><span>02</span><h4>Core</h4>Define financial rules and publish cases engineers can run in their own systems. ${link('core.html','Explore the contract')}</div>
+   <div class="responsibility"><span>03</span><h4>Network</h4>Share a source, suggest a correction or join a discussion. ${link('network.html','Contribute a perspective')}</div>
+   <h3>Our mission</h3>${prose(section(mission,'## Mission').split('\n\n')[0],missionPath)}
+   <h3>Our vision</h3>${prose(section(mission,'## Vision').split('\n\n')[0],missionPath)}`
+ const governance=`<h3>How FinKore reviews changes</h3>
+   <p>Will Gittens makes final decisions on changes under the contributor policy. The review depends on what the change affects.</p>
+   <p>${link('methodology.html','Follow the research method')} ${link('contributing.html','Read the contributor policy')}</p>
+   <ol class="review-steps">${steps.map((step,i)=>`<li>0${i+1} ${escape(step)}</li>`).join('')}</ol>
+   <p>The maintainer sets the research agenda. Source authors and specialist contributors retain credit for their work.</p>
+   <p>${repoLink('docs/governance/README.md','Full governance guide')} ${repoLink('docs/governance/independence-and-continuity.md','Independence and continuity')} ${link('transparency.html','Metrics and their limits')}</p>`
+ const bio=`
+   <img class="portrait" src="img/bio-will-gittens.jpg" alt="Will Gittens, Founder and Lead Maintainer of FinKore" width="600" height="750" loading="lazy" decoding="async" />
+   ${prose(introduction,assetPath)}`
+ const career=`<details id="professional-journey"><summary id="career-title">Professional background</summary>
+   ${prose(biography(root,'BIO-FINANCE-FIRST'),assetPath)}
+   <div id="expertise"><h3 id="expertise-title">Current focus</h3>${profile('Introduction')}
+   ${focus.map(heading=>`<h4>${escape(heading)}</h4>${profile(heading)}`).join('')}${profile('FinKore connection')}</div>
+ </details>`
+ const credits=`<h3>Contributors and sources</h3>
+   <p>Software authors, researchers, experienced engineers and financial specialists retain credit for their contributions. Professional accounts and scoped consultation do not establish whole-Core validation.</p>
+   <p>${link('legacy.html','Preserved professional experience')} ${link('reviews.html','Scoped specialist perspectives')}</p>`
+ const work=`<details id="work"><summary id="work-title">Engineering cases</summary>
+   <ul>${entries.map(e=>`<li id="${e.id.toLowerCase()}">${link(e.href,e.title)}</li>`).join('')}</ul>
+   <p>${repoLink(portfolioPath,'Complete contribution portfolio')}</p></details>`
+ return {identity,governance,bio,career,work,credits,repository}
+}
+
+export function aboutContent(root,selected=selection(root),editorial=publicEditorial(root)){
+ const includeStudy=editorial.publications.some(p=>p.id===study.id&&p.href===study.href&&isActivePublicArticle(p))
+ const {bio,career,work,credits,...sources}=aboutSources(root,selected)
+ const profile=`<details><summary>In Will’s words</summary>${bio}${credits}</details>${career}${work}`
+ return aboutPage({...sources,profile,includeStudy})
+}
+
+// Index the same institutional sources independently of the rotating stories,
+// interview prompts and case-study summaries. Those have their own search records.
+function aboutSearchText(root,selected){
+ const {identity,governance,bio,career,work,credits,repository}=aboutSources(root,selected)
+ return `About FinKore <h1>Financial software. Open to investigation.</h1>
+   Who maintains FinKore, how we investigate financial software, and how to contribute.
+   What we do Who is involved How we work
+   <section id="what">${identity}</section>
+   <section id="who"><h2>FinKore’s founder</h2><h3>Will Gittens</h3>Founder and Lead Maintainer
+   Read the engineering portfolio Connect on LinkedIn ${bio}${career}${work}${credits}</section>
+   <section id="how">${governance}</section>
+   <h2>Bring a perspective. Challenge an assumption<span>.</span></h2>
+   Share a source, point out a gap or describe an engineering decision from your own experience.
+   Find a way to contribute Repository introduction and technical scope ${repository}`
 }
 export function evidenceBody(root,editorial,questionArticles,selected=selection(root),content=json(root,PROJECTION)){
  const publications=editorial.publications
@@ -406,6 +458,21 @@ function coreDirectory(publications){
 }
 export function coreBody(editorial){
  return corePage(editorial.publications,coreDirectory(editorial.publications)+projectResources())
+}
+
+// Keep established public channels searchable independently of the changing feature.
+function networkChannels(root){
+ return `<section class="container section"><div class="section-intro"><h2>${renderLearnHeading('Ways to contribute')}</h2><p>Bring a financial software question, a useful source or an account of a decision you helped make. Include context and share only material you have permission to publish.</p></div><div class="participation-routes">${[['evidence.html','Implementation or academic evidence','Link the source and explain what you examined and observed.'],['legacy-001-elaine-richardson.html','Read Elaine Richardson’s interview','A first-hand account of mainframes, business rules and migration.'],['reviews.html','A specialist perspective','Identify the question you can address and the limits of your review.'],['contributing.html','Technical work or criticism','Clarify a rule, propose a case, improve documentation or challenge an interpretation.']].map(([href,title,description])=>`<article><h3>${link(href,title)}</h3><p>${description}</p></article>`).join('')}</div><p>${external('https://github.com/willgittens/FinKore/discussions','Join a discussion')}${external('https://github.com/willgittens/FinKore/issues','Report a correction or propose a change')}${link('contributing.html','Read the contribution guide')}</p><p>${external('https://github.com/willgittens/FinKore/discussions/42','Share your experience on GitHub (public)')} Share only context you have permission to make public. You can arrange an interview privately and review the account before deciding whether to approve publication.</p>${readingContext('Review one thing.',prose(section(text(root,'docs/institutional/relaunch/participation.md'),'## Review one thing'),'docs/institutional/relaunch/participation.md'),{id:'scoped-review',plain:true})}${readingContext('Suggest a correction',`<p>Link the claim, explain what is missing and share evidence you can make public. Use the ${repoLink('SECURITY.md','Security Policy')} to report exploitable defects privately.</p>`,{plain:true})}<section class="program-status"><h2>Programs in development.</h2><details id="club"><summary>FinKore Club</summary><p>Discussions are available. Regular events and formal membership are not established offerings.</p></details><details id="contests"><summary>FinKore Contests</summary><p>Planned. No open contest, published challenge rules or available prize is announced here.</p></details><details id="angel"><summary>FinKore Angel</summary><p>Under development. No grants, applications, funding commitment or investment service is available.</p></details></section></section>`+recommendedReading('network',[])
+}
+
+export function networkContent(root){
+ const questions=json(root,'docs/institutional/website/network-questions.json')
+ return networkPage(networkModel(questions),networkChannels(root))
+}
+
+export function renderNetwork(root){
+ const page=PORTAL_PAGES.find(x=>x.kind==='network')
+ return preserveAnchors(root,page.path,shell(page,networkContent(root),readLearnAssetVersion(root)))
 }
 
 function pageContent(root,page,selected,content,editorial,questionArticles,articles){
@@ -437,10 +504,10 @@ function pageContent(root,page,selected,content,editorial,questionArticles,artic
   const metrics=json(root,'learn/data/metrics.json'),history=json(root,'learn/data/metrics-history/index.json')
   return open+`<section class="container section">${readingContext('Counts describe a bounded corpus.',`<p>These values are generated from canonical records. Units, unavailable values, historical execution and independent validation remain separate. There is no combined quality score.</p><p class="meta">Source content fingerprint <code>${escape(metrics.source_baseline.digest.slice(0,12))}</code>. Build completion describes metadata generation, not perpetual freshness or financial execution.</p>`)}<h2>Investigation progress.</h2><div class="two-column"><div><h3>Registered code readings</h3>${distribution(root,'code.reading_status')}</div><div><h3>Reading extent for retained research sources</h3>${distribution(root,'research.reading_extent')}</div></div><h2 class="section-spacer">${renderLearnHeading('Inspect each definition.')}</h2>${[...new Set(metrics.metrics.map(m=>m.category))].map(category=>`<section class="metric-group"><h3>${escape(category.replaceAll('_',' '))}</h3><div class="metric-details">${metrics.metrics.filter(m=>m.category===category).map(m=>metric(root,m.id,{detail:true})).join('')}</div></section>`).join('')}<h2 class="section-spacer">History begins with an observation.</h2><p>There is one recorded baseline. A growth chart would imply measurements that do not exist, so none is shown. Changed denominators, corrections and definitions must be explained before interpreting future differences.</p><ul>${history.snapshots.map(s=>`<li>${escape(s.date)} · ${escape(s.kind)} · <a href="data/metrics-history/${escape(s.path)}">${escape(s.id)}</a></li>`).join('')}</ul><h2>Reproduce and question the numbers.</h2><p><a href="data/metrics.json">Public metrics manifest</a> · ${repoLink('docs/institutional/metrics/maintenance.md','Generation and non-writing checks')} · ${repoLink('docs/institutional/metrics/metric-definitions.md','All definitions and audit')}</p></section>`
  }
- if(page.kind==='about')return aboutContent(root,selected)
+ if(page.kind==='about')return aboutContent(root,selected,editorial)
  if(page.kind==='publications')return publicationBody(root,editorial,articles)
- if(page.kind==='network')return open+`<section class="container section"><div class="section-intro"><h2>${renderLearnHeading('Ways to contribute')}</h2><p>Bring a financial software question, a useful source or an account of a decision you helped make. Include context and share only material you have permission to publish.</p></div><div class="participation-routes">${[['evidence.html','Implementation or academic evidence','Link the source and explain what you examined and observed.','evidence'],['legacy-001-elaine-richardson.html','Read Elaine Richardson’s interview','A first-hand account of mainframes, business rules and migration.','legacy'],['reviews.html','A specialist perspective','Identify the question you can address and the limits of your review.','reviews'],['contributing.html','Technical work or criticism','Clarify a rule, propose a case, improve documentation or challenge an interpretation.','contributing']].map(([href,title,description,imageKind])=>`<article>${imageKind?renderLearnCollectionImage(imageKind,{thumbnail:true}):renderLearnPlaceholder('card')}<h3>${link(href,title)}</h3><p>${description}</p></article>`).join('')}</div><p>${external('https://github.com/willgittens/FinKore/discussions','Join a discussion')}${external('https://github.com/willgittens/FinKore/issues','Report a correction or propose a change')}${link('contributing.html','Read the contribution guide')}</p><p>${external('https://github.com/willgittens/FinKore/discussions/42','Share your experience on GitHub (public)')} Share only context you have permission to make public. You can arrange an interview privately and review the account before deciding whether to approve publication.</p>${readingContext('Review one thing.',prose(section(text(root,'docs/institutional/relaunch/participation.md'),'## Review one thing'),'docs/institutional/relaunch/participation.md'),{id:'scoped-review',plain:true})}${readingContext('Suggest a correction',`<p>Link the claim, explain what is missing and share evidence you can make public. Use the ${repoLink('SECURITY.md','Security Policy')} to report exploitable defects privately.</p>`,{plain:true})}<section class="program-status"><h2>Programs in development.</h2><details id="club"><summary>FinKore Club</summary><p>Discussions are available. Regular events and formal membership are not established offerings.</p></details><details id="contests"><summary>FinKore Contests</summary><p>Planned. No open contest, published challenge rules or available prize is announced here.</p></details><details id="angel"><summary>FinKore Angel</summary><p>Under development. No grants, applications, funding commitment or investment service is available.</p></details></section></section>`
- if(page.kind==='search')return open+`<section class="container section"><form id="search-form" role="search" action="search.html" method="get"><div class="search-fields"><div><label for="search-query">Question, title or identifier</label><input id="search-query" name="q" type="search" autocomplete="off" placeholder="Try rounding" /></div><div><label for="search-collection">Collection or area</label><select id="search-collection" name="collection"><option value="">All public content</option>${['Code Evidence','Academic Research','Legacy Archive','Core','Founder','Institutional'].map(x=>`<option value="${escape(x)}">${escape(x)}</option>`).join('')}</select></div><button type="submit">Search</button></div></form><p id="search-status" role="status" aria-live="polite">Search loads only the site’s public index. It runs in your browser. Results may lead to a page or a section within a page.</p><div id="search-results" class="search-results"></div><noscript><p>Interactive search needs JavaScript. All public knowledge remains available through the collection directory below.</p></noscript><h2 class="section-spacer">Browse without a query.</h2>${collections()}<p>${link('core.html','Technical reference')}${link('founder.html','Founder portfolio')}${link('publications.html','Publications')}</p></section>`
+ if(page.kind==='network')return networkContent(root)
+ if(page.kind==='search')return searchPage()
  throw new Error('Unknown portal page type')
 }
 function validateMetrics(doc){
@@ -528,6 +595,7 @@ function archiveSearchText(main) {
 
 export function searchEntries(outputs,root,editorial={publications:[],topics:[]},articles=new Map()){
  const selected=selection(root),content=json(root,PROJECTION)
+ const about=aboutSearchText(root,selected)
  const entries=[];const all=new Map(LEARN_PAGES.map(p=>[p.output,{source:p.source,label:p.label,presentation:p.presentation,title:p.readerTitle??p.title??p.label,description:p.description,searchKeywords:p.searchKeywords,kind:p.presentation==='specification'||['learn/conformance.html','learn/agentic.html'].includes(p.output)?'Core':p.presentation?.startsWith('legacy')?'Legacy Archive':p.presentation==='research-archive'?'Academic Research':p.output.includes('founder')?'Founder':'Institutional'}]))
  for(const p of PORTAL_PAGES)all.set(p.path,{...p,kind:p.kind==='code'?'Code Evidence':p.kind==='finding'?(content.sources.find(s=>s.id===selected.findings.find(f=>'learn/'+f.path===p.path)?.id)?.kind==='research'?'Academic Research':'Code Evidence'):p.kind==='academic'?'Academic Research':p.kind==='core'?'Core':p.kind==='founder'?'Founder':'Institutional'})
  all.set('learn/coredoc.html',{title:'FinKore CoreDoc',description:'Financial principles, rules, rationale and evidence context.',kind:'Core'})
@@ -541,6 +609,10 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
   const withoutFeature=main.replace(/<section\b[^>]*id="(?:featured-investigations|financial-questions|portfolio-investigations)"[^>]*>[\s\S]*?<\/section>/g,'')
    .replace(/<a class="core-nav-intro(?: learn-nav-question)?" href="#(?:featured-engineering-investigations|kofbank|java-payment-core)">[^<]*<\/a>/g,'')
   const searchable=path==='learn/index.html'?p.description
+   :path==='learn/network.html'?opening('network',p.title,p.description,{visual:false})+networkChannels(root)
+   :path==='learn/about.html'?about
+   :path==='learn/agentic.html'?main.match(/<!-- Agentic source -->([\s\S]*?)<!-- End agentic source -->/)?.[1]??main
+   :path==='learn/architecture.html'?main.match(/<!-- Architecture source -->([\s\S]*?)<!-- End architecture source -->/)?.[1]??main
    :path==='learn/specification.html'?main.match(/<!-- Specification source -->([\s\S]*?)<!-- End specification source -->/)?.[1]??main
    :path==='learn/coredoc.html'?main.match(/<!-- CoreDoc source -->([\s\S]*?)<!-- End CoreDoc source -->/)?.[1]??main
    :path==='learn/core.html'?opening('core',p.title,p.description,{image:renderLearnCollectionImage('core')})+coreDirectory(editorial.publications)
@@ -553,7 +625,8 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
   const clean=plain(searchable),ids=[...new Set(searchable.match(/\b(?:CORE-\d{3}(?:\.\d+)?|[A-Z]+-[A-Z-]+-\d{3})\b/g)??[])]
   const source=p.presentation==='specification'?text(root,p.source):null
   const headings=[...new Set([...(p.label?[p.label]:[]),...[...searchable.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/g)].map(m=>plain(m[1]))])]
-  const keywords=[...ids,p.searchKeywords,p.presentation==='founder-portfolio'?'founder engineering portfolio':null].filter(Boolean).join(' ')
+  const auditTerms=path==='learn/spec-audit-changes.html'?'evidence of changed fields in financial records':null
+  const keywords=[...ids,p.searchKeywords,auditTerms,p.presentation==='founder-portfolio'?'founder engineering portfolio':null].filter(Boolean).join(' ')
   // Historical release bodies retain retired IDs; current discovery exposes bounded history metadata.
   entries.push({title:p.title,excerpt:p.description,collection:p.kind,href:basename(path),keywords:path==='learn/releases.html'?'Core release history and migration':keywords,headings,identifiers:[],content:path==='learn/releases.html'?'Core release history and migration':path==='learn/about.html'?clean:source!==null||path==='learn/conformance.html'?technicalSearchText(main,clean,plain):clean.slice(0,2200)})
   // Only an owning canonical clause can define an identifier. Incidental source
@@ -573,7 +646,6 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
    }
   }
  }
- const about=outputs.get('learn/about.html')
  const architecture=LEARN_PAGES.find(p=>p.presentation==='architecture')
  if(architecture){
   const source=text(root,architecture.source)
@@ -646,7 +718,7 @@ export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
   .map(p=>[p.id,renderArticle(root,p,editorial.publications)]))
  const questionArticles=new Map(eligibleReadings(editorial.publications).filter(p=>p.format==='article')
   .map(p=>[p.id,{href:p.href,content:articles.get(p.id).content}]))
- for(const p of PORTAL_PAGES)outputs.set(p.path,preserveAnchors(root,p.path,shell(p,pageContent(root,p,selected,content,editorial,questionArticles,articles)+(['evidence','core'].includes(p.kind)?'':recommendedReading(p.kind,editorial.publications)),version)))
+ for(const p of PORTAL_PAGES)outputs.set(p.path,preserveAnchors(root,p.path,shell(p,pageContent(root,p,selected,content,editorial,questionArticles,articles)+(['evidence','core','network','search'].includes(p.kind)?'':recommendedReading(p.kind,editorial.publications)),version)))
  const privacy={path:'learn/privacy.html',title:'Privacy and site boundaries',description:'Understand local search, static assets, external links and the limits of this source-code privacy assessment.',kind:'privacy'}
  outputs.set(privacy.path,shell(privacy,opening('Site information',privacy.title,privacy.description,{visual:false})+`<section class="container section prose"><h2>Local search and local assets.</h2><p>The site code uses no analytics, tracking pixels, advertising, visitor accounts, contact forms, cookies or browser storage. Search fetches a public same-site index and runs in your browser. Fonts, scripts, styles and images are served locally.</p><p>The Home and Engineering Prompts controls write only the selected public prompt text to your clipboard when you choose Copy prompt. The site does not read the clipboard or send prompts to an AI provider. You choose where to paste the text.</p><h2>Links and hosting.</h2><p>Following an external link takes you to another service with its own policies. External links use noreferrer and noopener. Hosting may keep operational logs; no hosting-side log or legal compliance audit is claimed here.</p><h2>Contribute safely.</h2><p>Use existing authorized contribution routes. Do not post private employment, participant, account or security-sensitive information publicly. ${repoLink('SECURITY.md','Security reporting')} and ${link('governance.html','governance guidance')} describe the relevant boundaries.</p></section>`,version))
  const extraRoutes=[]
@@ -654,9 +726,10 @@ export function buildPortal(root=ROOT,{check=false,refresh=false}={}){
  for(const topic of editorial.topics.filter(t=>editorial.publications.some(p=>p.topics.includes(t.id)))){const path='learn/topic-'+topic.id+'.html';outputs.set(path,shell({path,title:topic.label+' — publications',description:'Public reading paths for '+topic.label+', with sources and limitations.',kind:'topic'},renderTopic(topic,editorial.publications.filter(p=>p.topics.includes(topic.id))),version));extraRoutes.push(path)}
  rejectStaleEditorialOutputs(root,extraRoutes)
  const entries=searchEntries(outputs,root,editorial,articles)
- const index=serialize({schema_version:'1.1.0',entries})
- outputs.set('learn/data/search-index.json',index)
  const {catalog,cases}=specificationData(root)
+ const archive=searchArchive(root,content,editorial.publications,catalog,cases,outputs.get('learn/network.html'))
+ const index=serialize({schema_version:'1.1.0',entries}).replace(/\n}\n$/,()=>',\n  "archive": '+JSON.stringify(archive)+'\n}\n')
+ outputs.set('learn/data/search-index.json',index)
  outputs.set('learn/data/specifications.json',JSON.stringify(catalog)+'\n')
  outputs.set('learn/data/specification-cases.json',JSON.stringify(cases)+'\n')
  const unused=bindInteractionAssets(root,outputs,index,{check})
@@ -722,7 +795,7 @@ function preserveAnchors(root,path,html){
  }
  const labels={legacy:['legacy.html','Legacy Archive'],research:['academic.html','Academic Research'],'expert-review':['reviews.html','Expert Reviews'],contributors:['contributing.html','Contribute knowledge'],initiatives:['network.html','Participation and initiatives'],'angel-funding':['network.html#angel','Angel program status']}
  const aliases=missing.map(id=>{const [href,label]=labels[id]??['network.html',id.replaceAll('-',' ')];return `<a id="${escape(id)}" href="${href}">${escape(label)}</a>`}).join('')
- return html.replace('</main>',`<div class="container"><details><summary>Previously shared reading paths</summary><nav class="compatibility-links" aria-label="Previously shared reading paths">${aliases}</nav></details></div></main>`)
+ return html.replace('<!-- Network aliases -->',`<details><summary>Previously shared reading paths</summary><nav class="compatibility-links" aria-label="Previously shared reading paths">${aliases}</nav></details>`)
 }
 
 export function latestRelease(root){

@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "featuredId": "payments",
+  "items": [
+    {
+      "id": "payments",
+      "published": true,
+      "name": "Payments",
+      "headline": "One payment. Two receipts.",
+      "headlineAccent": "Two receipts.",
+      "preview": "A customer sees two confirmations for €7. Bring one question or name one record you would check before saying whether they paid twice.",
+      "body": "A customer tries to pay €7. The screen freezes. They try again. Two confirmations arrive.",
+      "title": "Did the customer pay twice?",
+      "detail": "A receipt tells us a message was sent. To find out how much money moved, someone has to connect each attempt to a financial record.",
+      "art": {
+        "file": "network/receipts",
+        "alt": "An adding machine with two receipts"
+      },
+      "source": "https://github.com/willgittens/FinKore/discussions/29",
+      "ref": "Discussion #29",
+      "claim": "Two confirmations prove that two payments were collected.",
+      "topic": {
+        "label": "Payments",
+        "notes": "Two confirmations after a retry are an illustration. The related discussion concerns concurrent requests and repeated instructions.",
+        "order": 11
+      },
+      "perspectives": {
+        "audit": {
+          "question": "Which record would convince you?",
+          "body": "A second receipt might be a copy. Ask what links each receipt to a payment and whether a later correction changed the balance."
+        },
+        "accounting": {
+          "question": "How many entries do you reconcile?",
+          "body": "Compare the customer’s statement with the merchant’s records. How would you distinguish one payment from two payments followed by a refund?"
+        },
+        "engineering": {
+          "question": "What happened after the retry?",
+          "body": "Trace both requests to the stored results. What would happen if the second arrived before the first finished?"
+        },
+        "support": {
+          "question": "What can you tell the customer now?",
+          "body": "Explain what you can confirm from the two receipts. Which detail would help locate both records without asking for private account information?"
+        }
+      },
+      "test": "Send the same payment instruction twice, with a delayed first response. Count the resulting financial entries and compare their references.",
+      "research": "Compare two anonymized receipts with the corresponding entries. Mark any attempt whose outcome is unknown.",
+      "discussion": "https://github.com/willgittens/FinKore/discussions/29"
+    },
+    {
+      "id": "approvals",
+      "published": true,
+      "name": "Approvals",
+      "headline": "New amount. Old approval.",
+      "headlineAccent": "Old approval.",
+      "preview": "An expense changes after approval. What record would you ask to see before relying on the badge?",
+      "body": "Maya approved an €80 expense. Someone later changed it to €180. The screen still shows a green approval badge.",
+      "title": "Which amount did Maya approve?",
+      "detail": "The badge alone leaves a gap. A reviewer needs to see the version Maya reviewed and the policy that applies when an expense changes.",
+      "art": {
+        "file": "network/approval",
+        "alt": "A stamped expense report and its revised copy"
+      },
+      "source": "coredoc.html#core-004",
+      "ref": "Approval integrity",
+      "claim": "The approval badge proves that Maya reviewed the new amount.",
+      "topic": {
+        "label": "Approval review",
+        "notes": "Check which facts and version an approval refers to after an edit.",
+        "order": 7
+      },
+      "perspectives": {
+        "audit": {
+          "question": "What exactly did Maya see?",
+          "body": "Look for the version linked to her decision. Can the original facts still be read after the edit?"
+        },
+        "accounting": {
+          "question": "Which amount is cleared for payment?",
+          "body": "Compare each version with the organization’s approval policy. What record would support the amount sent for payment?"
+        },
+        "engineering": {
+          "question": "Can the decision drift to another version?",
+          "body": "Change the amount after approval and inspect the link between the original decision and the revised expense."
+        },
+        "support": {
+          "question": "How would you explain the badge?",
+          "body": "Identify what the badge tells the submitter. What would you need to verify before telling them to expect €180?"
+        }
+      },
+      "test": "Approve an €80 draft and edit it to €180. Check which version the decision refers to and document the rule governing a new review.",
+      "research": "Compare the decision record and the edit history. Check whether each includes an amount and version."
+    },
+    {
+      "id": "allocation",
+      "published": true,
+      "name": "Allocation",
+      "headline": "Two cents. Three sellers.",
+      "headlineAccent": "Three sellers.",
+      "preview": "Two sellers report different payouts. How would you identify the person who received the extra cent?",
+      "body": "Ana, Ben and Cam share USD 0.02 with weights 2, 1 and 2, in that order. Two reports agree on the total but disagree on who was paid.",
+      "title": "Who gets the last cent?",
+      "detail": "In this example, Ana and Ben each get a cent and Cam gets zero. Another report gives Ana both cents. The totals match, but the recipients differ. A missing entry for Cam is different from a zero.",
+      "art": {
+        "file": "network/purses",
+        "alt": "Three open coin purses and two coins"
+      },
+      "source": "spec-money-allocation.html#money-allocation-009",
+      "ref": "Allocation rule",
+      "claim": "Matching the total proves that every seller was paid correctly.",
+      "topic": {
+        "label": "Test cases",
+        "notes": "For USD 0.02 and weights [2,1,2], FinKore expects ordered cents [1,1,0]. A comparison [2,0,0] conserves the total but changes who is paid.",
+        "order": 9
+      },
+      "perspectives": {
+        "audit": {
+          "question": "Is every recipient accounted for?",
+          "body": "A missing row and a zero payment look the same in a total. What record would establish that Cam was considered?"
+        },
+        "accounting": {
+          "question": "Which report should we reconcile?",
+          "body": "Match each amount to a seller and compare the order with the applicable rule. Where did Ben’s cent go?"
+        },
+        "engineering": {
+          "question": "What should the test compare?",
+          "body": "Check the size and order of the result as well as each amount. Which assertion catches the missing zero?"
+        },
+        "support": {
+          "question": "What would you say to Ben?",
+          "body": "Explain how a cent reaches a recipient. What do you need to know about the order before answering?"
+        }
+      },
+      "test": "Use USD 0.02 and weights [2,1,2]. Compare expected cents [1,1,0] with [2,0,0]. Also try omitting the final zero. Expect three entries. A missing third entry is not zero.",
+      "research": "Record the ordered inputs, precision and outputs of each policy. Check each amount, including the zero.",
+      "related": {
+        "label": "Allocation cases",
+        "href": "https://github.com/willgittens/FinKore/blob/main/conformance/money/allocation.json"
+      },
+      "testQuestion": "What would a test that checks only the total miss?"
+    },
+    {
+      "id": "migration",
+      "published": true,
+      "name": "Migration",
+      "headline": "Same invoice. New number.",
+      "headlineAccent": "New number.",
+      "preview": "An invoice gets a new number. Which record would you use to find the original?",
+      "body": "A migration gives a supplier invoice a new display number. A week later, a correction arrives with the old number.",
+      "title": "Can you still find the original invoice?",
+      "detail": "The number printed on the invoice changed. To apply a correction to the right record, the team needs a reliable way to follow the same invoice across both systems.",
+      "art": {
+        "file": "network/clock",
+        "alt": "An old tape drive, a clock and a server"
+      },
+      "source": "coredoc.html#core-005-1",
+      "ref": "Entity identity",
+      "claim": "A different invoice number must refer to a different invoice.",
+      "topic": {
+        "label": "Migration",
+        "notes": "A supplier invoice needs a traceable identity across a number change.",
+        "order": 10
+      },
+      "perspectives": {
+        "audit": {
+          "question": "Can you trace the correction?",
+          "body": "Find the evidence that connects the legacy reference with the current invoice and any adjustments."
+        },
+        "accounting": {
+          "question": "Could the invoice be counted twice?",
+          "body": "Reconcile both references with the supplier ledger. Which entries represent the same obligation?"
+        },
+        "engineering": {
+          "question": "What survived the migration?",
+          "body": "Test old references, renamed records and a second invoice with a similar number. What prevents a mistaken match?"
+        },
+        "support": {
+          "question": "What should a supplier quote?",
+          "body": "Can the team find the invoice using a reference from the original paperwork? Explain the next step without exposing private data."
+        }
+      },
+      "test": "Look up an anonymized invoice using its old and new numbers. Verify that both references resolve to the intended record and that unrelated invoices stay separate.",
+      "research": "Compare the old identifier, migration mapping and correction history. Record which links are independently verifiable."
+    }
+  ]
+}

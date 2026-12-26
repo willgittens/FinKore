@@ -14,7 +14,7 @@ its own authorization.
 
 The runtime remains static HTML, CSS, local images and fonts. CoreDoc's
 editorial reader and local exercises, Search, the prompt readers, the article and interview
-listings, Research & Evidence, Core, the Specifications index and the Publications category filter load
+listings, Research & Evidence, About, Network, Core, Architecture, Agentic, the Specifications index and the Publications category filter load
 page-specific JavaScript. Core uses synthetic local examples, including a bill
 split in integer cents. There is no framework, application server, database, analytics
 or new production dependency. Node 24 maintains artifacts; it is not a hosting
@@ -57,15 +57,34 @@ without changing the existing paths. Six M08 manuscripts were approved on
 2026-11-26 and now have local article routes; two remain held review drafts.
 The local tree at that handoff had 98 HTML routes. See [editorial architecture](../editorial/README.md).
 
-## Unified About presentation — 2026-12-06
+## Network
 
-`about.html` is the single illustrated What/Who/How presentation, combining the
-accepted institutional identity, founder assets and governance explanation. It
-reuses `initiative.jpg`, the approved founder portrait and `governance.jpg`, with
-short visible sections, native section links and optional professional/technical
-details. The complete repository introduction remains inside the technical notes,
-preserving its original anchors and attribution. It is now portal-owned rather
-than a separate complete Markdown reader; canonical Markdown remains authoritative.
+The portal generates `network.html` from the [editorial questions](network-questions.json),
+the participation guide in `learn/js/network-guide.js` and the established
+review and contribution channels. The questions illustrate discussion topics.
+Their prompts do not grant publication permission or create financial requirements.
+The search entry continues to describe the public participation routes.
+
+The reader and source links are static. Two deferred local scripts enhance
+them with selectors and one prompt editor, including when opening the HTML
+directly. The story, notes and prompt edits live in memory only. Story and
+contribution excerpts require separate opt-ins. The visitor decides what
+to copy or post. See [Network maintenance](maintenance.md#network-questions).
+
+## About FinKore
+
+`about.html` combines the project history, mission, professional accounts and
+participation paths. The portal builds every reading into the article using
+`learn/js/about-view.js`. About alone loads the local selector and prompt
+editor in `about.js`. It shares the edition navigation, footer and typefaces.
+The two-cent exercise comes from CoreDoc. A separate link leads to a published
+allocation case with different inputs.
+
+The institutional sources still supply the approved biography, professional
+profile, governance and complete repository introduction. Native disclosures
+preserve the earlier details, portrait, attribution and fragments. Search uses
+the institutional source text independently of the changing reading selections
+so the article and interview entries retain their own search terms.
 
 `founder.html`, `governance.html` and `initiative.html` are finite static compatibility
 routes, with exact HTML refresh destinations to `about.html#who`, `#how` and `#what`,

@@ -355,7 +355,13 @@ test('generates registered canonical documents deterministically and checks drif
     }
     assert.ok(html.includes(`href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer"`))
     assert.doesNotMatch(html, /(?:href|src)="\.\.\//)
-    if (page.output === 'learn/specification.html') {
+    if (page.output === 'learn/agentic.html') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/agentic.js">'])
+      assert.doesNotMatch(html, /<form|onclick=/)
+    } else if (page.presentation === 'architecture') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/architecture.js">'])
+      assert.doesNotMatch(html, /<form|onclick=/)
+    } else if (page.output === 'learn/specification.html') {
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/specifications.js">'])
       assert.doesNotMatch(html, /<button|<form/)
     } else if (!['engineering-prompts','legacy-interview','legacy-archive'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
@@ -377,7 +383,7 @@ test('generates registered canonical documents deterministically and checks drif
   assert.match(network, /href="network.html" aria-current="page">Network<\/a>/)
   const originalNetwork = readFileSync(new URL('learn/network.html', repository), 'utf8')
   assert.equal(network.match(/<main\b[\s\S]*?<\/main>/)[0], originalNetwork.match(/<main\b[\s\S]*?<\/main>/)[0])
-  for (const staleNetwork of [network.replace('aria-current="page"', ''), network.replace(/portal.css\?v=[^"]+/, 'portal.css?v=invalid')]) {
+  for (const staleNetwork of [network.replace('aria-current="page"', ''), network.replace(/network-edition.css\?v=[^"]+/, 'network-edition.css?v=invalid')]) {
     writeFileSync(networkPath, staleNetwork)
     assert.throws(() => buildLearnPages(root, { check: true }), /learn\/network.html/)
     assert.equal(readFileSync(networkPath, 'utf8'), staleNetwork)
@@ -460,7 +466,8 @@ test('accepted architectural reader preserves accessible diagrams, one reading b
  assert.equal((html.match(/<pre tabindex="0" role="region"/g)||[]).length,4)
  assert.equal((html.match(/class="reading-note"/g)||[]).length,1)
  for(const href of ['applied-auditability.html','applied-monetary-integrity.html','article-contract-execution-boundary.html','article-inspectable-conformance-claim.html'])assert.ok(html.includes('href="'+href+'"'))
- assert.doesNotMatch(html,/<script\b|SoftwareApplication|datePublished|noindex|Review draft/)
+ assert.deepEqual(html.match(/<script\b[^>]*>/g),['<script type="module" src="js/architecture.js">'])
+ assert.doesNotMatch(html,/SoftwareApplication|datePublished|noindex|Review draft/)
 })
 
 test('architecture introduction links existing financial sources and preserves the complete accepted chapter',()=>{
