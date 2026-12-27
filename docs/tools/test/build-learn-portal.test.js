@@ -3,6 +3,7 @@
 // metadata in disposable fixtures; no financial behavior is defined or executed.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {cpSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync,rmSync,symlinkSync,existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
@@ -62,7 +63,19 @@ test('Home follows the editorial order, preserves deep links and renders the two
  assert.ok(positions.every((position,index)=>position>(positions[index-1]??-1)))
  assert.match(html,/<h1 id="hero-title">What happens when you <span>transfer €7\?<\/span><\/h1>/)
  assert.match(html,/src="img\/home\/transfer.webp"[^>]+fetchpriority="high"/)
- assert.match(html,/<video src="img\/FinkoreConcept\.mp4"[^>]* autoplay muted playsinline controls\b/)
+ const teaser=html.match(/<section id="concept-video"[\s\S]*?<\/section>/)[0]
+ assert.equal((teaser.match(/<video\b/g)??[]).length,1)
+ assert.match(teaser,/<video width="1280" height="720" autoplay muted playsinline controls preload="auto"/)
+ assert.doesNotMatch(teaser,/<video[^>]*\ssrc=/)
+ assert.equal((teaser.match(/<source\b/g)??[]).length,1)
+ const asset=path=>{
+  const hash=createHash('sha256').update(readFileSync(join(root,'learn',path))).digest('hex')
+  return path+'?v='+hash.slice(0,12)
+ }
+ const video=asset('img/FinkoreConcept.mp4')
+ assert.ok(teaser.includes('data-poster="'+asset('img/home/concept.webp')+'"'))
+ assert.ok(teaser.includes('<source src="'+video+'" type="video/mp4" media="not all and (scripting: enabled)"'))
+ assert.ok(teaser.includes('<a href="'+video+'">'))
  assert.equal((html.match(/width="768" height="512"/g)??[]).length,3)
  assert.equal((html.match(/width="384" height="256"/g)??[]).length,5)
  assert.match(html,/srcset="img\/home\/transfer-384.webp 384w, img\/home\/transfer.webp 768w"/)
@@ -469,6 +482,129 @@ test('publication metadata derives the canonical release and does not invent fin
  assert.match(result.outputs.get('learn/feed.xml'),new RegExp(release.id.replace('core-','finkore-core-')))
  assert.doesNotMatch(result.outputs.get('learn/feed.xml'),/<pubDate>/)
 })
+test('Home teaser keeps the MP4 index before the media payload',()=>{
+ const bytes=readFileSync(join(ROOT,'learn/img/FinkoreConcept.mp4'))
+ const boxes=[]
+ for(let offset=0;offset<bytes.length;){
+  const size=bytes.readUInt32BE(offset)
+  assert.ok(size>=8 && offset+size<=bytes.length)
+  boxes.push(bytes.toString('ascii',offset+4,offset+8))
+  offset+=size
+ }
+ assert.equal(boxes[0],'ftyp')
+ assert.ok(boxes.includes('moov') && boxes.indexOf('moov')<boxes.indexOf('mdat'))
+})
+
+test('Home teaser prepares once, respects user playback and retains controls after autoplay denial',async()=>{
+ for(const mode of ['scroll','direct','manual','blocked','slow','native','no observer']){
+  const observers=[],source={media:'not all and (scripting: enabled)',src:'movie.mp4'}
+  const events=new Map()
+  let plays=0,loads=0
+  const video={
+   autoplay:true,muted:true,controls:true,dataset:{poster:'still.webp'},
+   readyState:mode==='slow'?2:4,HAVE_ENOUGH_DATA:4,buffered:{length:0},
+   querySelector:()=>source,hasAttribute:()=>loads>0,
+   set src(value){assert.equal(value,source.src);loads++},
+   addEventListener(name,fn){events.set(name,fn)},
+   removeEventListener(name,fn){if(events.get(name)===fn)events.delete(name)},
+   async play(){plays++;if(mode==='blocked')throw Error('Autoplay denied')}
+  }
+  class Observer {
+   constructor(fn,options){this.fn=fn;this.options=options;observers.push(this)}
+   observe(node){assert.equal(node,video);this.active=true}
+   disconnect(){this.active=false}
+   enter(){if(this.active)this.fn([{isIntersecting:true}])}
+  }
+  const window={removeEventListener(){}}
+  if(mode!=='no observer')window.IntersectionObserver=Observer
+  vm.runInNewContext(read(ROOT,'learn/js/transfer.js'),{
+   document:{readyState:'complete',fonts:{ready:Promise.resolve()},querySelector:s=>s==='#concept-video video'?video:null},
+   requestAnimationFrame:callback=>callback(),
+   window,IntersectionObserver:Observer,matchMedia:()=>({matches:mode==='native'})
+  })
+  await Promise.resolve()
+  if(mode==='native'||mode==='no observer'){
+   assert.equal(observers.length,0)
+   assert.equal(loads,mode==='native'?0:1)
+   assert.ok(video.autoplay)
+   continue
+  }
+  assert.equal(loads,0)
+  const near=observers.find(o=>o.options?.rootMargin==='600px 0px')
+  const visible=observers.find(o=>!o.options)
+  if(mode!=='direct'){
+   near.enter()
+   assert.equal(loads,1)
+   assert.equal(plays,0)
+   assert.equal(video.autoplay,false)
+  }
+  if(mode==='manual')events.get('play')()
+  visible.enter()
+  if(mode==='slow'){
+   video.buffered={length:1,end:()=>0.5}
+   events.get('progress')()
+   assert.equal(plays,0)
+   video.buffered.end=()=>1
+   events.get('progress')()
+   assert.ok(!events.has('progress'))
+  }
+  video.muted=false
+  near.enter()
+  visible.enter()
+  await Promise.resolve()
+  assert.equal(video.poster,'still.webp')
+  assert.equal(loads,1)
+  assert.equal(plays,mode==='manual'?0:1)
+  assert.equal(video.muted,false)
+  assert.ok(video.controls)
+ }
+})
+
+test('local MP4 delivery supports native seeking without changing the cache policy for other files',async t=>{
+ const root=mkdtempSync(join(tmpdir(),'finkore-video-'))
+ t.after(()=>rmSync(root,{recursive:true,force:true}))
+ writeFileSync(join(root,'clip.mp4'),'0123456789')
+ writeFileSync(join(root,'index.html'),'index')
+ const server=previewServer(root)
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+ t.after(()=>new Promise(resolve=>server.close(resolve)))
+ const base='http://127.0.0.1:'+server.address().port
+ const url=base+'/clip.mp4?v=123456abcdef'
+ const head=await fetch(url,{method:'HEAD'})
+ assert.equal(head.status,200)
+ assert.equal(head.headers.get('accept-ranges'),'bytes')
+ assert.equal(head.headers.get('content-length'),'10')
+ assert.equal(head.headers.get('content-type'),'video/mp4')
+ assert.equal(head.headers.get('cache-control'),'private, max-age=3600')
+ assert.equal(await head.text(),'')
+ const etag=head.headers.get('etag')
+ assert.ok(etag)
+ for(const [range,expected,body] of [['0-0','0-0','0'],['2-5','2-5','2345'],['7-','7-9','789'],['-2','8-9','89'],['6-25','6-9','6789'],['-20','0-9','0123456789']]){
+  const res=await fetch(url,{headers:{Range:'bytes='+range,'If-Range':etag}})
+  assert.equal(res.status,206)
+  assert.equal(res.headers.get('content-range'),'bytes '+expected+'/10')
+  assert.equal(res.headers.get('content-length'),String(body.length))
+  assert.equal(res.headers.get('content-encoding'),null)
+  assert.equal(await res.text(),body)
+ }
+ for(const range of ['10-','8-5','-0']){
+  const res=await fetch(url,{headers:{Range:'bytes='+range}})
+  assert.equal(res.status,416)
+  assert.equal(res.headers.get('content-range'),'bytes */10')
+  assert.equal(await res.text(),'')
+ }
+ for(const headers of [{},{Range:'bytes=1-2,4-5'},{Range:'bytes=1-','If-Range':'"old"'}]){
+  const res=await fetch(url,{headers})
+  assert.equal(res.status,200)
+  assert.equal(await res.text(),'0123456789')
+ }
+ assert.equal((await fetch(url,{headers:{'If-None-Match':etag}})).status,304)
+ assert.equal((await fetch(base+'/clip.mp4',{method:'HEAD'})).headers.get('cache-control'),'no-cache')
+ const other=await fetch(base+'/',{headers:{Range:'bytes=1-'}})
+ assert.equal(other.headers.get('cache-control'),'no-store')
+ assert.equal(await other.text(),'index')
+})
+
 test('local preview serves static files only and rejects outside symlinks and unsupported methods',async t=>{
  const root=mkdtempSync(join(tmpdir(),'finkore-preview-')),outside=mkdtempSync(join(tmpdir(),'finkore-preview-outside-'))
  t.after(()=>{rmSync(root,{recursive:true,force:true});rmSync(outside,{recursive:true,force:true})})

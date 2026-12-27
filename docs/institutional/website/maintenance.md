@@ -293,7 +293,16 @@ Run `node --test docs/tools/test/learn-conformance.test.js` with
 `build-learn-portal.js` supplies the shell, publication eligibility filter,
 compatibility fragments and search summary. `learn-home.js` renders the edition,
 including `learn/img/FinkoreConcept.mp4` between the cover and Research & Evidence.
-Check muted inline autoplay and native playback controls on desktop and mobile.
+The Home script in `learn/js/transfer.js` prepares the MP4 and its first-frame
+poster within 600 px after the cover loads. Direct arrivals can start immediately.
+With scripting disabled, the browser selects the MP4 source natively. Check
+muted inline autoplay, pause, unmute and seeking on desktop and mobile.
+Keep the MP4 index before the media payload. When replacing either asset,
+update its 12-character SHA-256 query key in `learn-home.js` and rebuild with
+`npm run website:build`. The preview streams single byte ranges for MP4 and
+caches versioned video privately for one hour.
+The optimized video is a derivative without the original C2PA manifest. Retain
+the source with its provenance metadata separately and do not transfer provenance claims to a new cut.
 The A1 readers reuse the header, footer and local
 fonts from `learn/css/home.css`. Change
 the cover, research questions and interview selections in that template.
