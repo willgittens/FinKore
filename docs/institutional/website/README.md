@@ -299,7 +299,7 @@ record design acceptance separately from pending deployment authorization.
 
 ## Homepage presentation
 
-The editorial Home uses the cover, Research & Evidence, Legacy Archive,
+The editorial Home uses the cover, FinKore concept video, Research & Evidence, Legacy Archive,
 FinKore Core and navigation footer in that order. The cover and Publications
 share the eligible investigation records. The Core section asks the reader to check
 the direction of a transfer and then consider a separate interruption. Its

@@ -219,6 +219,11 @@ export function renderHome(publications, readReader, compatibility) {
     <div class="masthead"><p>Financial software. <span>Open to investigation.</span></p>
       <p>Independent research, interviews and verifiable rules for financial software.</p></div>
     ${renderCover(records)}
+    <section id="concept-video" aria-label="FinKore concept">
+      <video src="img/FinkoreConcept.mp4" width="1280" height="720" autoplay muted playsinline controls aria-label="FinKore concept">
+        <a href="img/FinkoreConcept.mp4">Watch the FinKore concept video</a>
+      </video>
+    </section>
     ${research()}
     ${legacy(records, readReader)}
     ${compatibility}

@@ -57,11 +57,12 @@ test('internal readers and the editorial archive each reuse their global footer'
 })
 test('Home follows the editorial order, preserves deep links and renders the two illustrative transfer scenarios',t=>{
  const root=fixture(t),html=buildPortal(root).outputs.get('learn/index.html')
- const order=['featured-investigations','hero-title','financial-questions','home-legacy','architecture-entry','founder']
+ const order=['featured-investigations','hero-title','concept-video','financial-questions','home-legacy','architecture-entry','founder']
  const positions=order.map(id=>html.indexOf('id="'+id+'"'))
  assert.ok(positions.every((position,index)=>position>(positions[index-1]??-1)))
  assert.match(html,/<h1 id="hero-title">What happens when you <span>transfer €7\?<\/span><\/h1>/)
  assert.match(html,/src="img\/home\/transfer.webp"[^>]+fetchpriority="high"/)
+ assert.match(html,/<video src="img\/FinkoreConcept\.mp4"[^>]* autoplay muted playsinline controls\b/)
  assert.equal((html.match(/width="768" height="512"/g)??[]).length,3)
  assert.equal((html.match(/width="384" height="256"/g)??[]).length,5)
  assert.match(html,/srcset="img\/home\/transfer-384.webp 384w, img\/home\/transfer.webp 768w"/)
@@ -476,6 +477,8 @@ test('local preview serves static files only and rejects outside symlinks and un
  const base=`http://127.0.0.1:${server.address().port}`
  const home=await fetch(base+'/');assert.equal(home.status,200);assert.match(home.headers.get('content-type'),/text\/html/);assert.equal(home.headers.get('x-content-type-options'),'nosniff');assert.match(await home.text(),/Local review/)
  assert.equal((await fetch(base+'/',{method:'HEAD'})).status,200)
+ writeFileSync(join(root,'concept.mp4'),'')
+ assert.equal((await fetch(base+'/concept.mp4',{method:'HEAD'})).headers.get('content-type'),'video/mp4')
  assert.equal((await fetch(base+'/',{method:'POST'})).status,405)
  const escaped=await fetch(base+'/outside.txt');assert.equal(escaped.status,404);assert.doesNotMatch(await escaped.text(),/PRIVATE_VALUE/)
  assert.equal((await fetch(base+'/%00')).status,404)

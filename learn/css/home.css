@@ -134,6 +134,19 @@ html { scroll-padding-top: 1rem; }
 .cover-stories article:last-child .deck { max-width: 15.5em; }
 .cover-stories .credit { font-size: .8125rem; color: var(--muted); margin-top: .625rem; }
 
+#concept-video {
+  margin-bottom: 2.625rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--surface) 75%, var(--line));
+  border-radius: 1rem;
+}
+#concept-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+}
+
 /* R4 */
 .research-grid { grid-template-columns: 38% 62%; margin-bottom: 2.875rem; }
 .research-grid > div { padding-right: var(--pad); }
@@ -387,6 +400,7 @@ html { scroll-padding-top: 1rem; }
 @media (max-width: 42rem) {
   .masthead p:first-child { font-size: 1.0625rem; }
   .cover { margin-block: 1rem 2rem; }
+  #concept-video { margin-bottom: 2rem; }
   .lead-story .deck, .archive .deck { font-size: 1rem; }
   .cover-stories article, .cover-stories article:first-child { grid-template-columns: minmax(0, 1fr) 32%; gap: .75rem; }
   .cover-stories article > div { display: contents; }

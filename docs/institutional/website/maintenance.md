@@ -270,8 +270,10 @@ headings retain their original content and reading hierarchy.
 ### Editorial Home
 
 `build-learn-portal.js` supplies the shell, publication eligibility filter,
-compatibility fragments and search summary. `learn-home.js` owns the five
-parts of the edition. The A1 readers reuse the header, footer and local
+compatibility fragments and search summary. `learn-home.js` renders the edition,
+including `learn/img/FinkoreConcept.mp4` between the cover and Research & Evidence.
+Check muted inline autoplay and native playback controls on desktop and mobile.
+The A1 readers reuse the header, footer and local
 fonts from `learn/css/home.css`. Change
 the cover, research questions and interview selections in that template.
 The lead links to PUB-0023, where €7 is illustrative and the local test used
