@@ -7,7 +7,7 @@
   const collection=document.getElementById('search-collection')
   const results=document.getElementById('search-results')
   const status=document.getElementById('search-status')
-  if(!form||!input||!collection||!results||!status)return
+  const reader=form&&input&&collection&&results&&status
 
   const declaredIndex=document.currentScript?.getAttribute('data-index')??null
 
@@ -286,8 +286,8 @@
     entries=data.entries.map(entry=>prepare(entry,termCache))
     return data.archive
   }
-  const archive=document.getElementById('archive')
-  if(archive){start(archive);return}
+  const archive=reader&&document.getElementById('archive')
+  if(archive||!reader){start(archive);return}
 
   // Older form-only readers may still request the unversioned script.
   form.addEventListener('submit',event=>{event.preventDefault();rememberSearch();render()})
@@ -299,7 +299,7 @@
     .catch(()=>{state='failed';render();results.replaceChildren()})
 
   function start(root){
-    const $=selector=>root.querySelector(selector)
+    const $=selector=>root?.querySelector(selector)
     const all=selector=>[...root.querySelectorAll(selector)]
     const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
     const html=(selector,value)=>{$(selector).innerHTML=value}
@@ -344,8 +344,21 @@
     const pageSize=6
     let library=[],paths=[],pairs=[],filtered=[],visible=[],saved=[]
     let selected,filters,count,pathIndex=0,step=0,stepLimit=6,opener,openerKey,timer
+    const alpha=(a,b)=>compareText(a.titleKey,b.titleKey)||compareText(a.uid,b.uid)
+    let pending,notebook
+    // The full reader and the on-demand header share a single index, ranker and
+    // set of metadata. The header never initializes the editor on other pages.
+    function getArchive(){
+      pending??=loadIndex().then(data=>{
+        index(data)
+        return {library,paths,types,topics:Object.keys(topics),matches}
+      }).catch(error=>{pending=null;throw error})
+      return pending
+    }
+    window.FinKoreSearch={getArchive}
+    if(!root)return
     function index(data){
-      paths=data.paths
+      paths=data.paths.map(path=>({...path,slug:normalize(path.name).replaceAll(' ','-')}))
       pairs=data.pairings
       byId.clear()
       byEntry.clear()
@@ -409,9 +422,13 @@
       for(const key of ['type','topic'])selected[key]=(key==='type'?types:Object.keys(topics)).filter(x=>params.getAll(key).includes(x))
       sort.selectedIndex=[1,2].includes(+params.get('sort'))?+params.get('sort'):0
       count=history.state?.count??pageSize
-      pathIndex=history.state?.path??0
+      pathIndex=history.state?.path??requestedPath()
       step=history.state?.step??0
       stepLimit=pageSize
+    }
+    function requestedPath(){
+      const slug=new URLSearchParams(location.search).get('path')
+      return paths.findIndex(path=>path.slug===slug)+1
     }
     function remember(){
       const params=new URLSearchParams()
@@ -424,7 +441,7 @@
       if(query!==location.search)history.pushState(null,'','search.html'+query)
     }
     function position(){
-      history.replaceState({count,path:pathIndex,step},'')
+      history.replaceState({...history.state,count,path:pathIndex,step},'')
     }
     function active(){
       const chips=selected.type.map(t=>['type',t]).concat(selected.topic.map(t=>['topic',t]))
@@ -433,11 +450,9 @@
       return chips
     }
     const context=()=>[input.value.trim()||'All records',...active().map(([,label])=>label),sort.value].join(' / ')
-    const alpha=(a,b)=>compareText(a.titleKey,b.titleKey)||compareText(a.uid,b.uid)
-    function matches(){
-      const q=normalize(input.value)
+    function matches(query,{scope=0,match=0}={}){
+      const q=normalize(query)
       if(!q)return library
-      const {scope,match}=filters
       const id=trimPunctuation(q)
       const technical=/^[\w-]+(?:[./][\w-]+)+$/.test(id)||!!id.match(identifierPattern)
       // Preserve the question ranker and its vocabulary statistics. Supplemental
@@ -470,7 +485,7 @@
       return found.map(x=>x.r)
     }
     function narrow(){
-      const rows=matches().filter(r=>!collection.value||r.collection===collection.value)
+      const rows=matches(input.value,filters).filter(r=>!collection.value||r.collection===collection.value)
       const counts=new Map([...types,...Object.keys(topics),'FinKore','External sources'].map(t=>[t,0]))
       const add=x=>counts.set(x,counts.get(x)+1)
       filtered=rows.filter(r=>{
@@ -617,11 +632,13 @@
     }
     function tray(){
       const suggested=suggestions()
-      return `<p>Your sources stay in memory until you reload or leave this page.</p>${saved.length?
+      const duration=notebook?.canCarrySources()?'Your sources follow you in this tab until you clear them, reload Search or close the tab.':'Your sources stay in memory until you reload or leave this page.'
+      return `<p>${duration}</p>${saved.length?
         ordered(saved,false)+'<div class="links">'+button('Reverse order','reverse')+button('Clear selection','empty')+button('Ask your AI ↗','edit','','solid')+'</div>':
         '<p>Use + Select to collect sources across searches.</p>'+ (suggested.length?tag('Suggestions')+suggested.map(row).join('')+button('Keep suggestions','keep'):'')+button('Choose sources in Ask your AI ↗','edit')}`
     }
     function syncSaved(){
+      notebook?.saveSources(saved)
       for(const span of all('[data-count]'))span.textContent=saved.length
       html('#kept',tag('Your sources / '+saved.length)+(saved.length?sources(saved.slice(0,4)).map(r=>previewLink(r)).join(''):'<p>Keep sources from different searches and compare them in one prompt.</p>')+button('Review selection →','tray'))
       if(dialog.open&&dialog.dataset.view==='tray')html('#panel',tray())
@@ -817,6 +834,21 @@
       restore()
       draw(false)
     }
+    function openPanel(panel){
+      if(panel==='sources')modal('tray','Your sources.',tray())
+      if(panel==='filters'){modal('filters','Filters.','');draw(false)}
+      if(panel==='ask')editor(current())
+    }
+    function fromHeader(url){
+      const panel=url.searchParams.get('panel')
+      url.searchParams.delete('panel')
+      if(!panel||url.search){
+        history.pushState(null,'',url)
+        revisit()
+        if(!panel)goTo(url.hash==='#paths'?$('#paths'):$('#total'))
+      }
+      openPanel(panel)
+    }
     form.addEventListener('submit',event=>{
       event.preventDefault()
       search()
@@ -962,14 +994,33 @@
       status.textContent='Loading the public index. Search runs in your browser.'
       $('[data-do=retry]').hidden=true
       try{
-        index(await loadIndex())
+        const shared=import('./search-sources.js').catch(()=>null)
+        await getArchive()
+        notebook=await shared
+        if(notebook){
+          const restoreSources=()=>{
+            saved=ids(sources(notebook.sourceIds()))
+            syncSaved()
+          }
+          saved=ids(sources(notebook.sourceIds()))
+          window.FinKoreSearch.restoreSources=restoreSources
+        }
         state='ready'
+        window.FinKoreSearch.navigate=fromHeader
         renderPairs()
-        draw(!history.state?.count)
+        if(!history.state?.count)pathIndex=requestedPath()
+        draw(!history.state?.count&&!pathIndex)
         status.className='sr'
         $('#browse').hidden=true
         root.dataset.loaded=''
         if(location.hash==='#paths'||location.hash==='#matches')$(location.hash).scrollIntoView()
+        const url=new URL(location.href)
+        const panel=url.searchParams.get('panel')
+        if(panel){
+          url.searchParams.delete('panel')
+          history.replaceState(history.state,'',url)
+          openPanel(panel)
+        }
       }catch{
         state='failed'
         status.textContent='Search is unavailable. The public index could not be loaded. Try again or browse the collections below.'

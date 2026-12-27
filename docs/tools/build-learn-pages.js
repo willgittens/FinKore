@@ -5,12 +5,13 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior.
  */
+import {globalHeader,headerStyle,primaryNavigation} from './learn-header.js'
 import {opening as agenticOpening} from '../../learn/js/agentic-view.js'
 import {operations as moneySelection} from '../../learn/js/agentic-guide.js'
 import {opening as architectureOpening} from '../../learn/js/architecture-view.js'
 import {archiveModel,archiveReader} from './learn-legacy-index.js'
 import {interviewReader} from './learn-interviews.js'
-import {homeLogo,homeFooter} from './learn-home.js'
+import {homeFooter} from './learn-home.js'
 import {projectResources,renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
 import { renderArchitectureIllustration, renderArchitectureOverview, decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from './learn-architecture.js'
 import {createHash} from 'node:crypto'
@@ -55,13 +56,6 @@ destinations.set('README.md', 'learn/about.html')
 destinations.set('docs/coreDoc/core-doc.md', 'learn/coredoc.html')
 export const GITHUB_PROJECT_URL = 'https://github.com/willgittens/FinKore'
 export const GITHUB_FILE_BASE_URL = `${GITHUB_PROJECT_URL}/blob/main/`
-
-export function renderLearnNavigation({ current, home = false } = {}) {
-  const items = [['evidence','evidence.html','Research & Evidence'],['core','core.html','Core'],['publications','publications.html','Publications'],['about','about.html','About'],['network','network.html','Network'],['search','search.html','Search']]
-  const links = mobile => items.filter(([id]) => !(home && mobile && id === 'search')).map(([id,href,label]) => `<li><a href="${href}"${current === id ? ' aria-current="page"' : ''}>${label}</a></li>`).join('') + `<li><a href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`
-  const search = home ? '<a class="mobile-search" href="search.html">Search</a>' : ''
-  return `<nav aria-label="Primary navigation">${search}<ul class="nav-list nav-desktop">${links(false)}</ul><details class="nav-mobile"><summary class="nav-toggle"><span class="nav-toggle-label">Menu</span></summary><ul class="nav-list">${links(true)}</ul></details></nav>`
-}
 
 export function renderExpertsNavigation(current) {
   return `<nav class="experts-navigation" aria-label="Experts navigation">${[['evidence', 'Research & Evidence'], ['code-evidence', 'Code Evidence'], ['academic', 'Academic catalog'], ['research','Research'], ['legacy', 'Legacy'], ['reviews', 'Reviews']].map(([path, label]) => `<a href="${path}.html"${current === path ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`
@@ -461,20 +455,19 @@ function renderLegacyPage(page, markdown, doc, assetVersion, root) {
   <link rel="stylesheet" href="css/styles.css" />`
   if (edition) return versionLearnStylesheets(`${head}<link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/${edition}.css" /><script type="module" src="js/${edition}.js"></script>
+  ${headerStyle}
 </head><body class="${edition}-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header id="top" class="edition-header" tabindex="-1">
-    <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
-    ${renderLearnNavigation({home:true,current:'publications'})}
-  </header>
+  ${globalHeader(page.output)}
   <main id="main">${content}</main>
   ${homeFooter()}
 </body></html>`, assetVersion)
   return versionLearnStylesheets(`${head}<link rel="stylesheet" href="css/legacy.css" />${research ? '\n  <link rel="stylesheet" href="css/research.css" />' : ''}${reviews ? '\n  <link rel="stylesheet" href="css/reviews.css" />' : ''}
   <link rel="stylesheet" href="css/design.css" />
-</head><body id="top" class="legacy-page ${research ? 'research-page ' : ''}${page.presentation}">
+  ${headerStyle}
+</head><body class="legacy-page ${research ? 'research-page ' : ''}${page.presentation}">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="container header-layout"><a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>${renderLearnNavigation()}</div></header>
+  ${globalHeader(page.output)}
   <main id="main">${content}</main>
   <div class="container legacy-colophon"><a href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source ↗</a>${page.presentation==='review-report'?'<a href="reviews.html#reports">All reviews</a>':''}<a href="#top">Back to the top ↑</a></div>
   ${renderLearnFooter()}
@@ -668,14 +661,12 @@ function technicalIndex(source, directory='') {
   <link rel="stylesheet" href="css/coredoc-edition.css" />
   <link rel="stylesheet" href="css/${edition}.css" />
   <script type="module" src="js/${edition}.js"></script>
+  ${headerStyle}
 </head>
 ${agentic?'<body class="doc-edition">' : `<body class="doc-edition" itemscope itemtype="https://schema.org/WebPage" itemid="https://finkore.dev/architecture.html">
   <meta itemprop="url" content="https://finkore.dev/architecture.html" />`}
   <a class="skip-link" href="#main">Skip to content</a>
-  <header id="top" tabindex="-1" class="edition-header">
-    <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
-    ${renderLearnNavigation({home:true,current:'core'})}
-  </header>
+  ${globalHeader(agentic?'learn/agentic.html':'learn/architecture.html')}
   <main id="main">
     ${agentic?agenticOpening():architectureOpening()}
     <details id="original" class="core-reader learn-document">
@@ -696,13 +687,11 @@ function specificationIndex(source) {
   <link rel="stylesheet" href="css/coredoc-edition.css" />
   <link rel="stylesheet" href="css/specifications.css" />
   <script type="module" src="js/specifications.js"></script>
+  ${headerStyle}
 </head>
 <body class="doc-edition">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header id="top" tabindex="-1" class="edition-header">
-    <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
-    ${renderLearnNavigation({home:true,current:'core'})}
-  </header>
+  ${globalHeader('learn/specification.html')}
   <main id="main">
     <div class="doc-page" id="specifications">
       <div class="bar mast"><h1>Specifications<span>.</span></h1>
@@ -804,15 +793,11 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
   return versionLearnStylesheets(head+`  <link rel="stylesheet" href="css/coredoc.css" />
   <link rel="stylesheet" href="css/documents.css" />
   <link rel="stylesheet" href="css/design.css" />${engineering ? `\n  <script src="${promptScript}" defer></script>` : ''}
+  ${headerStyle}
 </head>
-<body id="top" class="core-reader learn-document">
+<body class="core-reader learn-document">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-layout">
-      <a class="brand" href="index.html" aria-label="FinKore home"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" decoding="async" /></a>
-      ${renderLearnNavigation({ current: page.presentation === 'specification' ? 'specification' : page.output === 'learn/where-to-start.html' ? 'start' : undefined })}
-    </div>
-  </header>
+  ${globalHeader(page.output)}
   <main id="main">${content}  </main>
   ${renderLearnFooter()}
 </body>
@@ -826,7 +811,7 @@ export function buildLearnPages(root = process.cwd(), { check = false } = {}) {
   const outputs = LEARN_PAGES.map(page => [page.output, renderLearnPage(page, readFileSync(resolve(root, page.source), 'utf8'), assetVersion, { evidence, root })])
   for (const path of LEARN_EDITORIAL_PAGES) {
     const html = readFileSync(resolve(root, path), 'utf8')
-    const next = html.replace(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/, renderLearnNavigation({ home: true, current: path === 'learn/network.html' ? 'network' : undefined })).replace(/<nav class="experts-navigation" aria-label="Experts navigation">[\s\S]*?<\/nav>/, renderExpertsNavigation(path === 'learn/reviews.html' ? 'reviews' : undefined)).replace(/href="([^"]+)"/g, (match, href) => {
+    const next = html.replace(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/, primaryNavigation(path)).replace(/<nav class="experts-navigation" aria-label="Experts navigation">[\s\S]*?<\/nav>/, renderExpertsNavigation(path === 'learn/reviews.html' ? 'reviews' : undefined)).replace(/href="([^"]+)"/g, (match, href) => {
       if (/^[a-z][a-z0-9+.-]*:|^#|^\//i.test(href)) return match
       return learnLink(path, href) !== href ? linkAttributes(path, href) : match
     })

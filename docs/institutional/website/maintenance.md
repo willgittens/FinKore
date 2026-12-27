@@ -117,7 +117,12 @@ Search runs in the browser. The original form parameters `q` and `collection`
 remain public. Repeated `type` and `topic` parameters select multiple facets.
 Scope, match mode, source and ordering use `scope`, `match`, `origin` and
 `sort`. Typing updates results locally. Submission or a filter change adds a
-history entry. The notebook and prompt drafts live only in page memory.
+history entry. Prompt drafts live only in page memory. A tab can carry selected
+public record IDs between readers using session storage. Clearing the selection
+or explicitly reloading Search resets it. The header remembers up to five
+recent queries of at most 160 characters in local storage when opening a
+result or continuing to Search. Readers can remove one or all recent queries.
+Blocked storage leaves the current page usable.
 Clipboard and text downloads require a reader action.
 
 `docs/tools/learn-search.js` supplies the exact Search shell content, reading
@@ -135,6 +140,27 @@ Run `npm run website:build` and the Search ranking tests. Set
 `FINKORE_TEST_CHROME` to a local Chrome executable to include the browser
 test. Check the versioned index size against the delivery verifier budget.
 The interaction profile compares the full Search document to its generator.
+
+### Shared navigation
+
+Maintain editorial links and illustrations in `learn/js/header-menus.js`.
+The generators use `docs/tools/learn-header.js` to emit the primary links and
+the illustrated All sections directory in a native popover. Its images load
+on demand. Check that the four groups open both from a local HTML file and
+with scripts disabled. Compatibility redirects have no header script.
+Over HTTP, `learn/js/header.js` enhances the same directory with in-page
+panels, reading shortcuts and instant search. Use `npm run website:preview`
+to check the modules and archive requests that require an HTTP origin.
+`instant-search.js` reuses the Search client and index. Check the existing
+`q`, `type` and `topic` facets, the `path` deep link and the `panel` entry
+points for filters, sources and the editor after a change.
+
+Declare reader shortcuts in `learn/js/header-context.js` using real selectors,
+stable IDs and optional short titles. Hidden sections are omitted. Test
+fragment history, reading progress, a short viewport and long labels, and
+keep the article and interview selection controls clear of the mobile bar.
+Include shared script and stylesheet bytes in performance comparisons against
+the original static-reader baseline above.
 
 The Home, Search and Engineering Prompts readers bind their interaction scripts
 to filenames derived from SHA-256 of their exact bytes. Search also binds the
@@ -276,7 +302,8 @@ Check `index.html#core-explorer` and `index.html#prompt-library` in addition
 to the default edition. Direct fragment navigation reveals the requested
 resource, including the four original prompt targets. The existing eight
 controls and visitor-initiated copy behavior retain their exact Home
-interaction profile. Search runs on its own page. Check mobile navigation
+interaction profile. The header opens instant results on demand and links
+to the full Search reader. Check mobile navigation
 and keyboard focus on return to `#top`.
 
 ### Internal editorial components

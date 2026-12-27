@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Check Network's generated reading, editorial data and in-memory writing tools.
 // No financial behavior is defined or run.
+import {globalHeader} from '../learn-header.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
@@ -21,13 +22,14 @@ test('Network has one exact interaction profile, public channels and complete st
   for(const changed of [html.replace('js/network.js','js/extra.js'),html.replace('</main>','<button>Unexpected</button></main>')]){
     assert.equal(hasUnsupportedLearnInteraction('learn/network.html',changed),true)
   }
-  assert.equal(html.match(/<dialog\b/g).length,1)
+  const reader=html.replace(globalHeader('learn/network.html'),'')
+  assert.equal(reader.match(/<dialog\b/g).length,1)
   assert.match(html,/id="scoped-review"/)
   assert.match(html,/discussions\/42"/)
   assert.doesNotMatch(html,/early-residual-positions-001|data:image|<iframe/)
-  const art=new Set(Array.from(html.matchAll(/src="(img\/[^"]+)\.webp"/g),m=>m[1]).filter(x=>!x.includes('home/')))
+  const art=new Set(Array.from(reader.matchAll(/src="(img\/[^"]+)\.webp"/g),m=>m[1]).filter(x=>!x.includes('home/')))
   for(const file of art)for(const suffix of ['','-384'])assert.ok(existsSync('learn/'+file+suffix+'.webp'),file)
-  const article=html.split('<dialog')[0]
+  const article=reader.split('<dialog')[0]
   for(const q of model.items){
     assert.ok(article.includes(q.body))
     for(const view of Object.values(q.perspectives))assert.ok(article.includes(view.body))

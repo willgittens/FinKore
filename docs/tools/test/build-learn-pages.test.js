@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 /** Tests generated documentation, link routing and drift detection without financial execution. */
+import { globalHeader, primaryNavigation } from '../learn-header.js'
 import assert from 'node:assert/strict'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -180,7 +181,7 @@ test('Research retains attributable findings, scope limits and a separate follow
   assert.match(html, /<strong>Conditions and limits\.<\/strong>/)
   assert.match(html, /<strong>FinKore benefit\.<\/strong>/)
   assert.match(html, /class="research-evidence"><summary>Study, source &amp; scope/)
-  assert.doesNotMatch(html, /<article[^>]+id="rev-0003"|<script|<input|<button|(?:href|src)="\.\.\//)
+  assert.doesNotMatch(html.replace(globalHeader('learn/research.html'), ''), /<article[^>]+id="rev-0003"|<script|<input|<button|(?:href|src)="\.\.\//)
   assert.throws(() => render(markdown.replace('### REV-0002 —', '### REV-0001 —')), /unique review IDs/)
   assert.throws(() => render(markdown.replace('- **Location:** Physical PDF p. 5;', '- **Missing locator:** Physical PDF p. 5;')), /Incomplete Research attribution/)
   assert.throws(() => render(markdown.replace('https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf', 'javascript:alert')), /Unsupported Learn link/)
@@ -316,7 +317,7 @@ test('generates registered canonical documents deterministically and checks drif
   assert.deepEqual(buildLearnPages(root), { pages: LEARN_PAGES.length })
   const home = readFileSync(join(root, 'learn/index.html'), 'utf8')
   assert.match(home, /Keep this content/)
-  assert.match(home, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
+  assert.ok(home.includes(primaryNavigation('learn/index.html')))
   assert.match(home, /href="network.html">Network<\/a>/)
   assert.match(home, /href="licensing.html"/)
   assert.ok(home.includes('href="specification.html#status"'))
@@ -325,8 +326,10 @@ test('generates registered canonical documents deterministically and checks drif
   assert.doesNotMatch(home, /(?:href|src)="\.\.\//)
   for (const page of LEARN_PAGES) {
     const source = readFileSync(join(root, page.source), 'utf8')
-    const html = readFileSync(join(root, page.output), 'utf8')
-    assert.equal(html, renderLearnPage(page, source, readLearnAssetVersion(root)))
+    const full = readFileSync(join(root, page.output), 'utf8')
+    assert.equal(full, renderLearnPage(page, source, readLearnAssetVersion(root)))
+    assert.ok(full.includes(globalHeader(page.output)))
+    const html = full.replace(globalHeader(page.output), '')
     if (page.presentation === 'legacy-interview') {
       assert.match(html, /<body class="interview-page">/)
       assert.match(html, /href="css\/interview.css\?v=/)
@@ -365,10 +368,10 @@ test('generates registered canonical documents deterministically and checks drif
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/specifications.js">'])
       assert.doesNotMatch(html, /<button|<form/)
     } else if (!['engineering-prompts','legacy-interview','legacy-archive'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
-    assert.match(html, /Research & Evidence<\/a>[\s\S]*?Core<\/a>[\s\S]*?Publications<\/a>/)
+    assert.ok(full.includes(primaryNavigation(page.output)))
     buildLearnPages(root)
-    assert.equal(readFileSync(join(root, page.output), 'utf8'), html)
-    for (const [path, original, changed] of [[page.output, html, html + '\n'], [page.source, source, source + '\nAn editorial addition.\n']]) {
+    assert.equal(readFileSync(join(root, page.output), 'utf8'), full)
+    for (const [path, original, changed] of [[page.output, full, full + '\n'], [page.source, source, source + '\nAn editorial addition.\n']]) {
       writeFileSync(join(root, path), changed)
       // Receipt-bound chapter drift is rejected before output comparison.
       const diagnostic = page.presentation === 'architecture' && path === page.source ? /Architecture chapter lacks current exact human acceptance/ : /out of date|Prompt library: exact source\/version approval is stale/
@@ -405,6 +408,9 @@ test('publication accepts synchronized release history but rejects changed histo
   assert.doesNotMatch(diagnostics(), /HTML link must name a local destination/)
   const page = LEARN_PAGES.find(p => p.label === 'Release notes')
   const html = readFileSync(join(root, page.output), 'utf8')
+  const directoryLink = html.match(/<a href="https:\/\/github.com\/willgittens\/FinKore\/discussions"[^>]*>[^<]+<\/a>/)[0]
+  writeFileSync(join(root, page.output), html.replace('</main>', directoryLink+'</main>'))
+  assert.match(diagnostics(), /learn\/releases.html: HTML link must name a local destination: .*\/discussions/)
   writeFileSync(join(root, page.output), html.replace(page.description, 'Changed release history.'))
   assert.match(diagnostics(), /Learn pages are out of date/)
   assert.match(diagnostics(), /learn\/releases.html: stale or contradictory/)
@@ -466,7 +472,7 @@ test('accepted architectural reader preserves accessible diagrams, one reading b
  assert.equal((html.match(/<pre tabindex="0" role="region"/g)||[]).length,4)
  assert.equal((html.match(/class="reading-note"/g)||[]).length,1)
  for(const href of ['applied-auditability.html','applied-monetary-integrity.html','article-contract-execution-boundary.html','article-inspectable-conformance-claim.html'])assert.ok(html.includes('href="'+href+'"'))
- assert.deepEqual(html.match(/<script\b[^>]*>/g),['<script type="module" src="js/architecture.js">'])
+ assert.deepEqual(html.match(/<script\b[^>]*>/g),['<script type="module" src="js/architecture.js">','<script src="js/header.js" defer>'])
  assert.doesNotMatch(html,/SoftwareApplication|datePublished|noindex|Review draft/)
 })
 

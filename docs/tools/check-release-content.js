@@ -13,6 +13,7 @@ import { gunzipSync } from 'node:zlib'
 import { markdownAnchors } from './check-doc-links.js'
 import { buildLearnCoreDoc, readerFromSource } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
+import {globalHeader} from './learn-header.js'
 import {searchPage} from './learn-search.js'
 import { renderNetwork, aboutContent, coreBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
 import { PORTAL_PATHS, PORTAL_PAGES, ABOUT_ALIASES } from './learn-portal-pages.js'
@@ -205,7 +206,7 @@ function htmlAttributes(text, names) {
 
 const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
 
-function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks) {
+function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks, inHeader) {
   const destinations = {
     'learn/index.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/', 'https://savoiabarker.com/'],
     'learn/about.html': ['https://github.com/willgittens', `${GITHUB_PROJECT_URL}/discussions`, 'https://finkore.dev', 'https://finkore.dev/architecture.html', 'https://savoiabarker.com/', 'https://www.linkedin.com/in/will-gittens/'],
@@ -273,7 +274,8 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
   if (path === 'learn/publications.html' || path === 'learn/core.html' || path === 'learn/coredoc.html' || path === 'learn/agentic.html' || path === 'learn/architecture.html' || path === 'learn/specification.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
     destinations[path] = [...(destinations[path] ?? []), GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/']
   }
-  const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href === GITHUB_PROJECT_URL
+  const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) &&
+    (href === GITHUB_PROJECT_URL || (inHeader && href === GITHUB_PROJECT_URL + '/discussions'))
   const fileLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && href.startsWith(GITHUB_FILE_BASE_URL) &&
     /^[^?#]+(?:#[^?]*)?$/.test(href.slice(GITHUB_FILE_BASE_URL.length))
   const discussionLink = ['learn/network.html', 'learn/reviews.html'].includes(path) && href.startsWith(`${GITHUB_PROJECT_URL}/discussions/`) &&
@@ -295,7 +297,11 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
 }
 
 export function hasUnsupportedLearnInteraction(path,text,articleBody,root=process.cwd()) {
-  const markup = text.replace(/<!--[\s\S]*?-->/g, '')
+  // Only the exact navigation for this route is shared. Check the reader's
+  // original interaction profile independently, including unexpected controls.
+  const navigation = globalHeader(path)
+  if (text.includes('id="hn"') && !text.includes(navigation)) return true
+  const markup = text.replace(navigation, '').replace(/<!--[\s\S]*?-->/g, '')
   const refresh = [...markup.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).filter(tag=>htmlAttributes(tag,new Set(['http-equiv'])).some(v=>v.toLowerCase()==='refresh'))
   const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
@@ -436,7 +442,13 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
   const ids = htmlAttributes(text, new Set(['id']))
   if (new Set(ids).size !== ids.length) errors.push(`${path}: duplicate HTML anchor`)
   let count = 0
-  const links = [...markup.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => {
+  // Only the exact generated directory shares the project Discussions link.
+  // A copy in the reader body still needs its own publication permission.
+  const header = globalHeader(path)
+  const headerStart = markup.indexOf(header)
+  const links = [...markup.matchAll(/<[a-z][^>]*>/gi)].flatMap(match => {
+    const tag = match[0]
+    const inHeader = headerStart >= 0 && match.index >= headerStart && match.index < headerStart + header.length
     const destinations = htmlAttributes(tag, new Set(['href', 'src', 'data-index']))
     for (const sourceSet of htmlAttributes(tag, new Set(['srcset']))) {
       for (const item of sourceSet.split(',')) {
@@ -445,14 +457,14 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
         else errors.push(`${path}: malformed HTML image source: ${item.trim()}`)
       }
     }
-    return destinations.map(href => ({ tag, href }))
+    return destinations.map(href => ({ tag, href, inHeader }))
   })
-  for (const { tag, href } of links) {
+  for (const { tag, href, inHeader } of links) {
     count += 1
     const canonicalUrl = 'https://finkore.dev/' + (ABOUT_ALIASES[path] ? 'about.html' : path === 'learn/index.html' ? '' : path.slice('learn/'.length))
     const allowedCanonical = (baseNavigationPages.has(path) || editorial?.routes.has(path)) && /^<link\b/i.test(tag) && href === canonicalUrl &&
       htmlAttributes(tag,new Set(['rel'])).join('') === 'canonical' && htmlAttributes(tag,new Set(['href'])).length === 1 && htmlAttributes(tag,new Set(['src'])).length === 0
-    const allowedExternal = allowedCanonical || isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks)
+    const allowedExternal = allowedCanonical || isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks, inHeader)
     if (allowedExternal && !href.startsWith(GITHUB_FILE_BASE_URL)) continue
     // Validate GitHub file paths and fragments against the local release
     // tree, keeping this publication check deterministic and offline.

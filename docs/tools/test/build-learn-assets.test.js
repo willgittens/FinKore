@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnMarkdown } from '../build-learn-pages.js'
+import { globalHeader } from '../learn-header.js'
 import { PORTAL_PATHS, ABOUT_ALIASES } from '../learn-portal-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from '../build-learn-assets.js'
 import { comparisonFingerprint } from '../build-learn-evidence.js'
@@ -21,7 +22,7 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', 'learn/js/prompts.js', 'learn/js/transfer.js', 'learn/js/search.js', ...LEARN_PAGES.map(page => page.source),
-    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/learn-coredoc-edition.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-spec-index.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-interviews.js', 'docs/tools/learn-core.js', 'docs/tools/learn-network.js', 'docs/tools/learn-search.js', 'learn/js/network-guide.js', 'learn/js/about-guide.js', 'learn/js/about-view.js', 'learn/js/agentic-model.js', 'learn/js/agentic-guide.js', 'learn/js/agentic-view.js', 'learn/js/architecture-model.js', 'learn/js/architecture-guide.js', 'learn/js/architecture-view.js', 'learn/js/spec-view.js', 'learn/js/spec-guide.js', 'learn/js/spec-lab.js', 'learn/js/doc-lab.js', 'learn/js/core-view.js', 'learn/js/core-guide.js', 'docs/tools/learn-research.js', 'learn/js/evidence-prompts.js', 'docs/tools/learn-article-index.js', 'learn/js/article-collection.js', 'docs/tools/learn-legacy-index.js', 'learn/js/legacy-index.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/article-reader.js', 'learn/js/article.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
+    'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/learn-coredoc-edition.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-spec-index.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-header.js', 'learn/js/header-menus.js', 'docs/tools/learn-interviews.js', 'docs/tools/learn-core.js', 'docs/tools/learn-network.js', 'docs/tools/learn-search.js', 'learn/js/network-guide.js', 'learn/js/about-guide.js', 'learn/js/about-view.js', 'learn/js/agentic-model.js', 'learn/js/agentic-guide.js', 'learn/js/agentic-view.js', 'learn/js/architecture-model.js', 'learn/js/architecture-guide.js', 'learn/js/architecture-view.js', 'learn/js/spec-view.js', 'learn/js/spec-guide.js', 'learn/js/spec-lab.js', 'learn/js/doc-lab.js', 'learn/js/core-view.js', 'learn/js/core-guide.js', 'docs/tools/learn-research.js', 'learn/js/evidence-prompts.js', 'docs/tools/learn-article-index.js', 'learn/js/article-collection.js', 'docs/tools/learn-legacy-index.js', 'learn/js/legacy-index.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/article-reader.js', 'learn/js/article.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
   for (const path of sources) {
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
@@ -117,10 +118,10 @@ test('each full build changes every page CSS URL, even with unchanged sources; c
     const urls = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1])
     const editorial = i === 0 || pages[i] === 'learn/network.html' || LEARN_PAGES.some(page => page.output === pages[i] && page.presentation?.startsWith('legacy-'))
     if (pages[i] === 'learn/architecture.html' || pages[i] === 'learn/agentic.html') {
-      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','documents','design','home','coredoc-edition',pages[i].slice(6,-5)].map(name => 'css/'+name+'.css'))
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','documents','design','home','coredoc-edition',pages[i].slice(6,-5),'header','header-menus'].map(name => 'css/'+name+'.css'))
     } else if (pages[i] === 'learn/coredoc.html') {
-      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','design','home','coredoc-edition'].map(name => 'css/'+name+'.css'))
-    } else assert.equal(urls.length, editorial ? 3 : 4, pages[i])
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','design','home','coredoc-edition','header','header-menus'].map(name => 'css/'+name+'.css'))
+    } else assert.equal(urls.length, editorial ? 5 : 6, pages[i])
     for (const url of urls) assert.ok(url.endsWith(`?v=${secondVersion}`), `${pages[i]}: ${url}`)
     assert.equal(html.replaceAll(secondVersion, ''), first[i].replaceAll(firstVersion, ''), pages[i])
   }
@@ -200,7 +201,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
     // Minimal destinations keep this single-report fixture isolated from other
     // publication selections. Complete portal rendering has its own tests.
     const anchors=page==='learn/evidence.html'
-      ? [...readFileSync(new URL(page,repository),'utf8').matchAll(/\bid="([a-z0-9-]+)"/g)].map(([,id])=>`<span id="${id}"></span>`).join('')
+      ? [...readFileSync(new URL(page,repository),'utf8').replace(globalHeader(page),'').matchAll(/\bid="([a-z0-9-]+)"/g)].map(([,id])=>`<span id="${id}"></span>`).join('')
       : ''
     writeFileSync(join(root,page), `<!doctype html><html lang="en"><head><title>Fixture destination</title></head><body><h1>Public reading destination</h1>${anchors}</body></html>`)
   }

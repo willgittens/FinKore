@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Exercises selected relationship direction, freshness, permission and rendering
 // in disposable fixtures. Does not define or execute financial behavior.
+import {globalHeader} from '../learn-header.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {cpSync,mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
@@ -63,7 +64,7 @@ test('rendering escapes source text while original arrows and source locators st
 test('approved static Explorer, stable fragments and contextual discovery share the exact selected model',()=>{
  const k=readKnowledge(ROOT),out=buildPortal(ROOT,{check:true}).outputs,html=out.get('learn/knowledge.html')
  assert.ok(Buffer.byteLength(html)<64*1024);assert.equal((html.match(/<h1\b/g)??[]).length,1);assert.equal((html.match(/aria-label="Breadcrumb"/g)??[]).length,0)
- assert.doesNotMatch(html,/<script\b|<button\b|noindex/);assert.match(html,/Research &(?:amp;)? Evidence/)
+ assert.doesNotMatch(html.replace(globalHeader('learn/knowledge.html'),''),/<script\b|<button\b|noindex/);assert.match(html,/Research &(?:amp;)? Evidence/)
  assert.match(out.get('learn/sitemap.xml'),/https:\/\/finkore.dev\/knowledge.html/)
  const entries=JSON.parse(out.get('learn/data/search-index.json')).entries
  for(const e of k.edges){assert.ok(html.includes('id="'+e.id+'"'));assert.ok(entries.some(x=>x.href==='knowledge.html#'+e.id));assert.ok(html.includes(e.source.id+' → '+e.target.id))}

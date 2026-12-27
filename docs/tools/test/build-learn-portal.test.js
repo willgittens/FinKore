@@ -73,7 +73,8 @@ test('Home follows the editorial order, preserves deep links and renders the two
  assert.match(html,/FinKore Core 2\.1\.0 stable/)
  const section=html.match(/<section class="policy"[\s\S]*?<\/section>/)[0]
  assert.doesNotMatch(section,/<pre|<code|<form|<input|<select|approval-flow/)
- assert.equal((html.match(/<script /g)??[]).length,2)
+ assert.equal((html.match(/<script /g)??[]).length,3)
+ assert.ok(html.includes('<script src="js/header.js" defer></script>'))
  assert.match(section,/Should this transfer pass your test\?/)
  assert.match(section,/What should happen next\?/)
  assert.equal((section.match(/class="answers" [^>]+ hidden>/g)??[]).length,2)
@@ -536,7 +537,7 @@ test('About owns What/Who/How while Home ends with the navigation footer',t=>{
  for(const id of ['what','who','how'])assert.ok(about.includes('id="'+id+'"'))
  for(const image of ['about/ledger.webp','bio-will-gittens.jpg','about/desk.webp'])assert.ok(about.includes('img/'+image))
  assert.ok(about.includes('itemid="https://finkore.dev/#initiative"'));assert.ok(about.includes('itemid="https://finkore.dev/founder.html#person"'))
- assert.deepEqual(about.match(/<script\b[^>]*>/g),['<script src="js/about-prompts.js" defer>','<script src="js/about.js" defer>'])
+ assert.deepEqual(about.match(/<script\b[^>]*>/g),['<script src="js/about-prompts.js" defer>','<script src="js/about.js" defer>','<script src="js/header.js" defer>'])
  assert.doesNotMatch(about,/<form\b|<iframe\b/)
  assert.ok(about.includes('<footer class="edition-footer">'))
  assert.doesNotMatch(home,/founder-summary|participation split-panel|class="site-footer"/)

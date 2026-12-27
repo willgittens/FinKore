@@ -28,7 +28,7 @@ test('architecture is discoverable as a WebPage without article dates and with i
  assert.ok(f.pages.get('learn/core.html').includes('href="architecture.html"'))
  assert.ok(f.pages.get('learn/evidence.html').includes('href="architecture.html"'))
  assert.match(html,/schema.org\/WebPage/)
- assert.deepEqual(html.match(/<script\b[^>]*>/g),['<script type="module" src="js/architecture.js">'])
+ assert.deepEqual(html.match(/<script\b[^>]*>/g),['<script type="module" src="js/architecture.js">','<script src="js/header.js" defer>'])
  assert.doesNotMatch(html,/datePublished|SoftwareApplication/)
  const index=JSON.parse(read('learn/data/search-index.json'))
  assert.ok(index.entries.some(e=>e.href==='architecture.html'))

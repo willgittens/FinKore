@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Check editorial sources, ordered reading contexts and local text drafts.
 // These tests inspect records and examples only. No financial operation is run.
+import {globalHeader} from '../learn-header.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
@@ -26,7 +27,8 @@ test('About has an exclusive interaction profile and complete static reading pat
   for(const changed of [html.replace('js/about.js','js/other.js'),html.replace('</main>','<button>Unexpected</button></main>')]){
     assert.equal(hasUnsupportedLearnInteraction(path,changed),true)
   }
-  assert.equal(html.match(/<dialog\b/g).length,1)
+  const reader=html.replace(globalHeader('learn/about.html'),'')
+  assert.equal(reader.match(/<dialog\b/g).length,1)
   assert.equal(Object.keys(art).length,15)
   for(const [file] of Object.values(art)){
     for(const suffix of ['','-384']){

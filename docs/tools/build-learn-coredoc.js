@@ -5,13 +5,14 @@
  * writes derived HTML; check mode writes nothing. It does not define or execute
  * financial behavior, modify normative metadata, or assess conformance.
  */
+import {globalHeader,headerStyle} from './learn-header.js'
 import {renderLearnCollectionImage,renderLearnHeading} from './learn-presentation.js'
-import {homeLogo,homeFooter} from './learn-home.js'
+import {homeFooter} from './learn-home.js'
 import {allocationSources,edition,resources} from './learn-coredoc-edition.js'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { GITHUB_FILE_BASE_URL, learnLink, renderLearnNavigation, renderLearnOpenGraph } from './build-learn-pages.js'
+import { GITHUB_FILE_BASE_URL, learnLink, renderLearnOpenGraph } from './build-learn-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from './build-learn-assets.js'
 import { loadLearnEvidence, requirementClauses, renderRelatedEvidence } from './learn-evidence.js'
 
@@ -140,13 +141,11 @@ export function renderReader(doc, assetVersion, { evidence, clauses, vectors=[] 
   <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/coredoc-edition.css" />
   <script type="module" src="js/coredoc.js"></script>
+  ${headerStyle}
 </head>
 <body class="doc-edition">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header id="top" tabindex="-1" class="edition-header">
-    <a href="index.html" aria-label="FinKore home">${homeLogo}</a>
-    ${renderLearnNavigation({home:true,current:'core'})}
-  </header>
+  ${globalHeader('learn/coredoc.html')}
   <main id="main">
     ${edition(doc,vectors,renderMarkdown)}
     <details id="original" class="core-reader"><summary>Original text · Complete CoreDoc</summary>

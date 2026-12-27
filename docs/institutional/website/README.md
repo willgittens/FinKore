@@ -12,7 +12,8 @@ its own authorization.
 
 ## Runtime and build architecture
 
-The runtime remains static HTML, CSS, local images and fonts. CoreDoc's
+The runtime uses static HTML, CSS, local images and fonts. Readers share a small
+navigation module. Direct section links and Search remain usable without scripting. CoreDoc's
 editorial reader and local exercises, Search, the prompt readers, the article and interview
 listings, Research & Evidence, About, Network, Core, Architecture, Agentic, the Specifications index and the Publications category filter load
 page-specific JavaScript. Core uses synthetic local examples, including a bill
@@ -34,7 +35,10 @@ flowchart TD
   V --> R[Separately authorized publication]
 ```
 
-`build-learn-pages.js` owns complete Markdown readers and shared navigation.
+`build-learn-pages.js` owns complete Markdown readers. All three generators
+use `learn-header.js` and the public links in `learn/js/header-menus.js`.
+The shared header has its own exact interaction profile. The reader-specific
+controls and scripts are validated separately.
 `learn-portal-pages.js` declares portal routes and additional document
 readers. `build-learn-portal.js` owns bounded editorial templates and generated
 search/SEO assets. `selection.json` chooses three finding presentations, headline
@@ -152,8 +156,8 @@ scope and uncertainty and cannot introduce answer collection through a build.
 
 ## Information architecture and page inventory
 
-Primary navigation: **Research & Evidence · Core · Publications · About · Network
-· Search · GitHub**. About leads to the initiative, founder, governance, method
+The primary links are **Articles · Legacy Archive · Research & Evidence ·
+FinKore Core · About · Network**. Search and GitHub sit in the masthead. About leads to the initiative, founder, governance, method
 and transparency through visible contextual links. Internal footers expose method,
 governance, transparency, contribution, licensing and privacy.
 
