@@ -210,7 +210,7 @@ function core(article) {
 }
 
 // Use independent content keys so a new cut does not invalidate shared styles.
-const teaser = 'img/FinkoreConcept.mp4?v=47ee76749442'
+const teaser = 'img/FinkoreConcept.mp4?v=a67c12294d75'
 const poster = 'img/home/concept.webp?v=7f2ba0df3af6'
 
 export function renderHome(publications, readReader, compatibility) {
@@ -224,7 +224,7 @@ export function renderHome(publications, readReader, compatibility) {
       <p>Independent research, interviews and verifiable rules for financial software.</p></div>
     ${renderCover(records)}
     <section id="concept-video" aria-label="FinKore concept">
-      <video width="1280" height="720" autoplay muted playsinline controls preload="auto" data-poster="${poster}" aria-label="FinKore concept">
+      <video width="1280" height="720" autoplay muted loop playsinline controls preload="auto" data-poster="${poster}" aria-label="FinKore concept">
         <source src="${teaser}" type="video/mp4" media="not all and (scripting: enabled)" />
         <a href="${teaser}">Watch the FinKore concept video</a>
       </video>

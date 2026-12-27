@@ -65,7 +65,7 @@ test('Home follows the editorial order, preserves deep links and renders the two
  assert.match(html,/src="img\/home\/transfer.webp"[^>]+fetchpriority="high"/)
  const teaser=html.match(/<section id="concept-video"[\s\S]*?<\/section>/)[0]
  assert.equal((teaser.match(/<video\b/g)??[]).length,1)
- assert.match(teaser,/<video width="1280" height="720" autoplay muted playsinline controls preload="auto"/)
+ assert.match(teaser,/<video width="1280" height="720" autoplay muted loop playsinline controls preload="auto"/)
  assert.doesNotMatch(teaser,/<video[^>]*\ssrc=/)
  assert.equal((teaser.match(/<source\b/g)??[]).length,1)
  const asset=path=>{
