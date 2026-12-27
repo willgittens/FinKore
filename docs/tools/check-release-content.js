@@ -271,7 +271,7 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
   if (path === 'learn/evidence.html') {
     destinations[path].push(...destinations['learn/research.html'], GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/')
   }
-  if (path === 'learn/publications.html' || path === 'learn/core.html' || path === 'learn/coredoc.html' || path === 'learn/agentic.html' || path === 'learn/architecture.html' || path === 'learn/specification.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
+  if (path === 'learn/publications.html' || path === 'learn/core.html' || path === 'learn/conformance.html' || path === 'learn/coredoc.html' || path === 'learn/agentic.html' || path === 'learn/architecture.html' || path === 'learn/specification.html' || LEARN_PAGES.some(p => ['legacy-interview','legacy-archive'].includes(p.presentation) && p.output === path)) {
     destinations[path] = [...(destinations[path] ?? []), GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/']
   }
   const projectLink = (baseNavigationPages.has(path) || editorial?.routes.has(path)) &&
@@ -306,7 +306,7 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
-  if (path === 'learn/specification.html' || path === 'learn/architecture.html' || path === 'learn/agentic.html') {
+  if (path === 'learn/conformance.html' || path === 'learn/specification.html' || path === 'learn/architecture.html' || path === 'learn/agentic.html') {
     const page = LEARN_PAGES.find(p => p.output === path)
     if (!existsSync(join(root,page.source))) return true
     try {
@@ -314,7 +314,7 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
     } catch (error) {
       // The synchronization pass reports invalid chapter receipts and readings.
       // Deny the interaction without aborting diagnostics for the other pages.
-      if (page.presentation === 'architecture' || path === 'learn/agentic.html') return true
+      if (page.presentation === 'architecture' || path === 'learn/agentic.html' || path === 'learn/conformance.html') return true
       throw error
     }
   }

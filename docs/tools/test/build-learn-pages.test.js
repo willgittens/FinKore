@@ -22,7 +22,7 @@ function fixture(t, { publication = false } = {}) {
   t.after(() => rmSync(root, { recursive: true, force: true }))
   for (const page of LEARN_PAGES) put(root, page.source, readFileSync(new URL(page.source, repository), 'utf8'))
   // The registered prompt reader validates its complete approved financial-source set.
-  for (const path of ['docs/coreDoc', 'agentic', 'learn/img/interviews', 'learn/img/legacy']) cpSync(new URL(path, repository), join(root, path), { recursive: true })
+  for (const path of ['docs/coreDoc', 'conformance', 'agentic', 'learn/img/interviews', 'learn/img/legacy']) cpSync(new URL(path, repository), join(root, path), { recursive: true })
   put(root, 'learn/js/prompts.js', readFileSync(new URL('learn/js/prompts.js', repository), 'utf8'))
   put(root, 'docs/institutional/decision-log.md', readFileSync(new URL('docs/institutional/decision-log.md', repository), 'utf8'))
   put(root, 'docs/institutional/editorial/publications.json', readFileSync(new URL('docs/institutional/editorial/publications.json', repository), 'utf8'))
@@ -364,6 +364,10 @@ test('generates registered canonical documents deterministically and checks drif
     } else if (page.presentation === 'architecture') {
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/architecture.js">'])
       assert.doesNotMatch(html, /<form|onclick=/)
+    } else if (page.output === 'learn/conformance.html') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/conformance.js" defer>'])
+      assert.match(html, /<summary>Full conformance reference<\/summary>/)
+      assert.doesNotMatch(html, /<button|<form|onclick=/)
     } else if (page.output === 'learn/specification.html') {
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/specifications.js">'])
       assert.doesNotMatch(html, /<button|<form/)

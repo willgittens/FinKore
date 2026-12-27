@@ -62,6 +62,10 @@ const sections = [
     ['#handoffs', 'Handoffs'], ['#case', 'Example'], ['#flow', 'Flow'], ['#layers', 'Layers'],
     ['#beside', 'Beside the contract'], ask, original
   ]],
+  ['.doc-page#conformance', [
+    ['#walkthrough', 'Runner kit'], ['#challenge', 'Challenge'], ['#check', 'Check a result'],
+    ['#trace', 'Specification × cases'], ['#investigate', 'Investigate'], ask, original
+  ]],
   ['.doc-page#specifications', [
     ['#catalog', 'Specifications'], ['#practice', 'Practice'], ['#cases', 'Conformance'],
     ['#across', 'Compare'], ask, ['#original', 'All domains']

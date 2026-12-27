@@ -24,12 +24,13 @@
   <meta property="og:image:alt" content="FinKore — Financial software. Open to investigation." />
   <link rel="icon" type="image/png" href="img/Finkore_Favicon.png" />
   <link rel="stylesheet" href="css/styles.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
-  <link rel="stylesheet" href="css/coredoc.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
-  <link rel="stylesheet" href="css/documents.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
-  <link rel="stylesheet" href="css/design.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
+  <link rel="stylesheet" href="css/home.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
+  <link rel="stylesheet" href="css/coredoc-edition.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
+  <link rel="stylesheet" href="css/conformance.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
+  <script src="js/conformance.js" defer></script>
   <link rel="stylesheet" href="css/header.css?v=f3f16101-d062-44fb-9c50-2324121d684d" /><link rel="stylesheet" href="css/header-menus.css?v=f3f16101-d062-44fb-9c50-2324121d684d" />
 </head>
-<body class="core-reader learn-document">
+<body class="doc-edition">
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="top" tabindex="-1"><div id="hn">
     <div data-hn-expanded>
@@ -60,10 +61,212 @@
     <script src="js/header.js" defer></script>
   </div></header>
   <main id="main">
+    <div class="doc-page" id="conformance">
+    <div class="bar mast"><h1>Conformance<span>.</span></h1>
+      <nav class="row" aria-label="Reader shortcuts">
+        <a href="#check" data-action="find">Find a case</a>
+        <a href="#walkthrough" data-action="kit">Runner kit ↗</a>
+        <a href="#trace">Specifications ↓</a><a href="#ask">Ask your AI ↓</a>
+      </nav>
+    </div>
+    <div class="cf-intro">
+      <p class="rubric">Field guide　 /　 Money allocation</p>
+      <h2>A case for <span>your runner.</span></h2>
+      <p>Take a portable case from FinKore. Run it in your own test suite. Bring back the result and find out what it tells you.</p>
+    </div>
+    <section id="walkthrough">
+      <div class="bar rule"><h2>Runner <span>walkthrough</span></h2></div>
+      <div class="scenes"><div class="scene">
+        <span class="rubric">01　 /　 Portable case</span>
+        <img src="img/articles/research.webp"
+      width="384" height="256" alt="" decoding="async">
+        <strong>Take the case.</strong><span>Keep the input and the expected result together.</span></div><div class="scene">
+        <span class="rubric">02　 /　 Your runner</span>
+        <img src="img/conformance/runner.webp" srcset="img/conformance/runner-384.webp 384w, img/conformance/runner.webp 768w" sizes="(max-width:700px) 110px, (max-width:1280px) 26vw, 330px"
+      width="768" height="512" alt="A hand crank feeds a test slip through a machine." decoding="async">
+        <strong>Run your code.</strong><span>Pass the input to the operation your team already tests.</span></div><div class="scene">
+        <span class="rubric">03　 /　 Observations</span>
+        <img src="img/core/invoice.webp" srcset="img/core/invoice-384.webp 384w, img/core/invoice.webp 768w" sizes="(max-width:700px) 110px, (max-width:1280px) 26vw, 330px"
+      width="768" height="512" alt="" decoding="async">
+        <strong>Check the output.</strong><span>Inspect every amount, currency and position.</span></div></div>
+      <div class="bar under"><p>Pass only input to your operation. Reserve expected for assertions.</p>
+        <div class="row"><a href="https://github.com/willgittens/FinKore/blob/main/conformance/consumer-guide.md" target="_blank" rel="noopener noreferrer">Consumer guide ↗</a>
+        <a href="https://github.com/willgittens/FinKore/blob/main/conformance/money/allocation.json" target="_blank" rel="noopener noreferrer">Allocation vectors ↗</a></div>
+      </div>
+    </section>
+    <section id="challenge"><div class="spread">
+      <div><p class="rubric">Can your system pass?　 /　 Money</p>
+        <h2>The total is right.<br><span>Who got paid?</span></h2><p>Would a correct total detect a change in payout order? Check each position against the expected result.</p></div>
+      <img src="img/conformance/sellers.webp" srcset="img/conformance/sellers-384.webp 384w, img/conformance/sellers.webp 768w" sizes="(max-width:700px) 72vw, (max-width:1280px) 37vw, 464px"
+      width="768" height="512" alt="Three sellers compare their shares at a market stall." decoding="async">
+    </div></section>
+    <section id="check">
+      <div class="bar rule"><h2>Check a <span>result</span></h2></div>
+      <div class="grid"><article class="static-case">
+    <p class="rubric">Five cents</p><h3>Five cents, three recipients</h3><p>USD 0.05 · weights [1, 1, 1] · scale 2 · Ana / Ben / Cam</p>
+    <p>Expected USD · 0.02 / 0.02 / 0.01</p>
+    <details><summary>Runner checklist</summary>
+      <ol><li>Save the case ID, implementation version and environment.</li><li>USD 0.05 · weights [1, 1, 1] · scale 2. Preserve every decimal digit and the weight order.</li><li>Call finkore.money.allocate with input only in your suite. Capture status, ordered payouts and the operand after the call.</li><li>Assert success and exactly 3 ordered USD payouts.</li><li>Check the exact amounts [0.02, 0.02, 0.01] and the unchanged original operand including currency.</li><li>Try [0.01, 0.02, 0.02] as a negative control. Confirm the test rejects it for the intended reason.</li></ol>
+    </details>
+    <details><summary>Portable case · Five cents</summary>
+      <pre data-record>{
+  &quot;id&quot;: &quot;money.allocate.ratio.small-equal-weights-remainder-001&quot;,
+  &quot;spec&quot;: &quot;money/allocation&quot;,
+  &quot;requirements&quot;: [
+    &quot;MONEY-ALLOCATION-004&quot;,
+    &quot;MONEY-ALLOCATION-007&quot;,
+    &quot;MONEY-ALLOCATION-008&quot;,
+    &quot;MONEY-ALLOCATION-009&quot;,
+    &quot;MONEY-ALLOCATION-010&quot;,
+    &quot;MONEY-ALLOCATION-013&quot;
+  ],
+  &quot;description&quot;: &quot;Preserves declared recipient order when rounded-first equal shares would overshoot a five-unit source.&quot;,
+  &quot;operation&quot;: &quot;finkore.money.allocate&quot;,
+  &quot;input&quot;: {
+    &quot;value&quot;: {
+      &quot;amount&quot;: &quot;0.05&quot;,
+      &quot;currency&quot;: &quot;USD&quot;
+    },
+    &quot;allocation&quot;: {
+      &quot;method&quot;: &quot;RATIO&quot;,
+      &quot;ratios&quot;: [
+        1,
+        1,
+        1
+      ]
+    },
+    &quot;scale&quot;: 2
+  },
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;value&quot;: [
+      {
+        &quot;amount&quot;: &quot;0.02&quot;,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      {
+        &quot;amount&quot;: &quot;0.02&quot;,
+        &quot;currency&quot;: &quot;USD&quot;
+      },
+      {
+        &quot;amount&quot;: &quot;0.01&quot;,
+        &quot;currency&quot;: &quot;USD&quot;
+      }
+    ],
+    &quot;observations&quot;: {
+      &quot;operand&quot;: {
+        &quot;amount&quot;: &quot;0.05&quot;,
+        &quot;currency&quot;: &quot;USD&quot;
+      }
+    }
+  },
+  &quot;tags&quot;: [
+    &quot;positive&quot;,
+    &quot;boundary&quot;,
+    &quot;invariant&quot;,
+    &quot;mutation-sensitive&quot;
+  ],
+  &quot;guardsAgainst&quot;: [
+    &quot;rounded-first-share-overshoot&quot;,
+    &quot;largest-share-decrement-reverses-declared-residual-order&quot;
+  ]
+}</pre>
+    </details>
+  </article>
+<article class="static-case">
+    <p class="rubric">One recipient</p><h3>One recipient, no remainder</h3><p>USD 46116860184273879.04 · weights [2] · scale 2 · Recipient</p>
+    <p>Expected USD · 46116860184273879.04</p>
+    <details><summary>Runner checklist</summary>
+      <ol><li>Save the case ID, implementation version and environment.</li><li>USD 46116860184273879.04 · weights [2] · scale 2. Preserve every decimal digit and the weight order.</li><li>Call finkore.money.allocate with input only in your suite. Capture status, ordered payouts and the operand after the call.</li><li>Assert success and exactly 1 ordered USD payout.</li><li>Check the exact amounts [46116860184273879.04] and the unchanged original operand including currency.</li><li>Try [46116860184273879.05] as a negative control. Confirm the test rejects it for the intended reason.</li></ol>
+    </details>
+    <details><summary>Portable case · One recipient</summary>
+      <pre data-record>{
+  &quot;id&quot;: &quot;money.allocate.ratio.intermediate-product-growth-001&quot;,
+  &quot;spec&quot;: &quot;money/allocation&quot;,
+  &quot;requirements&quot;: [
+    &quot;MONEY-ALLOCATION-004&quot;,
+    &quot;MONEY-ALLOCATION-007&quot;,
+    &quot;MONEY-ALLOCATION-008&quot;,
+    &quot;MONEY-ALLOCATION-009&quot;,
+    &quot;MONEY-ALLOCATION-010&quot;,
+    &quot;MONEY-ALLOCATION-013&quot;
+  ],
+  &quot;description&quot;: &quot;One recipient must receive the whole source even when amount-times-weight crosses a native intermediate coefficient boundary.&quot;,
+  &quot;operation&quot;: &quot;finkore.money.allocate&quot;,
+  &quot;input&quot;: {
+    &quot;value&quot;: {
+      &quot;amount&quot;: &quot;46116860184273879.04&quot;,
+      &quot;currency&quot;: &quot;USD&quot;
+    },
+    &quot;allocation&quot;: {
+      &quot;method&quot;: &quot;RATIO&quot;,
+      &quot;ratios&quot;: [
+        2
+      ]
+    },
+    &quot;scale&quot;: 2
+  },
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;success&quot;,
+    &quot;value&quot;: [
+      {
+        &quot;amount&quot;: &quot;46116860184273879.04&quot;,
+        &quot;currency&quot;: &quot;USD&quot;
+      }
+    ],
+    &quot;observations&quot;: {
+      &quot;operand&quot;: {
+        &quot;amount&quot;: &quot;46116860184273879.04&quot;,
+        &quot;currency&quot;: &quot;USD&quot;
+      }
+    }
+  },
+  &quot;tags&quot;: [
+    &quot;positive&quot;,
+    &quot;boundary&quot;,
+    &quot;invariant&quot;,
+    &quot;mutation-sensitive&quot;
+  ],
+  &quot;guardsAgainst&quot;: [
+    &quot;unchecked-allocation-product-overflow&quot;
+  ],
+  &quot;pairedControl&quot;: &quot;money.allocate.ratio.product-safe-boundary-001&quot;
+}</pre>
+    </details>
+  </article></div>
+    </section>
+    <section id="trace">
+      <div class="bar rule"><h2>Specification <span>×</span> cases</h2></div>
+      <div class="spread"><img src="img/coredoc/book.webp" srcset="img/coredoc/book-384.webp 384w, img/coredoc/book.webp 768w" sizes="(max-width:700px) 72vw, (max-width:1280px) 37vw, 464px"
+      width="768" height="512" alt="" decoding="async"><div><h2>What does a case <span>prove?</span></h2>
+        <p>Conservation and the original operand are checked in both cases. Only Five cents distributes a remainder. Only One recipient exercises the large product.</p>
+        <div class="row"><a href="coredoc.html#core-001-4">CoreDoc · CORE-001.4</a><a href="spec-money-allocation.html#money-allocation-010">Money / Allocation</a></div>
+      </div></div>
+    </section>
+    <section id="investigate">
+      <div class="bar rule"><h2>Investigate a <span>difference</span></h2></div>
+      <div class="spread"><img src="img/conformance/receipt.webp" srcset="img/conformance/receipt-384.webp 384w, img/conformance/receipt.webp 768w" sizes="(max-width:700px) 72vw, (max-width:1280px) 37vw, 464px"
+      width="768" height="512" alt="A reader checks a long receipt." decoding="async"><div>
+        <h2>Where did the <span>extra cent</span> come from?</h2><p>A single recipient gets the full amount. The weight of 2 cancels out, leaving no remainder. A one-cent gain changes the total.</p>
+      </div></div>
+    </section>
+    <section id="ask">
+      <div class="bar rule"><h2>Ask <span>your AI</span></h2></div>
+      <div class="spread"><div><h3>Which observations could distinguish an ordering difference from a precision difference?</h3>
+        <p>Review the selected data before sharing it.</p></div>
+        <img src="img/conformance/investigation.webp" srcset="img/conformance/investigation-384.webp 384w, img/conformance/investigation.webp 768w" sizes="(max-width:700px) 72vw, (max-width:1280px) 37vw, 464px"
+      width="768" height="512" alt="Two colleagues compare receipts side by side." decoding="async">
+      </div>
+    </section>
+    <p id="doc-feedback" role="status"></p>
+    <dialog aria-labelledby="modal-heading"></dialog>
+  </div>
+    <details id="original"><summary>Full conformance reference</summary>
+      <!-- Conformance source -->
     <header class="container core-reader-heading">
       <div class="reader-opening"><div>
       <p class="eyebrow">Conformance</p>
-      <h1 id="finkore-conformance-artifacts">FinKore <span class="heading-accent">Conformance</span> Artifacts</h1>
+      <h2 id="finkore-conformance-artifacts">FinKore <span class="heading-accent">Conformance</span> Artifacts</h2>
       <p class="core-reader-lead">Understand manifest discovery, published cases, traceability and consumer-owned financial execution.</p>
       <div class="actions"><a class="text-link" href="https://github.com/willgittens/FinKore/blob/main/conformance/README.md" target="_blank" rel="noopener noreferrer">View Markdown source <span aria-hidden="true">↗</span></a></div>
       </div><img class="image-placeholder image-placeholder-hero" src="img/conformance.jpg" width="1402" height="1122" alt="Acceptance case documents connected to three verification marks." decoding="async" /></div>
@@ -146,20 +349,50 @@ npm run agentic:check</code></pre>
         <a class="text-link core-back-top" href="#top">Back to the top ↑</a>
       </div>
     </div>
-  </main>
-  <footer class="site-footer">
-  <div class="container footer-layout">
-    <a class="brand" href="index.html"><img class="brand-logo" src="img/Finkore-Logo.png" alt="FinKore" width="1013" height="226" loading="lazy" decoding="async" /></a>
-    <p>Financial software knowledge.<br />Open to investigation.</p>
-    <nav aria-label="Project resources">
+<!-- End conformance source -->
+      <div class="doc-resources"><nav aria-label="Project resources">
       <a href="methodology.html">Methodology</a>
       <a href="about.html#how">Governance</a>
       <a href="transparency.html">Transparency</a>
       <a href="contributing.html">Contribute</a>
       <a href="licensing.html">Licensing</a>
       <a href="privacy.html">Privacy</a>
-    </nav>
-  </div>
-</footer>
+    </nav></div>
+    </details>
+  </main>
+  <footer class="edition-footer">
+    <div class="footer-columns">
+      <div id="founder">
+        <a href="#top" aria-label="FinKore home"><img src="img/home/logo.webp" alt="FinKore" width="1013" height="226" /></a>
+        <p>Independent research into financial software and the people who build it.</p>
+        <p>Maintained by <strong>Will Gittens</strong></p>
+      </div>
+      <nav aria-label="Read"><h2 class="rubric">Read</h2>
+        <a href="publications.html">Publications</a>
+        <a href="evidence.html">Research &amp; Evidence</a>
+        <a href="legacy.html">Legacy Archive</a>
+        <a href="core.html">FinKore Core</a>
+      </nav>
+      <nav aria-label="About"><h2 class="rubric">About</h2>
+        <a href="about.html">About FinKore</a>
+        <a href="about.html#who">Meet the maintainer</a>
+        <a href="network.html">Contributor network</a>
+      </nav>
+      <nav aria-label="Participate"><h2 class="rubric">Participate</h2>
+        <a href="legacy.html#share-your-story">Share your story</a>
+        <a href="network.html#scoped-review">Review a rule</a>
+        <a href="https://github.com/willgittens/FinKore/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions ↗</a>
+      </nav>
+    </div>
+    <div class="colophon">
+      <p>© 2026 FinKore</p>
+      <nav aria-label="Site links">
+        <a href="search.html">Search</a>
+        <a href="https://github.com/willgittens/FinKore" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/will-gittens/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </nav>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 </html>

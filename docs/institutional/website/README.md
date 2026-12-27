@@ -15,7 +15,7 @@ its own authorization.
 The runtime uses static HTML, CSS, local images and fonts. Readers share a small
 navigation module. Direct section links and Search remain usable without scripting. CoreDoc's
 editorial reader and local exercises, Search, the prompt readers, the article and interview
-listings, Research & Evidence, About, Network, Core, Architecture, Agentic, the Specifications index and the Publications category filter load
+listings, Research & Evidence, About, Network, Core, Architecture, Agentic, Conformance, the Specifications index and the Publications category filter load
 page-specific JavaScript. Core uses synthetic local examples, including a bill
 split in integer cents. There is no framework, application server, database, analytics
 or new production dependency. Node 24 maintains artifacts; it is not a hosting

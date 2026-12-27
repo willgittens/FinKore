@@ -267,6 +267,27 @@ FinKore blue on white, and a light tint within dark or blue panels. Keep these
 selections in presentation templates; canonical Markdown and technical body
 headings retain their original content and reading hierarchy.
 
+### Conformance
+
+`learn-conformance.js` selects two published allocation records by ID from the
+manifest-listed file. The full reference and search text still come from
+`conformance/README.md`. Keep the static input, expected observation and
+checklist readable without JavaScript. Review the editorial questions, samples
+and arithmetic illustrations in `learn/js/conformance-*.js` against both records
+when either source changes.
+
+`npm run website:build` also generates the deferred `learn/js/conformance.js`
+from those modules and the shared reader helpers. Keep it self-contained so
+opening the HTML from disk works without module requests. Check the illustrated
+opening with scripting disabled and the A/B labels on narrow screens.
+
+The local kit exports fixtures and compares supplied observations. Consumers
+invoke their implementations and decide execution outcomes. The page keeps
+drafts and attempts in memory until reload or explicit clearing. Check both
+downloads, the five negative controls, A/B order, hint privacy and deep links.
+Run `node --test docs/tools/test/learn-conformance.test.js` with
+`FINKORE_TEST_CHROME` set to a local Chrome executable for the browser test.
+
 ### Editorial Home
 
 `build-learn-portal.js` supplies the shell, publication eligibility filter,

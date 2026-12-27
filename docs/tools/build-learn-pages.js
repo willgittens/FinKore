@@ -2,7 +2,7 @@
 /**
  * Generates Learn readers for project documents, curated research and approved interviews.
  * This developer tool reads canonical sources without changing them. Build mode
- * writes derived HTML; check mode writes nothing. It does not define or execute
+ * writes derived HTML and the Conformance script. Check mode writes nothing. It does not define or execute
  * financial behavior.
  */
 import {globalHeader,headerStyle,primaryNavigation} from './learn-header.js'
@@ -11,6 +11,7 @@ import {operations as moneySelection} from '../../learn/js/agentic-guide.js'
 import {opening as architectureOpening} from '../../learn/js/architecture-view.js'
 import {archiveModel,archiveReader} from './learn-legacy-index.js'
 import {interviewReader} from './learn-interviews.js'
+import {conformanceOpening,conformanceScript} from './learn-conformance.js'
 import {homeFooter} from './learn-home.js'
 import {projectResources,renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
 import { renderArchitectureIllustration, renderArchitectureOverview, decorateArchitectureDiagrams, decorateArchitecturePilotNavigation } from './learn-architecture.js'
@@ -787,6 +788,26 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
       </div>
     </div>`}${architecture ? '\n    </details>' : ''}
 `
+  if(page.output==='learn/conformance.html') return versionLearnStylesheets(head+`  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/coredoc-edition.css" />
+  <link rel="stylesheet" href="css/conformance.css" />
+  <script src="js/conformance.js" defer></script>
+  ${headerStyle}
+</head>
+<body class="doc-edition">
+  <a class="skip-link" href="#main">Skip to content</a>
+  ${globalHeader(page.output)}
+  <main id="main">
+    ${conformanceOpening(root)}
+    <details id="original"><summary>Full conformance reference</summary>
+      <!-- Conformance source -->${content.replace('<h1 ', '<h2 ').replace('</h1>', '</h2>')}<!-- End conformance source -->
+      <div class="doc-resources">${projectResources()}</div>
+    </details>
+  </main>
+  ${homeFooter()}
+</body>
+</html>
+`,assetVersion)
   if(architecture) return versionLearnStylesheets(head+technicalIndex(content),assetVersion)
   if(page.output==='learn/agentic.html') return versionLearnStylesheets(head+technicalIndex(content,operationDirectory(root)),assetVersion)
   if(page.output==='learn/specification.html') return versionLearnStylesheets(head+specificationIndex(content),assetVersion)
@@ -809,6 +830,7 @@ export function buildLearnPages(root = process.cwd(), { check = false } = {}) {
   const assetVersion = readLearnAssetVersion(root)
   const evidence = loadLearnEvidence(root)
   const outputs = LEARN_PAGES.map(page => [page.output, renderLearnPage(page, readFileSync(resolve(root, page.source), 'utf8'), assetVersion, { evidence, root })])
+  outputs.push(['learn/js/conformance.js',conformanceScript()])
   for (const path of LEARN_EDITORIAL_PAGES) {
     const html = readFileSync(resolve(root, path), 'utf8')
     const next = html.replace(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/, primaryNavigation(path)).replace(/<nav class="experts-navigation" aria-label="Experts navigation">[\s\S]*?<\/nav>/, renderExpertsNavigation(path === 'learn/reviews.html' ? 'reviews' : undefined)).replace(/href="([^"]+)"/g, (match, href) => {

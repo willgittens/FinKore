@@ -1,0 +1,288 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* The Conformance edition shares the technical readers’ type, navigation and footer. */
+#conformance {
+  --line: #c8cfe1;
+  --tint: #f1f3ff;
+  --muted: #475573;
+  --blue: #2025ff;
+  padding-top: .75rem;
+}
+#conformance :is(section,details), #conformance + #original :is(h2,h3) { scroll-margin-top: 5rem; }
+#conformance :is(h1,h2) { line-height: 1; letter-spacing: -.064em; }
+#conformance h1 { font-size: clamp(2.25rem,4.4vw,3.55rem); line-height: 1.04; letter-spacing: -.061em; }
+#conformance h2 { font-size: clamp(2.5rem,5.25vw,4.2rem); }
+#conformance .rule h2 { font-size: clamp(1.45rem,2.45vw,1.94rem); line-height: 1.14; letter-spacing: -.053em; }
+#conformance .rule { padding-block: 1.15rem; }
+#conformance p { line-height: 1.52; letter-spacing: -.015em; }
+#conformance .rubric { font-size: .6875rem; letter-spacing: .13em; line-height: 1.3; }
+#conformance .switches { gap: .55rem; }
+#conformance button:not(.pill,.scene,.coverage,[data-action=close]) { min-height: 1.7rem; }
+#conformance .mast nav { gap: 1.5rem; }
+#conformance .cf-intro { text-align: center; padding: 2.25rem 0; }
+#conformance .cf-intro h2 { font-size: clamp(2.5rem,6.6vw,5.3rem); margin-block: 1rem; text-wrap: balance; }
+#conformance .cf-intro p:last-child { max-width: 43.125rem; font-size: 1.1875rem; margin-inline: auto; }
+#conformance .track { height: .45rem; }
+#conformance .track span { display: block; height: 2px; background: var(--blue); }
+#conformance .stage-0 { width: 33.333%; }
+#conformance .stage-1 { width: 66.667%; }
+#conformance .scenes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-block: 1px solid var(--line); }
+#conformance .scene {
+  position: relative; display: flex; flex-direction: column; text-align: left;
+  padding: 1.45rem clamp(1rem,2.4vw,1.95rem) 1.65rem; border-bottom: 4px solid transparent;
+  color: var(--muted); font: 1rem/1.5 var(--font-sans);
+}
+#conformance .scene + .scene { border-left: 1px solid var(--line); }
+#conformance .scene + .scene::before {
+  content: "→"; background: white; color: var(--blue); position: absolute;
+  left: 0; top: 42%; transform: translate(-50%,-50%); font: 700 2rem var(--font-sans); padding: 0 .45rem;
+}
+#conformance .scene img { height: clamp(9rem,15.8vw,12.65rem); margin-block: 1.15rem .9rem; }
+#conformance .scene strong { color: var(--ink); font: 710 clamp(1.35rem,2.43vw,1.94rem)/1.13 var(--headline); letter-spacing: -.05em; margin-bottom: .65rem; }
+#conformance .scene[aria-pressed=true] { border-bottom-color: var(--blue); }
+#conformance .scene[aria-pressed=true] strong, #conformance #challenge strong { color: var(--blue); }
+#conformance .instruction { display: grid; grid-template-columns: 23.5% 1fr auto; gap: 1.8rem; align-items: center; padding-block: 1.48rem; }
+#conformance .instruction p:not(.rubric) { font-size: 1rem; line-height: 1.55; }
+#conformance .instruction .rubric { margin-bottom: .45rem; }
+#conformance .under { padding-block: 1rem; }
+#conformance .static-case { padding-block: 1.5rem; }
+#conformance .static-case h3 { margin-top: .75rem; }
+#conformance .static-case p:last-of-type { margin-bottom: 1rem; }
+#conformance .static-case li { margin-bottom: .65rem; }
+#conformance #challenge { border-top: 2px solid; }
+#conformance #challenge .spread p:not(.rubric) { max-width: 31.875rem; font-size: 1.1875rem; }
+#conformance #challenge .rule { border-top: 1px solid var(--line); }
+#conformance .answers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; padding: 1.5rem 0 1rem; }
+#conformance .answers button {
+  display: flex; justify-content: center; align-items: center; gap: 1rem;
+  color: var(--ink); font-size: clamp(1rem,1.5vw,1.2rem); padding: 1.15rem .5rem; border: 1px solid var(--line);
+}
+#conformance .answers b { flex: 0 0 2.1rem; color: var(--blue); border: 1px solid; border-radius: 50%; font: 1rem/2rem var(--mono); }
+#conformance .answers [aria-pressed=true] { background: var(--tint); border-color: var(--blue); }
+#conformance .answers [aria-pressed=true] b { color: white; background: var(--blue); }
+#conformance #challenge > p { padding-bottom: 1.35rem; color: var(--muted); }
+#conformance .follow { border-top: 1px solid var(--line); padding-block: .9rem .5rem; margin: 0; }
+#conformance .follow h3 { font-size: 1.5rem; letter-spacing: -.03em; }
+#conformance .retry { padding-bottom: 1.3rem; }
+
+#conformance .experiment { padding-block: 1.7rem; }
+#conformance :is(.experiment,.result) h3 { font-size: clamp(1.8125rem,3vw,2.4rem); line-height: 1.04; margin-top: .65rem; }
+#conformance .experiment .pill { font-size: 1rem; padding: .8rem 1.3rem; }
+#conformance .observations { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); background: #f9fafe; border-block: 1px solid var(--line); }
+#conformance .observations:not(.json)>div { padding: clamp(1rem,2vw,1.55rem); }
+#conformance .observations>div+div { color: var(--blue); background: var(--tint); border-left: 1px solid var(--line); }
+#conformance .amount { font: clamp(1.24rem,2.93vw,2.35rem)/1.12 var(--mono); letter-spacing: -.052em; }
+#conformance .amount span { color: var(--ink); }
+#conformance .amount i { font-style: normal; color: #7481a1; }
+#conformance .manual { display: flex; flex-wrap: wrap; gap: .75rem; }
+#conformance .manual label { flex: 1 1 5rem; font: 650 .85rem var(--font-sans); letter-spacing: 0; }
+#conformance .manual input { font: 1rem var(--mono); }
+#conformance .totals { display: flex; text-align: center; padding-block: .85rem; border-bottom: 1px solid var(--line); }
+#conformance .totals > div { flex: 1; font-weight: 650; font-size: .9rem; }
+#conformance .totals > div + div { border-left: 1px solid var(--line); }
+#conformance .totals strong { display: block; color: var(--blue); font: 1rem/1.35 var(--mono); margin-top: .3rem; }
+#conformance .inspect { padding-block: .45rem; }
+#conformance .result { padding: .35rem 0 1.15rem; }
+#conformance .result h3 { margin: 0; }
+#conformance .result>div:first-child { max-width: 47.5rem; }
+#conformance .result img { margin: 0 2rem; width: 11rem; }
+#conformance #check>small { margin-bottom: 1.15rem; font-size: .9rem; }
+#conformance pre, #conformance + #original pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+#conformance pre,#conformance #observed { font: .9rem/1.55 var(--mono); padding: 1rem; background: #f4f6fb; border: 1px solid var(--line); }
+#conformance .json { gap: 2.6rem; border: 0; background: white; padding-block: 1rem; }
+#conformance .json :is(pre,#observed) { height: 20.625rem; margin: .7rem 0; overflow: auto; border-radius: 0; }
+#conformance #observed { color: var(--blue); }
+#conformance .controls { border-top: 1px solid var(--line); padding-block: .9rem; gap: .25rem 1.2rem; }
+#conformance .controls [aria-pressed=true] { text-decoration: underline; }
+#conformance .checks { flex: 0 1 26rem; }
+#conformance .checks summary { padding-block: .5rem; color: var(--ink); font-weight: 450; }
+#conformance .checks strong { float: right; color: var(--blue); }
+#conformance .checks p { font: .9rem/1.5 var(--mono); }
+
+#conformance #trace .spread { grid-template-columns: 43fr 55fr; gap: 3%; padding-block: 1.4rem; }
+#conformance #trace img { max-width: 26rem; margin-left: 2rem; }
+#conformance #trace .spread h2 { letter-spacing: -.06em; }
+#conformance #trace .spread p:not(.rubric) { max-width: none; font-size: 1.1875rem; }
+#conformance .coverage { display: grid; grid-template-columns: 46% 27% 27%; text-align: left; width: 100%; align-items: center; padding: .9rem 1.15rem; border-bottom: 1px solid var(--line); color: var(--ink); font: 1rem/1.5 var(--font-sans); }
+#conformance div.coverage { background: #f6f7fb; border-top: 1px solid var(--line); }
+#conformance .coverage button { text-align: left; color: var(--muted); }
+#conformance .coverage [aria-pressed=true] { color: var(--blue); }
+#conformance .coverage[aria-pressed=true] { background: var(--tint); }
+#conformance .coverage[aria-pressed=true] span { color: var(--blue); }
+#conformance .coverage[aria-pressed=true] b::before { content: '✓ '; }
+#conformance .reading { padding-block: 1.6rem; }
+#conformance .reading>div:first-child { max-width: 47.5rem; flex: 1 1 65%; }
+#conformance .reading>div:last-child { display: flex; flex-direction: column; align-items: end; }
+#conformance .reading h3 { font-size: 1.94rem; margin-top: .7rem; }
+#conformance .binding { border-top: 1px solid var(--line); padding-block: 1.4rem; }
+#conformance .binding h3 { font-size: 1.75rem; letter-spacing: -.036em; }
+#conformance .binding code { display: block; margin-top: .85rem; }
+#conformance .binding details { border: 0; }
+#conformance .binding summary { padding-block: .8rem; }
+#conformance #investigate { padding-bottom: 1.6rem; }
+#conformance #investigate .cf-intro { padding-block: 1.65rem; }
+#conformance #investigate .cf-intro h2 { font-size: clamp(2rem,4.45vw,3.56rem); }
+#conformance #investigate .cf-intro p:last-child { max-width: 48rem; }
+#conformance #investigate .spread { grid-template-columns: 44fr 52fr; gap: 4%; padding-block: 1.2rem; border-block: 1px solid var(--line); }
+#conformance #investigate img { max-width: 26rem; }
+#conformance #investigate .amount { font-size: clamp(1.4rem,3.7vw,2.95rem); }
+#conformance #investigate .spread>div>div+div { margin-top: 1.6rem; color: var(--blue); }
+#conformance u { text-underline-offset: .15em; text-decoration-thickness: 2px; }
+#conformance .note-links { padding-top: .8rem; }
+#conformance .observation { padding-block: 1.4rem; }
+#conformance #investigate .totals { border-block: 1px solid var(--line); padding-block: 1.3rem; }
+#conformance #investigate strong { font-size: clamp(1rem,1.55vw,1.25rem); }
+#conformance #ask .spread { grid-template-columns: 58fr 40fr; gap: 2%; padding-block: 1.8rem; }
+#conformance #ask h3 { margin-block: .8rem; font-size: clamp(1.9rem,4vw,3.2rem); letter-spacing: -.055em; line-height: 1.04; }
+#conformance #ask img { max-width: 26rem; }
+#conformance #ask .spread p:not(.rubric) { font-size: 1.07rem; max-width: none; }
+#conformance #ask small { margin-top: .75rem; }
+#conformance .primary { padding: .85rem 1.3rem; font-size: 1rem; }
+#conformance .context { border-top: 1px solid var(--line); padding-top: 1.15rem; }
+#conformance .chips { padding-top: .3rem; gap: .55rem; }
+#conformance .chips .pill { font-size: .8rem; padding: .54rem .8rem; }
+
+#conformance dialog { width: min(55rem,96%); border-radius: 0; padding-bottom: 2rem; }
+#conformance dialog[data-kind=editor] { width: min(70rem,96%); }
+#conformance dialog h2 { font-size: clamp(1.7rem,2.8vw,2.25rem); }
+#conformance .dialog-heading { border: 0; padding-block: 1.45rem .45rem; }
+#conformance dialog :is(h3,p:not(.rubric)) { margin: 1rem 0; }
+#conformance dialog h3 { font-size: 1.75rem; }
+#conformance .checklist .tick { display: flex; align-items: baseline; gap: 1rem; font-weight: 400; font-size: 1rem; padding-block: .8rem; border-top: 1px solid var(--line); margin: 0; color: var(--muted); }
+#conformance .tick input { margin: 0; width: 1.1rem; height: 1.1rem; flex-shrink: 0; accent-color: var(--blue); }
+#conformance .kit-intro { display: grid; grid-template-columns: 1fr 25%; align-items: center; gap: 1rem; }
+#conformance dialog td { color: var(--blue); }
+#conformance .composer { align-items: start; }
+#conformance #draft { font-style: normal; border-color: #9eabcc; background: #f7f8ff; }
+#conformance .composer select { font-size: .9rem; font-weight: 630; }
+#conformance .composer .row { margin-block: .55rem; }
+#conformance .composer #summary { padding-top: .35rem; }
+#conformance + #original { border-top: 2px solid var(--ink); padding-bottom: 1.5rem; }
+#conformance + #original :is(.learn-document-links,.core-sidebar nav) { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; padding-block: 1rem; }
+#conformance + #original :is(a,summary) { color: var(--blue); cursor: pointer; }
+#conformance + #original :is(.reader-opening>img,.learn-document-index) { display: none; }
+#conformance + #original .core-table { overflow: auto; }
+#conformance + #original .core-prose { max-width: 48rem; margin-inline: auto; }
+#conformance + #original :is(p,h2,li) { margin-block: 1rem; }
+#conformance + #original h2 { font: 710 2rem/1.1 var(--headline); }
+#conformance + #original :is(th,td) { padding: .55rem; text-align: left; border: 1px solid var(--line); }
+@media (max-width: 950px) {
+  #conformance .mast nav { gap: .7rem; }
+  #conformance .scene { font-size: .9rem; }
+  #conformance .experiment .pill { padding-inline: .8rem; font-size: .86rem; }
+  #conformance #trace img { margin-inline: auto; }
+  #conformance .reading>div:last-child { flex-direction: row; gap: 1rem; }
+}
+@media (max-width: 700px) {
+  #conformance :is(button,a) { font-size: .8125rem; }
+  #conformance .rubric { font-size: .625rem; letter-spacing: .1em; }
+  #conformance .rubric::before { width: 1.25rem; margin-right: .55rem; }
+  #conformance .mast nav { gap: .4rem; }
+  #conformance .mast a { font-size: .73rem; }
+  #conformance .cf-intro { padding-block: 1.375rem; }
+  #conformance .cf-intro h2, #conformance .spread h2, #conformance #investigate .cf-intro h2 { font-size: clamp(2rem,10.3vw,3.4rem); margin-block: .8125rem; }
+  #conformance .cf-intro p:last-child, #conformance #trace .spread p:not(.rubric) { font-size: 1.0625rem; margin-top: .8rem; }
+  #conformance .rule { padding-block: .9rem; gap: .65rem; }
+  #conformance #trace .rule>button { font-size: .71rem; }
+  #conformance #check .observations:not(.json)>div { padding: .93rem .875rem; }
+  #conformance .amount { margin-top: .5rem; }
+  #conformance .inspect { padding-block: .24rem; }
+  #conformance .experiment .pill { min-height: 2rem; }
+  #conformance .under { padding-block: .75rem; }
+  #conformance #investigate { padding-bottom: .8rem; }
+  #conformance #ask .spread { padding-block: 1.4rem; }
+  #conformance .context { gap: .32rem .8rem; }
+  #conformance #ask img { width: 82%; }
+  #conformance .rule:has(.switches) { flex-direction: column; align-items: start; }
+  #conformance .pill { padding: .55rem .95rem; min-height: 2.25rem; }
+  #conformance .scenes, #conformance .instruction, #conformance :is(#trace,#investigate,#ask) .spread, #conformance .answers { grid-template-columns: minmax(0,1fr); }
+  #conformance .scene { display: grid; grid-template-columns: 32% 1fr; column-gap: 1rem; padding: .95rem 0; font-size: .875rem; }
+  #conformance .scene + .scene { border-left: none; border-top: 1px solid var(--line); }
+  #conformance .scene + .scene::before { display: none; }
+  #conformance .scene .rubric { grid-column: 1/-1; margin-bottom: .65rem; }
+  #conformance .scene img { grid-row: 2/4; height: auto; align-self: center; margin: 0; }
+  #conformance .scene strong { font-size: 1.35rem; margin-bottom: .4rem; }
+  #conformance .instruction { gap: .5rem; padding-block: 1.15rem; }
+  #conformance .under, #conformance .under .row { gap: .35rem .8rem; }
+  #conformance .under :is(button,a), #conformance .rule>button, #conformance .inspect button { font-size: .75rem; }
+  #conformance #challenge .spread { gap: .6rem; padding-block: 1.25rem; }
+  #conformance #challenge img { max-width: 16.875rem; }
+  #conformance #challenge .spread p:not(.rubric) { font-size: 1rem; margin: 0; }
+  #conformance .answers { padding-block: .8rem; gap: .6rem; }
+  #conformance .answers button { padding: .85rem .3rem; gap: .75rem; font-size: clamp(.8rem,3.8vw,1rem); }
+  #conformance #challenge > p { font-size: .875rem; }
+  #conformance .experiment { padding-block: 1.15rem; }
+  #conformance .experiment .pill { font-size: .77rem; padding: .5rem .76rem; }
+  #conformance .experiment p:not(.rubric) { font-size: .875rem; }
+  #conformance .observations { grid-template-columns: minmax(0,1fr); gap: 0; }
+  #conformance .observations>div+div { border: 0; }
+  #conformance .amount, #conformance #investigate .amount { font-size: clamp(1.18rem,6.05vw,2rem); }
+  #conformance .totals { padding-block: .75rem; }
+  #conformance .totals>div { font-size: .75rem; }
+  #conformance .totals strong { font-size: .8125rem; }
+  #conformance .result img { display: none; }
+  #conformance :is(.result,.reading,.observation) p:not(.rubric), #conformance #check>small { font-size: .9375rem; }
+  #conformance .result .checks { flex-basis: 100%; }
+  #conformance #trace .spread { gap: 1rem; }
+  #conformance #trace img { max-width: 18.5rem; }
+  #conformance .coverage { font-size: .75rem; grid-template-columns: 38% 30% 32%; padding: .7rem .4rem; }
+  #conformance .coverage button { font-size: .725rem; }
+  #conformance .reading>div:first-child { flex-basis: 100%; }
+  #conformance .binding>div+div { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+  #conformance .binding code { font-size: .85rem; }
+  #conformance #investigate .spread { gap: 1rem; }
+  #conformance #investigate img { max-width: 16.5rem; }
+  #conformance #investigate .tabs { flex-wrap: nowrap; gap: .65rem; }
+  #conformance #investigate .tabs button { font-size: .83rem; }
+  #conformance #investigate .totals { flex-direction: column; padding: .7rem 0; }
+  #conformance #investigate .totals>div { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-block: .6rem; font-size: .9rem; }
+  #conformance #investigate .totals>div+div { border: 0; border-top: 1px solid var(--line); }
+  #conformance #investigate .totals strong { margin: 0; font-size: .95rem; }
+  #conformance #ask .spread { gap: 1.3rem; }
+  #conformance #ask img { max-width: 19rem; }
+  #conformance #ask .primary { font-size: .95rem; }
+  #conformance .chips { padding-block: .4rem 1.5rem; }
+  #conformance .chips .pill { font-size: .82rem; padding-inline: .7rem; }
+  #conformance .composer .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #conformance #doc-feedback { bottom: 5rem; }
+  #conformance #draft { min-height: 19rem; }
+  #conformance dialog .tabs { gap: .25rem; }
+  #conformance dialog .tabs button { font-size: .83rem; }
+  #conformance .checklist .tick { font-size: .9rem; gap: .7rem; }
+  #conformance + #original .core-sidebar { display: none; }
+  #conformance + #original .learn-document-index { display: block; }
+}
+#conformance dialog [data-action=close] {
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  align-self: flex-start;
+  font: 700 1.75rem/1 var(--font-sans);
+}
+#conformance dialog table { margin-top: .9rem; }
+#conformance dialog :is(td,th) { padding: .68rem .5rem; }
+#conformance dialog th:first-child { width: 23%; }
+#conformance dialog th small { display: inline-block; margin-left: .4rem; }
+#conformance dialog tbody tr:is(:nth-child(3),:nth-child(4)) td { font-family: var(--mono); }
+#conformance dialog .dialog-heading { gap: .25rem; }
+#conformance dialog :focus-visible { scroll-margin-block: 7rem 2rem; }
+#conformance .checklist .tick { align-items: center; }
+@media (max-width: 700px) {
+  #conformance dialog .composer .grid { grid-template-columns: minmax(0,1fr); gap: .6rem; }
+  #conformance dialog :is(th,td) { padding: .55rem .25rem; }
+  #conformance dialog th small { margin: 0; font-size: .73rem; }
+  #conformance dialog[data-kind=compare] thead { position: absolute; clip-path: inset(50%); }
+  #conformance dialog[data-kind=compare] :is(tbody,tr) { display: block; }
+  #conformance dialog[data-kind=compare] tr { padding-block: .65rem; border-top: 1px solid var(--line); }
+  #conformance dialog[data-kind=compare] :is(th,td) {
+    display: flex; width: 100%; gap: .75rem; padding: .2rem 0; border: 0; font-size: .875rem;
+  }
+  #conformance dialog[data-kind=compare] th { justify-content: space-between; align-items: baseline; }
+  #conformance dialog td[data-side]::before {
+    content: attr(data-side); flex: 0 0 1rem; color: var(--muted); font: 700 .8rem/1.6 var(--font-sans);
+  }
+  #conformance .dialog-heading { padding-top: .85rem; }
+  #conformance dialog h3 { font-size: 1.4rem; }
+  #conformance dialog p:not(.rubric) { font-size: .9rem; }
+  #conformance .kit-intro { grid-template-columns: 1fr; }
+  #conformance .kit-intro img { max-width: 10rem; }
+  #conformance .totals strong { font-size: .77rem; }
+}

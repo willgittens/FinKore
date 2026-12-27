@@ -607,6 +607,7 @@ export function searchEntries(outputs,root,editorial={publications:[],topics:[]}
    :path==='learn/about.html'?about
    :path==='learn/agentic.html'?main.match(/<!-- Agentic source -->([\s\S]*?)<!-- End agentic source -->/)?.[1]??main
    :path==='learn/architecture.html'?main.match(/<!-- Architecture source -->([\s\S]*?)<!-- End architecture source -->/)?.[1]??main
+   :path==='learn/conformance.html'?main.match(/<!-- Conformance source -->([\s\S]*?)<!-- End conformance source -->/)?.[1]??main
    :path==='learn/specification.html'?main.match(/<!-- Specification source -->([\s\S]*?)<!-- End specification source -->/)?.[1]??main
    :path==='learn/coredoc.html'?main.match(/<!-- CoreDoc source -->([\s\S]*?)<!-- End CoreDoc source -->/)?.[1]??main
    :path==='learn/core.html'?opening('core',p.title,p.description,{image:renderLearnCollectionImage('core')})+coreDirectory(editorial.publications)
