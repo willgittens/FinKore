@@ -173,8 +173,9 @@ governance, transparency, contribution, licensing and privacy.
 | Founder | `about.html#who` has the approved first-person introduction, professional contact and deeper career material. `founder-cases.html` leads with eligible investigations, then the six engineering cases. |
 | Discovery and site information | `publications.html`, `search.html`, `privacy.html`; `feed.xml`, `sitemap.xml`, `robots.txt`, public search and publication JSON. |
 
-Research & Evidence starts with engineering questions linked to current
-requirements and existing public readings. The same questions enter the public
+Research & Evidence opens with the KofBank study. The directory beneath the
+Evidence Explorer links engineering questions to current requirements and
+existing public readings. The same questions enter the public
 search index with focused English and Portuguese terms. Knowledge Explorer
 links back to those questions from outside its reviewed reading.
 

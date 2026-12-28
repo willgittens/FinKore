@@ -1,0 +1,310 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* The allocation article sits above the unchanged public edition directory. */
+.ce {
+  --ink:#17181b; --blue:#2025ff; --muted:#4b5465; --wash:#f3f5ff;
+  --line:1px solid #cdd1dc; --heavy:2px solid var(--ink);
+  --heading:"DM Sans",Arial,sans-serif;
+  width:min(91.875%,77.5rem); margin:auto; color:var(--ink);
+  font:1rem/1.53 Inter,Arial,sans-serif; letter-spacing:-.02em; overflow-wrap:anywhere;
+}
+.ce [hidden], .ce:not(.ready) :is(button,select,input,.controls,.guess,.tint,#order,#ask) { display:none!important }
+.ce :is(article,aside,div,label,select) { min-width:0 }
+.ce :focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+.ce :is(h1,h2,h3),.ce aside strong { font:700 clamp(2.2rem,4vw,3.55rem)/1.045 var(--heading); letter-spacing:-.06em; max-width:none; margin:0 }
+.ce h1 { font-size:clamp(2rem,3.8vw,3.25rem) }
+.ce h3 { font-size:clamp(1.45rem,2.28vw,2rem); letter-spacing:-.045em; line-height:1.1 }
+.ce :is(h1,h2,h3) span,.ce .blue,.ce .frequency span,.ce #selection b { color:var(--blue) }
+.ce .intro,.ce .story p { font-size:1.125rem; margin:.6rem 0 0; max-width:67ch }
+.ce p { margin:0; color:#353c48 }
+.ce img { display:block; object-fit:contain; width:100%; height:auto }
+.ce :is(a,button) { font:700 .94rem/1.35 Inter,Arial,sans-serif; letter-spacing:-.025em; color:var(--blue); background:none; padding:0; border:0; text-align:left; text-decoration:none; cursor:pointer; min-height:1.5rem }
+.ce :is(a,button):hover { text-decoration:underline; text-underline-offset:.2em }
+.ce button:disabled { opacity:.55; cursor:default }
+.ce :is(input,textarea,select) { font:inherit; letter-spacing:inherit; background:white; color:var(--ink); padding:.55rem .7rem; border:1px solid #9fa7bc; border-radius:.25rem; max-width:100% }
+.ce select { font-weight:700; font-size:.94rem; min-height:2.75rem }
+.ce :is(.between,.links,.controls,.pills,.step,.money,.checks) { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.55rem }
+.ce .between { justify-content:space-between }
+.ce .pills { gap:.45rem }
+.ce .pills button,.ce .primary { border:var(--line); border-radius:2rem; padding:.63rem .95rem; text-align:center; font-size:.875rem; color:var(--ink) }
+.ce .primary,.ce button[aria-pressed=true] { color:white; background:var(--blue); border-color:var(--blue) }
+.ce button[aria-pressed=true] { box-shadow:inset 0 0 0 2px white; outline:1px solid var(--blue) }
+.ce small,.ce .controls label,.ce .label,.ce #predict label,.ce aside span {
+  display:block; color:var(--muted); font:700 .69rem/1.36 Inter,Arial,sans-serif;
+  letter-spacing:.115em; text-transform:uppercase;
+}
+.ce small::before { content:""; display:inline-block; width:1.56rem; height:2px; margin-right:.65rem; background:#ff3811; vertical-align:middle }
+.ce .plate { display:block; width:100%; position:relative; cursor:zoom-in }
+.ce .plate svg { position:absolute; bottom:.2rem; right:.3rem; opacity:.65 }
+.ce .fine,.ce #feedback,.ce #status { font-size:.85rem; color:var(--muted); max-width:86ch }
+.ce > section { padding:2rem 0; border-bottom:var(--heavy) }
+.ce .mast { padding:1.3rem 0 1.44rem; border-bottom:var(--heavy) }
+.ce .mast .links > :not(:nth-child(2)),.ce .story article button { color:var(--ink) }
+.ce #lab h2,.ce .story h2,.ce #predict h2,.ce #versions h2 { font-size:clamp(2.8rem,5vw,4.25rem); letter-spacing:-.062em; line-height:1.02 }
+.ce section > small + .between,.ce .grid h2,.ce .story h2 { margin-top:.85rem }
+.ce #sides,.ce .face,.ce .grid,.ce .story,.ce .frequency,.ce #release,.ce .regression,.ce .why,.ce #archive article,.ce .edit-grid,.ce .preferences {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center;
+}
+.ce #sides { margin-top:1.5rem; border-top:var(--heavy); border-bottom:var(--line); padding:1.5rem 0; align-items:stretch }
+.ce #sides article:first-child { border-right:var(--line); padding-right:6% }
+.ce #sides article:last-child { padding-left:6% }
+.ce #sides label { color:var(--muted); font-size:.63rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase }
+.ce #sides select { font-size:1.125rem; border:0; border-bottom:1px solid; border-radius:0; padding:.2rem .5rem .2rem 0; min-height:2.2rem }
+.ce .face { grid-template-columns:43% 54%; gap:3%; margin:.75rem 0 }
+.ce .face img { height:9.06rem }
+.ce .face h3 { font-size:1.56rem; margin-bottom:.75rem }
+.ce .money { gap:8%; font-size:.875rem; color:var(--muted) }
+.ce .money b,.ce #release b,.ce #division b { font:700 clamp(1.8rem,3vw,2.75rem)/1.14 var(--heading); letter-spacing:-.055em; display:block }
+.ce .money b:not(.blue) { color:var(--ink) }
+.ce #sides p { font-size:.94rem }
+.ce .tint { background:var(--wash); padding:1.25rem 1.62rem }
+.ce .tint h3,.ce .guess h3,.ce .regression h3 { margin-top:.38rem }
+.ce .controls { margin-top:1.5rem; align-items:flex-end; justify-content:center }
+.ce .controls label,.ce .label { margin-bottom:.45rem }
+.ce .controls select { min-width:8.25rem }
+.ce .controls button { min-height:2.75rem }
+.ce .step { border:1px solid #9fa7bc; border-radius:4px; gap:0; flex-wrap:nowrap }
+.ce .step button { font:1.37rem Inter,sans-serif; padding:0 .8rem; min-height:2.62rem }
+.ce .step input { font-weight:bold; font-size:1.06rem; padding:0; text-align:center; width:4.5rem; border:none }
+.ce #warn:not(:empty) { color:#983110; margin-top:.6rem }
+.ce #order { margin-bottom:1.5rem; padding:.75rem 0 1.1rem; border-bottom:var(--line); font-size:.9rem }
+.ce #order .links { gap:1rem }
+.ce #order + div { border-top:var(--line); padding-top:1.4rem }
+.ce table { width:100%; min-width:0; margin:.95rem 0 1.25rem; font-size:1rem; border-collapse:collapse; text-align:left; color:var(--ink) }
+.ce table :is(th,td) { vertical-align:middle; min-width:0; background:none; border:0; border-bottom:var(--line); font-weight:700; padding:1rem .75rem 1rem 0; font-variant-numeric:tabular-nums }
+.ce table thead th { font-size:.81rem; color:var(--muted); border-top:1px solid var(--ink) }
+.ce th span { display:block; font-size:.81rem; font-weight:400; color:var(--muted) }
+.ce td em { font: .75rem "DM Mono",monospace }
+.ce #matrix td:not(:last-child) { font-size:1.18rem }
+.ce .why { grid-template-columns:24% 1fr; gap:5%; margin:1.25rem 0; padding:1rem 5%; background:var(--wash) }
+.ce .why p { margin:.6rem 0 }
+.ce .story { grid-template-columns:2.16fr 1fr; gap:3%; align-items:stretch }
+.ce .story h2 { max-width:17ch }
+.ce .story article img { height:15.625rem; margin:.75rem 0 }
+.ce .story p { max-width:62ch }
+.ce .story .links,.ce .grid .links,.ce #archive > .links,.ce dialog .links { margin-top:1.25rem }
+.ce aside { padding-left:9%; border-left:var(--line) }
+.ce aside button { width:100%; padding:1rem 0 }
+.ce aside button + button { border-top:var(--line) }
+.ce aside img { height:7.45rem }
+.ce aside strong { display:block; color:var(--ink); font-size:clamp(1.375rem,2.1vw,1.88rem); margin:.5rem 0 }
+.ce aside span { color:var(--blue) }
+.ce .frequency,.ce .regression { grid-template-columns:auto 1fr auto; gap:4%; padding:1.5rem 0 }
+.ce .frequency { border-bottom:var(--heavy) }
+.ce .frequency strong,.ce .delta { font:700 clamp(5rem,8vw,7rem)/1 var(--heading); letter-spacing:-.08em }
+.ce .frequency span { font-size:.76em }
+.ce .frequency p,.ce .regression p { margin-top:.5rem; max-width:65ch }
+.ce .grid { gap:6% }
+.ce #predict { padding-top:0; padding-bottom:2.5rem }
+.ce #predict .intro { max-width:45ch }
+.ce #predict label { display:flex; gap:.7rem; align-items:center }
+.ce .chalk { background:var(--wash); padding:1.06rem 5% 1.38rem }
+.ce .chalk img { height:14.7rem }
+.ce :is(.chalk,.why) .plate { mix-blend-mode:multiply }
+.ce #division { border-top:var(--line); margin-top:.25rem; padding-top:1rem; display:flex; align-items:center; gap:1.35rem; font-size:.88rem }
+.ce #division b { white-space:nowrap }
+.ce .guess { border-block:var(--heavy); padding:1.375rem 0 }
+.ce .guess button { border-color:var(--ink); padding:.75rem 1.15rem }
+.ce #answer:not(:empty) { margin-top:1.5rem }
+.ce #answer p { max-width:80ch; margin-top:.75rem }
+.ce #versions { padding:0 0 2rem }
+.ce #versions .grid { grid-template-columns:1.13fr 1fr; gap:4%; border-bottom:var(--line) }
+.ce #versions h2 { font-size:clamp(3.2rem,5.25vw,4.7rem) }
+.ce #versions .grid img { height:clamp(16.56rem,24vw,21.56rem) }
+.ce :is(#predict,#versions) .grid { padding:2rem 0 }
+.ce #parameters { color:var(--blue); font-size:.94rem; font-weight:700; margin-top:.75rem }
+.ce #release { grid-template-columns:1fr .46fr 1fr; text-align:center; padding:2rem 0 2.5rem }
+.ce #release:empty { display:none }
+.ce #release h3 { font-size:1.31rem; margin:.5rem 0 }
+.ce #release b { font-size:clamp(1.95rem,3.5vw,2.9rem) }
+.ce #release p { font-size:.94rem; margin-top:.4rem }
+.ce .delta { color:var(--blue); border-inline:var(--line); font-size:clamp(4rem,6.6vw,5.75rem) }
+.ce .delta small { margin-top:.5rem }
+.ce .delta small::before { display:none }
+.ce .regression { border-top:var(--line); padding-bottom:0 }
+.ce .regression .plate { width:9.8rem }
+.ce .regression .links { margin-top:.75rem }
+.ce #ask { padding:3rem 0 3.75rem }
+.ce #ask .grid { grid-template-columns:.87fr 1.2fr; margin-top:1.5rem }
+.ce #ask img { height:11.75rem }
+.ce #selection small { margin:1.25rem 0 .75rem }
+.ce #selection p { border-top:var(--line); padding:.625rem 0; margin:0; font-size:.88rem }
+.ce #modes button { font-size:.82rem; padding:.5rem .8rem }
+.ce #aim { margin:1.5rem 0 .75rem; font-size:clamp(1.8rem,2.9vw,2.6rem) }
+.ce #ask .fine,.ce #archive .fine,.ce dialog .fine { margin:.5rem 0 1.125rem }
+.ce #readings { border-radius:2rem; padding:.65rem 1.25rem; font-size:1rem; width:17.3rem }
+.ce #archive .between + .between { margin:1.3rem 0 }
+.ce #archive article { grid-template-columns:1.1fr 1fr auto; gap:4%; padding:1.25rem 0; border-top:var(--line) }
+.ce #archive article:last-of-type { border-bottom:var(--line) }
+.ce #archive h3 { font-size:1.5rem; margin-top:.38rem }
+.ce #archive b { font-size:1.1rem }
+.ce #archive article p { font-size:.875rem }
+.ce #clear { margin-bottom:.75rem }
+.portal-code #code-archive { padding-bottom:0 }
+.portal-code #code-archive + section { padding-top:1.5rem }
+
+.ce dialog { border:0; margin:auto; padding:1.62rem 2rem; width:min(38rem,94vw); max-width:none; max-height:90dvh; color:var(--ink); overscroll-behavior:contain }
+.ce dialog::backdrop { background:#121829a3 }
+.ce .close { font:2rem/1 Inter,sans-serif; color:var(--ink) }
+.ce dialog h2 { font-size:clamp(2rem,3.2vw,2.7rem); margin:1rem 0 }
+.ce dialog p { margin:.85rem 0 }
+.ce dialog img { max-height:12rem }
+.ce .gallery { width:min(50rem,94vw) }
+.ce .gallery img { max-height:50dvh }
+.ce .gallery h2 { font-size:1.75rem }
+.ce .editor { width:min(70rem,96vw) }
+.ce .edit-grid { grid-template-columns:1fr 1.06fr; align-items:start; gap:4% }
+.ce .editor label { display:block; font-size:.875rem; font-weight:700; margin-bottom:.8rem }
+.ce .editor :is(select,textarea) { display:block; width:100%; min-height:2.4rem; margin-top:.3rem; padding:.45rem; font:400 .94rem/1.38 Inter,Arial,sans-serif }
+.ce .editor textarea { resize:vertical }
+.ce .editor input { vertical-align:middle; accent-color:var(--blue) }
+.ce .editor .preferences { gap:0 1rem }
+.ce #sources { margin:.75rem 0 }
+.ce #sources label { display:flex; gap:.45rem; align-items:center; border-top:var(--line); margin:0; padding:.5rem 0 }
+.ce #sources span { margin-left:auto; color:var(--muted); font-weight:400; font-size:.8rem }
+.ce .preview,.ce #challenge { padding:1.1rem; background:var(--wash); margin-bottom:.75rem }
+.ce .preview { position:sticky; top:0 }
+.ce .preview label { display:inline; font-size:inherit }
+.ce .preview .links,.ce .checks { gap:.7rem }
+.ce .preview textarea { height:clamp(16rem,46vh,32rem); margin-top:.85rem; padding:1rem }
+.ce .preview .between { gap:.5rem }
+.ce #challenge label:last-child { margin-bottom:0 }
+
+@media (max-width:1060px) {
+  .ce .face { display:block }
+  .ce .face img { height:7.5rem }
+  .ce #sides .between { gap:.25rem }
+  .ce .regression .plate { width:7rem }
+  .ce .editor .preferences { grid-template-columns:1fr }
+  .ce .controls { gap:1rem }
+}
+@media (max-width:780px) {
+  .ce { width:min(37.5rem,100% - 2.5rem) }
+  .ce .mast { display:block; padding:1rem 0 .84rem }
+  .ce .mast .links { justify-content:space-between; margin-top:.6rem; gap:.45rem }
+  .ce :is(a,button) { font-size:.875rem }
+  .ce .between,.ce .links { gap:.6rem 1rem }
+  .ce small { font-size:.625rem; letter-spacing:.105em }
+  .ce small::before { width:1.2rem; margin-right:.5rem }
+  .ce h2 { font-size:clamp(2rem,8.5vw,3rem) }
+  .ce > section,.ce :is(#predict,#versions) .grid,.ce #ask { padding:1.5rem 0 }
+  .ce .story h2,.ce #predict h2,.ce #versions h2 { font-size:clamp(2rem,10vw,3.6rem) }
+  .ce #lab .between:first-of-type { gap:.3rem }
+  .ce #lab h2 { font-size:clamp(1.7rem,8.5vw,3.25rem) }
+  .ce .intro,.ce .story p { font-size:1rem }
+  .ce #sides { margin-top:.8rem; padding:.95rem 0 }
+  .ce #sides article:first-child { padding-right:7% }
+  .ce #sides article:last-child { padding-left:7% }
+  .ce #sides .between { display:block }
+  .ce #sides label { display:block; font-size:.58rem; letter-spacing:.04em; min-height:1.55rem }
+  .ce #sides select { width:100%; padding-right:0; font-size:clamp(.75rem,3.38vw,1rem); min-height:1.94rem }
+  .ce .face { margin:.625rem 0 }
+  .ce .face img { height:5.63rem }
+  .ce .face h3 { font-size:clamp(1rem,4.7vw,1.44rem); margin:.75rem 0; min-height:2.15em }
+  .ce .money { justify-content:space-between; gap:.25rem; font-size:.69rem }
+  .ce .money b { font-size:clamp(1rem,4.8vw,1.69rem) }
+  .ce #sides p { font-size:.82rem; line-height:1.44 }
+  .ce .tint { padding:.88rem .75rem; gap:.55rem }
+  .ce h3 { font-size:1.32rem }
+  .ce .controls { justify-content:flex-start; margin-top:1rem; gap:.75rem .9rem }
+  .ce .controls select { min-width:6.25rem }
+  .ce .controls button { min-height:2.45rem }
+  .ce .step button { min-height:2.25rem }
+  .ce .step input { width:3.75rem }
+  .ce .pills button { padding:.56rem .75rem; font-size:.82rem }
+  .ce #order { justify-content:center }
+  .ce #order .links { gap:.8rem; font-size:.8rem }
+  .ce #order button,.ce #matrix button { font-size:.79rem }
+  .ce #matrix table { table-layout:fixed }
+  .ce #matrix th:first-child { width:30% }
+  .ce #matrix th:last-child,.ce #matrix td:last-child { display:none }
+  .ce #matrix td:not(:last-child),.ce table :is(td,th,thead th) { font-size:.79rem; padding:.65rem .16rem .65rem 0 }
+  .ce #matrix th span,.ce #matrix em { font-size:.7rem }
+  .ce #matrix em { display:block }
+  .ce .why,.ce .story,.ce .grid,.ce #versions .grid,.ce #ask .grid,.ce .edit-grid { display:block }
+  .ce .why img { height:7rem }
+  .ce .story article img { height:min(48vw,14rem) }
+  .ce aside { border:0; border-top:var(--line); padding:1.4rem 0 0; margin-top:1.4rem }
+  .ce aside button { position:relative; padding-left:37% }
+  .ce aside img { width:34%; position:absolute; top:12%; left:0; height:76% }
+  .ce aside strong { font-size:1.25rem }
+  .ce aside span { font-size:.58rem }
+  .ce .frequency,.ce .regression { grid-template-columns:auto 1fr; gap:1rem 4% }
+  .ce .frequency strong { font-size:3.25rem; margin-right:1rem }
+  .ce .frequency p,.ce .regression p { font-size:.9rem }
+  .ce .frequency button,.ce .regression > button:last-child { grid-column:1/-1 }
+  .ce .regression .plate { width:5.125rem; align-self:start }
+  .ce .regression > button:last-child { justify-self:end }
+  .ce .regression .links { gap:.4rem }
+  .ce #predict { padding:0 0 1.4rem }
+  .ce #predict label { gap:.45rem; font-size:.625rem }
+  .ce #predict .grid .links { gap:.5rem }
+  .ce #predict select { font-size:.82rem; padding:.25rem; min-height:2.1rem }
+  .ce .chalk { margin-top:1.25rem; padding:.45rem .8rem .75rem }
+  .ce .chalk img { height:8rem }
+  .ce #division { font-size:.76rem; gap:.8rem }
+  .ce #division b { font-size:1.56rem }
+  .ce .guess { padding:1rem 0 }
+  .ce #versions .grid img { height:min(50vw,14rem); margin-top:1rem }
+  .ce #versions .links > * { font-size:.78rem }
+  .ce #parameters { font-size:.82rem }
+  .ce #release { grid-template-columns:1fr .58fr 1fr; padding:1.45rem 0 }
+  .ce #release small { font-size:.56rem; letter-spacing:.02em }
+  .ce #release small::before { display:none }
+  .ce #release h3 { font-size:.95rem }
+  .ce #release p { font-size:.8rem }
+  .ce #release b { font-size:clamp(.88rem,4.3vw,1.7rem) }
+  .ce .delta { font-size:2.2rem }
+  .ce #ask img { height:9.25rem }
+  .ce #ask .grid { margin-top:1rem }
+  .ce #modes button { font-size:.77rem; padding:.45rem .56rem }
+  .ce #readings { width:100% }
+  .ce #archive article { grid-template-columns:1.15fr 1fr; gap:.75rem }
+  .ce #archive article .links { grid-column:1/-1 }
+  .ce #archive article :is(h3,b) { font-size:1.05rem }
+  .ce dialog,.ce .editor { padding:1rem; width:96vw; max-height:94dvh }
+  .ce .preview { position:static; padding:.85rem }
+  .ce .preview textarea { height:48vh }
+  .ce #sources label { flex-wrap:wrap }
+  .ce #sources span { margin:0 }
+}
+@media (max-width:370px) {
+  .ce { width:calc(100% - 1.875rem) }
+  .ce .mast .links > *,.ce #matrix button,.ce #matrix td:not(:last-child),.ce #matrix :is(th,td) { font-size:.71rem }
+  .ce #sides label { min-height:1.8rem }
+  .ce .money b { font-size:.94rem }
+  .ce .pills button { padding:.48rem .6rem }
+  .ce #archive .pills button { font-size:.75rem }
+  .ce #release b span { display:block }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ce * { transition:none; animation:none; scroll-behavior:auto }
+}
+
+/* The directory stays available without scripting. */
+.portal-code #software-editions { margin-block:1.5rem; border-block:1px solid #cdd1dc }
+.portal-code #software-editions summary {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:1rem 0; cursor:pointer; color:#2025ff; font:700 1rem/1.4 Inter,Arial,sans-serif;
+  list-style:none;
+}
+.portal-code #software-editions summary::-webkit-details-marker { display:none }
+.portal-code #software-editions summary::after { content:"+"; font-size:1.45rem; line-height:1 }
+.portal-code #software-editions[open] summary::after { content:"−" }
+.portal-code #software-editions:not([open]) .collapse-list,
+.portal-code #software-editions[open] .expand-list { display:none }
+.portal-code #software-editions summary:hover { text-decoration:underline; text-underline-offset:.2em }
+.portal-code #software-editions summary:focus-visible { outline:3px solid #2025ff; outline-offset:3px }
+.portal-code #software-editions .table-scroll { margin-top:0 }
+.portal-code #software-editions tr:target > * { background:#f3f5ff }
+@media (max-width:560px) {
+  .portal-code #software-editions table { table-layout:fixed; font-size:.875rem }
+  .portal-code #software-editions :is(th,td) {
+    min-width:0; padding:.75rem .4rem; overflow-wrap:anywhere; line-height:1.45;
+  }
+  .portal-code #software-editions small { font-size:.78rem; text-wrap:balance }
+  .portal-code #software-editions td a { font-size:.8rem; letter-spacing:-.02em }
+}
+@media (max-width:370px) {
+  .portal-code #software-editions thead th:nth-child(2) { width:36% }
+  .portal-code #software-editions :is(th,td) { padding-inline:.3rem }
+}

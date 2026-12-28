@@ -201,7 +201,7 @@ fitted proportionally on white. `renderLearnCollectionImage` in
 `learn-presentation.js` supplies the directory thumbnails. The Legacy Archive
 opening uses the selected interview scene described below. Original source
 images remain available for later edits.
-The Research & Evidence opening reuses the article index and research artwork.
+The Research & Evidence opening reuses the KofBank panorama and article index artwork.
 Its investigation and challenge use paired 768 × 512 and 384 × 256 WebP files
 in `learn/img/evidence/`. The directory artwork remains available for links.
 The Publications opening uses the lead article's illustration. The directory
@@ -704,8 +704,11 @@ multi-paper considerations and preserve the original reading and execution statu
 Group by publication, pinned software edition, investigation or interview.
 Distinct origins alone cannot establish independence.
 
-The controls in `learn/js/evidence.js` read the static notes. Check the recovery
+The controls in `learn/js/evidence.js` read the static notes. Check the nine recorded states in the recovery
 table against the published KofBank guide when changing `evidence-prompts.js`.
+Keep the hypothetical whole-cent illustration separate from source observations.
+Test the independent investigation and challenge drafts, excerpts, gallery,
+source anchors and static tables with the page-specific tests and local preview.
 The linked upstream test uses different inputs. Check the opening selection,
 excerpts, draft recovery, challenge preview, clipboard fallback and plain-text
 download in a local browser. Keep the existing question anchors and global

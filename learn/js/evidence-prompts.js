@@ -16,7 +16,7 @@ export function snapshot(stop, phase) {
   const [headline, description, amount, rows] = [
     before[stop],
     ['Recovery finished the transfer.', 'The original transfer ended with one debit and one credit. The sender paid R$7 once.', 'R$7', 2],
-    ['Nothing moved again.', 'Running recovery again left both balances and both posting rows unchanged.', 'R$7', 2]
+    ['Nothing moved again.', 'Balances and both posting rows stayed the same. Additional amount moved: R$0.', 'R$7', 2]
   ][phase]
   return {headline, description, amount, rows, status:phase ? 'Posted' : 'Authorized'}
 }
@@ -26,7 +26,7 @@ export const findings = [
     scope:'In the three controlled KofBank tests, repeating recovery changed neither balances nor posting rows.',
     doubt:'Would the same hold after an interruption in the middle of a write?',
     check:'Compare the original journal, balances and postings with a separate run interrupted during a write. That scenario lies beyond the recorded tests.',
-    ids:[recovery,study,paper]},
+    ids:[study,recovery]},
   {name:'Error codes', claim:'Error 90 alone could not tell us whether money moved.',
     scope:'All three transfers returned the same code. Only two had already changed the balances.',
     doubt:'What else could the operator see?',
@@ -73,7 +73,7 @@ export const options = {
 }
 export const extras = {
   links:'Include source links', core:'Check CoreDoc', gaps:'Identify missing evidence',
-  fiction:'Add a fictional example', follow:'Suggest two follow-up questions', scenario:'Include test stop and phase'
+  fiction:'Add a fictional example', follow:'Suggest two follow-up questions', scenario:'Include experiment context'
 }
 export const defaults = {mode:1, method:0, language:0, output:1, audience:0, depth:0, material:0,
   links:true, gaps:true, core:false, fiction:false, follow:false, scenario:false, claim:'', question:''}
@@ -98,10 +98,14 @@ export function provenance(rows) {
   for (const [name,letters] of groups) if (letters.length>1) {
     notes.push(letters.join(' and ')+` share one origin (${name}). Do not count them as independent confirmations.`)
   }
-  return [`${groups.size} identified origin${groups.size===1?'':'s'}.`,...notes,'Methodological independence is undetermined.'].join(' ')
+  return [`${rows.length} record${rows.length===1?'':'s'} · ${groups.size} identified origin${groups.size===1?'':'s'}.`,...notes,'Methodological independence is undetermined.'].join(' ')
 }
 export function suggested(rows, config) {
   if (config.mode===9) return methods[config.method][2]
+  if (config.mode===3 && config.scenario) {
+    if (config.cents) return 'How would you test both policies for '+config.cents+' cents?'
+    return 'How would you test “'+stops[config.stop]+'” at “'+phases[config.phase]+'”?'
+  }
   if (config.mode===1 && rows.map(r=>r.id).join()===opening.join()) return 'Which source can actually tell us whether the money moved?'
   if (rows.length===1 && config.mode===0) return `How would you explain “${rows[0].title}”?`
   return modes[config.mode][2]+(rows.length?' Focus on '+rows.map(r=>r.title).join(' / ')+'.':'')
@@ -115,14 +119,15 @@ const verdict = 'For every letter, say whether it supports, contradicts, context
 
 export function compose(rows,c) {
   const challenge = c.mode===9
-  if (!rows.length || rows.length>4 || new Set(rows.map(r=>r.id)).size!==rows.length || (challenge && !c.claim.trim())) return ''
+  if ((c.mode===1 && rows.length<2) || !rows.length || rows.length>4 || new Set(rows.map(r=>r.id)).size!==rows.length || (challenge && !c.claim.trim())) return ''
   const parts = [c.question.trim() || suggested(rows,c), modes[c.mode][1]]
   if (challenge) {
-    parts.push(`Claim under review (${c.finding?.name || 'reader claim'}, not a premise): ${c.claim}`)
+    parts.push(`Claim under review (${c.finding ? 'FinKore editorial finding · '+c.finding.name : 'reader claim'}, not a premise): ${c.claim}`)
     if (c.finding) parts.push(`Scope: ${c.finding.scope}\nOpen question, not an observed failure: ${c.finding.doubt}\nProposed check: ${c.finding.check}`)
     parts.push(methods[c.method][1])
   }
-  if (c.scenario) parts.push(scenarioFor(rows,c.stop,c.phase))
+  if (c.scenario) parts.push(experiment(rows,c))
+  const sourceText = value => c.links ? value : value.replace(/https?:\/\/[^\s]+/gu,'[link omitted]')
   rows.forEach((r,i)=>{
     const short = c.material===2
     const excerpt = r.clip || (short && r.fact.match(/^.*?[.!?](?=\s|$)/u)?.[0])
@@ -133,14 +138,33 @@ export function compose(rows,c) {
       c.material===0 && 'FinKore interpretation: '+r.reading,
       'Limit: '+r.limit,
       c.links && r.urls.join('\n')
-    ].filter(Boolean).join('\n'))
+    ].filter(Boolean).map(sourceText).join('\n'))
   })
-  parts.push(provenance(rows),
+  parts.push(sourceText(provenance(rows)),
     'Attribute each assertion by letter. Separate observations, personal accounts, editorial interpretations and hypotheses. Flag irrelevant material and inaccessible links. If originals are unavailable, rely only on these notes. Do not invent facts, quotations, consensus or test runs.',
     challenge && verdict,
-    c.core && 'Check https://finkore.dev/coredoc.html and cite a verified section and version or say the association could not be confirmed.',
+    c.core && 'Check CoreDoc'+(c.links?' (https://finkore.dev/coredoc.html)':'')+' and cite a verified section and version or say the association could not be confirmed.',
     c.gaps && 'Identify missing evidence and how to obtain it.',
     c.fiction && 'Add a clearly fictional example.', c.follow && 'Suggest two follow-up questions.',
     `Respond in ${['English','Brazilian Portuguese','German','Spanish','French'][c.language]} for ${options.audience[c.audience]}. Format: ${options.output[c.output]}. ${['Use clear sections.','Use at most 200 words.','Go in depth with explicit assumptions.'][c.depth]}`)
   return parts.filter(Boolean).join('\n\n')
+}
+
+// A hypothetical split for the reader, independent of all published observations.
+export const allocationId='CE-FINDING-0001'
+export function illustrate(value) {
+  if(!/^[0-9]+$/.test(String(value)))return null
+  const total=Number(value)
+  if(total<1 || total>10000)return null
+  const a=Math.floor(total/3), b=Math.floor(2*total/3)
+  const left=total-a-b
+  const toB=total%3 < (2*total)%3 ? left : 0
+  return {total,left,first:[a+left,b],largest:[a+left-toB,b+toB]}
+}
+export function experiment(rows,c) {
+  if(c.mode!==3)return ''
+  if(!c.cents)return scenarioFor(rows,c.stop,c.phase)
+  const split=illustrate(c.cents)
+  if(!split || !rows.some(r=>r.id===allocationId))return ''
+  return `Hypothetical split of ${split.total} whole cents with weights A:B = 1:2. After whole shares, assign the remaining cent by first in order (A, B: ${split.first.join(', ')}) or largest fraction (A, B: ${split.largest.join(', ')}). These are illustrations, not library test results.`
 }

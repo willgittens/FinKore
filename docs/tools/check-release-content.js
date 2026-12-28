@@ -15,7 +15,7 @@ import { buildLearnCoreDoc, readerFromSource } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
 import {globalHeader} from './learn-header.js'
 import {searchPage} from './learn-search.js'
-import { renderNetwork, aboutContent, coreBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
+import { renderNetwork, aboutContent, coreBody, codeBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
 import { PORTAL_PATHS, PORTAL_PAGES, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
@@ -217,6 +217,13 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     // Verified historical project release; this exact destination grants no publication authority.
     'learn/releases.html': [`${GITHUB_PROJECT_URL}/releases/tag/2.2`, `${GITHUB_PROJECT_URL}/releases/tag/2.2.4`],
     'learn/contributing.html': [`${GITHUB_PROJECT_URL}/issues`, `${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/discussions/42`],
+    'learn/code-evidence.html': [
+      'https://github.com/dinerojs/dinero.js/blob/main/CHANGELOG.md',
+      'https://www.moneyphp.org/en/stable/features/allocation.html',
+      'https://www.npmjs.com/package/dinero.js/v/1.9.1',
+      'https://www.npmjs.com/package/dinero.js/v/2.0.0',
+      'https://www.npmjs.com/package/@dintero/money/v/1.1.19',
+    ],
     'learn/evidence.html': [`${GITHUB_PROJECT_URL}/discussions/34`, `${GITHUB_PROJECT_URL}/issues/12`],
     'learn/founder-cases.html': [`${GITHUB_PROJECT_URL}/discussions/29`],
     'learn/search.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/'],
@@ -331,6 +338,14 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
       return text !== shell(page, aboutContent(root), readLearnAssetVersion(root))
     } catch {
       // Only a complete, approved profile may enable the interactive reader.
+      return true
+    }
+  }
+  if (path === 'learn/code-evidence.html' && scripts.length) {
+    const page = PORTAL_PAGES.find(p => p.path === path)
+    try {
+      return text !== shell(page, codeBody(root,page), readLearnAssetVersion(root))
+    } catch {
       return true
     }
   }

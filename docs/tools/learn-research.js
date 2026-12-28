@@ -8,14 +8,13 @@ import {GUIDES} from './article-reader.js'
 import {editorialPath} from './editorial-publications.js'
 import {eligibleReadings,eligibleInvestigations} from './learn-portal-pages.js'
 import {escape as esc,action,tag} from '../../learn/js/article-collection.js'
-import {opening,study,recovery,paper,findings,phases,stops,snapshot,options,modes,methods,extras} from '../../learn/js/evidence-prompts.js'
+import {allocationId as allocation,opening,study,recovery,paper,findings,phases,stops,snapshot,options,modes,methods,extras} from '../../learn/js/evidence-prompts.js'
 
 const read = (root,path)=>JSON.parse(readFileSync(editorialPath(root,path),'utf8'))
 const values = (body,key)=>[...body.matchAll(new RegExp('^- \\*\\*'+key+':\\*\\* (.+)$','gm'))].map(m=>m[1])
 const paragraphs = (body,key)=>[...body.matchAll(new RegExp('^\\*\\*'+key+'\\.\\*\\* (.+)$','gm'))].map(m=>m[1].replaceAll('**','')).join(' ')
 const edition = s=>s.repository+' @ '+s.commit_sha.slice(0,12)
 const kinds = {code:'Code', research:'Research', legacy:'Experience'}
-const artwork = {Code:'article-index/inspection',Research:'home/research',Experience:'article-index/approval',Tests:'article-index/checklist'}
 
 // These are editorial descriptions of existing public mappings. No material
 // from unpublished follow-ups or unapproved report derivatives is read here.
@@ -120,142 +119,201 @@ export function records(root,projection,published,publications) {
 }
 
 const link = (href,label)=>`<a href="${esc(href)}"${href.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':''}>${esc(label)}</a>`
-const image = (art,alt='',size='284px',eager=false)=>{
+const image = (art,alt='',size='284px')=>{
   const small = art==='home/research'?'articles/research':art+'-384'
   return `<img src="img/${art}.webp" width="768" height="512" alt="${esc(alt)}"
     ${art.startsWith('articles/')?'':`srcset="img/${small}.webp 384w, img/${art}.webp 768w" sizes="${size}"`}
-    ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`
+    loading="lazy" decoding="async">`
 }
 const original = r=>link(r.href,r.action+' ↗')
-const inspect = (r,label)=>action(label,`data-inspect="${r.id}" aria-haspopup="dialog"`)
-const single = r=>action('Ask about this →',`data-single="${r.id}" aria-haspopup="dialog"`)
+
+const payment = 'PUB-0024'
+const artById = {[allocation]:'articles/cent',[paper]:'home/research','LGC-0004':'about/interview',
+  '001:testing':'articles/interruption',[payment]:'article-index/register'}
+const source = (id,label)=>link('#source-'+id,label)
+const dialog = (id,title,body,rubric='Research & Evidence')=>`<dialog id="${id}" aria-labelledby="${id}-title">
+  <div class="dialog-bar">${tag(rubric)}<button class="close" aria-label="Close" autofocus>×</button></div>
+  <h2 id="${id}-title">${title}</h2>${body}</dialog>`
+
+// Each figure has a single destination, even when opened from another section.
+const figures = [
+  ['','A transfer, from screen to ledger','The response on the screen is one part of the story. Follow the saved instruction, the account balances and the ledger separately.','test'],
+  ['evidence/journal','A saved instruction','The journal contains the instruction. At this stop, the sender and recipient still have their original balances.','test'],
+  ['evidence/balances','Two balances change','The sender has R$7 less and the recipient R$7 more. At this stop there are still no posting rows.','test'],
+  ['evidence/postings','One debit and one credit','The two rows describe one transfer. Counting the rows as separate payments would misread the record.','test'],
+  ['about/interview','A question for the operator','A conversation about error handling prompts a new question. Which clues beyond the code could the operator see?','sources'],
+  ['evidence/transfer','A message and a receipt','A warning alone cannot settle whether value moved. Compare the saved state of each test.','direct'],
+  ['home/research','A different kind of evidence','A paper about retry handling gives us a related question. It provides no direct observation of this transfer.','related'],
+  ['article-index/investigate','Two records can share one origin','The initial stop and recovery notes come from the same investigation. Check for dependence before counting corroborating evidence.','ask'],
+  ['evidence/scales','What might change our minds?','Weigh an observation against the strongest plausible alternative. What would let you distinguish the two?','challenge']
+]
+function figure(i,size) {
+  const [art,title,caption,destination]=figures[i]
+  const zoomOnly=i>=1&&i<=3
+  return `<button disabled data-figure="${i}" data-caption="${esc(caption)}" data-section="${destination}" aria-label="Enlarge illustration · ${title}" aria-haspopup="dialog">
+    ${zoomOnly?'⤢':art?image(art,title,size):'<img src="img/kofbank-case-study.jpg" alt="A transfer, from screen to ledger" width="1200" height="630" fetchpriority="high">'}</button>`
+}
+const gallery = ()=>dialog('gallery','Illustrated field notes',`<img alt="">
+  <h3 aria-live="polite"></h3><p></p><div class="between">${action('← Previous','data-step="-1"')}
+  ${action('Explore this section ↓','data-explore')}${action('Next →','data-step="1"')}</div>`)
 
 function note(r) {
+  const art=artById[r.id]??r.art
   return `<details id="source-${r.id}" data-record="${r.id}" data-kind="${r.kind}" data-origins="${esc(JSON.stringify(r.origins))}">
     <summary>${esc(r.by)} · ${esc(r.title)}</summary>
     <div class="note">
-      <p class="rubric">${r.kind} / <span class="by">${esc(r.by)}</span></p>
-      <p class="small citation">${esc(r.cite)} · ${r.id} · ${esc(r.status)}</p>
-      <div class="cardlead"><h3 tabindex="-1">${esc(r.title)}</h3>${image(r.art??artwork[r.kind])}</div>
+      <div class="cardlead"><div>${tag(r.kind+' / '+r.id)}<h3 tabindex="-1">${esc(r.title)}</h3>
+        <p class="small by">${esc(r.by)}</p></div>${art?image(art):''}</div>
       <dl>${['What the source says','Our reading','What remains open'].map((title,i)=>`<div><dt>${title}</dt><dd class="${['fact','reading','limit'][i]}">${esc([r.fact,r.reading,r.limit][i])}</dd></div>`).join('')}</dl>
-      <div class="actions">${original(r)}${action('+ Include in prompt',`data-add="${r.id}"`)}${single(r)}</div>
-      <p class="note-status" role="status"></p><div class="snippet" data-js>
-        ${action('Challenge this reading →',`data-reading="${r.id}"`)}
-        <p class="small"><span class="nature">${r.nature}</span> · Select text in the source note or use the keyboard.</p>
-        ${action('Select excerpt',`data-select="${r.id}"`)}
-        <div hidden class="selection"><label>Highlight part of this note with Shift and the arrow keys<textarea readonly rows="4">${esc(r.fact)}</textarea></label></div>
-        <div hidden class="clip"><p></p>${action('Ask about excerpt →',`data-clip="${r.id}"`)}</div>
-      </div>
-      ${r.references?.length||r.relations?.length?`<details class="references"><summary>References &amp; connections</summary>
+      <div class="actions">${r.kind==='Research'?link(r.href,'Read research note ↗'):original(r)}
+        ${action('+ Include in prompt',`data-add="${r.id}"`)}${action('Ask about this ↗',`data-single="${r.id}"`)}
+        ${action('Challenge this reading ↗',`data-reading="${r.id}"`)}</div>
+      <p class="note-status" role="status"></p>
+      <details class="snippet" data-js><summary>Use an excerpt in your prompt</summary>
+        <p><span class="nature">${r.nature}</span> · ${esc(r.by)} · ${r.id}</p>
+        <label>Select words here with touch, a mouse or Shift and the arrow keys.<textarea readonly rows="4"></textarea></label>
+        <div class="actions">${action('First sentence','data-first') }${action('Full note',`data-full="${r.id}"`)}</div>
+        <div hidden class="clip"><p></p>${action('Include excerpt +','data-include')} ${action('Ask about excerpt ↗','data-clip')}</div>
+      </details>
+      <details class="references"><summary>References &amp; connections</summary>
+        <p class="small citation">${esc(r.cite)} · ${r.id} · ${esc(r.status)}</p>
         ${(r.references??[]).map(ref=>link(ref.href,ref.name)).join(' · ')}
-        <p>${(r.relations??[]).map(esc).join(' · ')}</p></details>`:''}
+        <p>${(r.relations??[]).map(esc).join(' · ')}</p></details>
+      ${action('Back to index ↑','data-index')}
     </div></details>`
 }
 
-function perspectives(rows,excerpts) {
-  const lenses = [
-    ['Code observation','Read the','test.','A transfer can change both balances before the posting rows appear.','KofBank · Controlled test'],
-    ['Academic research','Read the','paper.','What if a request comes back with a different amount?','Bogdan, Akzholbek & Iusup · 2026'],
-    ['Practitioner account','Hear the','developer.','“'+excerpts.find(e=>e.id==='errors').quote+'”','Elaine Richardson · Legacy Archive']
-  ]
-  const visible = opening.flatMap((id,i)=>rows.filter(r=>r.id===id).map(r=>[r,lenses[i]]))
-  if (!visible.length) return ''
-  return `<section><div class="lenshead"><h2>What counts<br> as <span>evidence?</span></h2>
-    <p>A transfer reports an error. Did the money move? Start with a test, a paper or a practitioner’s account.</p></div>
-    <div class="lenses">${visible.map(([r,[category,start,end,phrase,credit]],i)=>`<article>
-      <h3><button disabled data-lens="${r.id}" aria-pressed="${i===0}">
-        ${image(artwork[r.kind],'','(max-width: 750px) 36vw, 328px',true)}
-        <span class="rubric">${category}</span>${start} <span>${end}</span></button></h3>
-      <p>${esc(phrase)}</p><p class="small">${esc(credit)}</p>
-      ${action(i?'Examine source →':'Selected ↓',`data-lens="${r.id}"`)}
-      <noscript>${original(r)}</noscript></article>`).join('')}</div>
-    ${visible.map(([r])=>`<div class="reading-band" data-band="${r.id}">
-      <div>${tag('Our reading')}<p>${esc(r.reading)}</p></div><div>${tag('The limit')}<p>${esc(r.id===study?r.limit:r.limit.split('. ').slice(0,2).join('. ').replace(/\.$/,'')+'.')}</p></div>
-      <div>${original(r)}${inspect(r,'Source notes →')}${single(r)}</div></div>`).join('')}</section>`
+function sidebar(id) {
+  const split=id===allocation
+  const label=split?'Allocation':'Payments'
+  const title=split?'Who gets the last cent?':'Two requests.<br> One charge?'
+  const name=split?'allocation':'payments'
+  return `<article>${image('article-index/'+(split?'envelopes':'register'),'','200px')}
+    <div><small>${label}</small><h3>${title}</h3>
+    ${action(split?'Try two policies →':'Follow the counter →',`data-open="${name}" aria-haspopup="dialog"`)}
+    <noscript>${source(id,'Read the note ↓')}</noscript></div></article>`
+}
+function experiments(has) {
+  return (has(allocation)?dialog('allocation','Who gets the <span>last cent?</span>',`
+    ${image('articles/cent')}
+    <p>Divide whole cents between A and B in a 1:2 ratio. Give each their whole cents first. Who gets any cent left over?</p>
+    <label>Amount in cents (1–10,000)<input id="amount" type="text" inputmode="numeric" value="7" autocomplete="off"></label>
+    <div class="actions">${[6,7,8,1000].map(n=>action(n+'¢',`data-cents="${n}"`)).join('')}</div>
+    <div id="division" aria-live="polite"></div><p class="small">Hypothetical arithmetic. No library runs here.</p>
+    <div class="actions">${action('Design a test ↗','data-split')}${source(allocation,'Read the finding ↓')}</div>`,'Try a second case / Allocation'):'')+
+    (has(payment)?dialog('payments','Two requests.<br><span>One charge?</span>',`
+    ${image('article-index/register')}<p>Two requests reached java-payment-core in one local test. What did each record count?</p>
+    <div class="pills">${['Request counter','Payment history'].map((label,i)=>action(label,`data-unit="${i}" aria-pressed="${!i}"`)).join('')}</div>
+    <div aria-live="polite"><div data-view="0"><h3>2 requests</h3><p>The creation counter rose twice. It included an attempt that rolled back.</p></div>
+    <div data-view="1" hidden><h3>1 stored charge</h3><p>PostgreSQL kept one charge. The final history counts committed charges in this test.</p></div></div>
+    <div class="actions">${action('Challenge this finding →','data-jump="2"')}${source(payment,'Read the case ↓')}</div>`,'Try a second case / Payments'):'')
 }
 
-function investigation(rows) {
-  const test = rows.find(r=>r.id===recovery)
-  if (!test) return ''
-  const tabs = phases.map((name,i)=>action(name,`data-phase="${i}" aria-pressed="${!i}"`)).join('')
-  return `<section class="story"><div><div>${tag('The investigation  /  KofBank')}
+function investigation(has) {
+  if (!has(study)||!has(recovery)) return ''
+  return `<section class="story cover"><article>${tag('The investigation  /  KofBank')}
     <h2>The app says it failed. <span>Did the money move?</span></h2>
-    <p>Three separate R$7 transfers returned error 90. All three still said “authorized”. A look at the balances told a different story.</p>
-    <div class="actions">${link(rows.find(r=>r.id===study).href,'Read the case study ↗')}<a href="#test">Inspect the test ↓</a></div>
-    </div>${image('evidence/transfer','A magnifying glass over a receipt beside a phone displaying an error','(max-width: 750px) 80vw, 595px')}</div>
-    <div class="ratio"><strong><span>2</span> / 3</strong><div>${tag('What the records show')}<h3>In two tests, the money had already moved.</h3>
-    <p>Only one of those two had both posting entries. This count describes three controlled stops. It gives no odds for a future transfer.</p></div></div></section>
-    <section id="test">${tag('Inside a test  /  KofBank')}<h2>Three stops. <span>One error code.</span></h2>
-    <p>Pick an interruption point. Compare the saved records before and after recovery.</p>
-    <div class="stops">${stops.map((name,i)=>`<button disabled data-stop="${i}" aria-pressed="${i===1}">${image('evidence/'+['journal','balances','postings'][i],'','(max-width: 750px) 27vw, 295px')}<span><small>0${i+1}</small> ${name}</span></button>`).join('')}</div>
-    <div data-js><div class="between"><p id="stop-name" class="rubric"></p><div class="tabs">${tabs}</div></div>
-      <div id="result" aria-live="polite"></div></div>
-    <div class="actions">${link(test.href,'Inspect recovery tests ↗')}${action('Turn this into a test with AI ↗','data-design')}</div>
-    <details class="matrix"><summary>Compare all three stops</summary><div class="tabs">${tabs}</div>
-    ${phases.map((name,i)=>`<table><caption>${name}</caption><thead><tr>${['Stop','Status','Moved','Rows'].map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead>
-      <tbody>${stops.map((stop,j)=>{
-        const s=snapshot(j,i)
-        return `<tr><th scope="row">${stop}</th><td>${s.status}</td><td>${s.amount}</td><td>${s.rows}</td></tr>`
-      }).join('')}</tbody></table>`).join('')}
-      <p>Amounts are cumulative. Recovery finished each original instruction with one debit and one credit. Running it again changed neither balances nor entries. Sending a new order is a different operation.</p>
-      <p>${esc(test.limit)} ${original(test)}</p></details></section>`
+    ${figure(0)}
+    <p>Three R$7 transfers returned error 90. All three still said “Authorized”. In two of the tests, the balances had already changed.</p>
+    <div class="actions"><a href="#test">Inspect the three stops ↓</a>${source(study,'Read the case note ↓')}</div></article>
+    <aside>${tag('Also in this edition')}${[allocation,payment].filter(has).map(sidebar).join('')}</aside></section>
+  <section class="stat"><strong>2<em>/</em>3</strong><div><h3>The money had already moved.</h3>
+    <p>Only one of those two transfers had both ledger entries. We chose the three interruption points. The fraction describes these tests and cannot predict a future failure.</p></div>
+    ${action('Challenge this finding →','data-jump="1"')}</section>
+  <section id="test">${tag('Inside the test  /  KofBank')}
+    <div class="between"><h2>Would you send <span>R$7 again?</span></h2>${source(recovery,'Study scope ↓')}</div>
+    <p class="introtext">Pick a stopping point, then follow the original transfer through recovery. These are recorded outcomes from a local study with synthetic accounts.</p>
+    <div class="stops">${stops.map((name,i)=>`<div>
+      <button disabled data-stop="${i}" aria-pressed="${i===1}">
+        ${image(figures[i+1][0],figures[i+1][1],'(max-width: 750px) 28vw, 270px')}
+        <span><small>0${i+1}</small> ${name}</span></button>${figure(i+1)}</div>`).join('')}</div>
+    <div class="snapshot"><div class="between" data-js><p id="stop-name" class="rubric">Saved state</p>
+      <div class="pills">${phases.map((name,i)=>action(name,`data-phase="${i}" aria-pressed="${!i}"`)).join('')}</div></div>
+      <div id="result" aria-live="polite" data-js></div>
+      <div class="matrix"><details><summary>Compare all three stops</summary>
+      ${phases.map((name,i)=>`<table><caption>${name} · Original response 90</caption><thead><tr>${['Stop','Moved','Rows','Status'].map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead>
+        <tbody>${stops.map((stop,j)=>{
+          const s=snapshot(j,i)
+          return `<tr><th scope="row">${stop}</th><td>${s.amount}</td><td>${s.rows}</td><td>${s.status}</td></tr>`
+        }).join('')}</tbody></table>`).join('')}
+        <p>Totals are cumulative. Recovery finished each order with one debit and one credit. The second run moved an additional R$0. A failure during a write was outside these tests.</p>
+      </details>${action('Turn this into a test with AI ↗','data-design')}</div>
+    </div>
+    <div class="call between" data-js><div>${tag('Your call')}<h3>After error 90, what would you do?</h3></div>
+      <div class="pills">${action('Send a new transfer','data-answer="0"') }${action('Check the original','data-answer="1"')}</div></div>
+    <p id="answer" role="status"></p>
+    <p class="small">The €7 in the article headline illustrates the story. These tests used BRL 7.00. Recovering a saved order and submitting a new one are different operations.</p>
+  </section>`
 }
 
-const dialog = (id,title,body)=>`<dialog id="${id}" aria-labelledby="${id}-title">
-  <button class="close" aria-label="Close" autofocus>×</button>${tag('Research & Evidence')}
-  <h2 id="${id}-title">${title}</h2>${body}</dialog>`
+function voices(has,excerpts) {
+  if(!opening.every(has))return ''
+  const quote=excerpts.find(e=>e.id==='errors').quote
+  return `<section id="sources"><div class="quote"><div>${tag('From the Legacy Archive')}
+    <h2>“${esc(quote).replace('meaningful.','<span>meaningful.</span>')}”</h2>
+    <p><b>Elaine Richardson</b>　/　Legacy Archive 001</p></div>${figure(4,'420px')}</div>
+    <div class="between context"><p>What could an operator reconstruct from the message and the log? Elaine’s advice gives us a practical question to ask. Her interview did not evaluate KofBank.</p>
+      <a href="legacy-001-elaine-richardson.html#passage-errors">Read Elaine’s account →</a></div>
+    <div class="reports"><article id="direct">${figure(5)}<div>${tag('Direct observation')}
+      <h3>Did the money move?</h3><p>The balances tell us what changed. The study stopped between steps, leaving interruptions during writes untested.</p>${source(study,'Read source note →')}</div></article>
+      <article id="related">${figure(6)}<div>${tag('Related research')}<h3>What if the amount changes on retry?</h3>
+      <p>The paper considers a reused key with different content. It did not test KofBank.</p>${source(paper,'Read source note →')}</div></article></div></section>`
+}
 const choose = (key,label,list=options[key])=>`<label>${label}<select name="${key}">${list.map((name,i)=>`<option value="${i}">${esc(name)}</option>`).join('')}</select></label>`
 const copy = label=>action(label,'class="primary" data-copy')
-function tools() {
-  return `<section id="ask" data-js>
-    <div class="ruler"><h2>Ask <span>your AI</span></h2>${action('Choose sources +','data-choose')}</div>
-    <div class="feature"><div>${tag('Across sources')}<h3 id="suggestion"></h3><p id="task"></p>
-      <div class="actions">${copy('Copy prompt')}${action('Review & edit →','data-edit')}</div>
-      <p class="small" id="settings"></p><p role="status"></p></div>
-      ${image('article-index/investigate','', '320px')}</div>
-    <div class="sources"></div><p class="origins small"></p>
-    <div class="pills">${modes.map(([label],i)=>action(label,`data-mode="${i}"`)).join('')}</div>
+
+const selection = '<div class="sources"></div><p class="origins small"></p>'
+const strategy = methods.map(m=>m[0])
+function tools(kinds) {
+  return `<section id="ask" data-js>${tag('Ask your AI')}
+    <div class="between"><h2>Put the sources <span>side by side.</span></h2>${action('Choose sources +','data-choose')}</div>
+    <div class="aigrid"><div>${figure(7,'380px')}${selection}</div>
+      <div><div class="pills">${modes.map(([label],i)=>action(label,`data-mode="${i}"`)).join('')}</div>
+      <h3 id="suggestion"></h3><p id="task"></p><p class="small" id="settings"></p>
+      <div class="actions">${copy('Copy prompt')}${action('Review & edit ↗','data-edit')}</div><p role="status"></p></div></div>
   </section>
-  ${dialog('editor','Ask <span>your AI</span>',`<div class="editgrid"><div>
-    <div class="between"><strong id="count"></strong>${action('Change +','data-choose')}</div>
-    <div class="sources"></div><p class="origins small"></p>
-    ${choose('mode','Investigation',modes.map(m=>m[0]))}
-    <div id="contest"><label>Claim to examine<textarea name="claim" rows="3"></textarea></label>
-      <div id="context" class="small"></div>${choose('method','Challenge method',methods.map(m=>m[0]))}</div>
-    <label>Your question<textarea rows="3" name="question"></textarea></label>${action('Restore suggested question','data-restore-question')}
-    <div class="pair">${choose('language','Language')}${choose('output','Output')}</div>
-    <details><summary>Audience, depth &amp; source context</summary>
-      <div class="pair">${choose('audience','Audience')}${choose('depth','Depth')}</div>${choose('material','Material')}
-      ${Object.entries(extras).map(([key,label])=>`<label><input type="checkbox" name="${key}"> ${label}</label>`).join('')}</details>
+  ${dialog('editor','Build your <span>prompt.</span>',`<p>Prepared locally. Copy the text into your own AI assistant. Drafts stay in this tab until reload.</p>
+    ${action('Jump to preview ↓','data-draft')}<div class="editgrid"><div>
+    <div class="between"><strong id="count"></strong>${action('Choose sources +','data-choose')}</div>${selection}
+    ${choose('mode','Investigation mode',modes.map(m=>m[0]))}
+    <div id="contest"><label>Claim under review<textarea autocomplete="off" name="claim" rows="3"></textarea></label>
+      <div id="context" class="small"></div>${choose('method','Review method',strategy)}<p class="small instruction"></p></div>
+    <label>Question<textarea autocomplete="off" rows="3" name="question"></textarea></label>${action('Restore suggested question','data-restore-question')}
+    <div class="pair">${choose('language','Answer language')}${choose('output','Output')}
+      ${choose('audience','Audience')}${choose('depth','Depth')}</div>${choose('material','Material')}
+      <div class="switches">${Object.entries(extras).map(([key,label])=>`<label><input type="checkbox" name="${key}"> ${label}</label>`).join('')}</div>
     <p id="scenario" class="small"></p></div>
-    <div><label for="draft" class="between">Editable prompt <span class="small" id="words"></span></label>
-      <textarea id="draft" rows="17" spellcheck="false"></textarea>
-      <div class="actions">${copy('Copy prompt')}${action('Download .txt ↓','data-save')}${action('Reset','data-reset')}</div>
-      <p role="status"></p><p class="small">Drafts stay in this tab until reload. Nothing is sent automatically.</p>
+    <div id="preview"><div class="between"><label for="draft" id="preview-title">Prompt preview</label>${action('Reset text','data-reset')}</div>
+      <div id="preview-text"><textarea id="draft" rows="17" autocomplete="off" spellcheck="false"></textarea></div><p class="small" id="words"></p>
+      <div class="actions">${copy('Copy prompt')}${action('Download .txt ↓','data-save')}</div>
+      <p role="status"></p>
       <details><summary>What to check in the answer</summary>
-        <ul><li>Who made each claim?</li><li>Which records share an origin?</li><li>Which statements are observations and which are hypotheses?</li><li>What evidence would change the conclusion?</li></ul></details></div>
-    </div>`)}
-  ${dialog('chooser','Choose <span>sources.</span>',`<p>Choose up to four records. Move them to change their order.</p>
+        <ul><li>Who made each claim?</li><li>Which records share an origin?</li><li>Which statements are observations and which are assumptions?</li><li>What evidence would change the conclusion?</li></ul></details></div>
+    </div>`,'Ask your AI')}
+  ${dialog('chooser','Choose up to <span>four.</span>',`<div class="editgrid"><div>
     <input type="search" aria-label="Find a record" placeholder="Find a source…" autocomplete="off">
-    <div id="order"></div><p class="origins small" role="status"></p><div id="choices"></div>
-    <div class="actions">${action('Apply','class="primary" data-apply') }${action('Clear','data-clear') }${action('Opening selection','data-opening') }${action('Cancel','class="cancel"')}</div>`)}
-  ${dialog('preview','Preview <span>challenge</span>',`<div id="preview-text"></div>
-    <div class="actions">${copy('Copy challenge')}${action('Review & edit →','data-edit')}</div><p role="status"></p>`)}
+    ${choose('kind','Type',['All sources',...kinds])}<div id="choices"></div></div>
+    <div><h3>Your selection</h3><div id="order"></div><p class="origins small" role="status"></p>
+    <div class="actions">${action('Clear','data-clear')}${action('Restore opening selection','data-opening')}</div></div></div>
+    <div class="actions">${action('Apply selection','class="primary" data-apply')}${action('Cancel','class="cancel"')}</div>`,'Ask your AI / Sources')}
   ${dialog('detail','Source <span>notes</span>','<div id="detail-note"></div>')}`
 }
 
-function challenge(rows) {
-  const cases = findings.map((f,i)=>({...f,i,refs:f.ids.map(id=>rows.find(r=>r.id===id)).filter(Boolean)}))
-    .filter(f=>f.refs[0]?.id===f.ids[0])
-  if (!cases.length) return ''
-  return `<section id="challenge"><div class="ruler"><h2>Challenge <span>our findings</span></h2>${action('Write your own claim →','data-own')}</div>
-    <div class="tabs">${cases.map(({name,i})=>action(name,`data-case="${i}"`)).join('')}</div>
-    ${cases.map(f=>`<div data-finding="${f.i}"><div class="feature"><div>${tag('Finding under review')}<h3>${esc(f.claim)}</h3>
-      <p>${esc(f.scope)}</p><div class="actions">${f.refs.map(r=>inspect(r,(r.id===paper?'Bogdan et al. · 2026':r.by)+' ↗')+`<noscript>${original(r)}</noscript>`).join('')}</div>
-      </div>${image('evidence/scales','','(max-width: 750px) 60vw, 417px')}</div>
-      <div class="objection"><div>${tag('A reason to question it')}<h4>${esc(f.doubt)}</h4></div>
-      <div>${tag('What to check next')}<p>${esc(f.check)}</p></div></div></div>`).join('')}
-    <div class="actions">${action('Challenge with your AI →','data-launch class="primary"') }${action('Preview challenge','data-preview')}<span class="small">A proposed check. No new test has been run.</span></div></section>`
+function challenge(has) {
+  const cases=findings.map((f,i)=>({...f,i})).filter(f=>has(f.ids[0]))
+  if(!cases.length)return ''
+  return `<section id="challenge">${tag('Challenge our findings')}
+    <h2>What would change <span>our conclusion?</span></h2>
+    <div class="pills" data-js>${cases.map(({name,i})=>action(name,`data-case="${i}"`)).join('')}${action('Write your own claim +','data-own')}</div>
+    <div class="finding"><div>${figure(8,'320px')}${tag('Finding under review')}
+      <h3 id="claim" aria-live="polite">${cases[0].claim}</h3><p id="scope">${cases[0].scope}</p>${selection}</div>
+      <div><h3>A reason to question it</h3><p id="doubt">${cases[0].doubt}</p>
+      <h3>What to check</h3><p id="check">${cases[0].check}</p>
+      <div data-js>${choose('strategy','Review method',strategy)}<p class="small instruction"></p>
+      <div class="actions">${action('Preview challenge ↗','data-launch class="primary"')}${action('Copy challenge','data-copy')}</div><p role="status"></p></div></div></div>
+    <noscript>${cases.map(f=>`<details><summary>${f.name}</summary><p>${f.claim} ${f.scope} ${f.doubt} ${f.check}</p>
+      ${f.ids.filter(has).map(id=>source(id,id)).join(' · ')}</details>`).join('')}</noscript>
+  </section>`
 }
 
 export function researchPage(root,projection,published,publications,directory) {
@@ -263,23 +321,29 @@ export function researchPage(root,projection,published,publications,directory) {
   const review = eligibleReadings(publications).find(p=>p.id==='PUB-0007')
   const kinds = [...new Set(rows.map(r=>r.kind))]
   const excerpts = read(root,'docs/institutional/website/legacy-index.json').excerpts
+  const has=id=>rows.some(r=>r.id===id)
+  const contest=challenge(has)
   return `<div class="research">
     <div class="mast"><h1>Research <span>&amp; Evidence</span></h1>
-      <div><a href="#library">Explore sources ↓</a>${findings.some(f=>rows.some(r=>r.id===f.ids[0]))?'<a href="#challenge">Challenge ↓</a>':''}${action('Ask your AI ↗','data-edit')}</div></div>
-    ${perspectives(rows,excerpts)}${investigation(rows)}${tools()}${challenge(rows)}
-    <section id="library">${tag('Evidence Explorer')}<div class="between"><h2>Go back to <span>the source.</span></h2>${action('Ask your AI ↗','data-edit')}</div>
-      <p>Read the observation, our interpretation and the questions left open.</p>
-      <div class="explorer"><aside data-js>
+      <div><a href="#library">Explore sources ↓</a>${contest?'<a href="#challenge">Challenge ↓</a>':''}${action('Ask your AI ↗','data-edit')}</div></div>
+    ${investigation(has)}${voices(has,excerpts)}${tools(kinds)}${contest}
+    <section id="library">${tag('Evidence Explorer  /  Selected notes')}
+      <div class="between"><h2>Go back to <span>the source.</span></h2>${action('Choose sources for AI +','data-choose')}</div>
+      <div class="explorer"><details class="source-index">
+        <summary>Browse ${rows.length} ${rows.length===1?'source':'sources'}</summary>
+        <aside data-js>
         <input id="query" type="search" aria-label="Find a source" placeholder="Find a source…" autocomplete="off">
         <div class="pills">${['',...kinds].map(k=>action(k||'All sources',`data-filter="${k}"`)).join('')}</div>
         <div class="between"><span id="tally" class="small" role="status"></span>${action('Clear','data-clean')}</div>
         <div id="list"></div></aside>
-      <div id="records">${rows.map(note).join('')}<p id="empty"${rows.length?' hidden':''}>No matching sources. ${action('Clear filters','data-clean')}</p></div></div>
+        <div id="records">${rows.map(note).join('')}<p id="empty"${rows.length?' hidden':''}>No matching sources. ${action('Clear filters','data-clean')}</p></div>
+      </details></div>
+      ${tag('Collections & reading paths')}
       <div class="collections"><a href="code-evidence.html">Code Evidence</a><a href="academic.html">Academic Research</a>
         <a href="research.html">Research notes</a><a href="legacy.html#interviews">Legacy Archive</a><a href="reviews.html">Expert Reviews</a>
-        ${review?link(review.href,review.title+' ↗'):''}</div>
+        ${review?link(review.href,review.title+' ↗'):''}
+        <a href="coredoc.html">CoreDoc</a><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a></div>
       <details class="directory"><summary>Engineering questions, selected findings &amp; reading paths</summary>${directory}</details>
-      <div class="method">${tag('About this selection')}<p>${rows.length} records from ${new Set(rows.flatMap(r=>r.origins)).size} identifiable origins. We group readings by study, interview or pinned software edition. Historical test summaries are separate records. Expert reviews are linked for reading only. Editorial comparisons create no new requirements.</p>
-        <a href="coredoc.html">Explore CoreDoc ↗</a></div>
-    </section></div>`.replace(/[ \t]+$/gm,"")
+      <p class="small">${rows.length} records from ${new Set(rows.flatMap(r=>r.origins)).size} identifiable origins. We group readings by study, interview or pinned software edition. Historical test summaries are separate records. Expert reviews are linked for reading only. Editorial comparisons create no new requirements.</p>
+    </section>${experiments(has)}${gallery()}</div>`.replace(/[ \t]+$/gm,"")
 }
