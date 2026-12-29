@@ -1,0 +1,475 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.er { --b:#2025ff; --r:#ff3811; --k:#17181b; --g:#4b5465; --l:#cdd1dc; --p:#f3f5ff; --rule:1px solid var(--l); --bold:2px solid var(--k); color:var(--k); font:1rem/1.53 Inter,Arial,sans-serif; background:white; overflow-wrap:anywhere }
+.er * { box-sizing:border-box; margin:0; padding:0 }
+.er { width:min(91.875%,1240px); margin:auto }
+.er img { display:block; width:100%; object-fit:contain }
+.er button, .er a, .er input, .er select, .er textarea { font:inherit; color:inherit }
+.er button, .er a { cursor:pointer; background:none; border:0; text-decoration:none; font-size:15px; line-height:1.35; letter-spacing:-.025em; font-weight:700; color:var(--b); text-align:left }
+.er button:hover, .er a:hover { text-decoration:underline; text-underline-offset:4px }
+.er button:disabled { opacity:.45 }
+.er em { color:var(--b); font-style:normal }
+.er b, .er strong { font-weight:700 }
+.er p { color:#333a46; letter-spacing:-.021em; text-wrap:pretty }
+.er h1, .er h2, .er h3 { font:700 clamp(38px,3.8vw,52px)/1.045 "DM Sans",Arial,sans-serif; letter-spacing:-.058em; text-wrap:pretty }
+.er h2 { font-size:clamp(34px,3.65vw,52px) }
+.er h3 { font-size:clamp(23px,2.25vw,32px); letter-spacing:-.048em; line-height:1.09 }
+.er .row, .er .links { display:flex; align-items:center; justify-content:space-between; gap:17px }
+.er .links { justify-content:flex-start; flex-wrap:wrap; gap:12px 25px }
+.er .pill { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:13px 22px; background:var(--b); color:white; border-radius:30px; font-weight:bold }
+.er .pill:hover { text-decoration:none; box-shadow:0 0 0 3px #2025ff30 }
+.er .mast { padding:21px 0 23px; border-bottom:var(--bold) }
+.er .mast a:first-child { color:var(--k) }
+.er small { font-size:11px; line-height:1.36; letter-spacing:.135em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--g); font-weight:700 }
+.er small:not(.plain):before { content:""; width:25px; height:2.5px; background:var(--r); flex-shrink:0 }
+.er section { padding:48px 0; border-bottom:var(--bold) }
+.er section>small+h2 { margin-top:14px }
+.er dialog { margin:auto; border:0; padding:26px 32px; width:min(580px,94vw); max-height:90dvh; color:var(--k) }
+.er dialog::backdrop { background:#121829a3 }
+.er dialog h2 { margin:16px 0; font-size:40px }
+.er dialog img { height:170px; margin:18px 0 }
+.er dialog p { margin-bottom:15px }
+.er dialog .close { font:32px/1 Inter; color:var(--k) }
+.er dialog select, .er dialog textarea { padding:10px; width:100%; border:1px solid #9399af }
+.er dialog textarea { font-size:14px; resize:vertical; margin-bottom:10px }
+.er dialog .links { gap:14px }
+.er #copied { font-size:13px }
+@media(max-width:780px) {
+.er { width:calc(100% - 40px); max-width:600px }
+.er .mast { display:block; padding:16px 0 15px }
+.er .mast h1 { font-size:clamp(27px,7.9vw,41px); margin-bottom:12px }
+.er .mast .links { justify-content:space-between; gap:6px }
+.er .mast .links>* { font-size:clamp(11px,3.25vw,15px) }
+.er .links { gap:10px 16px }
+.er a, .er button { font-size:14px }
+.er small { font-size:10px; gap:8px; letter-spacing:.115em }
+.er small:not(.plain):before { width:19px }
+.er section { padding:28px 0 30px }
+}
+@media(max-width:370px) {
+.er { width:calc(100% - 30px) }
+.er .links a, .er .links button { font-size:12px }
+.er .mast .links>* { font-size:11px }
+}
+.er :focus-visible { outline:3px solid #676bef; outline-offset:3px }
+.er section { padding:42px 0 }
+.er #story { padding-top:32px }
+.er article, .er aside, .er div { min-width:0 }
+.er h2 { margin:13px 0 17px }
+.er p+h3 { margin-top:24px }
+.er p { line-height:1.55 }
+.er .er-scene, .er .spread, .er .quiz, .er #ask, .er .editgrid, .er .columns, .er .notehead { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center }
+.er .er-scene h2, .er .spread h2 { font-size:clamp(50px,6.1vw,80px); letter-spacing:-.064em; line-height:1.008; margin:17px 0 20px }
+.er .er-scene p, .er .spread article p, .er .quiz p, .er .intro { font-size:clamp(17px,1.52vw,20px) }
+.er .drawing { position:relative; display:block; width:100%; margin:auto }
+.er .drawing img { height:100%; max-height:363px }
+.er .drawing:after { content:''; position:absolute; right:9px; bottom:9px; width:11px; height:11px; border:1.6px solid var(--b); border-radius:50%; opacity:.55 }
+.er .drawing:before { content:''; position:absolute; right:4px; bottom:7px; transform:rotate(45deg); width:7px; height:1.6px; background:var(--b); opacity:.55 }
+.er .drawing:hover { cursor:zoom-in }
+.er .drawing:hover:after, .er .drawing:hover:before { opacity:1 }
+.er .links { margin-top:20px }
+.er .mast .links { margin:0 }
+.er .er-scene .links { margin-top:26px }
+.er .strip, .er .bridge, .er .kicker { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.er .strip { margin-top:32px; padding-top:25px; border-top:var(--rule) }
+.er .by, .er #wc, .er #copied { font-size:14px }
+.er .options { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 0 }
+.er .options button { border:var(--rule); border-radius:25px; color:var(--k); font-size:14px; padding:9px 15px }
+.er .options button[aria-pressed=true] { color:white; background:var(--b); border-color:var(--b) }
+.er .options button:hover { border-color:var(--b); text-decoration:none }
+.er .spread { grid-template-columns:1.82fr 1fr; align-items:stretch }
+.er .spread h2 { font-size:clamp(41px,5.55vw,78px); margin-bottom:12px }
+.er .spread article .drawing { height:clamp(226px,23vw,324px); margin-bottom:12px }
+.er .spread aside { border-left:var(--rule); padding-left:9% }
+.er .by { color:var(--g); margin:10px 0 14px; letter-spacing:-.02em }
+.er .by a { font-size:inherit }
+.er .quiz #claim { margin-top:10px }
+.er .strip .links, .er .strip .options { margin:0 }
+.er .strip { flex-wrap:wrap }
+.er .strip>button { font-size:17px }
+.er .kicker { flex-wrap:wrap }
+.er .kicker h2 { margin:12px 0 5px }
+.er .columns { border-top:var(--rule); padding-top:22px; gap:0; align-items:start }
+.er .columns article:first-child { padding-right:7% }
+.er .columns article+article { border-left:var(--rule); padding-left:7% }
+.er .columns img { height:148px; margin:14px 0 }
+.er .columns label, .er .edit label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:bold; color:var(--g) }
+.er select { background:white; border:var(--rule); border-radius:5px; max-width:76%; padding:7px 10px; color:var(--k); font-size:15px; font-weight:bold }
+.er .bridge { margin-top:21px; background:var(--p); padding:26px }
+.er .bridge h3 { font-size:23px; margin-top:8px }
+.er .bridge button { flex-shrink:0 }
+.er .quiz img { max-height:252px }
+.er #feedback p { font-size:16px; margin-top:17px }
+.er .find { border:var(--rule); border-radius:24px; display:flex; gap:10px; padding:10px 17px; max-width:100% }
+.er .find input { border:none; min-width:0; width:210px; font-size:15px }
+.er .empty { padding:20px 0 }
+.er #ask { grid-template-columns:.85fr 1fr; gap:8% }
+.er #ask .drawing { height:195px; margin-top:15px }
+.er #ask>div+div { padding-left:7%; border-left:var(--rule) }
+.er .note, .er .edit, .er .zoom { width:min(94vw,880px); padding:29px 38px }
+.er .zoom img { height:auto; max-height:63vh }
+.er .notehead { grid-template-columns:2fr 1fr }
+.er .notehead h2 { font-size:44px }
+.er .notehead img { max-height:150px }
+.er .edit { width:min(95vw,960px) }
+.er .editgrid { grid-template-columns:34% 1fr; align-items:start }
+.er .edit label { display:block; color:var(--k) }
+.er .edit textarea, .er .edit select { display:block; max-width:100%; font-weight:400; border-radius:4px; margin:6px 0 13px }
+.er .edit textarea { line-height:1.5 }
+.er .edit .by { margin-top:12px }
+.er #copied { color:var(--b) }
+@media(max-width:1000px) {
+.er .spread { grid-template-columns:1.35fr 1fr }
+.er .spread h2 { font-size:4.7vw }
+.er .mast .links { gap:13px }
+.er .links { gap:14px }
+.er .options button { padding:8px 11px }
+}
+@media(max-width:780px) {
+.er .er-scene, .er .spread, .er .quiz, .er #ask, .er .editgrid, .er .notehead { display:block }
+.er .mast .links { gap:6px }
+.er .er-scene h2, .er .spread h2 { font-size:clamp(36px,11vw,57px); margin:15px 0 }
+.er .spread h2 { font-size:clamp(32px,9.6vw,56px) }
+.er .er-scene .drawing { margin-top:19px; max-height:235px; height:55vw }
+.er .spread article .drawing { height:52vw; max-height:265px }
+.er .er-scene .links { margin-top:18px }
+.er .pill { padding:12px 17px }
+.er .links { gap:10px 15px }
+.er .options { gap:6px }
+.er .options button { font-size:13px; padding:8px 11px }
+.er section, .er #story { padding:25px 0 }
+.er .strip { margin-top:22px; padding-top:20px }
+.er .bridge { display:block }
+.er .bridge button { margin:17px 0 10px }
+.er .spread aside, .er #ask>div+div { padding:24px 0 0; border-left:none; border-top:var(--rule); margin-top:24px }
+.er .strip { gap:13px }
+.er .strip small { width:100% }
+.er .strip>button { font-size:15px }
+.er .kicker { gap:10px }
+.er .kicker button { font-size:12px }
+.er .columns article { overflow-wrap:anywhere }
+.er .columns article:first-child { padding-right:6% }
+.er .columns article+article { padding-left:6% }
+.er .columns img { height:25vw; max-height:146px }
+.er .columns label { display:block }
+.er .columns select { width:100%; max-width:100%; font-size:12px; margin-top:4px; padding:7px 3px }
+.er .columns h3 { font-size:21px }
+.er .columns .by { font-size:12px }
+.er .columns p { font-size:14px }
+.er .columns .links { display:grid }
+.er .columns .links>* { font-size:13px }
+.er .bridge { padding:19px }
+.er .bridge h3 { font-size:21px }
+.er .quiz img { height:158px; margin-top:16px }
+.er .quiz .options button { font-size:12px; padding:8px }
+.er .find { width:100%; margin-top:5px }
+.er .find input { width:100% }
+.er #ask .drawing { height:151px }
+.er .note, .er .edit, .er .zoom, .er dialog { padding:18px }
+.er dialog h2, .er .notehead h2 { font-size:31px }
+.er .notehead img { height:118px }
+.er .editgrid>div+div { margin-top:21px }
+.er #out { height:240px }
+.er #duo .strip .options button { padding:8px 10px }
+.er footer { grid-template-columns:1fr 1fr; gap:18px }
+.er footer .logo { width:126px }
+}
+@media(max-width:360px) {
+.er { width:calc(100% - 30px) }
+.er .options button { padding:7px 8px }
+.er .columns h3 { font-size:18px }
+.er .columns .links>* { font-size:12px }
+.er .columns select { font-size:11px }
+.er .er-scene .links>* { font-size:13px }
+.er .spread h2 { font-size:8.9vw }
+}
+@media(max-width:500px) {
+}
+.er #story { padding-top:32px }
+.er .er-scene h2 { font-size:clamp(47px,5.64vw,76px) }
+.er .er-scene .by { margin:18px 0 0 }
+.er .er-scene .drawing img { max-height:350px }
+.er #trail { display:grid; grid-template-columns:1.04fr .42fr 1fr; gap:3%; align-items:center; margin-top:27px; border-top:var(--rule); padding-top:25px }
+.er #trail .drawing { height:135px }
+.er #trail .links { margin-top:13px }
+.er #trail p, .er .outcome p { margin-top:6px }
+.er #trail .options { gap:6px }
+.er #trail button { padding:9px 13px }
+.er #trail .links button { padding:0 }
+.er .byname { font:700 33px 'DM Sans'; letter-spacing:-.05em; margin-top:18px; color:var(--k) }
+.er .byname+.by { margin-top:2px }
+.er .spread h2 { font-size:clamp(44px,5.28vw,75px); margin-bottom:4px }
+.er .spread article .drawing { height:clamp(240px,25vw,365px); margin-bottom:6px }
+.er .spread article p { max-width:60ch }
+.er .spread aside { padding-left:8% }
+.er #inside { border-top:var(--rule); margin-top:22px; padding-top:5px }
+.er #inside h3 { margin:23px 0 11px; font-size:clamp(27px,2.4vw,36px) }
+.er #inside .options button { padding:9px 13px }
+.er #inside .by { margin:17px 0 }
+.er #inside details { border-block:var(--rule); padding:16px 0 }
+.er summary { cursor:pointer; list-style:none; font-size:15px; letter-spacing:-.025em; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px }
+.er summary:after { content:"+"; font:700 21px 'DM Sans'; color:var(--b) }
+.er details[open] summary:after { content:"−" }
+.er details p { margin:11px 0 2px }
+.er .fullsource { margin-top:17px }
+.er .labflex, .er #program { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:6% }
+.er .labflex aside { padding:24px 6%; background:var(--p); position:relative }
+.er .labflex aside:after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:9px; background:linear-gradient(45deg,white 6px,transparent 6px),linear-gradient(-45deg,white 6px,transparent 6px); background-size:18px 9px }
+.er .labflex .drawing { height:148px; margin:5px 0 12px }
+.er .labflex img { mix-blend-mode:multiply }
+.er .labflex h2 { font-size:clamp(42px,4.2vw,59px); max-width:14ch; line-height:1 }
+.er .labflex>div>p { font-size:18px }
+.er #checks { margin-top:19px; border-top:var(--rule) }
+.er #checks label { display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:var(--rule); font-weight:700; cursor:pointer; letter-spacing:-.028em }
+.er #checks input { width:18px; height:18px; accent-color:var(--b) }
+.er #checks span { margin-left:auto; font-size:14px; font-weight:400; color:var(--g) }
+.er #checks label:has(input:not(:checked)) span { visibility:hidden }
+.er .money { display:flex; align-items:center; justify-content:space-between; gap:9px; border-block:1px dashed #9ba3bb; padding:17px 0; margin:13px 0 18px; font-size:14px; color:var(--g) }
+.er .money b { display:block; font:700 clamp(24px,2.6vw,36px) 'DM Sans'; letter-spacing:-.06em; color:var(--k); margin-top:2px }
+.er .money span:last-child b { color:var(--b) }
+.er .outcome { min-height:98px; padding-bottom:7px }
+.er .outcome h3 { font-size:25px }
+.er #duo .columns { margin-top:22px; padding-top:0 }
+.er #duo .columns h3 { margin:9px 0 11px }
+.er #duo .columns p { max-width:52ch }
+.er .columns img { height:144px; margin:10px 0 }
+.er .bridge { padding:20px 25px }
+.er .bridge h3 { max-width:51ch }
+.er .quiz .judgment { font-size:15px; margin-top:18px }
+.er .notehead h2 { font-size:40px }
+.er #program { grid-template-columns:.6fr 1.4fr }
+.er #program img { max-height:194px }
+.er #ask { grid-template-columns:39% 1fr; gap:5% }
+.er #ask .drawing { height:178px }
+.er .checks { display:flex; flex-wrap:wrap; gap:8px 15px; margin:15px 0 }
+.er .checks label, .er .edit .checks label { font-size:14px; cursor:pointer; font-weight:400 }
+.er .checks input { margin-right:6px; vertical-align:middle; accent-color:var(--b); width:16px; height:16px }
+.er .notice { background:var(--p); border-left:3px solid var(--b); font-size:14px; padding:11px; margin:10px 0 }
+.er .edit { width:min(95vw,960px); padding:24px 30px }
+.er .editgrid { grid-template-columns:36% 1fr }
+.er .edit .by { font-size:13px }
+.er .edit select { padding:8px 12px; margin:4px 0 9px }
+.er .edit .checks { margin:9px 0 }
+.er .edit .checks label { font-size:13px }
+.er .edit label { margin-top:4px }
+.er .edit #out { height:clamp(265px,44vh,480px) }
+.er .jump { display:none }
+.er .zoom p { margin-top:8px }
+@media(min-width:781px) and (max-width:1050px) {
+.er #trail { grid-template-columns:1fr .4fr 1fr }
+.er .spread h2 { font-size:4.7vw }
+.er .labflex { gap:3% }
+.er #checks label { font-size:15px }
+.er #checks span { font-size:12px }
+.er .er-scene h2 { font-size:5.7vw }
+.er .labflex>div>p { font-size:16px }
+}
+@media(max-width:780px) {
+.er #story { padding-top:23px }
+.er .er-scene h2, .er .labflex h2 { font-size:clamp(36px,10.5vw,56px) }
+.er .er-scene h2 { font-size:clamp(33px,10vw,54px) }
+.er .spread h2 { font-size:clamp(31px,9.3vw,54px) }
+.er .er-scene .drawing { height:51vw; margin-top:15px }
+.er .er-scene .by { font-size:13px }
+.er .er-scene .links { margin-top:16px }
+.er #trail, .er .labflex, .er #program { display:block }
+.er #trail { margin-top:20px }
+.er #trail .options button { padding:8px 9px; font-size:12px }
+.er #trail .drawing { height:115px; margin:14px 0 }
+.er .spread article .drawing { height:56vw; max-height:285px }
+.er .spread aside { padding-left:0 }
+.er .byname { font-size:30px; margin-top:12px }
+.er #inside { margin-top:17px }
+.er .labflex h2 { max-width:none }
+.er .labflex aside { margin-top:20px; padding:18px }
+.er .labflex .drawing { height:112px }
+.er .labflex>div>p { font-size:16px }
+.er #checks label { gap:8px; font-size:14px }
+.er #checks span { font-size:12px }
+.er .money { padding:13px 0 }
+.er .money b { font-size:23px }
+.er .outcome h3 { font-size:22px }
+.er .bridge button { margin:12px 0 0 }
+.er .bridge { padding:19px }
+.er .bridge h3 { font-size:21px }
+.er #duo>.options { gap:6px }
+.er #duo>.options button { padding:8px; font-size:12px }
+.er .columns img { height:26vw; max-height:144px }
+.er .columns small { font-size:9px; letter-spacing:.04em }
+.er .columns small:before { display:none }
+.er #program .drawing { height:144px; margin-bottom:12px }
+.er .notehead h2 { font-size:32px }
+.er .edit { padding:17px }
+.er .edit #out { height:260px }
+.er .jump { display:block }
+.er .edit .checks label { font-size:12px }
+}
+@media(max-width:366px) {
+.er #checks span { font-size:10px }
+.er .labflex .links button { font-size:12px }
+.er .money b { font-size:20px }
+.er #duo>.options button { font-size:11px; padding:7px 6px }
+.er .columns .links a, .er .columns .links button { font-size:12px }
+}
+.er #lab { padding-block:46px }
+.er .labflex .drawing { height:162px }
+.er #authority .er-scene h2 { font-size:clamp(43px,4.7vw,67px) }
+.er #authority .er-scene p { font-size:18px }
+.er #authority .er-scene .drawing { height:320px }
+.er .mandate { display:grid; grid-template-columns:repeat(3,1fr); margin:28px 0 0; padding:24px 0 2px; border-top:var(--rule) }
+.er .mandate>div+div { padding-left:9%; border-left:var(--rule) }
+.er .mandate button { padding:9px 14px }
+.er .bridge p { font-size:14px; margin-top:8px }
+.er .bridge .links { flex-shrink:0; margin:0 }
+.er .bridge h3 { max-width:49ch }
+.er .bridge>.links { max-width:30% }
+.er #casefile .er-scene h2 { font-size:clamp(48px,5.25vw,72px) }
+.er #casefile .drawing img { max-height:320px }
+.er #trail .options { gap:5px }
+.er #trail button { padding:8px 11px }
+.er #trail .links button { padding:0 }
+.er #duo .pairs { margin:18px 0 0 }
+.er #duo .pairs>button:last-child { border:0; color:var(--b); margin-left:auto }
+.er #duo .columns { padding-top:23px }
+.er #duo .columns img { height:150px; margin:17px auto }
+.er #duo .columns select { font-size:15px; max-width:80%; background:white }
+.er #duo .columns small { font-size:11px }
+.er #duo .columns h3 { min-height:1.13em }
+.er #duo .strip { margin-top:24px; padding-top:19px }
+.er #claim .quiz { border-top:var(--rule); margin-top:23px; padding-top:23px; grid-template-columns:1.4fr 1fr }
+.er .quiz h3 { line-height:1.16 }
+.er .quiz .drawing { height:215px }
+.er #claim .quiz p.by { font-size:14px }
+.er .quiz .judgment { font-size:16px }
+.er #ask .checks, .er .editgrid .checks, .er .half { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px }
+.er .edit .checks label { font-size:12px; margin:0 }
+.er .edit .checks input { width:14px; height:14px }
+.er .half label { min-width:0 }
+.er .edit { width:min(1040px,96vw) }
+.er .editgrid { grid-template-columns:40% 1fr; gap:4% }
+.er .edit h2 { margin:14px 0 18px }
+.er .edit .preview { position:sticky; top:0; min-width:0 }
+.er .edit select { padding:8px; margin-bottom:6px; font-size:13px; text-overflow:ellipsis }
+.er .preview .notice { margin-top:0 }
+.er .edit #out { height:clamp(246px,38vh,510px) }
+.er .edit .links { margin-top:13px }
+.er .excerpt, .er .entryrow h3, .er .matrix h3, .er .notehead h2 { overflow-wrap:anywhere; white-space:pre-wrap }
+.er #ask h2 { font-size:clamp(43px,4.65vw,66px) }
+.er #ask .options button { padding:8px 12px }
+.er .checks label { display:flex; align-items:center }
+.er .checks label input { flex-shrink:0 }
+.er .checks { margin-top:18px }
+.er .matrix>div { display:grid; grid-template-columns:39% 1fr; gap:5%; padding:22px 0; border-bottom:var(--rule) }
+.er .matrix h3 { font-size:22px; margin:6px 0 }
+.er .matrix p { margin:0 }
+.er #source .kicker>.options { margin:4px 0 }
+.er #directory { margin-top:24px }
+.er .entryrow { display:grid; grid-template-columns:14% 1fr 31%; gap:3%; align-items:center; border-top:var(--rule); padding:21px 0 }
+.er .entryrow .drawing { height:113px }
+.er .entryrow h3 { font-size:25px; margin:9px 0 5px }
+.er .entryrow .links { margin-top:12px }
+.er .entryrow>div:last-child { border-left:var(--rule); padding-left:7% }
+.er .entryrow>div:last-child>div { display:flex; align-items:center; gap:10px; margin:10px 0 }
+.er .entryrow input { width:17px; height:17px; flex-shrink:0; accent-color:var(--b) }
+.er .entryrow>div:last-child button { color:var(--k) }
+.er #tray { margin-top:0 }
+.er #localForm label { font-size:14px; font-weight:bold; display:block; margin:10px 0 }
+.er #localForm input, .er #localForm textarea { width:100%; margin-top:6px; border:var(--rule); padding:11px; font-weight:400 }
+@media(min-width:781px) and (max-width:1100px) {
+.er .mandate button { font-size:13px; padding:8px 11px }
+.er .mandate>div+div { padding-left:6% }
+.er .bridge .links { display:grid; justify-items:start }
+.er #duo .columns select { font-size:13px; max-width:75% }
+.er #ask .checks { display:flex }
+.er .edit .checks { display:flex }
+.er .edit { padding:23px }
+}
+@media(max-width:780px) {
+.er #lab { padding:25px 0 }
+.er #authority .er-scene h2, .er #casefile .er-scene h2, .er #ask h2 { font-size:clamp(33px,10.2vw,53px) }
+.er #authority .er-scene .drawing { height:51vw; max-height:229px }
+.er #authority .er-scene p { font-size:16px }
+.er .mandate { display:block; margin-top:18px; padding:15px 0 0 }
+.er .mandate>div+div { padding:0; border-left:none; margin-top:18px }
+.er .mandate .options { margin-top:9px }
+.er .bridge>.links { margin:12px 0 0; max-width:none; gap:13px }
+.er .bridge button { margin:0 }
+.er .bridge p { margin-top:7px }
+.er .bridge .pill { padding:12px 16px }
+.er #duo .columns select { font-size:12px; max-width:100% }
+.er #duo .columns small { font-size:9px; min-height:24px }
+.er #duo .columns img { height:24vw; max-height:132px; margin:8px auto }
+.er #duo .pairs>button:last-child { margin-left:0 }
+.er #duo .strip button { font-size:12px; padding:8px 9px }
+.er #duo .strip>button { padding-left:0 }
+.er .quiz .drawing { height:145px }
+.er .quiz h3 { font-size:24px }
+.er #claim .options button { padding:9px 8px; font-size:12px }
+.er #ask .checks, .er .editgrid .checks { display:flex }
+.er .edit .preview { position:static }
+.er .edit #out { height:290px }
+.er .edit { padding:17px }
+.er .matrix>div, .er .entryrow { display:block }
+.er .entryrow .drawing { float:right; width:30%; height:83px; margin-left:12px }
+.er .entryrow>div:last-child { margin-top:16px; padding:0; border:0; clear:both }
+.er .entryrow h3 { font-size:22px }
+.er .matrix p { margin-top:10px }
+.er .matrix .options button { padding:8px 9px; font-size:12px }
+.er .zoom .kicker { gap:8px }
+.er .zoom .kicker button { font-size:12px }
+.er .entryrow>div:last-child>div { margin:13px 0 }
+.er .edit .checks label { font-size:13px }
+}
+@media(max-width:369px) {
+.er #duo .columns select { font-size:11px }
+.er .bridge .links button { font-size:13px }
+.er .mandate .options button { padding:8px 10px }
+.er #duo .strip .options { gap:4px }
+.er #duo .strip .options button { padding:7px }
+.er #duo .columns h3 { font-size:18px }
+}
+
+.er [hidden], .er .notice:empty, .er .by:empty { display:none!important }
+.er .er-live { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.er :is(section,input,button,select,textarea,summary,a,#reports,#trail,.entryrow),.er-program [id] { scroll-margin-block:6rem }
+.er .byname { display:inline-block }
+.er dialog { max-width:96vw; overflow:auto; overscroll-behavior:contain; background:white }
+.er dialog select,.er #localForm select { display:block; max-width:100%; width:100% }
+.er dialog :is(textarea,input,button,select) { scroll-margin-block:1.5rem }
+.er dialog .row { flex-wrap:wrap }
+.er .close { min-width:36px; text-align:center }
+.er .detail { border-block:var(--rule); padding:1rem 0; margin-bottom:1rem }
+.er dialog h3 { margin:.75rem 0; font-size:1.45rem }
+.er .edit .checks input { margin-right:.45rem }
+.er .edit .preview { align-self:start }
+.er #out { line-height:1.5 }
+.er .entryrow [data-do=remove] { color:var(--b); margin-left:auto }
+.er .entryrow>div:last-child>div { flex-wrap:wrap }
+.er .entryrow [data-do=finding] { flex:1; min-width:0; overflow-wrap:anywhere }
+.er #checks input { flex-shrink:0 }
+.er .options button { min-height:2.25rem }
+.er .links button,.er .links a { min-height:1.5rem }
+.er #tray { border-top:var(--rule); padding-top:1rem }
+.er #tray .links { margin:0 }
+.er #duo .columns select { text-overflow:ellipsis }
+.er #duo .excerpt { max-height:22rem; overflow:auto }
+.er .zoom img { width:100%; height:auto; max-height:55dvh }
+.er-program>summary { width:min(91.875%,1240px); margin:auto; padding:2rem 0; font:700 1rem Inter,Arial,sans-serif; cursor:pointer; color:#2025ff }
+.er-program [id]:focus-visible { outline:3px solid #2025ff }
+.er-program .legacy-section { scroll-margin:6rem }
+@media(max-width:780px) {
+  .er .mast .links { flex-wrap:wrap }
+  .er #duo .columns article { min-width:0 }
+  .er .edit .jump { display:inline-block }
+  .er .edit .preview { position:static }
+  .er .editgrid { display:block }
+  .er .half select { min-width:0 }
+  .er dialog h2,.er .notehead h2 { font-size:clamp(28px,8vw,40px) }
+  .er dialog textarea,.er dialog input:not([type=checkbox]) { font-size:16px }
+  .er .zoom .kicker { flex-wrap:wrap }
+}
+@media(max-width:365px) {
+  .er #duo .columns { display:block }
+  .er #duo .columns article { padding:0; border:none }
+  .er #duo .columns article+article { border-top:var(--rule); margin-top:1.5rem; padding-top:1.5rem }
+}
+

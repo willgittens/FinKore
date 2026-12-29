@@ -15,7 +15,7 @@ import { buildLearnCoreDoc, readerFromSource } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
 import {globalHeader} from './learn-header.js'
 import {searchPage} from './learn-search.js'
-import { renderNetwork, aboutContent, coreBody, codeBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
+import { renderNetwork, aboutContent, coreBody, academicBody, codeBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
 import { PORTAL_PATHS, PORTAL_PAGES, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
@@ -217,6 +217,14 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     // Verified historical project release; this exact destination grants no publication authority.
     'learn/releases.html': [`${GITHUB_PROJECT_URL}/releases/tag/2.2`, `${GITHUB_PROJECT_URL}/releases/tag/2.2.4`],
     'learn/contributing.html': [`${GITHUB_PROJECT_URL}/issues`, `${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/discussions/42`],
+    'learn/academic.html': [
+      'https://arxiv.org/abs/1501.00014v3',
+      'https://hpi.de/friedrich/docs/publications/2007/ENDM_b.pdf',
+      'https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html',
+      'https://nhigham.com/wp-content/uploads/2023/10/high93s.pdf',
+      'https://ogilab.w.waseda.jp/ogita/math/doc/2005_OgRuOi.pdf',
+      'https://pubmed.ncbi.nlm.nih.gov/35291325/',
+    ],
     'learn/code-evidence.html': [
       'https://github.com/dinerojs/dinero.js/blob/main/CHANGELOG.md',
       'https://www.moneyphp.org/en/stable/features/allocation.html',
@@ -275,6 +283,15 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/legacy-001-elaine-richardson.html': ['https://www.linkedin.com/in/elainecrichardson/'],
     'learn/legacy-002-otilia-borges.html': ['https://www.linkedin.com/in/otilia-borges-33a19a1b/'],
   }
+  if (path === 'learn/research.html') {
+    destinations[path].push(
+      'https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf#page=6',
+      'https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf#page=7',
+      'https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html',
+      'https://hpi.de/friedrich/docs/publications/2007/ENDM_b.pdf',
+      'https://nhigham.com/wp-content/uploads/2023/10/high93s.pdf',
+    )
+  }
   if (path === 'learn/evidence.html') {
     destinations[path].push(...destinations['learn/research.html'], GITHUB_PROJECT_URL + '/discussions', 'https://www.linkedin.com/in/will-gittens/')
   }
@@ -313,7 +330,8 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
-  if (path === 'learn/conformance.html' || path === 'learn/specification.html' || path === 'learn/architecture.html' || path === 'learn/agentic.html') {
+  const report = LEARN_PAGES.some(p=>p.output===path && p.presentation==='review-report')
+  if (report || (['learn/research.html','learn/reviews.html'].includes(path) && scripts.length) || path === 'learn/conformance.html' || path === 'learn/specification.html' || path === 'learn/architecture.html' || path === 'learn/agentic.html') {
     const page = LEARN_PAGES.find(p => p.output === path)
     if (!existsSync(join(root,page.source))) return true
     try {
@@ -321,7 +339,7 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
     } catch (error) {
       // The synchronization pass reports invalid chapter receipts and readings.
       // Deny the interaction without aborting diagnostics for the other pages.
-      if (page.presentation === 'architecture' || path === 'learn/agentic.html' || path === 'learn/conformance.html') return true
+      if (['research-archive','review-archive','review-report'].includes(page.presentation) || page.presentation === 'architecture' || path === 'learn/agentic.html' || path === 'learn/conformance.html') return true
       throw error
     }
   }
@@ -341,10 +359,11 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
       return true
     }
   }
-  if (path === 'learn/code-evidence.html' && scripts.length) {
+  if (['learn/academic.html','learn/code-evidence.html'].includes(path) && scripts.length) {
+    const render = path === 'learn/academic.html' ? academicBody : codeBody
     const page = PORTAL_PAGES.find(p => p.path === path)
     try {
-      return text !== shell(page, codeBody(root,page), readLearnAssetVersion(root))
+      return text !== shell(page, render(root,page), readLearnAssetVersion(root))
     } catch {
       return true
     }

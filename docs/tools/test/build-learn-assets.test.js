@@ -22,6 +22,13 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['docs/tools/learn-conformance.js', 'learn/js/conformance-cases.js',
+    ...['edition','view','controller','prompts','experiment'].map(name=>'learn/js/report-'+name+'.js'),
+    'docs/tools/learn-expert-reviews.js', 'learn/js/reviews-edition.js', 'learn/js/reviews-view.js',
+    'learn/js/reviews-experiments.js', 'learn/js/reviews-prompts.js', 'learn/js/reviews-controller.js',
+    'docs/tools/learn-research-notes.js', 'learn/js/research-edition.js', 'learn/js/research-view.js',
+    'learn/js/research-experiments.js', 'learn/js/research-prompts.js', 'learn/js/research-notes.js',
+    'docs/tools/learn-academic.js', 'learn/js/academic-edition.js', 'learn/js/academic-view.js',
+    'learn/js/academic-experiments.js', 'learn/js/academic-prompts.js', 'learn/js/academic.js',
     'learn/js/code-allocation.js', 'learn/js/code-notes.js', 'learn/js/code-prompts.js', 'learn/js/code-samples.js', 'learn/js/code-evidence.js',
     'learn/js/conformance-lab.js','learn/js/conformance-prompts.js','learn/js/conformance-view.js',
     'learn/js/conformance-controller.js','learn/js/doc-prompts.js',
@@ -123,6 +130,12 @@ test('each full build changes every page CSS URL, even with unchanged sources; c
     const editorial = i === 0 || pages[i] === 'learn/network.html' || LEARN_PAGES.some(page => page.output === pages[i] && page.presentation?.startsWith('legacy-'))
     if (pages[i] === 'learn/architecture.html' || pages[i] === 'learn/agentic.html') {
       assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','documents','design','home','coredoc-edition',pages[i].slice(6,-5),'header','header-menus'].map(name => 'css/'+name+'.css'))
+    } else if (LEARN_PAGES.some(p=>p.output===pages[i] && p.presentation==='review-report')) {
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','legacy','reviews','design','report','header','header-menus'].map(name => 'css/'+name+'.css'))
+    } else if (pages[i] === 'learn/reviews.html') {
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','legacy','reviews','design','expert-reviews','header','header-menus'].map(name => 'css/'+name+'.css'))
+    } else if (pages[i] === 'learn/research.html') {
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','legacy','research','design','research-notes','header','header-menus'].map(name => 'css/'+name+'.css'))
     } else if (pages[i] === 'learn/coredoc.html') {
       assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','design','home','coredoc-edition','header','header-menus'].map(name => 'css/'+name+'.css'))
     } else assert.equal(urls.length, editorial ? 5 : 6, pages[i])

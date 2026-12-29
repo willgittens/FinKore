@@ -1,0 +1,467 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.report * { box-sizing:border-box; margin:0; padding:0 }
+.report { --b:#2025ff; --r:#ff3811; --k:#17181b; --g:#4b5465; --l:#cdd1dc; --p:#f3f5ff; --rule:1px solid var(--l); --bold:2px solid var(--k); color:var(--k); font:16px/1.53 Inter,Arial,sans-serif; background:white; scroll-padding-top:12px }
+.report { width:min(91.875%,1240px); margin:auto }
+.report img { display:block; width:100%; object-fit:contain }
+.report button, .report a, .report input, .report select, .report textarea { font:inherit; color:inherit }
+.report button, .report a { cursor:pointer; background:none; border:0; text-decoration:none; font-size:15px; line-height:1.35; letter-spacing:-.025em; font-weight:700; color:var(--b); text-align:left }
+.report button:hover, .report a:hover { text-decoration:underline; text-underline-offset:4px }
+.report button:disabled { opacity:.45 }
+.report em { color:var(--b); font-style:normal }
+.report b, .report strong { font-weight:700 }
+.report p { color:#333a46; letter-spacing:-.021em; text-wrap:pretty }
+.report h1, .report h2, .report h3 { font:700 clamp(38px,3.8vw,52px)/1.045 "DM Sans",Arial,sans-serif; letter-spacing:-.058em; text-wrap:pretty }
+.report h2 { font-size:clamp(34px,3.65vw,52px) }
+.report h3 { font-size:clamp(23px,2.25vw,32px); letter-spacing:-.048em; line-height:1.09 }
+.report .row, .report .links { display:flex; align-items:center; justify-content:space-between; gap:17px }
+.report .links { justify-content:flex-start; flex-wrap:wrap; gap:12px 25px }
+.report .pill { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:13px 22px; background:var(--b); color:white; border-radius:30px; font-weight:bold }
+.report .pill:hover { text-decoration:none; box-shadow:0 0 0 3px #2025ff30 }
+.report .mast { padding:21px 0 23px; border-bottom:var(--bold) }
+.report .mast a:first-child { color:var(--k) }
+.report small { font-size:11px; line-height:1.36; letter-spacing:.135em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--g); font-weight:700 }
+.report small:not(.plain):before { content:""; width:25px; height:2.5px; background:var(--r); flex-shrink:0 }
+.report section { padding:48px 0; border-bottom:var(--bold) }
+.report section>small+h2 { margin-top:14px }
+.report dialog { margin:auto; border:0; padding:26px 32px; width:min(580px,94vw); max-height:90dvh; color:var(--k) }
+.report dialog::backdrop { background:#121829a3 }
+.report dialog h2 { margin:16px 0; font-size:40px }
+.report dialog img { height:170px; margin:18px 0 }
+.report dialog p { margin-bottom:15px }
+.report dialog .close { font:32px/1 Inter; color:var(--k) }
+.report dialog select, .report dialog textarea { padding:10px; width:100%; border:1px solid #9399af }
+.report dialog textarea { font-size:14px; resize:vertical; margin-bottom:10px }
+.report dialog .choices { margin:12px 0; font-size:14px }
+.report .choices label { display:block; padding:4px 0 }
+.report .choices input { margin-right:9px; accent-color:var(--b) }
+.report dialog .links { gap:14px }
+@media (max-width:780px) {
+  .report { width:calc(100% - 40px); max-width:600px }
+  .report .mast { display:block; padding:16px 0 15px }
+  .report .mast h1 { font-size:clamp(27px,7.9vw,41px); margin-bottom:12px }
+  .report .mast .links { justify-content:space-between; gap:6px }
+  .report .mast .links>* { font-size:clamp(11px,3.25vw,15px) }
+  .report .links { gap:10px 16px }
+  .report a, .report button { font-size:14px }
+  .report small { font-size:10px; gap:8px; letter-spacing:.115em }
+  .report small:not(.plain):before { width:19px }
+  .report section { padding:28px 0 30px }
+}
+@media (max-width:370px) {
+  .report { width:calc(100% - 30px) }
+  .report .links a, .report .links button { font-size:12px }
+  .report .mast .links>* { font-size:11px }
+}
+.report :focus-visible { outline:3px solid #676bef; outline-offset:3px }
+.report section { padding:42px 0 }
+.report article, .report aside, .report div { min-width:0 }
+.report h2 { margin:13px 0 17px }
+.report p+h3 { margin-top:24px }
+.report p { line-height:1.55 }
+.report #ask, .report .editgrid, .report .notehead { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center }
+.report .drawing { position:relative; display:block; width:100%; margin:auto }
+.report .drawing img { height:100%; max-height:363px }
+.report .drawing:after { content:""; position:absolute; right:9px; bottom:9px; width:11px; height:11px; border:1.6px solid var(--b); border-radius:50%; opacity:.55 }
+.report .drawing:before { content:""; position:absolute; right:4px; bottom:7px; transform:rotate(45deg); width:7px; height:1.6px; background:var(--b); opacity:.55 }
+.report .drawing:hover { cursor:zoom-in }
+.report .drawing:hover:after, .report .drawing:hover:before { opacity:1 }
+.report .links { margin-top:20px }
+.report .mast .links { margin:0 }
+.report .strip { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.report .strip { margin-top:32px; padding-top:25px; border-top:var(--rule) }
+.report .by, .report #wc { font-size:14px }
+.report .options { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 0 }
+.report .options button { border:var(--rule); border-radius:25px; color:var(--k); font-size:14px; padding:9px 15px }
+.report .options button[aria-pressed=true] { color:white; background:var(--b); border-color:var(--b) }
+.report .options button:hover { border-color:var(--b); text-decoration:none }
+.report .by { color:var(--g); margin:10px 0 14px; letter-spacing:-.02em }
+.report .by a { font-size:inherit }
+.report table { width:100%; border-collapse:collapse; font-size:15px; margin-bottom:18px }
+.report td, .report th { text-align:right; border-bottom:var(--rule); padding:10px 0 }
+.report td:first-child, .report th:first-child { text-align:left }
+.report .strip .links, .report .strip .options { margin:0 }
+.report .strip { flex-wrap:wrap }
+.report .edit label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:bold; color:var(--g) }
+.report select { background:white; border:var(--rule); border-radius:5px; max-width:76%; padding:7px 10px; color:var(--k); font-size:15px; font-weight:bold }
+.report #items { border-bottom:var(--rule) }
+.report #ask { grid-template-columns:.85fr 1fr; gap:8% }
+.report #ask .drawing { height:195px; margin-top:15px }
+.report #ask>div+div { padding-left:7%; border-left:var(--rule) }
+.report .note, .report .edit, .report .zoom { width:min(94vw,880px); padding:29px 38px }
+.report .zoom img { height:auto; max-height:63vh }
+.report .notehead { grid-template-columns:2fr 1fr }
+.report .notehead h2 { font-size:44px }
+.report .notehead img { max-height:150px }
+.report .edit { width:min(95vw,960px) }
+.report .editgrid { grid-template-columns:34% 1fr; align-items:start }
+.report .edit label { display:block; color:var(--k) }
+.report .edit textarea, .report .edit select { display:block; max-width:100%; font-weight:400; border-radius:4px; margin:6px 0 13px }
+.report .edit textarea { line-height:1.5 }
+.report .edit .by { margin-top:12px }
+@media (max-width:1000px) {
+  .report .mast .links { gap:13px }
+  .report .links { gap:14px }
+  .report .options button { padding:8px 11px }
+}
+@media (max-width:780px) {
+  .report #ask, .report .editgrid, .report .notehead { display:block }
+  .report .mast .links { gap:6px }
+  .report .pill { padding:12px 17px }
+  .report .links { gap:10px 15px }
+  .report .options { gap:6px }
+  .report .options button { font-size:13px; padding:8px 11px }
+  .report section, .report #story:first-child { padding:25px 0 }
+  .report .strip { margin-top:22px; padding-top:20px }
+  .report #ask>div+div { padding:24px 0 0; border-left:none; border-top:var(--rule); margin-top:24px }
+  .report .strip { gap:13px }
+  .report .strip small { width:100% }
+  .report #ask .drawing { height:151px }
+  .report .note, .report .edit, .report .zoom, .report dialog { padding:18px }
+  .report dialog h2, .report .notehead h2 { font-size:31px }
+  .report .notehead img { height:118px }
+  .report .editgrid>div+div { margin-top:21px }
+  .report #out { height:240px }
+}
+@media (max-width:360px) {
+  .report { width:calc(100% - 30px) }
+  .report .options button { padding:7px 8px }
+}
+.report summary { cursor:pointer; list-style:none; font-size:15px; letter-spacing:-.025em; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px }
+.report summary:after { content:"+"; font:700 21px "DM Sans"; color:var(--b) }
+.report details[open] summary:after { content:"−" }
+.report details p { margin:11px 0 2px }
+.report .notehead h2 { font-size:40px }
+.report #ask { grid-template-columns:39% 1fr; gap:5% }
+.report #ask .drawing { height:178px }
+.report .checks { display:flex; flex-wrap:wrap; gap:8px 15px; margin:15px 0 }
+.report .checks label, .report .edit .checks label { font-size:14px; cursor:pointer; font-weight:400 }
+.report .checks input { margin-right:6px; vertical-align:middle; accent-color:var(--b); width:16px; height:16px }
+.report .notice { background:var(--p); border-left:3px solid var(--b); font-size:14px; padding:11px; margin:10px 0 }
+.report .edit { width:min(95vw,960px); padding:24px 30px }
+.report .editgrid { grid-template-columns:36% 1fr }
+.report .edit .by { font-size:13px }
+.report .edit select { padding:8px 12px; margin:4px 0 9px }
+.report .edit .checks { margin:9px 0 }
+.report .edit .checks label { font-size:13px }
+.report .edit label { margin-top:4px }
+.report .edit #out { height:clamp(265px,44vh,480px) }
+.report .zoom p { margin-top:8px }
+@media (max-width:780px) {
+  .report .notehead h2 { font-size:32px }
+  .report .edit { padding:17px }
+  .report .edit #out { height:260px }
+  .report .edit .checks label { font-size:12px }
+}
+.report #lab { padding-block:46px }
+.report #ask .checks, .report .editgrid .checks, .report .half { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px }
+.report .edit .checks label { font-size:12px; margin:0 }
+.report .edit .checks input { width:14px; height:14px }
+.report .half label { min-width:0 }
+.report .edit { width:min(1040px,96vw) }
+.report .editgrid { grid-template-columns:40% 1fr; gap:4% }
+.report .edit h2 { margin:14px 0 18px }
+.report .edit .preview { position:sticky; top:0; min-width:0 }
+.report .edit select { padding:8px; margin-bottom:6px; font-size:13px; text-overflow:ellipsis }
+.report .preview .notice { margin-top:0 }
+.report .edit #out { height:clamp(246px,38vh,510px) }
+.report .edit .links { margin-top:13px }
+.report .excerpt, .report .matrix h3, .report .notehead h2 { overflow-wrap:anywhere; white-space:pre-wrap }
+.report #ask h2 { font-size:clamp(43px,4.65vw,66px) }
+.report #ask .options button { padding:8px 12px }
+.report .checks label { display:flex; align-items:center }
+.report .checks label input { flex-shrink:0 }
+.report .checks { margin-top:18px }
+.report .matrix>div { display:grid; grid-template-columns:39% 1fr; gap:5%; padding:22px 0; border-bottom:var(--rule) }
+.report .matrix h3 { font-size:22px; margin:6px 0 }
+.report .matrix p { margin:0 }
+@media (min-width:781px) and (max-width:1100px) {
+  .report #ask .checks { display:flex }
+  .report .edit .checks { display:flex }
+  .report .edit { padding:23px }
+}
+@media (max-width:780px) {
+  .report #lab { padding:25px 0 }
+  .report #ask h2 { font-size:clamp(33px,10.2vw,53px) }
+  .report #claim .options button { padding:9px 8px; font-size:12px }
+  .report #ask .checks, .report .editgrid .checks { display:flex }
+  .report .edit .preview { position:static }
+  .report .edit #out { height:290px }
+  .report .edit { padding:17px }
+  .report .matrix>div { display:block }
+  .report .matrix p { margin-top:10px }
+  .report .matrix .options button { padding:8px 9px; font-size:12px }
+  .report .edit .checks label { font-size:13px }
+}
+.report figure { margin:0 }
+.report figcaption { color:var(--g); font-size:13px; border-top:var(--rule); padding-top:12px; margin-top:12px }
+.report .portrait, .report .readgrid, .report .clockgrid, .report #source, .report #trace, .report .twins, .report .twins article { display:grid; align-items:center; gap:4%; grid-template-columns:1fr 1fr }
+.report .portrait h2, .report .clockgrid h2, .report .readgrid h2, .report .twinhead h2 { letter-spacing:-.061em; line-height:1.015; text-wrap:balance; font-size:clamp(43px,5vw,71px); margin:18px 0 }
+.report .portrait h2 { text-wrap:pretty; font-size:clamp(42px,4.7vw,68px) }
+.report .portrait .drawing, .report .clockgrid .drawing { height:clamp(250px,31vw,440px) }
+.report .portrait .drawing img, .report .clockgrid .drawing img { max-height:100% }
+.report .portrait p, .report .stand { font-size:clamp(17px,1.52vw,22px) }
+.report .qbar, .report .twinhead, .report .srcs>div, .report .slips>div { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.report .readgrid { align-items:stretch; grid-template-columns:1.72fr 1fr }
+.report .readgrid aside { border-left:var(--rule); padding-left:8% }
+.report .readgrid h2 { font-size:clamp(39px,5vw,72px); margin-bottom:6px }
+.report .readgrid .drawing { height:clamp(235px,22vw,330px); margin-bottom:7px }
+.report .readgrid h3 { margin:22px 0 12px }
+.report .readgrid .by { margin-top:12px }
+.report .anno { border-block:var(--rule); padding:19px 0; margin-top:20px }
+.report .anno .options { margin:0 }
+.report .anno p { margin-top:13px; min-height:4.7em }
+.report .readgrid .options button { padding:9px 13px }
+.report .readgrid .by a { font-size:14px }
+.report .readgrid .links { gap:15px }
+.report #trace { border-top:var(--rule); margin-top:34px; padding-top:26px; grid-template-columns:1fr 1fr 1fr }
+.report #trace h3 { font-size:25px; margin-top:10px }
+.report #trace p { font-size:15px }
+.report #trace .links { gap:12px; margin-top:13px }
+.report .slips { background:var(--p); padding:12px 19px }
+.report .slips>div { padding:12px 0; gap:8px }
+.report .slips>div+div { border-top:var(--rule) }
+.report .slips b { font:700 22px "DM Sans"; letter-spacing:-.04em }
+.report .ink { color:var(--b) }
+.report .clockgrid h2 { font-size:clamp(56px,6.1vw,89px) }
+.report .clockgrid { gap:6% }
+.report .tick { display:flex; justify-content:space-between; margin:33px 4px 19px; border-top:1px solid var(--k) }
+.report .tick button { position:relative; padding:15px 0 0; font:700 24px "DM Sans"; letter-spacing:-.04em; color:var(--k) }
+.report .tick button:before { content:""; position:absolute; top:-7px; left:40%; width:11px; height:11px; background:white; border-radius:50%; border:1px solid var(--k) }
+.report .tick button[aria-pressed=true] { color:var(--b) }
+.report .tick button[aria-pressed=true]:before { background:var(--b); border-color:var(--b); box-shadow:0 0 0 5px #2025ff19 }
+.report .tresult { background:var(--p); padding:18px 20px }
+.report .tresult h3 { font-size:24px }
+.report .tresult p { margin:5px 0 0; font-size:15px; min-height:3em }
+.report #duo .twinhead h2 { font-size:clamp(35px,3.8vw,56px); margin:16px 0 19px }
+.report .twinhead .options { margin-top:0 }
+.report .twinhead .options button { padding:8px 11px; font-size:13px }
+.report .twins { gap:0; align-items:stretch; border-top:var(--rule); padding:28px 0 30px }
+.report .twins article { grid-template-columns:1.35fr 1fr; padding-right:5%; gap:3%; align-items:start }
+.report .twins article+article { border-left:var(--rule); padding:0 0 0 5% }
+.report .twins h3 { margin:13px 0 10px }
+.report .twins .links { gap:13px }
+.report .twins .links>* { font-size:14px }
+.report .twins .drawing { height:205px; align-self:center }
+.report .qbar { background:var(--p); padding:25px 27px }
+.report .qbar h3 { font-size:clamp(23px,2.1vw,32px); max-width:43ch; margin-top:9px }
+.report .qbar .links { margin:0; flex-shrink:0 }
+.report #source { grid-template-columns:36% 1fr; gap:8% }
+.report #source .drawing { height:220px; margin:12px 0 }
+.report #source h2 { margin-bottom:7px }
+.report #source h3 { font-size:34px }
+.report #source h3+p, .report #source p+p { margin-top:15px }
+.report .srcs { margin-top:23px }
+.report .srcs>div { border-block:var(--rule); padding:15px 0 }
+.report .srcs>div+div { border-top:0 }
+.report .srcs button { color:var(--k) }
+.report #query { display:block; width:100%; margin:12px 0; padding:12px; border:var(--rule) }
+@media (max-width:1050px) {
+  .report .readgrid { grid-template-columns:1.35fr 1fr }
+  .report .twins article { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:0 }
+  .report .twins .drawing { height:144px; margin-bottom:12px }
+  .report .twinhead { align-items:start; gap:4px; flex-direction:column; margin-bottom:16px }
+  .report .qbar .links { flex-shrink:1 }
+  .report .qbar .links>* { white-space:nowrap }
+  .report #trace { gap:2% }
+  .report .slips b { font-size:18px }
+  .report .clockgrid h2 { font-size:49px }
+  .report .readgrid .options button { font-size:13px }
+}
+@media (max-width:780px) {
+  .report section { padding:27px 0 }
+  .report .portrait, .report .readgrid, .report .clockgrid, .report #source, .report #trace { display:flex; flex-direction:column; align-items:stretch; gap:25px }
+  .report .portrait h2, .report .readgrid h2, .report .clockgrid h2, .report #duo .twinhead h2 { font-size:clamp(32px,9vw,54px); margin:13px 0 14px; text-wrap:pretty }
+  .report .clockgrid h2 { font-size:clamp(42px,12vw,61px) }
+  .report .clockgrid { flex-direction:column-reverse }
+  .report .portrait .drawing, .report .clockgrid .drawing, .report .readgrid .drawing { height:55vw; max-height:308px }
+  .report .readgrid aside { border-left:0; border-top:var(--rule); padding:22px 0 0 }
+  .report .anno p, .report .tresult p { min-height:0 }
+  .report .twins { padding:17px 0 22px }
+  .report .twins h3 { font-size:clamp(20px,5.1vw,29px) }
+  .report .twins p { font-size:14px }
+  .report .twins .drawing { height:26vw; max-height:175px }
+  .report .twins small { font-size:9px; min-height:26px; letter-spacing:.04em }
+  .report .twins small:before { display:none }
+  .report .twins .links>* { font-size:13px }
+  .report .twinhead .options { gap:6px }
+  .report .twinhead .options button { font-size:12px; padding:8px 9px }
+  .report .qbar { align-items:flex-start; flex-direction:column; gap:16px }
+  .report .qbar { padding:20px 16px }
+  .report .qbar .links { gap:13px }
+  .report .qbar .links button { font-size:13px }
+  .report .qbar .pill { padding:12px 15px }
+  .report #source h3 { font-size:28px }
+  .report .srcs>div>* { font-size:14px }
+  .report .srcs>div { gap:10px; flex-wrap:wrap }
+  .report .readgrid .stand { font-size:17px }
+  .report #trace { margin-top:25px }
+  .report .readgrid .links { flex-wrap:wrap }
+  .report .mast .links { gap:12px }
+  .report .mast .links>* { font-size:13px }
+}
+@media (max-width:370px) {
+  .report .twinhead .options button { padding:7px; font-size:11px }
+  .report .mast .links>* { font-size:12px }
+  .report .twins p { font-size:13px }
+  .report .twins h3 { font-size:18px }
+  .report .readgrid .options button { padding:8px 11px }
+  .report .qbar .links { gap:8px }
+}
+.report #bonus { display:grid; grid-template-columns:37% 1fr; gap:7%; align-items:center }
+.report #bonus .drawing { height:184px; margin:12px auto }
+.report #bonus h2 { margin-top:14px }
+.report #bonus p+p { margin-top:12px }
+.report #bonus h3 { margin:19px 0 }
+.report #bonus textarea { display:block; width:100%; margin-top:9px; padding:12px; border:var(--rule) }
+.report #bonus label { font-weight:bold; font-size:15px }
+.report .log p { display:flex; gap:20px; border-bottom:var(--rule); padding:10px 0 }
+.report .log b { color:var(--b) }
+.report .log p:nth-child(2) { font-weight:bold }
+.report .edit .checks label { justify-content:flex-start }
+.report .edit .checks label input { margin-right:8px }
+.report .edit .checks label { display:flex; align-items:center }
+@media (max-width:1050px) {
+  .report .twins article { justify-content:flex-end }
+  .report .twins .drawing { flex-shrink:0 }
+}
+@media (max-width:780px) {
+  .report #bonus { display:block }
+  .report #bonus article { margin-top:20px }
+  .report .twins article { display:grid; grid-template-columns:1fr; grid-template-rows:auto 1fr; align-items:start }
+  .report .twins .drawing { grid-row:1 }
+  .report .twins article>div { grid-row:2 }
+  .report .twins h3 { min-height:2.2em }
+}
+.report #profile, .report .logflex, .report #claim, .report .experimentTitle, .report .choiceset, .report .runbox { display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center }
+.report #profile { grid-template-columns:46% 1fr }
+.report #profile .drawing { height:clamp(245px,27vw,400px) }
+.report #profile .drawing img { max-height:100% }
+.report #profile h2 { font-size:clamp(42px,4.55vw,71px) }
+.report #profile p { font-size:18px }
+.report #profile p+p { margin-top:14px }
+.report .experimentTitle { grid-template-columns:1.55fr 1fr }
+.report .experimentTitle h2 { font-size:clamp(41px,4.23vw,64px) }
+.report .experimentTitle p { font-size:18px; max-width:60ch }
+.report .experimentTitle .drawing { height:232px }
+.report .choiceset { grid-template-columns:1.2fr 1.15fr .8fr; gap:0; align-items:start; border-top:var(--rule); margin-top:26px; padding-top:22px }
+.report .choiceset>div+div { padding-left:6%; border-left:var(--rule) }
+.report .choiceset>div { padding-right:3% }
+.report .choiceset>div:last-child { padding-right:0 }
+.report .choiceset .options { gap:6px }
+.report .choiceset button { font-size:13px; padding:9px 12px }
+.report .policy { margin:19px 0 25px; color:var(--g) }
+.report .runbox { grid-template-columns:1.48fr 1fr; gap:4%; align-items:stretch }
+.report .runbox table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:15px; font-variant-numeric:tabular-nums }
+.report .runbox th, .report .runbox td { padding:10px 6px; text-align:left; border-bottom:var(--rule); overflow-wrap:anywhere; line-height:1.3 }
+.report .runbox th:first-child { width:27%; padding-left:0 }
+.report .runbox thead th { border-block:var(--bold) }
+.report .diff, .report .runbox thead th:last-child { color:var(--b); font-weight:bold }
+.report .runbox tbody tr:nth-child(3) { font-weight:bold; background:#f6f7fa }
+.report .runbox aside { padding:28px; background:var(--p); align-content:center }
+.report .runbox h3, .report .logflex h3, .report #claim article h3 { margin:16px 0 12px }
+.report .runbox p+p { margin-top:8px }
+.report .logflex { grid-template-columns:36% 1fr; border-top:var(--rule); margin-top:35px; padding-top:18px }
+.report .logflex .log p { margin:0; padding:16px 0 }
+.report #claim { grid-template-columns:42% 1fr }
+.report #claim .drawing { height:188px }
+.report #claim article .by, .report #claim .tresult { margin-top:15px }
+.report #claim .tresult p { min-height:0 }
+.report #bonus label { display:block; margin-top:18px }
+.report #bonus .options { margin:0 }
+.report .edit fieldset { margin:13px 0; padding:7px 0 0; border:none; border-top:var(--rule); min-width:0 }
+.report .edit legend { font-weight:bold; font-size:14px; padding-right:10px }
+.report .edit fieldset details { margin:8px 0; font-size:14px }
+.report .edit fieldset .excerpt { max-height:155px; overflow:auto; white-space:pre-line; overflow-wrap:anywhere }
+@media (min-width:781px) and (max-width:1180px) {
+  .report .choiceset .options button { padding:8px; font-size:12px }
+  .report .choiceset>div+div { padding-left:4% }
+  .report .runbox aside { padding:17px }
+  .report #profile p, .report .experimentTitle p { font-size:16px }
+}
+@media (max-width:780px) {
+  .report #profile, .report .logflex, .report #claim, .report .experimentTitle, .report .choiceset, .report .runbox { display:flex; flex-direction:column; align-items:stretch; gap:22px }
+  .report #profile { flex-direction:column-reverse }
+  .report #profile .drawing, .report .experimentTitle .drawing { height:54vw; max-height:310px }
+  .report #profile p, .report .experimentTitle p { font-size:17px }
+  .report #profile h2, .report .experimentTitle h2, .report #claim h2 { font-size:clamp(32px,9vw,50px) }
+  .report .choiceset>div, .report .choiceset>div+div { padding:0; border-left:none }
+  .report .choiceset button { font-size:12px; padding:9px 10px }
+  .report .choiceset .options { margin-top:10px }
+  .report .choiceset { margin-top:12px; gap:17px }
+  .report .runbox table { font-size:13px }
+  .report .runbox th:first-child { width:26% }
+  .report .runbox th, .report .runbox td { padding:10px 4px }
+  .report .runbox aside { padding:18px }
+  .report .runbox aside h3 { margin:9px 0 }
+  .report .logflex { gap:5px }
+  .report .logflex .log p { font-size:15px }
+  .report #claim .drawing { height:165px }
+  .report #claim .options { margin-top:0 }
+  .report #claim .options button { padding:9px 11px; font-size:13px }
+  .report #claim article h3 { margin-bottom:20px }
+  .report #claim .links { gap:12px }
+  .report #claim .links button { font-size:14px }
+  .report #claim .options { gap:5px }
+}
+@media (max-width:370px) {
+  .report .choiceset button, .report #claim .options button { font-size:11px; padding:8px 7px }
+  .report .runbox table { font-size:12px }
+}
+
+/* Reading controls for the report only. */
+.report { overflow-wrap:anywhere }
+.report [hidden], .report .by:empty { display:none!important }
+.report .announce { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.report #story { padding-top:32px }
+.report .row { flex-wrap:wrap }
+.report .mast button { color:var(--k) }
+.report .pairtools { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:18px }
+.report .pairtools label { display:flex; gap:8px; align-items:center; font-weight:bold }
+.report .pairtools select { max-width:100%; min-width:0 }
+.report #bonus select { margin-left:12px }
+.report .pickmore { margin-block:12px }
+.report .pickmore summary { font-size:14px; color:var(--b) }
+.report .options button { min-height:36px }
+.report :is(aside,article,figure,div,label) { min-width:0 }
+.report :is(button,input,select,textarea,summary,a,section) { scroll-margin-block:24px }
+.report :is(button,a,select) { max-width:100% }
+.report :is(.options,.tick) button[aria-pressed=true] { box-shadow:inset 0 -3px 0 #12183955 }
+.report dialog { max-width:96vw; overflow:auto; overscroll-behavior:contain; background:white }
+.report dialog select { display:block; width:100%; max-width:100% }
+.report dialog h3 { margin:.75rem 0; font-size:1.45rem }
+.report dialog .close { min-width:36px; text-align:center }
+.report .edit .preview { align-self:start }
+.report .edit .checks input { margin-right:.45rem }
+.report .edit .checks label { line-height:1.5 }
+.report .edit .preview label { margin-top:12px }
+.report #out { line-height:1.5 }
+.report #out:disabled { height:80px }
+.report .notehead .drawing { height:150px }
+.report .notehead img { margin:0 }
+.report #report-index .srcs>div { display:grid; grid-template-columns:1fr auto }
+.report #report-index .srcs button { text-align:left }
+.report #profile:not(:has(figure)) { grid-template-columns:1fr }
+.review-report #original-report { padding-block:40px 15px; overflow-wrap:anywhere }
+.review-report .review-story span[id] { display:block; scroll-margin-top:24px }
+.review-report .review-story span[id]:focus + :is(h2,h3) { color:#2025ff }
+.review-report:has(.report dialog[open]) { overflow:hidden }
+@media (max-width:780px) {
+  .report #story { padding-top:23px }
+  .report .mast .links { gap:8px }
+  .report .mast .links>* { font-size:clamp(11px,3vw,14px) }
+  .report .pairtools { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+  .report .pairtools select { width:100%; font-size:13px; padding:7px 3px }
+  .report .pairtools button { grid-column:span 2 }
+  .report .strip { display:grid; justify-items:start }
+  .report .editgrid { display:block }
+  .report dialog textarea,.report dialog input:not([type=checkbox]) { font-size:16px }
+  .report #report-index .srcs>div { display:block }
+  .report #report-index .srcs a { display:block; margin-top:8px }
+  .report .matrix>div { display:block }
+}
+@media (max-width:365px) {
+  .report .twins { display:block }
+  .report .twins article, .report .twins article+article { padding:0; border:0 }
+  .report .twins article+article { margin-top:24px }
+  .report .twins h3 { min-height:0 }
+}

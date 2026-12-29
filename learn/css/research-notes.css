@@ -1,0 +1,297 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.rn {
+  --ink:#17181b; --blue:#2025ff; --muted:#4b5465; --wash:#f3f5ff;
+  --line:1px solid #cdd1dc; --heavy:2px solid var(--ink);
+  --heading:"DM Sans",Arial,sans-serif;
+  width:min(91.875%,77.5rem); margin:auto; color:var(--ink);
+  font:1rem/1.53 Inter,Arial,sans-serif; letter-spacing:-.02em; overflow-wrap:anywhere;
+}
+.rn :is(article,aside,div,label,select) { min-width:0 }
+.rn :focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+.rn p { margin:0; color:#353c48 }
+.rn img { display:block; object-fit:contain; width:100%; height:auto }
+.rn :is(a,button) { font:700 .94rem/1.35 Inter,Arial,sans-serif; letter-spacing:-.025em; color:var(--blue); background:none; padding:0; border:0; text-align:left; text-decoration:none; cursor:pointer; min-height:1.5rem }
+.rn :is(a,button):hover { text-decoration:underline; text-underline-offset:.2em }
+.rn button:disabled { opacity:.55; cursor:default }
+.rn :is(input,textarea,select) { font:inherit; letter-spacing:inherit; background:white; color:var(--ink); padding:.55rem .7rem; border:1px solid #9fa7bc; border-radius:.25rem; max-width:100% }
+.rn select { font-weight:700; font-size:.94rem; min-height:2.75rem }
+.rn [hidden] { display:none!important }
+.rn :is(h1,h2,h3) { color:var(--ink); font:700 clamp(2.125rem,3.65vw,3.25rem)/1.045 var(--heading); letter-spacing:-.06em; max-width:none; margin:0 }
+.rn h1 { font-size:clamp(2rem,3.8vw,3.25rem) }
+.rn h2 { margin:1rem 0 }
+.rn h3 { font-size:clamp(1.45rem,2.28vw,2rem); letter-spacing:-.045em; line-height:1.1 }
+.rn :is(em,.blue) { color:var(--blue); font-style:normal }
+.rn :is(.row,.links,.tabs,.fields) { display:flex; flex-wrap:wrap; align-items:center; gap:.625rem 1.55rem }
+.rn .row { justify-content:space-between }
+.rn .links { margin-top:1.35rem }
+.rn .row .links { margin:0 }
+.rn :is(.tabs,.fields) { gap:.45rem; margin-top:1.25rem }
+.rn .tabs button,.rn .pill { border:var(--line); border-radius:2rem; padding:.63rem .95rem; text-align:center; font-size:.875rem; color:var(--ink) }
+.rn .pill,.rn .tabs button[aria-pressed=true] { color:white; background:var(--blue); border-color:var(--blue) }
+.rn .pill { padding:.76rem 1.35rem; font-size:.94rem }
+.rn small { display:block; color:var(--muted); font:700 .69rem/1.36 Inter,Arial,sans-serif; text-transform:uppercase; letter-spacing:.13em }
+.rn small:before { content:""; display:inline-block; width:1.55rem; margin-right:.7rem; border-top:3px solid #ff3811; vertical-align:middle }
+.rn .drawing { display:block; position:relative; width:100%; cursor:zoom-in }
+.rn .drawing:after { content:""; position:absolute; bottom:.75rem; right:.65rem; width:.8rem; height:.8rem; border:1px solid; border-radius:50% }
+.rn .drawing:before { content:""; position:absolute; bottom:.62rem; right:.25rem; width:.6rem; border-top:1px solid; transform:rotate(45deg) }
+.rn .columns,.rn .twins,.rn .editor { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%; align-items:center }
+.rn section { border-bottom:var(--heavy); padding:2.625rem 0 }
+.rn .mast { padding:1.33rem 0; border-bottom:var(--heavy) }
+.rn .mast :is(a:first-child,button) { color:var(--ink) }
+.rn input[type=checkbox] { width:1rem; height:1rem; accent-color:var(--blue); vertical-align:middle; margin:0 .25rem 0 0 }
+.rn dialog { position:fixed; margin:auto; padding:0 2rem 2rem; color:var(--ink); width:min(64rem,94vw); max-width:none; max-height:93dvh; border:none; overscroll-behavior:contain; background:white }
+.rn dialog::backdrop { background:#151b30ab }
+body:has(.rn dialog[open]) { overflow:hidden }
+.rn dialog .bar { position:sticky; top:0; z-index:1; padding:1rem 0; background:white; border-bottom:var(--line); flex-wrap:nowrap }
+.rn dialog .bar button { white-space:nowrap; padding:.45rem 0 }
+.rn dialog:has(.gallery) { width:min(42rem,94vw) }
+.rn dialog img { max-height:33vh; margin:1rem auto }
+.rn .gallery img { max-height:48vh }
+.rn .gallery .row { margin-top:1rem }
+.rn .editor { align-items:start; gap:3%; grid-template-columns:43% 1fr }
+.rn .editor .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:.65rem 0 }
+.rn .editor :is(select,label,textarea) { display:block; min-width:0; font-size:.85rem; width:100% }
+.rn .editor :is(select,textarea) { margin-top:.3rem; padding:.4rem; font-weight:400; min-height:2rem }
+.rn .editor textarea { resize:vertical; line-height:1.45 }
+.rn .editor .wash { padding:1rem; position:sticky; top:5rem }
+.rn #rn-preview { height:clamp(11rem,41vh,30rem); padding:1rem; font-size:1rem }
+
+.rn .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.rn .credit,.rn dialog p,.rn #rn-instruction { margin:.75rem 0; color:var(--muted); font-size:.9rem }
+.rn .credit a { font-size:inherit }
+.rn :is(p,h1,h2,h3) { max-width:none }
+.rn .wash { padding:1.75rem 2.15rem; background:var(--wash) }
+.rn :is(section,#walk,a,button,input,textarea,select,summary),.research-page :is(.research-finding,.research-topic-heading h2,#findings) { scroll-margin-block:6rem }
+.rn .spread,.rn #ask,.rn #sources { display:grid; grid-template-columns:1.82fr 1fr; gap:4% }
+.rn .spread { padding:2rem 0 2.5rem }
+.rn .spread h2,.rn #again h2,.rn #ask h2 { font-size:clamp(2.56rem,5.55vw,4.875rem); letter-spacing:-.064em; line-height:1.008; margin:1.05rem 0 .75rem }
+.rn .spread article p,.rn #again .columns p { font-size:clamp(1.0625rem,1.52vw,1.25rem) }
+.rn .spread article img { height:clamp(226px,23vw,324px) }
+.rn .spread .drawing { margin-bottom:.75rem }
+.rn .spread aside { border-left:var(--line); padding-left:9% }
+.rn blockquote { font:700 clamp(1.75rem,2.52vw,2.25rem)/1.16 var(--heading); letter-spacing:-.044em; margin:1.2rem 0; color:var(--ink); padding:0; border:0 }
+.rn blockquote em { background:linear-gradient(transparent 84%,#dfe3ff 84%) }
+.rn #rn-margin { margin-top:1.45rem; border-bottom:var(--line) }
+.rn #rn-margin details { margin:0; padding:0; border:0; border-top:var(--line) }
+.rn summary { display:flex; gap:1rem; align-items:center; font:700 1.375rem var(--heading); letter-spacing:-.04em; cursor:pointer; padding:.82rem 0; list-style:none }
+.rn summary::-webkit-details-marker { display:none }
+.rn summary span { color:var(--muted); font:normal .875rem "DM Mono",monospace }
+.rn summary:after { content:"+"; color:var(--blue); margin-left:auto }
+.rn details[open] summary:after { content:"−" }
+.rn details p { padding:0 0 1rem 2.1rem }
+
+/* Five local examples */
+.rn #ledger { gap:8%; padding:2.25rem 0 2.6rem }
+.rn #ledger img { height:clamp(130px,12.5vw,176px); margin-top:.65rem }
+.rn #rn-journal p { font-size:.94rem }
+.rn table { width:100%; min-width:0; margin:0; border-collapse:collapse; color:var(--ink); font-size:.95rem }
+.rn table :is(th,td) { min-width:0; background:none; border:none; border-bottom:var(--line); font:inherit; text-align:right; padding:.68rem 0; text-transform:none; white-space:normal }
+.rn table th { text-align:left }
+.rn table thead th:not(:first-child) { text-align:right }
+.rn table :is(thead,tfoot) { font-weight:700 }
+.rn .numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:1.25rem 0; font-variant-numeric:tabular-nums }
+.rn .numbers>div+div { border-left:var(--line); padding-left:clamp(.65rem,1.7vw,1.5rem) }
+.rn .numbers span { font-size:.875rem; color:var(--muted); display:block }
+.rn .numbers b { font:700 clamp(1.6rem,2.95vw,2.6rem)/1.15 var(--heading); letter-spacing:-.06em; display:block }
+.rn .numbers div:nth-child(2) b { color:var(--blue) }
+.rn #again img { height:clamp(262px,27vw,367px) }
+.rn #again .columns { gap:6% }
+.rn #again .columns p { margin-top:1.25rem }
+.rn .retrybox { display:grid; grid-template-columns:1.3fr 1fr 1.88fr; gap:4%; align-items:center; border-block:var(--line); padding:1.45rem 0; margin:1.3rem 0 }
+.rn .retrybox .tabs { margin-top:.75rem }
+.rn label { font-size:.875rem; font-weight:700; cursor:pointer }
+.rn label select { width:100%; display:block; margin-top:.55rem }
+.rn #rn-result p { font-size:.925rem; margin-top:.5rem }
+.rn #again .row p { font-size:.93rem }
+
+/* Note comparison and the reading paths */
+.rn .twins { gap:0; align-items:start; border-block:var(--line); padding:1.4rem 0; margin:1.5rem 0 1.2rem }
+.rn .twins article { padding-right:7% }
+.rn .twins article+article { border-left:var(--line); padding:0 0 0 7% }
+.rn .twins label { display:flex; justify-content:space-between; align-items:center; color:var(--muted) }
+.rn .twins select { margin:0; max-width:76%; width:auto; min-height:2.25rem }
+.rn .twins img { height:clamp(130px,11.56vw,162px); margin:1rem 0 .55rem }
+.rn .twins h3 { font-size:clamp(1.5rem,2.34vw,2.1rem) }
+.rn .twins .links { margin-top:1rem }
+.rn #duo .row .tabs { margin:0 }
+.rn #duo .wash { margin-top:1.2rem; padding:1.4rem 1.75rem }
+.rn #duo .wash>div:first-child { flex:1 }
+.rn #duo .wash h3 { font-size:1.43rem; margin-top:.4rem }
+.rn .paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:1.55rem 0 }
+.rn .paths article { padding:0 1.65rem }
+.rn .paths article+article { border-left:var(--line) }
+.rn .paths article:first-child { padding-left:0 }
+.rn .paths article:last-child { padding-right:0 }
+.rn .paths img { height:clamp(136px,12.5vw,180px) }
+.rn .paths .drawing { margin-bottom:1rem }
+.rn :is(.paths,#walk) h3 { margin:.6rem 0 }
+.rn .paths .links,.rn #walk .tabs { margin-top:.85rem }
+.rn #walk { align-items:start; gap:6% }
+.rn #walk .numbers { margin-top:0 }
+.rn #walk .tabs button { padding:.55rem .8rem }
+.rn #challenge .columns { margin-top:1.4rem; border-top:var(--line); padding-top:.95rem; grid-template-columns:1.35fr 1fr }
+.rn #challenge img { height:clamp(165px,16vw,224px) }
+.rn #challenge h3 { font-size:clamp(1.65rem,2.7vw,2.38rem); margin:1.2rem 0 }
+.rn #rn-feedback p { margin-top:1rem }
+
+/* Selection and source desk */
+.rn #ask { grid-template-columns:.85fr 1fr; gap:8%; align-items:center }
+.rn #ask>div+div { border-left:var(--line); padding-left:7% }
+.rn #ask h2 { font-size:clamp(2.7rem,5vw,4.2rem); margin-bottom:1.3rem }
+.rn #ask img { height:195px; margin-top:1rem }
+.rn #rn-selection { margin:.65rem 0; padding:0; list-style:none }
+.rn #rn-selection li { display:flex; align-items:center; gap:.7rem; border-bottom:var(--line); padding:.58rem 0 }
+.rn #rn-selection b { font:normal .85rem "DM Mono",monospace; color:var(--blue) }
+.rn #rn-selection button { font-size:1.32rem }
+.rn #rn-selection [data-do=note] { font-size:1rem; color:var(--ink); margin-right:auto }
+.rn #rn-modes button { font-size:.82rem; padding:.54rem .75rem }
+.rn #rn-warning:not(:empty),.rn .notice { margin-top:.65rem; background:var(--wash); border-left:3px solid var(--blue); padding:.85rem 1rem; font-size:.9rem }
+.rn #rn-query { width:17.2rem; border-radius:2rem; padding:.75rem 1.2rem }
+.rn #index .tabs { margin:.5rem 0 1.25rem }
+.rn #rn-items { border-bottom:var(--line); margin-bottom:1rem }
+.rn .entry { display:grid; grid-template-columns:13% 1fr 26% 5.2rem; align-items:center; gap:1%; padding:1.3rem 0; border-top:var(--line) }
+.rn .entry span { color:var(--muted); font-size:.895rem }
+.rn .entry button,.rn #sources h3 a,.rn .citation h3 a { color:var(--ink); font:700 1.43rem/1.1 var(--heading); letter-spacing:-.04em }
+.rn .entry h3,.rn #sources h3 { line-height:1; font-size:1rem }
+.rn .entry label { text-align:right }
+.rn #sources { grid-template-columns:.75fr 1fr; gap:1.5rem 8%; align-items:center }
+.rn #sources img { height:174px; margin-top:1rem }
+.rn #sources article { padding:.96rem 0 }
+.rn #sources article+article { border-top:var(--line) }
+.rn #sources .credit,.rn #sources .links { margin:.38rem 0 0 }
+.rn #sources .archive-links { grid-column:1/-1; border-top:var(--line); padding-top:1rem }
+.rn .archive-links p { font-size:.92rem }
+.rn #rn-hidden:empty { margin:0 }
+
+/* Note, comparison and prompt dialogs */
+.rn dialog h2 { font-size:clamp(2rem,3.8vw,3rem) }
+.rn dialog p { color:var(--ink); font-size:1rem }
+.rn .note .columns { grid-template-columns:2fr 1fr }
+.rn .note img { max-height:150px }
+.rn .note .intro { font-size:1.18rem }
+.rn .citation { border-block:var(--line); margin:1rem 0; padding:1.25rem 0 }
+.rn .citation h3 { margin:.55rem 0 }
+.rn .citation h3 a { color:var(--blue) }
+.rn #rn-table article { display:grid; grid-template-columns:38% 1fr; gap:4%; margin-top:1rem; padding-top:1.4rem; border-top:var(--line) }
+.rn #rn-table h3 { font-size:1.45rem }
+.rn #rn-table p:not(.credit) { margin-top:0 }
+.rn .editor label { margin-top:.6rem }
+.rn .editor :is(.links,.fields) { margin-top:.75rem; gap:.4rem 1rem }
+.rn .editor p { margin:.5rem 0; font-size:.85rem }
+.rn #rn-checks,.rn .checks { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem }
+.rn #rn-case,.rn #rn-challenge { padding:.25rem .8rem; background:var(--wash); margin:.6rem 0 }
+.rn .editor .row { gap:.4rem }
+.rn #rn-preview { scroll-margin:1rem }
+.research-page .research-hero .legacy-hero-layout h2 { font:700 clamp(2.2rem,4vw,4rem)/1.05 "DM Sans",sans-serif; letter-spacing:-.06em }
+.research-page .research-finding:focus-visible { outline:3px solid #2025ff; outline-offset:.25rem }
+
+@media(max-width:1050px) {
+  .rn .spread { grid-template-columns:1.35fr 1fr }
+  .rn .spread h2 { font-size:4.7vw }
+  .rn .spread aside { padding-left:6% }
+  .rn :is(.links,.row) { gap:.6rem .88rem }
+  .rn .tabs button,.rn #walk .tabs button { padding:.5rem .68rem }
+  .rn .retrybox { gap:2%; grid-template-columns:1.3fr 1fr 1.65fr }
+  .rn #duo .wash>div:first-child { flex:auto }
+  .rn .entry button { font-size:1.25rem }
+  .rn #ask { gap:4% }
+  .rn #ask>div+div { padding-left:5% }
+  .rn #walk .numbers b { font-size:1.45rem }
+}
+@media(max-width:780px) {
+  .rn { width:min(600px,100% - 40px); font-size:1rem }
+  .rn .columns,.rn .spread,.rn #ask,.rn #sources,.rn .retrybox,.rn .paths,.rn .editor,.rn #rn-table article { display:block }
+  .rn .mast { padding:1rem 0 }
+  .rn h1 { font-size:clamp(1.7rem,7.9vw,2.6rem) }
+  .rn .mast .links { width:100%; justify-content:space-between; gap:.1rem }
+  .rn :is(a,button) { font-size:.86rem }
+  .rn .links,.rn .row { gap:.6rem .9rem }
+  .rn .tabs { gap:.4rem }
+  .rn .tabs button,.rn #walk .tabs button,.rn #rn-modes button { font-size:.82rem; padding:.48rem .7rem }
+  .rn .pill { font-size:.89rem; padding:.75rem 1rem }
+  .rn small { font-size:.625rem }
+  .rn small:before { width:1.15rem; margin-right:.5rem }
+  .rn section,.rn #ledger,.rn .spread { padding:1.65rem 0 }
+  .rn h2 { font-size:clamp(1.95rem,8.75vw,3rem); margin:.84rem 0 }
+  .rn .spread h2 { font-size:clamp(1.95rem,9.6vw,3.5rem); margin:.94rem 0 }
+  .rn .spread article img { height:clamp(170px,52vw,275px) }
+  .rn .spread aside,.rn #ask>div+div { margin-top:1.5rem; border:0; border-top:var(--line); padding:1.5rem 0 0 }
+  .rn .spread article p,.rn #again .columns p { font-size:1.09rem }
+  .rn blockquote { font-size:1.6875rem; margin:.95rem 0 }
+  .rn #rn-margin { margin-top:1.1rem }
+  .rn summary { padding:.85rem 0 }
+  .rn #ledger .tabs { display:grid; grid-template-columns:1fr 1fr }
+  .rn #ledger img { height:clamp(125px,35vw,180px); margin:.75rem 0 1.25rem }
+  .rn #ledger table { font-size:.9rem }
+  .rn .numbers { margin:1.1rem 0 }
+  .rn .numbers span { font-size:.78rem }
+  .rn .numbers b,.rn #walk .numbers b { font-size:clamp(1.38rem,6.45vw,1.9rem) }
+  .rn .numbers>div+div { padding-left:.72rem }
+  .rn #again h2,.rn #ask h2 { font-size:clamp(2.4rem,10.8vw,3.6rem); margin:1rem 0 }
+  .rn #again img { height:clamp(175px,52vw,292px); margin-top:1.45rem }
+  .rn .retrybox { margin:1.1rem 0; padding:1.15rem 0 }
+  .rn .retrybox label { display:block; margin:1.15rem 0 }
+  .rn .retrybox select { min-height:2.5rem }
+  .rn #rn-result p,.rn #again .row p { font-size:1rem }
+  .rn .twins { padding:1.35rem 0; margin:1.55rem 0 1.15rem }
+  .rn .twins article { padding-right:6% }
+  .rn .twins article+article { padding-left:6% }
+  .rn .twins label { display:block }
+  .rn .twins select { font-size:.795rem; width:100%; max-width:none; min-height:2rem; margin-top:.4rem; padding:.45rem .22rem }
+  .rn .twins img { height:clamp(82px,24vw,136px) }
+  .rn .twins h3 { font-size:clamp(1.19rem,5.6vw,1.6rem) }
+  .rn .twins p { font-size:.895rem }
+  .rn .twins .credit { font-size:.75rem; margin:.7rem 0 }
+  .rn .twins .links { gap:.38rem 1rem }
+  .rn .twins a,.rn .twins button { font-size:.83rem }
+  .rn #duo .wash { padding:1.1rem }
+  .rn #duo .wash h3 { font-size:1.32rem }
+  .rn #duo .wash .links { margin-top:.55rem }
+  .rn .paths { margin:1.3rem 0 .6rem }
+  .rn .paths article { padding:1rem 0; display:grid; grid-template-columns:27% 1fr; gap:5%; align-items:center; border-top:var(--line) }
+  .rn .paths article+article { border-left:0 }
+  .rn .paths img { height:80px }
+  .rn .paths .drawing { margin:0 }
+  .rn .paths h3,.rn #walk h3 { font-size:1.5rem; margin:.36rem 0 }
+  .rn .paths .links { margin-top:.4rem }
+  .rn #walk { padding:1.3rem 1rem }
+  .rn #walk .numbers { margin-top:1.15rem }
+  .rn #walk .tabs button { padding:.5rem .6rem }
+  .rn #walk .links { gap:.5rem .93rem }
+  .rn #challenge img { height:clamp(136px,37vw,185px); margin-top:1.25rem }
+  .rn #challenge .columns { padding-top:1rem }
+  .rn #challenge h3 { font-size:1.6rem }
+  .rn #challenge .credit { font-size:.84rem }
+  .rn #challenge .links { gap:.45rem .75rem }
+  .rn #ask img { height:clamp(150px,43vw,200px) }
+  .rn #rn-modes button { font-size:.8rem }
+  .rn #rn-selection [data-do=note] { font-size:.93rem }
+  .rn #rn-query { width:100% }
+  .rn #index .tabs { margin:1.25rem 0 }
+  .rn .entry { grid-template-columns:1fr auto; gap:.4rem; padding:1rem 0 }
+  .rn .entry label { grid-column:2; grid-row:1 }
+  .rn .entry h3,.rn .entry span:last-of-type { grid-column:1/-1 }
+  .rn .entry button,.rn #sources h3 a { font-size:1.24rem }
+  .rn .entry span { font-size:.84rem }
+  .rn #sources img { height:154px; margin:.65rem 0 }
+  .rn .archive-links { margin-top:.85rem }
+  .rn dialog { padding:0 1rem 1.25rem; max-height:96dvh }
+  .rn dialog .bar { padding:.46rem 0 }
+  .rn dialog .bar button { padding:.62rem 0 }
+  .rn dialog h2 { font-size:2rem }
+  .rn #rn-table article>p { margin-top:1rem }
+  .rn .editor .fields { display:block }
+  .rn .editor .wash { position:static; padding:.8rem; margin-top:1rem }
+  .rn .editor :is(select,textarea) { font-size:1rem }
+  .rn #rn-preview { height:44dvh; min-height:11rem }
+}
+@media(max-width:370px) {
+  .rn { width:calc(100% - 30px) }
+  .rn .links :is(a,button),.rn .tabs button,.rn #walk .links button { font-size:.765rem }
+  .rn #walk .tabs button,.rn .tabs button { padding:.48rem .54rem }
+  .rn .twins select { font-size:.72rem }
+  .rn .twins p { font-size:.844rem }
+  .rn .mast .links :is(a,button) { font-size:.715rem }
+  .rn .paths .links,.rn #walk .links { gap:.4rem .67rem }
+  .rn .numbers b,.rn #walk .numbers b { font-size:1.21rem }
+}

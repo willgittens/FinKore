@@ -1,0 +1,283 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.ae {
+  --ink:#17181b; --blue:#2025ff; --muted:#4b5465; --wash:#f3f5ff;
+  --line:1px solid #cdd1dc; --heavy:2px solid var(--ink);
+  --heading:"DM Sans",Arial,sans-serif;
+  width:min(91.875%,77.5rem); margin:auto; color:var(--ink);
+  font:1rem/1.53 Inter,Arial,sans-serif; letter-spacing:-.02em; overflow-wrap:anywhere;
+}
+.ae :is(article,aside,div,label,select) { min-width:0 }
+.ae :focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+.ae p { margin:0; color:#353c48 }
+.ae img { display:block; object-fit:contain; width:100%; height:auto }
+.ae :is(a,button) { font:700 .94rem/1.35 Inter,Arial,sans-serif; letter-spacing:-.025em; color:var(--blue); background:none; padding:0; border:0; text-align:left; text-decoration:none; cursor:pointer; min-height:1.5rem }
+.ae :is(a,button):hover { text-decoration:underline; text-underline-offset:.2em }
+.ae button:disabled { opacity:.55; cursor:default }
+.ae :is(input,textarea,select) { font:inherit; letter-spacing:inherit; background:white; color:var(--ink); padding:.55rem .7rem; border:1px solid #9fa7bc; border-radius:.25rem; max-width:100% }
+.ae select { font-weight:700; font-size:.94rem; min-height:2.75rem }
+.ae .ae-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.ae [hidden] { display:none!important }
+.ae :is(h1,h2,h3) { color:var(--ink); font:700 clamp(2.4rem,4.6vw,4rem)/1.045 var(--heading); letter-spacing:-.06em; max-width:none; margin:0 }
+.ae h1 { font-size:clamp(2rem,3.8vw,3.25rem) }
+.ae h2 { margin:1rem 0 }
+.ae h3 { font-size:clamp(1.45rem,2.28vw,2rem); letter-spacing:-.045em; line-height:1.1 }
+.ae :is(em,.blue) { color:var(--blue); font-style:normal }
+.ae :is(.row,.links,.tabs,.routes,.fields) { display:flex; flex-wrap:wrap; align-items:center; gap:.625rem 1.55rem }
+.ae .row { justify-content:space-between }
+.ae .links { margin-top:1.35rem }
+.ae .row .links,.ae .divider .links,.ae .entry .links { margin:0 }
+.ae :is(.tabs,.fields) { gap:.45rem; margin-top:1.25rem }
+.ae .tabs button,.ae .pill { border:var(--line); border-radius:2rem; padding:.63rem .95rem; text-align:center; font-size:.875rem; color:var(--ink) }
+.ae .pill,.ae .tabs button[aria-pressed=true] { color:white; background:var(--blue); border-color:var(--blue) }
+.ae .pill { padding:.76rem 1.35rem; font-size:.94rem }
+.ae small,.ae .kind,.ae #totals span { display:block; color:var(--muted); font:700 .69rem/1.36 Inter,Arial,sans-serif; text-transform:uppercase; letter-spacing:.13em }
+.ae small:before,.ae #totals span:before { content:""; display:inline-block; width:1.55rem; margin-right:.7rem; border-top:3px solid #ff3811; vertical-align:middle }
+.ae .plate { display:block; position:relative; width:100%; cursor:zoom-in }
+.ae .plate:after { content:""; position:absolute; bottom:.75rem; right:.65rem; width:.8rem; height:.8rem; border:1px solid; border-radius:50% }
+.ae .plate:before { content:""; position:absolute; bottom:.62rem; right:.25rem; width:.6rem; border-top:1px solid; transform:rotate(45deg) }
+.ae .columns,.ae .twins,.ae .matrix,.ae .editor { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%; align-items:center }
+.ae section { border-bottom:var(--heavy); padding:3rem 0 }
+.ae :is(.columns,.intro) p,.ae .intro { font-size:clamp(1.0625rem,1.48vw,1.25rem) }
+.ae .mast { padding:1.33rem 0; border-bottom:var(--heavy) }
+.ae .mast :is(a:first-child,button) { color:var(--ink) }
+.ae .opening { padding:2rem 0 1.5rem }
+.ae .opening h2 { font-size:clamp(3.375rem,6.1vw,5.375rem); letter-spacing:-.07em; line-height:1; margin:1.125rem 0 1.25rem }
+.ae .opening img { height:clamp(17.5rem,28vw,23.56rem) }
+.ae .divider { border-block:var(--line); margin-top:1.8125rem; padding:1.5rem 0; display:grid; grid-template-columns:1fr 1.47fr auto; align-items:center; gap:1.45rem }
+.ae .divider .links { align-items:flex-start; flex-direction:column }
+.ae .divider .tabs { margin-top:.625rem }
+.ae .numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); font-variant-numeric:tabular-nums }
+.ae .numbers>div+div { border-left:var(--line); padding-left:clamp(.65rem,1.7vw,1.5rem) }
+.ae .numbers span { color:var(--muted) }
+.ae .numbers b { display:block; font:700 clamp(1.6rem,3.15vw,2.7rem)/1.1 var(--heading); letter-spacing:-.06em; margin-top:.25rem }
+.ae #split-status { margin-top:1rem }
+.ae #compare { padding-block:2rem }
+.ae .intro { font-size:1.0625rem; max-width:none }
+.ae .routes { margin:1.25rem 0; gap:.5rem 1.4rem }
+.ae .routes button { color:var(--muted); padding-bottom:.4rem; border-bottom:2px solid transparent }
+.ae .routes [aria-pressed=true] { color:var(--blue); border-color:currentColor }
+.ae .twins { gap:0; align-items:stretch; padding:1.15rem 0 1.4rem; border-top:var(--heavy); border-bottom:var(--line) }
+.ae .twins article { display:flex; flex-direction:column; padding-right:2.2rem }
+.ae .twins article+article { border-left:var(--line); padding:0 0 0 2.2rem }
+.ae .twins label { font-size:0; max-width:76% }
+.ae .twins select { min-height:2.25rem; font-size:1.05rem; border:0; border-bottom:1px solid; border-radius:0; padding:.35rem 0 }
+.ae .twins img { height:clamp(9rem,12.9vw,11rem); margin:.6rem 0 }
+.ae .paper-title { margin:.4rem 0; align-self:flex-start }
+.ae .twins h3 { margin:.25rem 0 .65rem }
+.ae .twins .links { margin-top:auto; padding-top:.75rem }
+.ae #compare .tabs { justify-content:center; margin:1rem 0 }
+.ae .wash { padding:1.25rem 1.65rem; background:var(--wash) }
+.ae .wash h3 { max-width:52ch; font-size:clamp(1.25rem,1.82vw,1.65rem); margin-top:.4rem }
+.ae .wash .bridge { flex:1 }
+.ae #compare>.links { margin-top:.9rem }
+
+/* A seller per row, a day per column. */
+.ae table { table-layout:fixed; display:table; width:100%; min-width:0; margin:0; border-collapse:collapse; background:transparent; color:var(--ink); font-size:1.1rem }
+.ae table :is(th,td) { min-width:0; width:auto; background:transparent; border:0; border-bottom:var(--line); font:700 1em/1.35 Inter,Arial,sans-serif; text-align:right; padding:.63rem .22rem; letter-spacing:-.02em; text-transform:none; white-space:normal }
+.ae table tr>:first-child { text-align:left }
+.ae table .off { color:#c52909; text-decoration:underline; text-underline-offset:.18em }
+.ae table caption { color:var(--blue); font-size:1rem; text-align:left; font-weight:700; padding-bottom:1.25rem; border-bottom:1px solid var(--ink) }
+.ae #ledger .tabs button { padding-inline:.85rem }
+.ae #ledger-view { padding:1.2rem 2.1rem }
+.ae #ledger-view p { margin-top:1rem; font-size:1rem }
+.ae #lab h2,.ae #trail h2 { font-size:clamp(3rem,5vw,4.3rem) }
+.ae #lab h2 em,.ae #trail h2 em { display:block }
+.ae #lab img { height:clamp(18rem,30vw,27rem) }
+.ae label { font-size:.875rem; font-weight:700; cursor:pointer }
+.ae .fields { gap:.8rem; align-items:end }
+.ae .fields label { display:grid; gap:.35rem; min-width:6.7rem }
+.ae #totals { margin:1.75rem 0 1rem; padding-top:1.5rem; border-top:var(--heavy) }
+.ae #totals b { font-size:clamp(2rem,4.55vw,4rem); margin-top:.55rem }
+.ae #totals.binary { grid-template-columns:1.8fr 1fr 1fr }
+.ae #totals.binary b { font-size:clamp(1.35rem,2.75vw,2.5rem) }
+.ae #trail img { height:clamp(13rem,19vw,17rem) }
+.ae .track { margin:1.5rem 0; display:grid; grid-template-columns:repeat(6,1fr); border-block:var(--line) }
+.ae .track button { color:var(--muted); text-align:center; padding:1rem 0; border-bottom:2px solid transparent }
+.ae .track button+button { border-left:var(--line) }
+.ae .track [aria-pressed=true] { color:var(--blue); border-bottom-color:currentColor; background:var(--wash) }
+.ae #claim { display:grid; grid-template-columns:36% 64%; align-items:start }
+.ae #claim>div:first-child { padding-right:3rem; border-right:var(--line) }
+.ae #claim>div+div { padding-left:3rem }
+.ae #claim h3 { margin-top:.7rem; font-size:clamp(1.45rem,2.4vw,2.1rem) }
+.ae #claim>div:first-child h3 { font-size:clamp(1.25rem,1.93vw,1.75rem) }
+.ae #claim :is(.links,.tabs),.ae #feedback p { margin-top:.9rem }
+
+/* Reading room and local editor */
+.ae :is(#ask,#archive,dialog) h2 { font-size:clamp(2rem,4vw,3rem) }
+.ae #ask .columns { grid-template-columns:39.5% 1fr; gap:6%; align-items:start; margin-top:.5rem }
+.ae #ask img { height:clamp(10rem,15.25vw,14rem) }
+.ae #ask p,.ae .scope,.ae dialog p { font-size:.875rem; margin:.7rem 0 }
+.ae #ask h3 { font-size:clamp(1.7rem,2.88vw,2.55rem); margin:1.55rem 0 .75rem }
+.ae #ask #options { margin-bottom:1.15rem }
+.ae #sources { list-style:decimal-leading-zero inside; padding:0; margin:.9rem 0 0; border-top:var(--line) }
+.ae #sources li { border-bottom:var(--line); padding:.68rem 0; font-size:.875rem }
+.ae #sources li::marker { color:var(--blue); font-weight:bold }
+.ae #modes,.ae #archive .tabs { margin:0 }
+.ae #modes button { font-size:.8125rem; padding:.53rem .8rem }
+.ae #paper-search { width:17.2rem; border-radius:2rem; padding:.75rem 1.2rem }
+.ae #archive>.row+.row { margin:.6rem 0 1.55rem; font-size:.88rem }
+.ae #papers { border-top:var(--line) }
+.ae .entry { display:grid; grid-template-columns:47% 1fr auto; align-items:center; gap:3%; padding:1.35rem 0; border-bottom:var(--line) }
+.ae .entry h3 { font-size:1.35rem; margin-top:.36rem; letter-spacing:-.03em }
+.ae .entry p { font-size:.875rem }
+.ae input[type=checkbox] { width:1rem; height:1rem; accent-color:var(--blue); vertical-align:middle; margin:0 .25rem 0 0 }
+.ae .scope { margin:1rem 0 .25rem; max-width:76ch }
+.ae .scope+.links { margin-top:0 }
+.ae #selection { margin-top:1rem }
+.ae dialog { position:fixed; margin:auto; padding:0 2rem 2rem; color:var(--ink); width:min(64rem,94vw); max-width:none; max-height:93dvh; border:none; overscroll-behavior:contain; background:white }
+.ae dialog::backdrop { background:#151b30ab }
+body:has(.ae dialog[open]) { overflow:hidden }
+.ae dialog .bar { position:sticky; top:0; z-index:1; padding:1rem 0; background:white; border-bottom:var(--line); flex-wrap:nowrap }
+.ae dialog .bar button { white-space:nowrap; padding:.45rem 0 }
+.ae dialog:has(.gallery,.arithmetic) { width:min(42rem,94vw) }
+.ae dialog img { max-height:33vh; margin:1rem auto }
+.ae .gallery img { max-height:48vh }
+.ae .gallery .row { margin-top:1rem }
+.ae .source { grid-template-columns:32% 1fr; align-items:start; margin-top:1rem }
+.ae .source h2 { font-size:clamp(1.7rem,3vw,2.4rem); margin-top:0 }
+.ae .matrix { gap:.8rem 4%; align-items:start }
+.ae .matrix h3 { font-size:1.25rem }
+.ae .matrix .angle { grid-column:1/-1; border-top:var(--line); padding-top:.7rem }
+.ae .matrix p { margin:0 }
+.ae .reading { font-size:.92rem }
+.ae .reading :is(th,td) { text-align:left; font-weight:400; padding:1.1rem .5rem 1.1rem 0 }
+.ae .reading th { width:40% }
+.ae .reading small { margin-bottom:.42rem }
+.ae .editor { align-items:start; gap:3%; grid-template-columns:43% 1fr }
+.ae .editor .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:.65rem 0 }
+.ae .editor :is(select,label,textarea) { display:block; min-width:0; font-size:.85rem; width:100% }
+.ae .editor :is(select,textarea) { margin-top:.3rem; padding:.4rem; font-weight:400; min-height:2rem }
+.ae .editor textarea { resize:vertical; line-height:1.45 }
+.ae .editor .wash { padding:1rem; position:sticky; top:5rem }
+.ae #preview { height:clamp(11rem,41vh,30rem); padding:1rem; font-size:1rem }
+.ae #ai-list { margin-top:.5rem }
+.ae #ai-list label { padding:.48rem 0; border-top:var(--line) }
+.ae #ai-list span { float:right; color:var(--muted); font-weight:400 }
+.ae .editor .tabs label { width:auto }
+.ae .editor :is(.tabs,.links) { margin-top:.75rem; gap:.625rem 1rem }
+.ae .editor p { margin:.45rem 0; font-size:.82rem }
+.ae .editor .row { gap:.5rem }
+.ae #challenge-fields { background:var(--wash); padding:.8rem; margin:.65rem 0 }
+.ae #challenge-fields select { margin-bottom:.7rem }
+.ae #remove-case { margin:.6rem 0 }
+.ae #preview:focus-visible { outline-offset:1px }
+.ae :is(button,input,select,textarea,a) { scroll-margin-block:6rem }
+.ae section,#academic-catalog,.portal-academic .editorial-row { scroll-margin-top:6rem }
+
+@media(max-width:1050px) {
+  .ae .divider { grid-template-columns:1fr 1.3fr auto; gap:.6rem }
+  .ae .divider .tabs button,.ae #modes button { padding:.5rem .65rem }
+  .ae .twins article { padding-right:1rem }
+  .ae .twins article+article { padding-left:1rem }
+  .ae .twins .row { gap:.3rem }
+  .ae .entry { grid-template-columns:41% 1fr auto }
+  .ae .entry .links { gap:.75rem }
+  .ae #lab h2,.ae #trail h2 { font-size:4.7vw }
+  .ae #ledger-view { padding:1.3rem }
+  .ae .wash .bridge { flex:auto }
+  .ae #claim>div:first-child { padding-right:1rem }
+  .ae #claim>div+div { padding-left:1rem }
+  .ae #ask .columns { gap:3% }
+  .ae .track button { font-size:.8rem }
+}
+@media(max-width:780px) {
+  .ae { width:min(600px,100% - 40px); font-size:1rem }
+  .ae .columns,.ae .divider,.ae #claim,.ae .editor { display:block }
+  .ae .mast { padding:1rem 0 }
+  .ae h1 { font-size:clamp(1.6rem,7.6vw,2.5rem) }
+  .ae .mast .links { width:100%; justify-content:space-between; gap:.1rem }
+  .ae :is(a,button) { font-size:.84rem }
+  .ae .links,.ae .row { gap:.55rem .95rem }
+  .ae .tabs { gap:.32rem }
+  .ae .tabs button,.ae #ledger .tabs button,.ae .divider .tabs button,.ae #modes button { font-size:.8rem; padding:.45rem .66rem }
+  .ae .pill { font-size:.84rem; padding:.7rem .9rem }
+  .ae .kind,.ae small { font-size:.625rem }
+  .ae small:before { width:1.15rem; margin-right:.5rem }
+  .ae section,.ae #compare { padding:1.875rem 0 }
+  .ae .opening { padding:1.5rem 0 }
+  .ae h2,.ae #lab h2,.ae #trail h2 { font-size:clamp(2.25rem,10.6vw,3.44rem); margin:.75rem 0 }
+  .ae .opening h2 { font-size:clamp(2.5rem,11.7vw,4.06rem); margin:.75rem 0 }
+  .ae .columns p,.ae .intro { font-size:1rem }
+  .ae .opening .links { margin:.875rem 0 }
+  .ae .opening img { height:clamp(165px,50vw,260px) }
+  .ae .divider { margin-top:1rem; padding:1rem 0 }
+  .ae #coins { margin-top:1.1rem }
+  .ae #coins span { font-size:.84rem }
+  .ae #coins b { font-size:clamp(1.37rem,6.6vw,2rem) }
+  .ae .divider .links { flex-direction:row; justify-content:space-between; margin:1rem 0 0; gap:.25rem }
+  .ae #split-status,.ae #run-note { font-size:.875rem }
+  .ae #compare .row h2 { margin-bottom:0 }
+  .ae .intro { margin-top:.9rem }
+  .ae .routes { gap:.25rem .88rem; margin:1rem 0 }
+  .ae .twins { padding:1.1rem 0 }
+  .ae .twins article { padding-right:6% }
+  .ae .twins article+article { padding-left:6% }
+  .ae .twins label { max-width:100%; width:100% }
+  .ae .twins select { font-size:.78rem; width:100%; min-height:2rem }
+  .ae .twins img { height:clamp(80px,23vw,126px) }
+  .ae .twins .kind { font-size:.56rem; letter-spacing:.06em }
+  .ae .twins h3 { font-size:clamp(1.1rem,5vw,1.42rem) }
+  .ae .twins p { font-size:.875rem; line-height:1.44 }
+  .ae .twins :is(a,button) { font-size:.78rem }
+  .ae .twins .links { gap:.35rem 1rem }
+  .ae #compare>.links { gap:.4rem .8rem }
+  .ae #compare>.links button { font-size:.78rem }
+  .ae .wash { padding:1rem }
+  .ae .wash h3 { font-size:1.22rem }
+  .ae #ledger-view { padding:1.25rem; margin-top:1rem }
+  .ae #ledger-view :is(table,caption,p) { font-size:.9rem }
+  .ae #lab h2,.ae #trail h2 { font-size:clamp(2.1rem,9.5vw,3.3rem) }
+  .ae #lab img { height:clamp(155px,45vw,235px); margin-top:1rem }
+  .ae .fields { gap:.45rem }
+  .ae .fields label { min-width:0; flex:1; font-size:.78rem }
+  .ae .fields label:last-child { flex:1.3 }
+  .ae .fields select { font-size:.9rem; padding:.32rem; min-height:2.1rem }
+  .ae #totals { margin-top:1rem; padding-top:1.2rem }
+  .ae #totals span { font-size:.58rem; letter-spacing:.05em; min-height:1.65rem }
+  .ae #totals span:before { display:none }
+  .ae #totals b { font-size:clamp(1.22rem,6.35vw,2.1rem); margin-top:.25rem }
+  .ae #totals.binary { grid-template-columns:1fr 1fr; gap:1rem }
+  .ae #totals.binary>div:first-child { grid-column:1/-1 }
+  .ae #totals.binary>div:nth-child(2) { border:none; padding:0 }
+  .ae #trail img { height:clamp(150px,43vw,216px); margin-top:.85rem }
+  .ae .track { grid-template-columns:repeat(2,1fr); margin:1rem 0 1.25rem }
+  .ae .track button { border-top:var(--line); padding:.7rem 0 }
+  .ae .track button:nth-child(odd) { border-left:0 }
+  .ae #claim>div:first-child { padding:0 0 1.1rem; border-right:0; border-bottom:var(--line) }
+  .ae #claim>div+div { padding:1rem 0 0 }
+  .ae #claim h3 { font-size:1.35rem }
+  .ae :is(#ask,#archive) h2 { margin-bottom:.15rem }
+  .ae #ask img { height:clamp(125px,36vw,190px) }
+  .ae #ask h3 { margin-top:1rem }
+  .ae #modes { margin-top:1rem }
+  .ae #modes button { font-size:.75rem }
+  .ae #paper-search { width:100% }
+  .ae #archive>.row+.row { gap:.45rem; justify-content:space-between; margin:1rem 0 }
+  .ae #archive>.row+.row>div+div { margin-left:auto }
+  .ae .entry { grid-template-columns:50% 1fr; gap:.67rem 5%; align-items:start; padding:1.33rem 0 }
+  .ae .entry .links { grid-column:1/-1 }
+  .ae .entry small { font-size:.553rem; letter-spacing:.06em }
+  .ae .entry h3 { font-size:1.04rem }
+  .ae .entry b { font-size:.875rem }
+  .ae dialog { padding:0 1rem 1.25rem; max-height:96dvh }
+  .ae dialog .bar { padding:.55rem 0 }
+  .ae .editor .fields { display:block }
+  .ae .editor label { margin-top:.4rem }
+  .ae .editor .tabs { gap:.4rem }
+  .ae .editor .tabs label { font-size:.75rem }
+  .ae .editor .wash { margin-top:1rem; position:static; padding:.75rem }
+  .ae #preview { height:45dvh }
+  .ae .matrix h3 { font-size:1rem }
+  .ae .matrix p,.ae .reading { font-size:.825rem }
+  .ae .source h2 { margin-top:1rem }
+}
+@media(max-width:370px) {
+  .ae { width:calc(100% - 28px) }
+  .ae .tabs button,.ae .links :is(a,button),.ae .routes button { font-size:.74rem }
+  .ae .tabs button { padding:.45rem .51rem }
+  .ae .twins select,.ae .mast .links :is(a,button) { font-size:.69rem }
+  .ae .twins .paper-title { font-size:.75rem }
+  .ae .fields select { font-size:.8rem }
+  .ae .opening .links { gap:.45rem }
+  .ae #ai-list span { float:none; display:block; padding-left:1.5rem }
+}

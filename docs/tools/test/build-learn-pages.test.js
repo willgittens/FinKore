@@ -181,7 +181,10 @@ test('Research retains attributable findings, scope limits and a separate follow
   assert.match(html, /<strong>Conditions and limits\.<\/strong>/)
   assert.match(html, /<strong>FinKore benefit\.<\/strong>/)
   assert.match(html, /class="research-evidence"><summary>Study, source &amp; scope/)
-  assert.doesNotMatch(html.replace(globalHeader('learn/research.html'), ''), /<article[^>]+id="rev-0003"|<script|<input|<button|(?:href|src)="\.\.\//)
+  const reader = html.replace(globalHeader('learn/research.html'), '')
+  assert.deepEqual(reader.match(/<script\b[^>]*>/g), ['<script src="js/research-reader.js" defer>'])
+  assert.doesNotMatch(reader, /<form| on\w+=|<article[^>]+id="rev-0003"|(?:href|src)="\.\.\//)
+  assert.doesNotMatch(reader.split('<!-- Research archive -->')[1], /<article[^>]+id="rev-0003"|<script|<input|<button|(?:href|src)="\.\.\//)
   assert.throws(() => render(markdown.replace('### REV-0002 —', '### REV-0001 —')), /unique review IDs/)
   assert.throws(() => render(markdown.replace('- **Location:** Physical PDF p. 5;', '- **Missing locator:** Physical PDF p. 5;')), /Incomplete Research attribution/)
   assert.throws(() => render(markdown.replace('https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf', 'javascript:alert')), /Unsupported Learn link/)
@@ -371,6 +374,15 @@ test('generates registered canonical documents deterministically and checks drif
     } else if (page.output === 'learn/specification.html') {
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/specifications.js">'])
       assert.doesNotMatch(html, /<button|<form/)
+    } else if (page.presentation === 'review-report') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/report-reader.js" defer>'])
+      assert.doesNotMatch(html, /<form| on\w+=/)
+    } else if (page.presentation === 'review-archive') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/reviews-reader.js" defer>'])
+      assert.doesNotMatch(html, /<form| on\w+=/)
+    } else if (page.presentation === 'research-archive') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/research-reader.js" defer>'])
+      assert.doesNotMatch(html, /<form| on\w+=/)
     } else if (!['engineering-prompts','legacy-interview','legacy-archive'].includes(page.presentation)) assert.doesNotMatch(html, /<script|<button|<form/)
     assert.ok(full.includes(primaryNavigation(page.output)))
     buildLearnPages(root)

@@ -11,6 +11,10 @@ import {operations as moneySelection} from '../../learn/js/agentic-guide.js'
 import {opening as architectureOpening} from '../../learn/js/architecture-view.js'
 import {archiveModel,archiveReader} from './learn-legacy-index.js'
 import {interviewReader} from './learn-interviews.js'
+import {createReport,startReading} from '../../learn/js/report-edition.js'
+import {pageView} from '../../learn/js/report-view.js'
+import {expertReviews} from './learn-expert-reviews.js'
+import {researchFeature} from './learn-research-notes.js'
 import {conformanceOpening,conformanceScript} from './learn-conformance.js'
 import {homeFooter} from './learn-home.js'
 import {projectResources,renderLearnPlaceholder,renderLearnCollectionImage,renderLearnHeading,renderLearnFooter,renderRecommendedReading} from './learn-presentation.js'
@@ -348,7 +352,7 @@ function renderResearchArchive(doc) {
 
     ${renderExpertsNavigation('research')}
     <p class="eyebrow">FinKore Experts / Research</p>
-    <div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Research behind<br /><span>the rules.</span></h1><div><p class="legacy-deck">Read the findings.<br />Follow the evidence.</p><p>Explore what published work can contribute to predictable, auditable financial software. Source passages, their context, and their relevance to FinKore, together in one place.</p><div class="actions"><a class="button" href="#findings">Explore the findings <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading-the-evidence">How to read the evidence</a></div></div>${renderLearnCollectionImage('academic')}</div>
+    <div class="legacy-hero-layout"><h2 id="${escapeHtml(doc.titleId)}">Research behind<br /><span>the rules.</span></h2><div><p class="legacy-deck">Read the findings.<br />Follow the evidence.</p><p>Explore what published work can contribute to predictable, auditable financial software. Source passages, their context, and their relevance to FinKore, together in one place.</p><div class="actions"><a class="button" href="#findings">Explore the findings <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading-the-evidence">How to read the evidence</a></div></div>${renderLearnCollectionImage('academic')}</div>
     <dl class="research-overview"><div><dt>Findings to explore</dt><dd>${seen.size}</dd></div><div><dt>Need more evidence</dt><dd>${waiting}</dd></div><div><dt>Not recommended for reuse</dt><dd>${excluded}</dd></div></dl>
   </div></header>
   <div class="container research-catalogue" id="findings"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2>Questions worth investigating.</h2></div><p>Academic evidence.<br />Careful interpretation.</p></div>
@@ -375,7 +379,8 @@ function renderLegacyInterview(page, markdown, doc) {
   })
 }
 
-function renderReviewArchive(doc) {
+export function renderReviewArchive(doc, search = false) {
+  const reports = []
   const { introduction, sections } = legacySections(doc)
   const find = id => {
     const section = sections.find(section => section.id === id)
@@ -389,6 +394,8 @@ function renderReviewArchive(doc) {
     const page = LEARN_PAGES.find(page => page.presentation === 'review-report' && posix.basename(page.output) === destination)
     if (!page || cells.length !== 3 || cells[1] !== escapeHtml(page.review.name) || cells[2] !== escapeHtml(page.review.topics.join(', '))) throw new Error('Reviews index must reference registered reports, specialist names and topics')
     const review = page.review
+    if (reports.some(r => r.url === destination)) throw new Error('Reviews requires unique registered reports')
+    reports.push({ ...review, id:review.id.toLowerCase(), url:destination, title:cells[0].replace(/<[^>]+>/g, '') })
     const initials = review.name.split(' ').map(part => part[0]).join('')
     return `<article class="legacy-feature review-feature" aria-labelledby="report-${review.id.toLowerCase()}">
       <div class="legacy-feature-art review-feature-art" aria-hidden="true"><span>FinKore<br />Expert Reviews</span><span class="legacy-feature-number">${escapeHtml(initials)}</span><span>${escapeHtml(review.id)}<br />Banking operations</span></div>
@@ -396,7 +403,7 @@ function renderReviewArchive(doc) {
       <blockquote><p>“${escapeHtml(review.quote)}”</p><cite>${cells[1]} · From the translated interview</cite></blockquote><a class="button" href="${escapeHtml(destination)}">Read the report</a><p class="review-card-note">Full professional profile · ${review.questions} questions and answers</p></div>
     </article>`
   }).join('')
-  if (!cards) throw new Error('Reviews requires an explicitly registered report index')
+  if (!cards && find('reports').body.trim() !== '<p>No published reviews.</p>') throw new Error('Reviews requires an explicitly registered report index')
   const areas = find('expert-review-areas')
   const areaAliases = ['accounting', 'audit', 'approvals', 'legal', 'payments', 'tax', 'identity', 'risk']
   const areaParts = areas.body.split(/(?=<h3\b)/).filter(part => part.trim())
@@ -406,43 +413,51 @@ function renderReviewArchive(doc) {
     const item = find(id)
     return `<section class="legacy-section ${extraClass}"><div class="container"><h2 id="${item.id}">${alias ? `<span id="${alias}"></span>` : ''}${item.title}</h2><div class="legacy-prose">${item.body}</div></div></section>`
   }
-  return `<header class="legacy-archive-hero"><div class="container">
+  // Retain the canonical search text without adding illustrative reviews to the index.
+  const opening = search ? `<header class="legacy-archive-hero"><div class="container">
     ${renderExpertsNavigation('reviews')}
     <p class="eyebrow">Specialist experience / Financial controls</p><div class="legacy-hero-layout"><h1 id="${escapeHtml(doc.titleId)}">Experience that<br /><span>explains the rules.</span></h1><div><p class="legacy-deck">Professional experience, connected to the financial principles it helps explain.</p><p>Meet the specialists, follow the comparisons and read the complete conversations.</p><div class="actions"><a class="button" href="#reports">Explore the reports</a><a class="text-link" href="#expert-review-areas-title">Contribute your expertise</a></div></div>${renderLearnCollectionImage('reviews')}</div>
   </div></header>
-  <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="reports">${renderLearnHeading('From practice to principle.')}</h2></div><p>Professional context.<br />Explicit connections. Complete interviews.</p></div>${cards}</div></section>
+  <section class="legacy-section legacy-catalogue"><div class="container"><div class="legacy-section-heading"><div><p class="eyebrow">The collection</p><h2 id="reports">${renderLearnHeading('From practice to principle.')}</h2></div><p>Professional context.<br />Explicit connections. Complete interviews.</p></div>${cards}</div></section>` : expertReviews(reports,doc.titleId) + `
+  <details class="er-program"><summary>Program, discussion areas &amp; methodology</summary>
+  <div class="container">${renderExpertsNavigation('reviews')}</div>`
+  return `${opening}
   <section id="expert-review" class="legacy-section legacy-purpose"><div class="container legacy-purpose-layout"><div><p class="eyebrow">FinKore Expert Review Program</p><h2 id="why-expert-consultation-matters"><span id="expert-review-title"></span>${find('why-expert-consultation-matters').title}</h2><div class="legacy-prose">${introduction}</div></div><div class="legacy-prose">${find('why-expert-consultation-matters').body}</div></div></section>
   <section class="legacy-section"><div class="container"><p class="eyebrow">Bring your perspective</p><h2 id="${areas.id}"><span id="expert-review-areas-title"></span>${areas.title}</h2><div class="review-areas-grid">${areaCards}</div></div></section>
   ${section('how-the-expert-review-program-works', 'review-process', 'expert-review-process-title')}
   ${section('contribute-your-experience', 'legacy-share-your-story')}
-  ${section('reading-the-comparisons', 'review-method')}`
+  ${section('reading-the-comparisons', 'review-method')}${search?'':'</details>'}`
 }
 
 function renderReviewReport(page, markdown, doc) {
   const review = page.review
   const interview = markdown.split('<a id="interview"></a>')[1]
   const questions = [...(interview ?? '').matchAll(/<a id="(er-\d{4}-q\d{2})"><\/a>\s*### ([^\n]+)/g)]
-  if (!markdown.startsWith(`# ${review.id} — `) || markdown.match(/^\*\*Specialist:\*\* ([^·\n]+)/m)?.[1].trim() !== review.name || !interview?.includes(review.quote)) throw new Error(`Review editorial name or quotation differs from its source: ${page.source}`)
-  if (questions.length !== review.questions || questions.some((question, index) => question[1] !== `${review.id.toLowerCase()}-q${String(index + 1).padStart(2, '0')}`)) throw new Error('Review must retain its complete, sequential interview')
+  if (!markdown.startsWith(`# ${review.id} — `) || markdown.match(/^\*\*Specialist:\*\* ([^·\n]+)/m)?.[1].trim() !== review.name || (review.quote && !interview?.includes(review.quote))) throw new Error(`Review editorial name or quotation differs from its source: ${page.source}`)
+  if (questions.length !== (review.questions ?? 0) || questions.some((question, index) => question[1] !== `${review.id.toLowerCase()}-q${String(index + 1).padStart(2, '0')}`)) throw new Error('Review must retain its complete, sequential interview')
   const navigation = doc.headings.filter(heading => heading.level === 2).map(heading => `<a href="#${heading.id === 'interview-1' ? 'interview' : escapeHtml(heading.id)}">${escapeHtml(heading.title)}</a>`).join('')
   const questionLinks = questions.map(question => `<a href="#${question[1]}">${escapeHtml(question[2])}</a>`).join('')
-  const contents = `${navigation}<details class="review-question-index"><summary>All ${review.questions} questions</summary>${questionLinks}</details>`
+  const contents = !questions.length ? navigation : `${navigation}<details class="review-question-index"><summary>All ${review.questions} questions</summary>${questionLinks}</details>`
   const title = doc.title.replace(`${review.id} — `, '')
-  const start = doc.headings.find(heading => heading.level === 2)?.id
   const body = doc.html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\n?/, '')
-  return `<header class="legacy-interview-hero"><div class="container">
-    ${renderExpertsNavigation('reviews')}
-    <div class="review-report-heading"><p class="eyebrow">FinKore Expert Reviews / ${escapeHtml(review.id)}</p><h1 id="${escapeHtml(doc.titleId)}">${escapeHtml(title)}</h1><p class="review-specialist">${escapeHtml(review.name)}<span>${escapeHtml(review.role)}</span></p><p class="legacy-deck">${escapeHtml(review.introduction)}</p>${legacyTags(review.topics)}<div class="actions"><a class="button" href="#${escapeHtml(start)}">Read the report</a><a class="text-link" href="#interview">Read the complete interview</a></div></div>
-  </div></header>
-  <div class="container legacy-reading-layout"><aside class="legacy-chapters"><p class="eyebrow">In this report</p><nav aria-label="Report navigation">${contents}</nav><a class="legacy-all-interviews" href="reviews.html#reports">All specialist reports</a></aside>
+  const reading = `  <div class="container legacy-reading-layout"><aside class="legacy-chapters"><p class="eyebrow">In this report</p><nav aria-label="Report navigation">${contents}</nav><a class="legacy-all-interviews" href="reviews.html#reports">All specialist reports</a></aside>
   <div class="legacy-reading-main"><details class="legacy-mobile-index"><summary>In this report</summary><nav aria-label="Mobile report navigation">${contents}</nav></details><article class="legacy-story review-story" aria-label="${escapeHtml(doc.title)}">${body}</article><div class="legacy-reading-end"><p class="eyebrow">Continue exploring</p><h2>Follow the principle behind the experience.</h2><div class="actions"><a class="button" href="coredoc.html">Explore CoreDoc</a><a class="text-link" href="reviews.html#reports">Back to Reviews</a></div></div></div></div>`
+
+  const findings = [...markdown.matchAll(/<a id="(er-\d{4}-f\d{2})"><\/a>\s*### ([^\n]+)/g)]
+    .map(([,id,title]) => ({id,title}))
+  if (findings.some(({id})=>!id.startsWith(review.id.toLowerCase()+'-') || !body.includes(`id="${id}"`))) throw new Error('Review finding lacks a matching passage')
+  const report = createReport({...review, role:review.role ?? '', introduction:review.introduction ?? '',
+    url:new URL(posix.basename(page.output),'https://finkore.dev/').href,title,findings,interview:!!interview})
+  return `${pageView(startReading(report),doc.titleId)}
+    <div class="container report-navigation">${renderExpertsNavigation('reviews')}</div>
+    <div class="container" id="original-report"><h2>${escapeHtml(doc.title)}</h2>${legacyTags(review.topics ?? [])}</div>${reading}`
 }
 
 function renderLegacyPage(page, markdown, doc, assetVersion, root) {
   const research = page.presentation === 'research-archive'
   const reviews = page.presentation.startsWith('review-')
   const original = research ? renderResearchArchive(doc) : page.presentation === 'review-archive' ? renderReviewArchive(doc) : page.presentation === 'review-report' ? renderReviewReport(page, markdown, doc) : page.presentation === 'legacy-archive' ? renderLegacyArchive(page,doc,root) : renderLegacyInterview(page, markdown, doc)
-  const content = original
+  const content = research ? researchFeature() + '<!-- Research archive -->' + original : original
   const edition = {'legacy-interview':'interview','legacy-archive':'legacy-index'}[page.presentation]
   const head = `<!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
@@ -464,7 +479,7 @@ function renderLegacyPage(page, markdown, doc, assetVersion, root) {
   ${homeFooter()}
 </body></html>`, assetVersion)
   return versionLearnStylesheets(`${head}<link rel="stylesheet" href="css/legacy.css" />${research ? '\n  <link rel="stylesheet" href="css/research.css" />' : ''}${reviews ? '\n  <link rel="stylesheet" href="css/reviews.css" />' : ''}
-  <link rel="stylesheet" href="css/design.css" />
+  <link rel="stylesheet" href="css/design.css" />${research ? '\n  <link rel="stylesheet" href="css/research-notes.css" /><script src="js/research-reader.js" defer></script>' : ''}${page.presentation === 'review-archive' ? '\n  <link rel="stylesheet" href="css/expert-reviews.css" /><script src="js/reviews-reader.js" defer></script>' : ''}${page.presentation === 'review-report' ? '\n  <link rel="stylesheet" href="css/report.css" /><script src="js/report-reader.js" defer></script>' : ''}
   ${headerStyle}
 </head><body class="legacy-page ${research ? 'research-page ' : ''}${page.presentation}">
   <a class="skip-link" href="#main">Skip to content</a>
