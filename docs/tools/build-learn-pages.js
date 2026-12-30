@@ -5,6 +5,9 @@
  * writes derived HTML and the Conformance script. Check mode writes nothing. It does not define or execute
  * financial behavior.
  */
+import {releaseBody} from '../../learn/js/release-view.js'
+import {implementationBody} from '../../learn/js/implementation-view.js'
+import {contributingBody} from '../../learn/js/contributing-view.js'
 import {globalHeader,headerStyle,primaryNavigation} from './learn-header.js'
 import {opening as agenticOpening} from '../../learn/js/agentic-view.js'
 import {operations as moneySelection} from '../../learn/js/agentic-guide.js'
@@ -741,6 +744,27 @@ function specificationIndex(source) {
 }
 
 
+function implementationReader(doc,content) {
+  // Retain every generated heading and its fragment in the original reading order.
+  let caption = ''
+  const source = content.replace(/<h1 [^>]+>/, '<h2>').replace('</h1>', '</h2>').replace('<img ', '<img loading="lazy" ')
+    .replace(/(<h2 id="[^"]+">.*?<\/h2>)([\s\S]*?)(?=<h2 id=|        <\/article>)/g,
+      '<details class="technical-chapter"><summary>$1</summary>$2</details>\n')
+    .replace(/<h[34] id="[^"]+">(.+?)<\/h[34]>|<div class="core-table"><table>/g, (tag,title) => {
+      if (title) {
+        caption = title
+        return tag
+      }
+      return `<div class="core-table" tabindex="0"><table><caption class="implementation-caption">${caption}</caption>`
+    })
+    .replaceAll('<pre>', '<pre tabindex="0">')
+  return `${implementationBody(doc.titleId)}
+    <details class="implementation-source" id="technical"><summary>Full Implementation Guide, chapters and Markdown source</summary>
+      <!-- Implementation source -->${source}<!-- End implementation source -->
+    </details>
+`
+}
+
 export function renderLearnPage(page, markdown, assetVersion, { evidence, root = process.cwd() } = {}) {
   const portfolio = page.presentation === 'founder-portfolio'
   const doc = renderLearnMarkdown(portfolio ? portfolioMarkdown(root, markdown) : markdown, page.source)
@@ -823,18 +847,33 @@ ${(page.presentation === 'specification' ? decorateSpecification(doc.html, markd
 </body>
 </html>
 `,assetVersion)
+  const releases = page.output === 'learn/releases.html'
+  const implementation = page.output === 'learn/implementation-guide.html'
+  const contributing = page.output === 'learn/contributing.html'
+  const editionAssets = releases ? '\n  <link rel="stylesheet" href="css/release.css" /><script src="js/release-reader.js" defer></script>'
+    : implementation ? '\n  <link rel="stylesheet" href="css/implementation.css" /><script src="js/implementation-reader.js" defer></script>'
+    : contributing ? '\n  <link rel="stylesheet" href="css/contributing.css" /><script src="js/contributing-reader.js" defer></script>' : ''
+  const reader = releases ? `${releaseBody(doc.titleId,doc.html)}
+    <details class="release-notes-source" id="history"><summary>Complete release notes, index and Markdown source</summary>
+      <!-- Release source -->${content.replace(/<h1 [^>]+>/, '<h2>').replace('</h1>', '</h2>').replace('<img ', '<img loading="lazy" ')}<!-- End release source -->
+    </details>
+` : implementation ? implementationReader(doc,content) : contributing ? `${contributingBody(doc.titleId)}
+    <details class="contribution-source" id="original"><summary>Full contribution guide, index and Markdown source</summary>
+      <!-- Contributing source -->${content.replace(/<h1 [^>]+>/, '<h2>').replace('</h1>', '</h2>').replace('<img ', '<img loading="lazy" ')}<!-- End contributing source -->
+    </details>
+` : content
   if(architecture) return versionLearnStylesheets(head+technicalIndex(content),assetVersion)
   if(page.output==='learn/agentic.html') return versionLearnStylesheets(head+technicalIndex(content,operationDirectory(root)),assetVersion)
   if(page.output==='learn/specification.html') return versionLearnStylesheets(head+specificationIndex(content),assetVersion)
   return versionLearnStylesheets(head+`  <link rel="stylesheet" href="css/coredoc.css" />
   <link rel="stylesheet" href="css/documents.css" />
-  <link rel="stylesheet" href="css/design.css" />${engineering ? `\n  <script src="${promptScript}" defer></script>` : ''}
+  <link rel="stylesheet" href="css/design.css" />${editionAssets}${engineering ? `\n  <script src="${promptScript}" defer></script>` : ''}
   ${headerStyle}
 </head>
 <body class="core-reader learn-document">
   <a class="skip-link" href="#main">Skip to content</a>
   ${globalHeader(page.output)}
-  <main id="main">${content}  </main>
+  <main id="main">${reader}  </main>
   ${renderLearnFooter()}
 </body>
 </html>

@@ -1,0 +1,462 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.reviewer * { box-sizing:border-box; margin:0; padding:0 }
+.reviewer { --b:#2025ff; --r:#ff3811; --k:#17181b; --g:#4b5465; --l:#cdd1dc; --p:#f3f5ff; --rule:1px solid var(--l); --bold:2px solid var(--k); color:var(--k); font:16px/1.53 Inter,Arial,sans-serif; background:white; scroll-padding-top:12px }
+.reviewer { width:min(91.875%,1240px); margin:auto }
+.reviewer img { display:block; width:100%; object-fit:contain }
+.reviewer button, .reviewer a, .reviewer input, .reviewer select, .reviewer textarea { font:inherit; color:inherit }
+.reviewer button, .reviewer a { cursor:pointer; background:none; border:0; text-decoration:none; font-size:15px; line-height:1.35; letter-spacing:-.025em; font-weight:700; color:var(--b); text-align:left }
+.reviewer button:hover, .reviewer a:hover { text-decoration:underline; text-underline-offset:4px }
+.reviewer button:disabled { opacity:.45 }
+.reviewer em { color:var(--b); font-style:normal }
+.reviewer b, .reviewer strong { font-weight:700 }
+.reviewer p { color:#333a46; letter-spacing:-.021em; text-wrap:pretty }
+.reviewer h1, .reviewer h2, .reviewer h3 { font:700 clamp(38px,3.8vw,52px)/1.045 "DM Sans",Arial,sans-serif; letter-spacing:-.058em; text-wrap:pretty }
+.reviewer h2 { font-size:clamp(34px,3.65vw,52px) }
+.reviewer h3 { font-size:clamp(23px,2.25vw,32px); letter-spacing:-.048em; line-height:1.09 }
+.reviewer .row, .reviewer .links { display:flex; align-items:center; justify-content:space-between; gap:17px }
+.reviewer .links { justify-content:flex-start; flex-wrap:wrap; gap:12px 25px }
+.reviewer .pill { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:13px 22px; background:var(--b); color:white; border-radius:30px; font-weight:bold }
+.reviewer .pill:hover { text-decoration:none; box-shadow:0 0 0 3px #2025ff30 }
+.reviewer .mast { padding:21px 0 23px; border-bottom:var(--bold) }
+.reviewer .mast a:first-child { color:var(--k) }
+.reviewer small { font-size:11px; line-height:1.36; letter-spacing:.135em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--g); font-weight:700 }
+.reviewer small:not(.plain):before { content:""; width:25px; height:2.5px; background:var(--r); flex-shrink:0 }
+.reviewer section { padding:48px 0; border-bottom:var(--bold) }
+.reviewer section>small+h2 { margin-top:14px }
+.reviewer dialog { margin:auto; border:0; padding:26px 32px; width:min(580px,94vw); max-height:90dvh; color:var(--k) }
+.reviewer dialog::backdrop { background:#121829a3 }
+.reviewer dialog h2 { margin:16px 0; font-size:40px }
+.reviewer dialog img { height:170px; margin:18px 0 }
+.reviewer dialog p { margin-bottom:15px }
+.reviewer dialog .close { font:32px/1 Inter; color:var(--k) }
+.reviewer dialog select, .reviewer dialog textarea { padding:10px; width:100%; border:1px solid #9399af }
+.reviewer dialog textarea { font-size:14px; resize:vertical; margin-bottom:10px }
+.reviewer dialog .links { gap:14px }
+@media (max-width:780px) {
+  .reviewer { width:calc(100% - 40px); max-width:600px }
+  .reviewer .mast { display:block; padding:16px 0 15px }
+  .reviewer .mast h1 { font-size:clamp(27px,7.9vw,41px); margin-bottom:12px }
+  .reviewer .mast .links { justify-content:space-between; gap:6px }
+  .reviewer .mast .links>* { font-size:clamp(11px,3.25vw,15px) }
+  .reviewer .links { gap:10px 16px }
+  .reviewer a, .reviewer button { font-size:14px }
+  .reviewer small { font-size:10px; gap:8px; letter-spacing:.115em }
+  .reviewer small:not(.plain):before { width:19px }
+  .reviewer section { padding:28px 0 30px }
+}
+@media (max-width:370px) {
+  .reviewer { width:calc(100% - 30px) }
+  .reviewer .links a, .reviewer .links button { font-size:12px }
+  .reviewer .mast .links>* { font-size:11px }
+}
+.reviewer :focus-visible { outline:3px solid #676bef; outline-offset:3px }
+.reviewer section { padding:42px 0 }
+.reviewer article, .reviewer aside, .reviewer div { min-width:0 }
+.reviewer h2 { margin:13px 0 17px }
+.reviewer p+h3 { margin-top:24px }
+.reviewer p { line-height:1.55 }
+.reviewer .invitation, .reviewer #ask, .reviewer .editgrid { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center }
+.reviewer .invitation h2 { font-size:clamp(50px,6.1vw,80px); letter-spacing:-.064em; line-height:1.008; margin:17px 0 20px }
+.reviewer .invitation p { font-size:clamp(17px,1.52vw,20px) }
+.reviewer .drawing { position:relative; display:block; width:100%; margin:auto }
+.reviewer .drawing img { height:100%; max-height:363px }
+.reviewer .drawing:after { content:""; position:absolute; right:9px; bottom:9px; width:11px; height:11px; border:1.6px solid var(--b); border-radius:50%; opacity:.55 }
+.reviewer .drawing:before { content:""; position:absolute; right:4px; bottom:7px; transform:rotate(45deg); width:7px; height:1.6px; background:var(--b); opacity:.55 }
+.reviewer .drawing:hover { cursor:zoom-in }
+.reviewer .drawing:hover:after, .reviewer .drawing:hover:before { opacity:1 }
+.reviewer .links { margin-top:20px }
+.reviewer .mast .links { margin:0 }
+.reviewer .invitation .links { margin-top:26px }
+.reviewer .experiment, .reviewer .kicker { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.reviewer .experiment { margin-top:32px; padding-top:25px; border-top:var(--rule) }
+.reviewer .experiment { gap:4% }
+.reviewer .experiment>div:first-child, .reviewer .experiment>button { flex-shrink:0 }
+.reviewer .experiment h3 { margin-bottom:5px }
+.reviewer .experiment p, .reviewer .by, .reviewer #wc { font-size:14px }
+.reviewer .options { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 0 }
+.reviewer .options button { border:var(--rule); border-radius:25px; color:var(--k); font-size:14px; padding:9px 15px }
+.reviewer .options button[aria-pressed=true] { color:white; background:var(--b); border-color:var(--b) }
+.reviewer .options button:hover { border-color:var(--b); text-decoration:none }
+.reviewer .by { color:var(--g); margin:10px 0 14px; letter-spacing:-.02em }
+.reviewer .by a { font-size:inherit }
+.reviewer .kicker { flex-wrap:wrap }
+.reviewer .edit label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:bold; color:var(--g) }
+.reviewer select { background:white; border:var(--rule); border-radius:5px; max-width:76%; padding:7px 10px; color:var(--k); font-size:15px; font-weight:bold }
+.reviewer #ask { grid-template-columns:.85fr 1fr; gap:8% }
+.reviewer #ask .drawing { height:195px; margin-top:15px }
+.reviewer #ask>div+div { padding-left:7%; border-left:var(--rule) }
+.reviewer .edit, .reviewer .zoom { width:min(94vw,880px); padding:29px 38px }
+.reviewer .zoom img { height:auto; max-height:63vh }
+.reviewer .edit { width:min(95vw,960px) }
+.reviewer .editgrid { grid-template-columns:34% 1fr; align-items:start }
+.reviewer .edit label { display:block; color:var(--k) }
+.reviewer .edit textarea, .reviewer .edit select { display:block; max-width:100%; font-weight:400; border-radius:4px; margin:6px 0 13px }
+.reviewer .edit textarea { line-height:1.5 }
+.reviewer .edit .by { margin-top:12px }
+@media (max-width:1000px) {
+  .reviewer .mast .links { gap:13px }
+  .reviewer .links { gap:14px }
+  .reviewer .options button { padding:8px 11px }
+  .reviewer .experiment { gap:2% }
+  .reviewer .experiment>button { max-width:114px }
+}
+@media (max-width:780px) {
+  .reviewer .invitation, .reviewer #ask, .reviewer .editgrid { display:block }
+  .reviewer .mast .links { gap:6px }
+  .reviewer .invitation h2 { font-size:clamp(36px,11vw,57px); margin:15px 0 }
+  .reviewer .invitation .drawing { margin-top:19px; max-height:235px; height:55vw }
+  .reviewer .invitation .links { margin-top:18px }
+  .reviewer .pill { padding:12px 17px }
+  .reviewer .links { gap:10px 15px }
+  .reviewer .options { gap:6px }
+  .reviewer .options button { font-size:13px; padding:8px 11px }
+  .reviewer section { padding:25px 0 }
+  .reviewer .experiment { margin-top:22px; padding-top:20px }
+  .reviewer .experiment { display:block }
+  .reviewer .experiment>button { max-width:none }
+  .reviewer #ask>div+div { padding:24px 0 0; border-left:none; border-top:var(--rule); margin-top:24px }
+  .reviewer .kicker { gap:10px }
+  .reviewer .kicker button { font-size:12px }
+  .reviewer #ask .drawing { height:151px }
+  .reviewer .edit, .reviewer .zoom, .reviewer dialog { padding:18px }
+  .reviewer dialog h2 { font-size:31px }
+  .reviewer .editgrid>div+div { margin-top:21px }
+  .reviewer #out { height:240px }
+}
+@media (max-width:360px) {
+  .reviewer { width:calc(100% - 30px) }
+  .reviewer .options button { padding:7px 8px }
+  .reviewer .invitation .links>* { font-size:13px }
+}
+.reviewer #case { padding-top:32px }
+.reviewer .invitation h2 { font-size:clamp(47px,5.64vw,76px) }
+.reviewer .invitation .drawing img { max-height:350px }
+.reviewer summary { cursor:pointer; list-style:none; font-size:15px; letter-spacing:-.025em; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px }
+.reviewer summary:after { content:"+"; font:700 21px "DM Sans"; color:var(--b) }
+.reviewer details[open] summary:after { content:"−" }
+.reviewer details p { margin:11px 0 2px }
+.reviewer #ask { grid-template-columns:39% 1fr; gap:5% }
+.reviewer #ask .drawing { height:178px }
+.reviewer .checks { display:flex; flex-wrap:wrap; gap:8px 15px; margin:15px 0 }
+.reviewer .checks label, .reviewer .edit .checks label { font-size:14px; cursor:pointer; font-weight:400 }
+.reviewer .checks input { margin-right:6px; vertical-align:middle; accent-color:var(--b); width:16px; height:16px }
+.reviewer .notice { background:var(--p); border-left:3px solid var(--b); font-size:14px; padding:11px; margin:10px 0 }
+.reviewer .edit { width:min(95vw,960px); padding:24px 30px }
+.reviewer .editgrid { grid-template-columns:36% 1fr }
+.reviewer .edit .by { font-size:13px }
+.reviewer .edit select { padding:8px 12px; margin:4px 0 9px }
+.reviewer .edit .checks { margin:9px 0 }
+.reviewer .edit .checks label { font-size:13px }
+.reviewer .edit label { margin-top:4px }
+.reviewer .edit #out { height:clamp(265px,44vh,480px) }
+.reviewer .jump { display:none }
+.reviewer .zoom p { margin-top:8px }
+@media (min-width:781px) and (max-width:1050px) {
+  .reviewer .invitation h2 { font-size:5.7vw }
+}
+@media (max-width:780px) {
+  .reviewer #case { padding-top:23px }
+  .reviewer .invitation h2 { font-size:clamp(36px,10.5vw,56px) }
+  .reviewer .invitation h2 { font-size:clamp(33px,10vw,54px) }
+  .reviewer .invitation .drawing { height:51vw; margin-top:15px }
+  .reviewer .invitation .links { margin-top:16px }
+  .reviewer .edit { padding:17px }
+  .reviewer .edit #out { height:260px }
+  .reviewer .jump { display:block }
+  .reviewer .edit .checks label { font-size:12px }
+}
+.reviewer .editgrid .checks, .reviewer .half { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px }
+.reviewer .edit .checks label { font-size:12px; margin:0 }
+.reviewer .edit .checks input { width:14px; height:14px }
+.reviewer .half label { min-width:0 }
+.reviewer .edit { width:min(1040px,96vw) }
+.reviewer .editgrid { grid-template-columns:40% 1fr; gap:4% }
+.reviewer .edit h2 { margin:14px 0 18px }
+.reviewer .edit .preview { position:sticky; top:0; min-width:0 }
+.reviewer .edit select { padding:8px; margin-bottom:6px; font-size:13px; text-overflow:ellipsis }
+.reviewer .preview .notice { margin-top:0 }
+.reviewer .edit #out { height:clamp(246px,38vh,510px) }
+.reviewer .edit .links { margin-top:13px }
+.reviewer .excerpt { overflow-wrap:anywhere; white-space:pre-wrap }
+.reviewer #ask h2 { font-size:clamp(43px,4.65vw,66px) }
+.reviewer #ask .options button { padding:8px 12px }
+.reviewer .checks label { display:flex; align-items:center }
+.reviewer .checks label input { flex-shrink:0 }
+.reviewer .checks { margin-top:18px }
+@media (min-width:781px) and (max-width:1100px) {
+  .reviewer .edit .checks { display:flex }
+  .reviewer .edit { padding:23px }
+}
+@media (max-width:780px) {
+  .reviewer #ask h2 { font-size:clamp(33px,10.2vw,53px) }
+  .reviewer .editgrid .checks { display:flex }
+  .reviewer .edit .preview { position:static }
+  .reviewer .edit #out { height:290px }
+  .reviewer .edit { padding:17px }
+  .reviewer .zoom .kicker { gap:8px }
+  .reviewer .zoom .kicker button { font-size:12px }
+  .reviewer .edit .checks label { font-size:13px }
+}
+.reviewer figure { margin:0 }
+.reviewer figcaption { color:var(--g); font-size:13px; border-top:var(--rule); padding-top:12px; margin-top:12px }
+.reviewer .readgrid { display:grid; align-items:center; gap:4%; grid-template-columns:1fr 1fr }
+.reviewer .readgrid h2 { letter-spacing:-.061em; line-height:1.015; text-wrap:balance; font-size:clamp(43px,5vw,71px); margin:18px 0 }
+.reviewer .stand { font-size:clamp(17px,1.52vw,22px) }
+.reviewer .idx { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.reviewer .idx { border-top:var(--rule); margin-top:33px; padding-top:23px }
+.reviewer .idx p { max-width:62ch }
+.reviewer .idx>*:not(p) { flex-shrink:0 }
+.reviewer .idx button { font-size:16px }
+.reviewer .readgrid { align-items:stretch; grid-template-columns:1.72fr 1fr }
+.reviewer .readgrid aside { border-left:var(--rule); padding-left:8% }
+.reviewer .readgrid h2 { font-size:clamp(39px,5vw,72px); margin-bottom:6px }
+.reviewer .readgrid .drawing { height:clamp(235px,22vw,330px); margin-bottom:7px }
+.reviewer .readgrid h3 { margin:22px 0 12px }
+.reviewer .readgrid .by { margin-top:12px }
+.reviewer .readgrid .options button { padding:9px 13px }
+.reviewer .readgrid .by a { font-size:14px }
+.reviewer .readgrid .links { gap:15px }
+@media (max-width:1050px) {
+  .reviewer .readgrid { grid-template-columns:1.35fr 1fr }
+  .reviewer .idx { flex-wrap:wrap }
+  .reviewer .readgrid .options button { font-size:13px }
+}
+@media (max-width:780px) {
+  .reviewer section { padding:27px 0 }
+  .reviewer #case { padding-top:23px }
+  .reviewer .readgrid { display:flex; flex-direction:column; align-items:stretch; gap:25px }
+  .reviewer .readgrid h2 { font-size:clamp(32px,9vw,54px); margin:13px 0 14px; text-wrap:pretty }
+  .reviewer .readgrid .drawing { height:55vw; max-height:308px }
+  .reviewer .readgrid aside { border-left:0; border-top:var(--rule); padding:22px 0 0 }
+  .reviewer .idx { align-items:flex-start; flex-direction:column; gap:16px }
+  .reviewer .idx p { font-size:15px }
+  .reviewer .readgrid .stand { font-size:17px }
+  .reviewer .readgrid .links { flex-wrap:wrap }
+  .reviewer .mast .links { gap:12px }
+  .reviewer .mast .links>* { font-size:13px }
+}
+@media (max-width:370px) {
+  .reviewer .mast .links>* { font-size:12px }
+  .reviewer .readgrid .options button { padding:8px 11px }
+}
+.reviewer .edit .checks label { justify-content:flex-start }
+.reviewer .edit .checks label input { margin-right:8px }
+.reviewer .edit .checks label { display:flex; align-items:center }
+.reviewer .mast h1 { font-size:clamp(35px,3.54vw,51px) }
+.reviewer .mast .links { flex-shrink:0 }
+.reviewer #invite .invitation { grid-template-columns:1fr 1fr; gap:4% }
+.reviewer #invite .invitation h2 { font-size:clamp(54px,5.75vw,77px); line-height:1.015; letter-spacing:-.062em; text-wrap:pretty }
+.reviewer #invite .drawing { height:clamp(285px,29vw,412px) }
+.reviewer #invite .drawing img { max-height:100% }
+.reviewer #invite p, .reviewer .writing .stand { max-width:48ch }
+.reviewer #case .readgrid { grid-template-columns:1.64fr 1fr }
+.reviewer #case .readgrid aside { padding-left:7% }
+.reviewer #case .options { gap:6px }
+.reviewer #case .options button { padding:9px 11px; font-size:13px }
+.reviewer #case .drawing { height:clamp(250px,23.5vw,350px) }
+.reviewer #case .readgrid h2 { font-size:clamp(43px,4.7vw,68px); margin-top:16px }
+.reviewer .records { border-top:var(--rule); margin-top:18px }
+.reviewer .records button { font-size:16px; color:var(--k); display:flex; align-items:center; width:100%; gap:16px; padding:13px 0; border-bottom:var(--rule) }
+.reviewer .records button span { font-size:12px; font-weight:400; color:var(--g) }
+.reviewer .records button b { margin-left:auto; color:var(--b) }
+.reviewer .records button[aria-pressed=true] { color:var(--b) }
+.reviewer .response { margin-top:18px; padding:12px 14px; font-size:15px; line-height:1.48; background:var(--p); border-left:3px solid var(--b) }
+.reviewer #ways h2 { font-size:clamp(44px,4.8vw,68px) }
+.reviewer .routes { display:grid; grid-template-columns:repeat(3,1fr); margin:26px 0 0 }
+.reviewer .routes article { padding:0 7%; border-left:var(--rule); display:flex; flex-direction:column }
+.reviewer .routes article:first-child { padding-left:0; border-left:none }
+.reviewer .routes article:last-child { padding-right:0 }
+.reviewer .routes .drawing { height:clamp(145px,13.7vw,202px); margin-bottom:20px }
+.reviewer .routes h3 { margin:12px 0 }
+.reviewer .routes p { max-width:38ch; flex:1 }
+.reviewer .routes .links { gap:15px }
+.reviewer .routes .links button { font-size:14px }
+.reviewer .routes .links button+button { color:var(--k) }
+.reviewer .idx .options { margin:0 }
+.reviewer .idx .options button { font-size:14px }
+.reviewer .writing, .reviewer #example, .reviewer #send, .reviewer .sample { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6% }
+.reviewer .writing { grid-template-columns:1.04fr 1fr }
+.reviewer .writing aside, .reviewer #example article { border-left:var(--rule); padding-left:8% }
+.reviewer .writing .drawing { height:234px; margin-top:12px }
+.reviewer .writing h2 { font-size:clamp(52px,5.75vw,81px) }
+.reviewer .writing label, .reviewer .reviewchecks label { display:block; font-size:14px; font-weight:700; margin:14px 0 6px }
+.reviewer .writing select, .reviewer .writing textarea, .reviewer #copyMessage textarea { font-size:15px; display:block; width:100%; padding:10px; border:var(--rule); background:white; line-height:1.5; margin:6px 0; resize:vertical }
+.reviewer .writing textarea { border-left:3px solid var(--b); background:var(--p) }
+.reviewer .writing .hint { font-size:15px; margin-top:11px }
+.reviewer .writing .by { margin-top:13px }
+.reviewer .writing .links { gap:15px }
+.reviewer .writing .links button { font-size:14px }
+.reviewer .writing .options button { padding:8px 13px }
+.reviewer .writing .kicker, .reviewer .writing .kicker button, .reviewer #copyMessage { font-size:13px }
+.reviewer .reviewchecks label { font-weight:400 }
+.reviewer .reviewchecks input { accent-color:var(--b); margin-right:8px }
+.reviewer #checkNote, .reviewer #copyMessage { margin:12px 0 }
+.reviewer .noteBody { background:var(--p); padding:17px; white-space:pre-wrap; overflow-wrap:anywhere; max-height:28vh; overflow:auto }
+.reviewer .compareRow { border-top:var(--rule); padding:12px 0 }
+.reviewer .compareRow p { margin:3px 0 7px; font-size:15px }
+.reviewer #example .options { margin:0 0 18px }
+.reviewer .sample { grid-template-columns:1.6fr 1fr; gap:3% }
+.reviewer .sample h3 { font-size:25px; margin-bottom:8px }
+.reviewer .sample .drawing { height:140px }
+.reviewer #example .by { margin-top:12px }
+.reviewer #send summary { font-size:18px }
+.reviewer #send details { padding-block:17px; border-block:var(--rule) }
+.reviewer #send details+details { border-top:0 }
+.reviewer #ask .guide { margin:20px 0 8px }
+.reviewer #ask .drawing { margin-top:19px }
+.reviewer #ask .options { gap:10px }
+.reviewer .edit details .excerpt { max-height:190px; overflow:auto; white-space:pre-line; overflow-wrap:anywhere }
+.reviewer .edit .checks { margin-top:14px }
+@media (min-width:781px) and (max-width:1050px) {
+  .reviewer .mast h1 { font-size:30px }
+  .reviewer .mast .links { gap:11px }
+  .reviewer .mast .links>* { font-size:13px }
+  .reviewer #case .readgrid { grid-template-columns:1.2fr 1fr }
+  .reviewer .routes h3 { font-size:23px }
+  .reviewer .routes .links { display:grid }
+  .reviewer .writing .options button { font-size:13px; padding:8px 10px }
+  .reviewer .sample { display:block }
+  .reviewer #invite .invitation h2 { font-size:47px }
+  .reviewer #invite .invitation { grid-template-columns:1.15fr 1fr }
+}
+@media (max-width:780px) {
+  .reviewer .mast h1 { font-size:clamp(24px,6.65vw,37px) }
+  .reviewer #case .readgrid h2, .reviewer #ways h2 { font-size:clamp(31px,9vw,54px) }
+  .reviewer #case .drawing, .reviewer #invite .drawing { height:56vw; max-height:320px }
+  .reviewer #invite .invitation h2, .reviewer .writing h2 { font-size:clamp(38px,11vw,61px) }
+  .reviewer .writing, .reviewer #example, .reviewer #send, .reviewer #invite .invitation, .reviewer .routes { display:flex; flex-direction:column; align-items:stretch; gap:23px }
+  .reviewer .writing aside, .reviewer #example article { border:0; border-top:var(--rule); padding:21px 0 0 }
+  .reviewer .writing .drawing { height:42vw; max-height:224px }
+  .reviewer #case .readgrid aside { padding-left:0 }
+  .reviewer .routes { gap:0; margin:15px 0 }
+  .reviewer .routes article, .reviewer .routes article:last-child { display:block; border:0; border-top:var(--rule); padding:17px 0 }
+  .reviewer .routes .drawing { float:right; width:34%; margin:0 0 7px 10px; height:110px }
+  .reviewer .routes h3 { font-size:23px }
+  .reviewer .routes p { font-size:15px; max-width:none }
+  .reviewer .routes .links { margin-top:14px; clear:both }
+  .reviewer .idx .options button, .reviewer #case .options button, .reviewer .writing .options button { font-size:12px; padding:9px 11px }
+  .reviewer .idx .options, .reviewer .writing .options { gap:6px }
+  .reviewer .sample h3 { font-size:22px }
+  .reviewer #ways .kicker { flex-wrap:wrap; gap:9px }
+  .reviewer #ways .kicker button { font-size:13px }
+  .reviewer #ways .idx { margin-top:4px }
+  .reviewer .writing .idx { gap:10px }
+  .reviewer #ask .options { gap:6px }
+  .reviewer .writing .links button { font-size:13px }
+  .reviewer .sample p { font-size:15px }
+}
+@media (max-width:365px) {
+  .reviewer #case .options button, .reviewer .idx .options button, .reviewer .writing .options button { font-size:11px; padding:8px 7px }
+  .reviewer .routes h3 { font-size:20px }
+  .reviewer .sample { display:block }
+  .reviewer .writing .links { gap:10px }
+  .reviewer .writing .pill { padding:10px 12px }
+}
+.reviewer .introBox select, .reviewer .introBox textarea { display:block; width:100%; margin:5px 0 12px; border:var(--rule); padding:10px; font:400 16px/1.48 Inter; resize:vertical; color:inherit; background:white }
+.reviewer .introBox textarea { border-left:3px solid var(--b); background:var(--p) }
+.reviewer .board { position:relative; width:min(100%,520px); margin:0 auto }
+.reviewer .ill figcaption { display:flex; align-items:center; justify-content:space-between; font-size:12px; color:var(--g); border-top:var(--rule); padding:10px 0; margin:6px 0 2px }
+.reviewer .ill figcaption button { font-size:12px }
+.reviewer #case .drawing { height:clamp(222px,23vw,324px); margin:0 }
+.reviewer .pin { position:absolute; transform:translate(-50%,-50%); border:1.5px solid var(--b); background:#fff; font-size:13px; width:28px; height:28px; border-radius:50%; box-shadow:0 0 0 5px #282fff0d; color:var(--b); text-align:center; display:grid; place-items:center }
+.reviewer .pin:hover, .reviewer .pin[aria-pressed=true] { color:white; background:var(--b); text-decoration:none }
+.reviewer #case .readgrid aside { display:flex; flex-direction:column; justify-content:center }
+.reviewer #case .records button span { font-size:14px; color:var(--b) }
+.reviewer #case .response { min-height:84px }
+.reviewer #case .readgrid aside>.links:last-child { padding-top:16px; border-top:var(--rule) }
+.reviewer #case .readgrid aside>.links:last-child button { color:var(--k); font-size:14px }
+.reviewer #experiment { display:grid; grid-template-columns:1fr 1.08fr; gap:6%; align-items:center }
+.reviewer #experiment h2, .reviewer #example h2, .reviewer #send h2 { font-size:clamp(39px,4.2vw,59px); letter-spacing:-.06em; line-height:1.04 }
+.reviewer #experiment article p, .reviewer #experiment aside p { font-size:17px }
+.reviewer #experiment .options { margin:9px 0 0 }
+.reviewer .controlName { margin-top:20px; font-size:14px; font-weight:650 }
+.reviewer #experiment aside { border-left:var(--rule); padding-left:9% }
+.reviewer #experiment .kicker button { font-size:14px }
+.reviewer .amounts { border-block:var(--rule); display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:17px 0 20px; padding:12px 0; font-size:14px; color:var(--g) }
+.reviewer .amounts b { display:block; color:var(--k); font-size:clamp(20px,2.1vw,30px); letter-spacing:-.045em; line-height:1.2; font-family:"DM Sans"; margin-top:6px }
+.reviewer .amounts div:last-child b { color:var(--b) }
+.reviewer #experiment h3 { margin:0 0 7px; font-size:25px }
+.reviewer #experiment .links { gap:15px }
+.reviewer #experiment .links>* { font-size:14px }
+.reviewer #invite .invitation h2 { font-size:clamp(47px,5.25vw,72px) }
+.reviewer #invite .invitation p+p { margin-top:13px; font-size:17px }
+.reviewer #invite figcaption { font-size:13px; text-align:center }
+.reviewer #draftInput { min-height:183px }
+.reviewer #ask .options { gap:6px }
+.reviewer #ask .options button { padding:9px 13px; font-size:14px }
+.reviewer .taskrows button { width:100%; display:flex; align-items:center; gap:15px; padding:11px 0; font-size:17px; border-bottom:var(--rule); color:var(--k) }
+.reviewer .taskrows span { font-size:12px; color:var(--g) }
+.reviewer .taskrows button[aria-pressed=true], .reviewer .taskrows b { color:var(--b) }
+.reviewer .taskrows b { margin-left:auto }
+.reviewer #ask .drawing { height:210px }
+.reviewer #send .drawing { height:137px; margin:0 0 20px }
+.reviewer .compareRow .options { margin:13px 0; gap:6px }
+.reviewer .compareRow .options button { font-size:14px; padding:8px 11px }
+.reviewer #example .links>* { font-size:14px }
+.reviewer #experiment .options button { font-size:14px }
+.reviewer :focus-visible { outline:2px solid var(--b); outline-offset:3px }
+@media (min-width:781px) and (max-width:1080px) {
+  .reviewer #case .readgrid { grid-template-columns:1.22fr 1fr }
+  .reviewer #case .options button { font-size:12px; padding:8px }
+  .reviewer #case .links>* { font-size:14px }
+  .reviewer #case .readgrid h2 { font-size:4.7vw }
+  .reviewer #experiment .options button { padding:9px }
+  .reviewer #experiment aside { padding-left:6% }
+  .reviewer #experiment .amounts b { font-size:18px }
+}
+@media (max-width:780px) {
+  .reviewer #case .drawing { height:54vw; max-height:291px }
+  .reviewer .board { max-width:445px }
+  .reviewer .pin { width:26px; height:26px; font-size:12px }
+  .reviewer .ill figcaption, .reviewer .ill figcaption button { font-size:11px }
+  .reviewer #experiment { display:block }
+  .reviewer #experiment aside { border:0; border-top:var(--rule); padding:23px 0 0; margin-top:24px }
+  .reviewer #experiment h2, .reviewer #send h2, .reviewer #example h2, .reviewer #invite .invitation h2 { font-size:clamp(34px,9vw,54px) }
+  .reviewer #experiment article p, .reviewer #experiment aside p, .reviewer #invite .invitation p+p { font-size:16px }
+  .reviewer #experiment .options button { padding:8px 12px; font-size:14px }
+  .reviewer .amounts b { font-size:clamp(18px,5vw,25px) }
+  .reviewer .amounts { font-size:13px }
+  .reviewer #case .response { min-height:0 }
+  .reviewer #case .readgrid aside { display:block }
+  .reviewer #ask .options button { font-size:13px; padding:8px 10px }
+  .reviewer #ask .drawing { height:156px }
+  .reviewer #send .drawing { height:115px }
+  .reviewer #experiment .links { gap:12px }
+  .reviewer #experiment .links>* { font-size:13px }
+  .reviewer #draftInput { font-size:16px }
+}
+@media (max-width:359px) {
+  .reviewer .ill figcaption, .reviewer .ill figcaption button { font-size:10px }
+  .reviewer #experiment .options button, .reviewer .compareRow .options button { font-size:12px; padding:8px 9px }
+  .reviewer .amounts b { font-size:16px }
+  .reviewer #case .readgrid h2 { font-size:8.7vw }
+}
+.reviewer .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.reviewer section, .reviewer section h2 { scroll-margin-top:80px }
+.reviewer dialog { overscroll-behavior:contain; overflow-wrap:anywhere; background:white }
+.reviewer dialog select, .reviewer .writing select { max-width:100% }
+.reviewer dialog .excerpt { white-space:pre-wrap }
+.reviewer #copyMessage:empty { display:none }
+.reviewer button:disabled { cursor:default }
+.reviewer .close { min-width:32px; text-align:center }
+.reviewer .checks label { min-height:24px }
+.reviewer .pin { padding:0 }
+.reviewer :focus-visible { outline:2px solid #2025ff; outline-offset:3px }
+@media (max-width:780px) {
+  .reviewer dialog select, .reviewer dialog textarea { font-size:16px }
+  .reviewer .pin { min-height:26px }
+}
+.portal-reviewer-program .edition-footer {
+  --ink:#17181b; --blue:#2025ff; --orange:#ff3811; --muted:#4e586b; --line:#cdd1dc;
+  --gutter:clamp(1.25rem,4.0625vw,3.25rem);
+  font:1rem/1.5 Inter,Arial,sans-serif; letter-spacing:-.02em;
+}
+.portal-reviewer-program .edition-footer a:not(:hover) { text-decoration:none }
+.portal-reviewer-program .rubric { color:var(--muted); font:700 .69rem/1.55 Inter,Arial,sans-serif; text-transform:uppercase; letter-spacing:.125em }
+.reviewer .mast h1 { max-width:none }
+.reviewer .mast button { color:var(--k) }
+.reviewer #send { border-bottom:0 }
+.reviewer #copyMessage:not(:empty) { padding:8px; background:var(--p) }
+@media (max-width:780px) {
+  .reviewer .edit .preview { margin-top:1rem }
+}

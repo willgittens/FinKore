@@ -14,6 +14,7 @@ export const aboutHref=href=>{const [path,fragment]=href.split('#');const target
 export const KNOWLEDGE_PAGE=Object.freeze({path:'learn/knowledge.html',title:'Knowledge Explorer',description:'Trace links from public evidence to financial obligations, acceptance cases and related reading.',kind:'knowledge'})
 export const PORTAL_PAGES = [
   ['index.html','Financial software, open to investigation','Independent research, interviews and verifiable rules for financial software.','home'],
+  ['expert-reviewer-program.html','Expert Reviewer Program','Explore fictional cases, read a reviewer’s observations and prepare a question, review or test for FinKore.','reviewer-program'],
   ['evidence.html','Research & Evidence','Explore financial engineering choices through code observations, academic readings and professional accounts.','evidence'],
   ['code-evidence.html','What real implementations choose','Explore pinned software editions, scoped readings and selected comparisons of financial behavior.','code'],
   ['academic.html','Read the argument. Keep the context.','Find selected studies on financial software, read the authors’ arguments and see what FinKore examined.','academic'],

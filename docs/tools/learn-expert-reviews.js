@@ -100,7 +100,7 @@ export function expertReviews(reports,titleId) {
   const featured=reports.find(r=>r.id==='er-0001')
   const program=`<section id="program">${drawing('interview')}<div><small>The Expert Reviewer Program</small><h2>What would <em>you check?</em></h2>
     <p>A practitioner can point to the record a team will need when a transaction goes wrong. A review shares that experience within a stated scope. It does not certify a system.</p>
-    <div class="links"><a href="#expert-review-areas-title">How to contribute →</a><a href="#reading-the-comparisons">About this edition →</a></div></div></section>`
+    <div class="links"><a href="expert-reviewer-program.html">How to contribute →</a><a href="#reading-the-comparisons">About this edition →</a></div></div></section>`
   const others=reports.filter(r=>r!==featured).map(r=>`<article data-report id="report-${r.id}"><h3><a href="${r.url}">${esc(r.name)}</a></h3><p>${r.title} · ${esc(r.topics.join(', '))}</p></article>`).join('')
   const heading=`<h1 id="${titleId}">Expert <em>Reviews</em></h1>`
   if(!featured) return `<div class="er" data-edition="practice">${heading}

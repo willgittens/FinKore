@@ -367,6 +367,18 @@ test('generates registered canonical documents deterministically and checks drif
     } else if (page.presentation === 'architecture') {
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script type="module" src="js/architecture.js">'])
       assert.doesNotMatch(html, /<form|onclick=/)
+    } else if (page.output === 'learn/releases.html') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/release-reader.js" defer>'])
+      assert.match(html, /<details class="release-notes-source" id="history">/)
+      assert.doesNotMatch(html, /<form| on\w+=/)
+    } else if (page.output === 'learn/implementation-guide.html') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/implementation-reader.js" defer>'])
+      assert.match(html, /<details class="implementation-source" id="technical">/)
+      assert.doesNotMatch(html, /<form| on\w+=/)
+    } else if (page.output === 'learn/contributing.html') {
+      assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/contributing-reader.js" defer>'])
+      assert.match(html, /<details class="contribution-source" id="original">/)
+      assert.doesNotMatch(html, /<form| on\w+=/)
     } else if (page.output === 'learn/conformance.html') {
       assert.deepEqual(html.match(/<script\b[^>]*>/g), ['<script src="js/conformance.js" defer>'])
       assert.match(html, /<summary>Full conformance reference<\/summary>/)

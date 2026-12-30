@@ -1,0 +1,810 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../fonts/dm-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+.roadmap * { box-sizing:border-box; margin:0; padding:0 }
+.roadmap { --b:#2025ff; --r:#ff3811; --k:#17181b; --g:#4b5465; --l:#cdd1dc; --p:#f3f5ff; --rule:1px solid var(--l); --bold:2px solid var(--k); color:var(--k); font:16px/1.53 Inter,Arial,sans-serif; background:white; scroll-padding-top:12px }
+.roadmap { width:min(91.875%,1240px); margin:auto }
+.roadmap img { display:block; width:100%; object-fit:contain }
+.roadmap button, .roadmap a, .roadmap input, .roadmap select, .roadmap textarea { font:inherit; color:inherit }
+.roadmap button, .roadmap a { cursor:pointer; background:none; border:0; text-decoration:none; font-size:15px; line-height:1.35; letter-spacing:-.025em; font-weight:700; color:var(--b); text-align:left }
+.roadmap button:hover, .roadmap a:hover { text-decoration:underline; text-underline-offset:4px }
+.roadmap button:disabled { opacity:.45 }
+.roadmap em { color:var(--b); font-style:normal }
+.roadmap b, .roadmap strong { font-weight:700 }
+.roadmap p { color:#333a46; letter-spacing:-.021em; text-wrap:pretty }
+.roadmap h1, .roadmap h2, .roadmap h3 { font:700 clamp(38px,3.8vw,52px)/1.045 "DM Sans",Arial,sans-serif; letter-spacing:-.058em; text-wrap:pretty }
+.roadmap h2 { font-size:clamp(34px,3.65vw,52px) }
+.roadmap h3 { font-size:clamp(23px,2.25vw,32px); letter-spacing:-.048em; line-height:1.09 }
+.roadmap .row, .roadmap .links { display:flex; align-items:center; justify-content:space-between; gap:17px }
+.roadmap .links { justify-content:flex-start; flex-wrap:wrap; gap:12px 25px }
+.roadmap .pill { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:13px 22px; background:var(--b); color:white; border-radius:30px; font-weight:bold }
+.roadmap .pill:hover { text-decoration:none; box-shadow:0 0 0 3px #2025ff30 }
+.roadmap .mast { padding:21px 0 23px; border-bottom:var(--bold) }
+.roadmap .mast a:first-child { color:var(--k) }
+.roadmap small { font-size:11px; line-height:1.36; letter-spacing:.135em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--g); font-weight:700 }
+.roadmap small:not(.plain):before { content:""; width:25px; height:2.5px; background:var(--r); flex-shrink:0 }
+.roadmap section { padding:48px 0; border-bottom:var(--bold) }
+.roadmap section>small+h2 { margin-top:14px }
+.roadmap dialog { margin:auto; border:0; padding:26px 32px; width:min(580px,94vw); max-height:90dvh; color:var(--k) }
+.roadmap dialog::backdrop { background:#121829a3 }
+.roadmap dialog h2 { margin:16px 0; font-size:40px }
+.roadmap dialog img { height:170px; margin:18px 0 }
+.roadmap dialog p { margin-bottom:15px }
+.roadmap dialog .close { font:32px/1 Inter; color:var(--k) }
+.roadmap dialog select, .roadmap dialog textarea { padding:10px; width:100%; border:1px solid #9399af }
+.roadmap dialog textarea { font-size:14px; resize:vertical; margin-bottom:10px }
+.roadmap dialog .links { gap:14px }
+@media (max-width:780px) {
+  .roadmap { width:calc(100% - 40px); max-width:600px }
+  .roadmap .mast { display:block; padding:16px 0 15px }
+  .roadmap .mast h1 { font-size:clamp(27px,7.9vw,41px); margin-bottom:12px }
+  .roadmap .mast .links { justify-content:space-between; gap:6px }
+  .roadmap .mast .links>* { font-size:clamp(11px,3.25vw,15px) }
+  .roadmap .links { gap:10px 16px }
+  .roadmap a, .roadmap button { font-size:14px }
+  .roadmap small { font-size:10px; gap:8px; letter-spacing:.115em }
+  .roadmap small:not(.plain):before { width:19px }
+  .roadmap section { padding:28px 0 30px }
+}
+@media (max-width:370px) {
+  .roadmap { width:calc(100% - 30px) }
+  .roadmap .links a, .roadmap .links button { font-size:12px }
+  .roadmap .mast .links>* { font-size:11px }
+}
+.roadmap :focus-visible { outline:3px solid #676bef; outline-offset:3px }
+.roadmap section { padding:42px 0 }
+.roadmap article, .roadmap aside, .roadmap div { min-width:0 }
+.roadmap h2 { margin:13px 0 17px }
+.roadmap p+h3 { margin-top:24px }
+.roadmap p { line-height:1.55 }
+.roadmap .coverStory, .roadmap #ask, .roadmap .editgrid { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center }
+.roadmap .coverStory h2 { font-size:clamp(50px,6.1vw,80px); letter-spacing:-.064em; line-height:1.008; margin:17px 0 20px }
+.roadmap .coverStory p { font-size:clamp(17px,1.52vw,20px) }
+.roadmap .drawing { position:relative; display:block; width:100%; margin:auto }
+.roadmap .drawing img { height:100%; max-height:363px }
+.roadmap .drawing:after { content:""; position:absolute; right:9px; bottom:9px; width:11px; height:11px; border:1.6px solid var(--b); border-radius:50%; opacity:.55 }
+.roadmap .drawing:before { content:""; position:absolute; right:4px; bottom:7px; transform:rotate(45deg); width:7px; height:1.6px; background:var(--b); opacity:.55 }
+.roadmap .drawing:hover { cursor:zoom-in }
+.roadmap .drawing:hover:after, .roadmap .drawing:hover:before { opacity:1 }
+.roadmap .links { margin-top:20px }
+.roadmap .mast .links { margin:0 }
+.roadmap .coverStory .links { margin-top:26px }
+.roadmap .kicker { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.roadmap .by, .roadmap #wc { font-size:14px }
+.roadmap .options { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 0 }
+.roadmap .options button { border:var(--rule); border-radius:25px; color:var(--k); font-size:14px; padding:9px 15px }
+.roadmap .options button[aria-pressed=true] { color:white; background:var(--b); border-color:var(--b) }
+.roadmap .options button:hover { border-color:var(--b); text-decoration:none }
+.roadmap blockquote { font:700 clamp(28px,2.52vw,36px)/1.16 "DM Sans"; letter-spacing:-.044em; margin:19px 0 }
+.roadmap .by { color:var(--g); margin:10px 0 14px; letter-spacing:-.02em }
+.roadmap .by a { font-size:inherit }
+.roadmap table { width:100%; border-collapse:collapse; font-size:15px; margin-bottom:18px }
+.roadmap td, .roadmap th { text-align:right; border-bottom:var(--rule); padding:10px 0 }
+.roadmap td:first-child, .roadmap th:first-child { text-align:left }
+.roadmap .kicker { flex-wrap:wrap }
+.roadmap .kicker h2 { margin:12px 0 5px }
+.roadmap .edit label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:bold; color:var(--g) }
+.roadmap select { background:white; border:var(--rule); border-radius:5px; max-width:76%; padding:7px 10px; color:var(--k); font-size:15px; font-weight:bold }
+.roadmap #ask { grid-template-columns:.85fr 1fr; gap:8% }
+.roadmap #ask .drawing { height:195px; margin-top:15px }
+.roadmap #ask>div+div { padding-left:7%; border-left:var(--rule) }
+.roadmap .edit, .roadmap .zoom { width:min(94vw,880px); padding:29px 38px }
+.roadmap .zoom img { height:auto; max-height:63vh }
+.roadmap .edit { width:min(95vw,960px) }
+.roadmap .editgrid { grid-template-columns:34% 1fr; align-items:start }
+.roadmap .edit label { display:block; color:var(--k) }
+.roadmap .edit textarea, .roadmap .edit select { display:block; max-width:100%; font-weight:400; border-radius:4px; margin:6px 0 13px }
+.roadmap .edit textarea { line-height:1.5 }
+.roadmap .edit .by { margin-top:12px }
+@media (max-width:1000px) {
+  .roadmap .mast .links { gap:13px }
+  .roadmap .links { gap:14px }
+  .roadmap .options button { padding:8px 11px }
+}
+@media (max-width:780px) {
+  .roadmap .coverStory, .roadmap #ask, .roadmap .editgrid { display:block }
+  .roadmap .mast .links { gap:6px }
+  .roadmap .coverStory h2 { font-size:clamp(36px,11vw,57px); margin:15px 0 }
+  .roadmap .coverStory .drawing { margin-top:19px; max-height:235px; height:55vw }
+  .roadmap .coverStory .links { margin-top:18px }
+  .roadmap .pill { padding:12px 17px }
+  .roadmap .links { gap:10px 15px }
+  .roadmap .options { gap:6px }
+  .roadmap .options button { font-size:13px; padding:8px 11px }
+  .roadmap section { padding:25px 0 }
+  .roadmap #ask>div+div { padding:24px 0 0; border-left:none; border-top:var(--rule); margin-top:24px }
+  .roadmap .kicker { gap:10px }
+  .roadmap .kicker button { font-size:12px }
+  .roadmap #ask .drawing { height:151px }
+  .roadmap .edit, .roadmap .zoom, .roadmap dialog { padding:18px }
+  .roadmap dialog h2 { font-size:31px }
+  .roadmap .editgrid>div+div { margin-top:21px }
+  .roadmap #out { height:240px }
+}
+@media (max-width:360px) {
+  .roadmap { width:calc(100% - 30px) }
+  .roadmap .options button { padding:7px 8px }
+  .roadmap .coverStory .links>* { font-size:13px }
+}
+.roadmap #case { padding-top:32px }
+.roadmap .coverStory h2 { font-size:clamp(47px,5.64vw,76px) }
+.roadmap .coverStory .by { margin:18px 0 0 }
+.roadmap .coverStory .drawing img { max-height:350px }
+.roadmap summary { cursor:pointer; list-style:none; font-size:15px; letter-spacing:-.025em; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px }
+.roadmap summary:after { content:"+"; font:700 21px "DM Sans"; color:var(--b) }
+.roadmap details[open] summary:after { content:"−" }
+.roadmap details p { margin:11px 0 2px }
+.roadmap #ask { grid-template-columns:39% 1fr; gap:5% }
+.roadmap #ask .drawing { height:178px }
+.roadmap .checks { display:flex; flex-wrap:wrap; gap:8px 15px; margin:15px 0 }
+.roadmap .checks label, .roadmap .edit .checks label { font-size:14px; cursor:pointer; font-weight:400 }
+.roadmap .checks input { margin-right:6px; vertical-align:middle; accent-color:var(--b); width:16px; height:16px }
+.roadmap .notice { background:var(--p); border-left:3px solid var(--b); font-size:14px; padding:11px; margin:10px 0 }
+.roadmap .edit { width:min(95vw,960px); padding:24px 30px }
+.roadmap .editgrid { grid-template-columns:36% 1fr }
+.roadmap .edit .by { font-size:13px }
+.roadmap .edit select { padding:8px 12px; margin:4px 0 9px }
+.roadmap .edit .checks { margin:9px 0 }
+.roadmap .edit .checks label { font-size:13px }
+.roadmap .edit label { margin-top:4px }
+.roadmap .edit #out { height:clamp(265px,44vh,480px) }
+.roadmap .jump { display:none }
+.roadmap .zoom p { margin-top:8px }
+@media (min-width:781px) and (max-width:1050px) {
+  .roadmap .coverStory h2 { font-size:5.7vw }
+}
+@media (max-width:780px) {
+  .roadmap #case { padding-top:23px }
+  .roadmap .coverStory h2 { font-size:clamp(36px,10.5vw,56px) }
+  .roadmap .coverStory h2 { font-size:clamp(33px,10vw,54px) }
+  .roadmap .coverStory .drawing { height:51vw; margin-top:15px }
+  .roadmap .coverStory .by { font-size:13px }
+  .roadmap .coverStory .links { margin-top:16px }
+  .roadmap .edit { padding:17px }
+  .roadmap .edit #out { height:260px }
+  .roadmap .jump { display:block }
+  .roadmap .edit .checks label { font-size:12px }
+}
+.roadmap #lab { padding-block:46px }
+.roadmap #ask .checks, .roadmap .editgrid .checks, .roadmap .half { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px }
+.roadmap .edit .checks label { font-size:12px; margin:0 }
+.roadmap .edit .checks input { width:14px; height:14px }
+.roadmap .half label { min-width:0 }
+.roadmap .edit { width:min(1040px,96vw) }
+.roadmap .editgrid { grid-template-columns:40% 1fr; gap:4% }
+.roadmap .edit h2 { margin:14px 0 18px }
+.roadmap .edit .preview { position:sticky; top:0; min-width:0 }
+.roadmap .edit select { padding:8px; margin-bottom:6px; font-size:13px; text-overflow:ellipsis }
+.roadmap .preview .notice { margin-top:0 }
+.roadmap .edit #out { height:clamp(246px,38vh,510px) }
+.roadmap .edit .links { margin-top:13px }
+.roadmap .excerpt, .roadmap .matrix h3 { overflow-wrap:anywhere; white-space:pre-wrap }
+.roadmap #ask h2 { font-size:clamp(43px,4.65vw,66px) }
+.roadmap #ask .options button { padding:8px 12px }
+.roadmap .checks label { display:flex; align-items:center }
+.roadmap .checks label input { flex-shrink:0 }
+.roadmap .checks { margin-top:18px }
+.roadmap .matrix>div { display:grid; grid-template-columns:39% 1fr; gap:5%; padding:22px 0; border-bottom:var(--rule) }
+.roadmap .matrix h3 { font-size:22px; margin:6px 0 }
+.roadmap .matrix p { margin:0 }
+@media (min-width:781px) and (max-width:1100px) {
+  .roadmap #ask .checks { display:flex }
+  .roadmap .edit .checks { display:flex }
+  .roadmap .edit { padding:23px }
+}
+@media (max-width:780px) {
+  .roadmap #lab { padding:25px 0 }
+  .roadmap #ask h2 { font-size:clamp(33px,10.2vw,53px) }
+  .roadmap #ask .checks, .roadmap .editgrid .checks { display:flex }
+  .roadmap .edit .preview { position:static }
+  .roadmap .edit #out { height:290px }
+  .roadmap .edit { padding:17px }
+  .roadmap .matrix>div { display:block }
+  .roadmap .matrix p { margin-top:10px }
+  .roadmap .matrix .options button { padding:8px 9px; font-size:12px }
+  .roadmap .zoom .kicker { gap:8px }
+  .roadmap .zoom .kicker button { font-size:12px }
+  .roadmap .edit .checks label { font-size:13px }
+}
+.roadmap figure { margin:0 }
+.roadmap figcaption { color:var(--g); font-size:13px; border-top:var(--rule); padding-top:12px; margin-top:12px }
+.roadmap .readgrid { display:grid; align-items:center; gap:4%; grid-template-columns:1fr 1fr }
+.roadmap .readgrid h2 { letter-spacing:-.061em; line-height:1.015; text-wrap:balance; font-size:clamp(43px,5vw,71px); margin:18px 0 }
+.roadmap .stand { font-size:clamp(17px,1.52vw,22px) }
+.roadmap .idx { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.roadmap .idx { border-top:var(--rule); margin-top:33px; padding-top:23px }
+.roadmap .idx p { max-width:62ch }
+.roadmap .idx>*:not(p) { flex-shrink:0 }
+.roadmap .idx button { font-size:16px }
+.roadmap .readgrid { align-items:stretch; grid-template-columns:1.72fr 1fr }
+.roadmap .readgrid aside { border-left:var(--rule); padding-left:8% }
+.roadmap .readgrid h2 { font-size:clamp(39px,5vw,72px); margin-bottom:6px }
+.roadmap .readgrid .drawing { height:clamp(235px,22vw,330px); margin-bottom:7px }
+.roadmap .readgrid h3 { margin:22px 0 12px }
+.roadmap .readgrid .by { margin-top:12px }
+.roadmap .readgrid .options button { padding:9px 13px }
+.roadmap .readgrid .by a { font-size:14px }
+.roadmap .readgrid .links { gap:15px }
+.roadmap #query { display:block; width:100%; margin:12px 0; padding:12px; border:var(--rule) }
+@media (max-width:1050px) {
+  .roadmap .readgrid { grid-template-columns:1.35fr 1fr }
+  .roadmap .idx { flex-wrap:wrap }
+  .roadmap .readgrid .options button { font-size:13px }
+}
+@media (max-width:780px) {
+  .roadmap section { padding:27px 0 }
+  .roadmap #case { padding-top:23px }
+  .roadmap .readgrid { display:flex; flex-direction:column; align-items:stretch; gap:25px }
+  .roadmap .readgrid h2 { font-size:clamp(32px,9vw,54px); margin:13px 0 14px; text-wrap:pretty }
+  .roadmap .readgrid .drawing { height:55vw; max-height:308px }
+  .roadmap .readgrid aside { border-left:0; border-top:var(--rule); padding:22px 0 0 }
+  .roadmap .idx { align-items:flex-start; flex-direction:column; gap:16px }
+  .roadmap .idx p { font-size:15px }
+  .roadmap .readgrid .stand { font-size:17px }
+  .roadmap .readgrid .links { flex-wrap:wrap }
+  .roadmap .mast .links { gap:12px }
+  .roadmap .mast .links>* { font-size:13px }
+}
+@media (max-width:370px) {
+  .roadmap .mast .links>* { font-size:12px }
+  .roadmap .readgrid .options button { padding:8px 11px }
+}
+.roadmap .edit .checks label { justify-content:flex-start }
+.roadmap .edit .checks label input { margin-right:8px }
+.roadmap .edit .checks label { display:flex; align-items:center }
+.roadmap .mast h1 { font-size:clamp(35px,3.54vw,51px) }
+.roadmap .mast .links { flex-shrink:0 }
+.roadmap #invite .coverStory { grid-template-columns:1fr 1fr; gap:4% }
+.roadmap #invite .coverStory h2 { font-size:clamp(54px,5.75vw,77px); line-height:1.015; letter-spacing:-.062em; text-wrap:pretty }
+.roadmap #invite .drawing { height:clamp(285px,29vw,412px) }
+.roadmap #invite .drawing img { max-height:100% }
+.roadmap #invite p { max-width:48ch }
+.roadmap #case .readgrid { grid-template-columns:1.64fr 1fr }
+.roadmap #case .readgrid aside { padding-left:7% }
+.roadmap #case .options { gap:6px }
+.roadmap #case .options button { padding:9px 11px; font-size:13px }
+.roadmap #case .drawing { height:clamp(250px,23.5vw,350px) }
+.roadmap #case .readgrid h2 { font-size:clamp(43px,4.7vw,68px); margin-top:16px }
+.roadmap .response { margin-top:18px; padding:12px 14px; font-size:15px; line-height:1.48; background:var(--p); border-left:3px solid var(--b) }
+.roadmap .idx .options { margin:0 }
+.roadmap .idx .options button { font-size:14px }
+.roadmap #query, .roadmap #copyMessage textarea { font-size:15px; display:block; width:100%; padding:10px; border:var(--rule); background:white; line-height:1.5; margin:6px 0; resize:vertical }
+.roadmap #copyMessage { font-size:13px }
+.roadmap #copyMessage { margin:12px 0 }
+.roadmap #ask .guide { margin:20px 0 8px }
+.roadmap #ask .drawing { margin-top:19px }
+.roadmap #ask .options { gap:10px }
+.roadmap .edit details .excerpt { max-height:190px; overflow:auto; white-space:pre-line; overflow-wrap:anywhere }
+.roadmap .edit .checks { margin-top:14px }
+@media (min-width:781px) and (max-width:1050px) {
+  .roadmap .mast h1 { font-size:30px }
+  .roadmap .mast .links { gap:11px }
+  .roadmap .mast .links>* { font-size:13px }
+  .roadmap #case .readgrid { grid-template-columns:1.2fr 1fr }
+  .roadmap #invite .coverStory h2 { font-size:47px }
+  .roadmap #invite .coverStory { grid-template-columns:1.15fr 1fr }
+}
+@media (max-width:780px) {
+  .roadmap .mast h1 { font-size:clamp(24px,6.65vw,37px) }
+  .roadmap #case .readgrid h2 { font-size:clamp(31px,9vw,54px) }
+  .roadmap #case .drawing, .roadmap #invite .drawing { height:56vw; max-height:320px }
+  .roadmap #invite .coverStory h2 { font-size:clamp(38px,11vw,61px) }
+  .roadmap #invite .coverStory { display:flex; flex-direction:column; align-items:stretch; gap:23px }
+  .roadmap #case .readgrid aside { padding-left:0 }
+  .roadmap .idx .options button, .roadmap #case .options button { font-size:12px; padding:9px 11px }
+  .roadmap .idx .options { gap:6px }
+  .roadmap #ask .options { gap:6px }
+}
+@media (max-width:365px) {
+  .roadmap #case .options button, .roadmap .idx .options button { font-size:11px; padding:8px 7px }
+}
+.roadmap #case .drawing { height:clamp(222px,23vw,324px); margin:0 }
+.roadmap #case .readgrid aside { display:flex; flex-direction:column; justify-content:center }
+.roadmap #case .response { min-height:84px }
+.roadmap #case .readgrid aside>.links:last-child { padding-top:16px; border-top:var(--rule) }
+.roadmap #case .readgrid aside>.links:last-child button { color:var(--k); font-size:14px }
+.roadmap #invite .coverStory h2 { font-size:clamp(47px,5.25vw,72px) }
+.roadmap #invite .coverStory p+p { margin-top:13px; font-size:17px }
+.roadmap #invite figcaption { font-size:13px; text-align:center }
+.roadmap #ask .options { gap:6px }
+.roadmap #ask .options button { padding:9px 13px; font-size:14px }
+.roadmap .taskrows button { width:100%; display:flex; align-items:center; gap:15px; padding:11px 0; font-size:17px; border-bottom:var(--rule); color:var(--k) }
+.roadmap .taskrows span { font-size:12px; color:var(--g) }
+.roadmap .taskrows button[aria-pressed=true], .roadmap .taskrows b { color:var(--b) }
+.roadmap .taskrows b { margin-left:auto }
+.roadmap #ask .drawing { height:210px }
+.roadmap :focus-visible { outline:2px solid var(--b); outline-offset:3px }
+@media (min-width:781px) and (max-width:1080px) {
+  .roadmap #case .readgrid { grid-template-columns:1.22fr 1fr }
+  .roadmap #case .options button { font-size:12px; padding:8px }
+  .roadmap #case .links>* { font-size:14px }
+  .roadmap #case .readgrid h2 { font-size:4.7vw }
+}
+@media (max-width:780px) {
+  .roadmap #case .drawing { height:54vw; max-height:291px }
+  .roadmap #invite .coverStory h2 { font-size:clamp(34px,9vw,54px) }
+  .roadmap #invite .coverStory p+p { font-size:16px }
+  .roadmap #case .response { min-height:0 }
+  .roadmap #case .readgrid aside { display:block }
+  .roadmap #ask .options button { font-size:13px; padding:8px 10px }
+  .roadmap #ask .drawing { height:156px }
+}
+@media (max-width:359px) {
+  .roadmap #case .readgrid h2 { font-size:8.7vw }
+}
+.roadmap #invite .coverStory { grid-template-columns:0.87fr 1.13fr; align-items:center }
+.roadmap #invite .coverStory h2 { font-size:clamp(54px,6.45vw,95px); line-height:1.02; text-wrap:balance }
+.roadmap #invite .coverStory h2 em { display:block }
+.roadmap #invite .drawing { height:clamp(216px,26vw,350px) }
+.roadmap #invite figcaption { font-size:13px; margin-top:12px }
+.roadmap #case .readgrid { grid-template-columns:1.37fr 1fr }
+.roadmap #case .readgrid h2 { font-size:clamp(46px,5.15vw,72px); line-height:1 }
+.roadmap #case h2 em { display:block }
+.roadmap #case .drawing { height:clamp(210px,20vw,288px) }
+.roadmap #case .readgrid aside { gap:0; justify-content:center }
+.roadmap #case .readgrid h3 { margin:21px 0 0 }
+.roadmap #case .options { margin:10px 0 22px; gap:8px }
+.roadmap #case .options button { font-size:15px; padding:10px 17px }
+.roadmap #case .response { margin:16px 0 0; min-height:70px }
+.roadmap #case .links { gap:17px }
+.roadmap #case .links>* { font-size:15px }
+.roadmap #chain h2, .roadmap #guide h2 { font-size:clamp(44px,5vw,71px); letter-spacing:-.063em; line-height:1.04; margin:16px 0 }
+.roadmap .four { display:grid; grid-template-columns:repeat(4,1fr); margin:29px 0 21px }
+.roadmap .four article { border-left:var(--rule); padding:0 7%; display:flex; flex-direction:column; justify-content:flex-start; min-width:0 }
+.roadmap .four article:first-child { padding-left:0; border-left:0 }
+.roadmap .four article:last-child { padding-right:0 }
+.roadmap .four .drawing { height:clamp(128px,12.5vw,175px); margin:0 auto 17px }
+.roadmap .four h3 { font-size:clamp(21px,2.1vw,30px); margin:13px 0 10px }
+.roadmap .four p { font-size:16px; flex:1 }
+.roadmap .four .links { gap:14px }
+.roadmap .four .links button { font-size:14px }
+.roadmap .four .links button+button { color:var(--k) }
+.roadmap #chain .stand { max-width:70ch }
+.roadmap .step { font:700 clamp(19px,1.8vw,27px) "DM Sans"; color:var(--k); display:flex; align-items:center; width:100%; gap:11px; padding:5px 0 11px; letter-spacing:-.043em; border-bottom:2px solid transparent }
+.roadmap .step span { font:500 13px Inter; color:var(--g) }
+.roadmap .step b { font-size:20px; margin-left:auto; color:var(--b) }
+.roadmap .step[aria-pressed=true] { color:var(--b); border-color:var(--b) }
+.roadmap .layer, .roadmap #guide { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:6% }
+.roadmap .layer { border-top:var(--rule); padding:24px 0 0; margin-top:24px }
+.roadmap .layer aside, .roadmap #guide aside { padding-left:7%; border-left:var(--rule) }
+.roadmap .layer p { font-size:16px; margin-top:7px }
+.roadmap .layer h3 { margin:11px 0 5px }
+.roadmap .layer .links { margin-top:13px }
+.roadmap .layer .links>* { font-size:14px }
+.roadmap .quote { border-left:3px solid var(--b); padding-left:16px; margin-top:24px }
+.roadmap .quote p { margin-top:7px }
+.roadmap #guide details { border-bottom:var(--rule); padding:19px 0 }
+.roadmap #guide summary { font-size:18px }
+.roadmap #guide .drawing { height:146px; margin-top:22px }
+.roadmap #guide .links>* { font-size:15px }
+.roadmap #ask .options { margin:19px 0 }
+@media (min-width:781px) and (max-width:1100px) {
+  .roadmap .step { gap:6px; font-size:17px }
+  .roadmap .step span { font-size:11px }
+  .roadmap .step b { font-size:15px }
+  .roadmap .four article { padding:0 5% }
+  .roadmap #case .readgrid { grid-template-columns:1.15fr 1fr }
+  .roadmap #case .options button { padding:9px 11px; font-size:13px }
+  .roadmap #case .readgrid h2 { font-size:5.2vw }
+  .roadmap #case .links>* { font-size:13px }
+  .roadmap #invite .coverStory h2 { font-size:6.25vw }
+  .roadmap .four .links { display:grid; gap:8px }
+}
+@media (max-width:780px) {
+  .roadmap #case .readgrid h2, .roadmap #invite .coverStory h2, .roadmap #chain h2, .roadmap #guide h2 { font-size:clamp(38px,10.8vw,57px) }
+  .roadmap #invite .coverStory { gap:10px }
+  .roadmap #invite .drawing { height:49vw; max-height:251px }
+  .roadmap #case .drawing { height:57vw; max-height:300px }
+  .roadmap #case .options button { padding:9px 13px; font-size:14px }
+  .roadmap .four { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 0 }
+  .roadmap .four article:nth-child(odd) { padding:0 8% 0 0; border:none }
+  .roadmap .four article:nth-child(even) { padding:0 0 0 8% }
+  .roadmap .four .drawing { height:26vw; max-height:141px; margin-bottom:9px }
+  .roadmap .step { font-size:clamp(16px,4.35vw,22px); gap:4px }
+  .roadmap .step span { font-size:11px }
+  .roadmap .step b { font-size:14px }
+  .roadmap #guide, .roadmap .layer { display:block }
+  .roadmap .four p { font-size:15px }
+  .roadmap .layer aside, .roadmap #guide aside { margin-top:18px; padding:18px 0 0; border:0; border-top:var(--rule) }
+  .roadmap #chain .kicker { gap:10px; flex-wrap:wrap }
+  .roadmap #chain .kicker button { font-size:13px }
+  .roadmap #invite .idx { gap:12px; justify-content:flex-start }
+  .roadmap #invite .idx small { width:100% }
+  .roadmap #invite .idx button { font-size:14px }
+}
+@media (max-width:390px) {
+  .roadmap .step { font-size:16px }
+  .roadmap .step b { display:none }
+  .roadmap .four article .step span { font-size:10px }
+  .roadmap #case .options button { font-size:13px; padding:8px 10px }
+  .roadmap .mast .links>* { font-size:12px }
+  .roadmap #case .links>* { font-size:13px }
+}
+.roadmap #invite .taskrows { margin-top:15px }
+.roadmap #invite .coverStory h2 { font-size:clamp(44px,5.3vw,75px) }
+.roadmap #case .options button { padding:9px 13px; font-size:14px }
+.roadmap #query { font:inherit; border:var(--rule); padding:10px; width:100% }
+@media (max-width:780px) {
+  .roadmap #invite .coverStory h2 { font-size:clamp(40px,11vw,57px) }
+  .roadmap #case .options button { font-size:13px; padding:8px 10px }
+  .roadmap .mast .links { flex-wrap:wrap; gap:12px }
+  .roadmap #chain h2 { max-width:14ch }
+}
+.roadmap #case .readgrid { grid-template-columns:1.26fr 1fr }
+.roadmap #case .readgrid h2 { font-size:clamp(44px,5.1vw,70px) }
+.roadmap #case .drawing { height:clamp(245px,23vw,324px) }
+.roadmap #case .stand { font-size:19px; line-height:1.42; font-weight:600; letter-spacing:-.03em }
+.roadmap #case .kicker { margin:17px 0 0; flex-wrap:wrap; gap:5px }
+.roadmap #case .kicker h3 { margin:0; font-size:24px }
+.roadmap #case .kicker button { font-size:14px }
+.roadmap #case .links .pill { padding:13px 17px }
+.roadmap #case .options { margin-bottom:16px }
+.roadmap #paths { padding:21px 0 }
+.roadmap #paths .idx { margin:0; padding:0; border:none; gap:15px; display:flex; flex-wrap:wrap; justify-content:space-between }
+.roadmap #paths button { font-size:15px; color:var(--k) }
+.roadmap #paths span { margin-right:5px; color:var(--b); font-size:12px }
+.roadmap #lab { display:grid; grid-template-columns:1.2fr 1fr; gap:6%; align-items:center }
+.roadmap #lab .drawing { height:clamp(190px,18vw,245px) }
+.roadmap #lab h2 { margin:15px 0 12px; font-size:clamp(42px,4.6vw,67px) }
+.roadmap #lab p:not(.by) { font-size:18px }
+.roadmap #lab .options { margin:22px 0 12px }
+.roadmap #lab aside p { text-align:center }
+.roadmap form input { padding:11px; width:100%; margin-top:6px; border:var(--rule) }
+.roadmap #ask .options { flex-wrap:wrap }
+.roadmap .excerpt { white-space:pre-line }
+.roadmap .edit .preview { align-self:start; position:sticky; top:0 }
+.roadmap #guide .drawing { height:215px }
+.roadmap #guide .links { margin-bottom:9px }
+@media (min-width:781px) and (max-width:1060px) {
+  .roadmap #case .readgrid { grid-template-columns:1.02fr 1fr }
+  .roadmap #case .options button { padding:8px 11px; font-size:13px }
+  .roadmap #case .readgrid h2 { font-size:5vw }
+  .roadmap #case .links>* { font-size:14px }
+  .roadmap .mast .links { gap:12px }
+  .roadmap .mast .links>* { font-size:13px }
+  .roadmap .mast h1 { font-size:32px }
+  .roadmap #case .stand { font-size:17px }
+}
+@media (max-width:780px) {
+  .roadmap #case .readgrid h2, .roadmap #lab h2 { font-size:clamp(36px,10.6vw,55px) }
+  .roadmap #case .drawing { height:54vw; max-height:300px }
+  .roadmap #case .stand { font-size:17px }
+  .roadmap #case .readgrid aside { margin-top:8px }
+  .roadmap #case .links>* { font-size:14px }
+  .roadmap #lab { display:block }
+  .roadmap #lab aside { margin-top:20px }
+  .roadmap #paths .idx { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+  .roadmap #paths .idx small { grid-column:1/-1 }
+  .roadmap #paths .idx button { font-size:14px }
+  .roadmap #guide .drawing { height:162px }
+  .roadmap .edit .preview { position:static }
+  .roadmap #case .links .pill { padding:11px 14px }
+}
+@media (max-width:390px) {
+  .roadmap #paths .idx button { font-size:13px }
+  .roadmap #paths span { margin-right:0 }
+  .roadmap #case .links>* { font-size:13px }
+  .roadmap .mast .links { gap:8px }
+  .roadmap .mast .links>* { font-size:12px }
+  .roadmap #case .options button { padding:8px 10px; font-size:13px }
+}
+@media (max-width:780px) {
+  .roadmap #ask .options { display:grid; grid-template-columns:repeat(3,1fr) }
+  .roadmap #ask .options button { text-align:center }
+}
+.roadmap #invite .coverStory { grid-template-columns:1fr 1.05fr }
+.roadmap #invite .coverStory h2 { font-size:clamp(55px,5.75vw,79px); line-height:1.02 }
+.roadmap #invite .drawing { height:clamp(265px,28vw,380px) }
+.roadmap #case .drawing { height:clamp(230px,20vw,290px); margin:18px 0 }
+.roadmap #case .readgrid { grid-template-columns:1.17fr 1fr }
+.roadmap #case .readgrid h2 { font-size:clamp(48px,5.5vw,77px) }
+.roadmap #case .stand { font-weight:400; line-height:1.48; max-width:49ch }
+.roadmap .kicker button { font-size:14px }
+.roadmap .kicker { flex-wrap:wrap }
+.roadmap #case .by { font-size:13px; line-height:1.5; margin:12px 0 0 }
+.roadmap .step span { font-size:15px }
+.roadmap .step[aria-pressed=true] span { color:var(--b) }
+.roadmap .todo { border-top:var(--bold); margin:17px 0 0 }
+.roadmap .todo label { display:flex; align-items:flex-start; gap:11px; cursor:pointer; font-size:16px; padding:12px 0; border-bottom:var(--rule); font-weight:450; line-height:1.4; margin:0 }
+.roadmap .todo input { accent-color:var(--b); width:18px; height:18px; flex-shrink:0; margin:3px 0 0 }
+.roadmap .todo input:checked+span { color:var(--b); text-decoration:line-through }
+.roadmap #archive h2 { font-size:clamp(41px,5vw,68px); margin:16px 0 23px }
+.roadmap .entry { display:grid; grid-template-columns:15% 16% 1fr 15%; gap:3%; align-items:center; border-top:var(--rule); padding:20px 0 }
+.roadmap .entry .drawing { height:115px; margin:0 }
+.roadmap .entry p { font-size:15px; margin-top:6px }
+.roadmap .entry h3 { margin-top:7px }
+.roadmap .entry b { font:700 30px "DM Sans"; letter-spacing:-.05em }
+.roadmap .entry .links { display:grid; margin:0 }
+@media (min-width:781px) and (max-width:1070px) {
+  .roadmap #case .readgrid h2, .roadmap #invite .coverStory h2 { font-size:5.2vw }
+  .roadmap .step { gap:5px; font-size:18px }
+  .roadmap .step span { font-size:12px }
+  .roadmap #case .drawing { height:22vw }
+  .roadmap .entry { grid-template-columns:15% 13% 1fr 17% }
+  .roadmap .entry small { letter-spacing:.04em }
+  .roadmap .entry .links button { font-size:13px }
+}
+@media (max-width:780px) {
+  .roadmap #case .readgrid h2, .roadmap #invite .coverStory h2 { font-size:clamp(38px,10.6vw,57px) }
+  .roadmap #case .drawing, .roadmap #invite .drawing { height:53vw; max-height:300px }
+  .roadmap #case .kicker { gap:9px }
+  .roadmap .kicker button { font-size:13px }
+  .roadmap .step { gap:5px; font-size:clamp(16px,4.1vw,21px) }
+  .roadmap .step span { font-size:11px }
+  .roadmap #case .options button { font-size:13px; padding:8px 10px }
+  .roadmap .todo label { font-size:15px }
+  .roadmap .entry { display:grid; grid-template-columns:26% 1fr; gap:10px 6% }
+  .roadmap .entry>div:first-child, .roadmap .entry>small { grid-column:1/-1; display:flex; gap:18px; align-items:center }
+  .roadmap .entry .links, .roadmap .entry>button:not(.drawing) { grid-column:1/-1; display:flex; gap:14px }
+  .roadmap .entry button { font-size:14px }
+  .roadmap .entry .drawing { height:88px }
+  .roadmap .entry b { font-size:24px }
+  .roadmap .entry h3 { font-size:21px }
+  .roadmap #archive .idx { flex-wrap:wrap; gap:14px }
+  .roadmap #invite .idx { flex-wrap:wrap }
+  .roadmap #ask .options { display:flex }
+}
+@media (max-width:390px) {
+  .roadmap .step b { display:none }
+  .roadmap #case .options button { font-size:12px; padding:8px }
+  .roadmap .mast .links { flex-wrap:wrap; gap:9px }
+  .roadmap .step { flex-wrap:wrap }
+  .roadmap #case .kicker button { font-size:12px }
+}
+.roadmap dialog:not([open]) { display:none!important }
+.roadmap .feature { width:min(94vw,720px) }
+.roadmap .feature .drawing { height:170px; margin:12px auto }
+.roadmap .feature p { font-size:16px }
+.roadmap .feature .quote { margin:18px 0 }
+.roadmap #case .readgrid, .roadmap .testgrid { display:grid; grid-template-columns:1.04fr 1fr; gap:4%; align-items:center }
+.roadmap #case .readgrid aside, .roadmap .testgrid aside { min-width:0; border-left:var(--rule); padding:16px 0 16px 7% }
+.roadmap #case .readgrid h2, .roadmap .testgrid h2 { font-size:clamp(46px,5.55vw,82px); margin:16px 0 12px; line-height:1.01 }
+.roadmap #case .readgrid h2 em { display:inline }
+.roadmap #case .readgrid .drawing, .roadmap .testgrid .drawing { height:clamp(205px,21vw,305px); margin:15px 0 }
+.roadmap #case .readgrid .stand, .roadmap .testgrid .stand { font-size:clamp(17px,1.52vw,22px); line-height:1.45; max-width:47ch }
+.roadmap #case .readgrid h3, .roadmap .testgrid h3 { margin:8px 0 14px; font-size:clamp(29px,2.85vw,42px); line-height:1.065 }
+.roadmap #case .options, .roadmap #lab .options { flex-wrap:wrap; gap:6px; margin:18px 0 23px }
+.roadmap #case .options button, .roadmap #lab .options button { padding:10px 15px; font-size:14px }
+.roadmap .rubric, .roadmap .stage { color:var(--b); font-weight:700; font-size:14px }
+.roadmap .gate { border-top:var(--rule); margin:17px 0 0; padding-top:13px; font-size:15px }
+.roadmap .gate p { margin:4px 0 0 }
+.roadmap #case .links, .roadmap #lab .links { margin-top:20px; gap:14px }
+.roadmap #invite .coverStory p { max-width:39ch }
+.roadmap #invite .drawing { margin:0 }
+.roadmap #invite .coverStory figcaption { color:var(--g); text-align:center }
+.roadmap #chain h2 { font-size:clamp(44px,4.6vw,68px) }
+.roadmap .stage { font-size:13px; letter-spacing:-.01em; margin-top:8px; color:var(--g) }
+.roadmap .step[aria-pressed=true]+.stage { color:var(--b) }
+.roadmap .navline { display:flex; justify-content:space-between; margin-top:26px; border-top:var(--rule); padding-top:15px; color:var(--g); font-size:14px }
+.roadmap .testgrid h3 { margin-top:19px }
+.roadmap .decisions { margin:18px 0; border-top:var(--bold) }
+.roadmap .decisions button { display:flex; align-items:center; width:100%; padding:11px 6px; border-bottom:var(--rule); font-size:18px; gap:15px; color:var(--k) }
+.roadmap .decisions span { font-size:12px; color:var(--g) }
+.roadmap .decisions b { margin-left:auto; color:var(--b) }
+.roadmap .decisions button:hover { background:var(--p) }
+.roadmap #reaction { margin-top:16px; background:var(--p); padding:16px }
+.roadmap #reaction b { color:var(--b) }
+.roadmap #reaction h3 { font-size:25px }
+.roadmap #reaction p+p { margin-top:10px }
+.roadmap #lab .by { margin-top:14px; font-size:13px }
+.roadmap .rmselect { display:grid; grid-template-columns:1fr 1fr; gap:15px }
+.roadmap .rmselect label { font-size:13px; font-weight:bold }
+.roadmap .rmselect select { margin-top:5px; width:100%; display:block; padding:11px 9px; border:var(--rule); color:var(--k); font-size:16px; background:white }
+.roadmap #archive .options { margin:10px 0 23px; flex-wrap:wrap }
+.roadmap .kicker { flex-wrap:wrap }
+.roadmap .idx { flex-wrap:wrap }
+.roadmap #query { width:100%; padding:10px; margin:8px 0 12px; border:var(--rule) }
+.roadmap .mast .links { flex-wrap:wrap }
+.roadmap .feature .drawing img { margin:0 }
+.roadmap .rmselect>* { min-width:0 }
+.roadmap .edit .rmselect select { font-size:14px }
+@media (min-width:781px) and (max-width:1120px) {
+  .roadmap #case .options button, .roadmap #lab .options button { padding:8px 10px; font-size:12px }
+  .roadmap .step { flex-wrap:wrap }
+  .roadmap .mast .links { gap:12px }
+  .roadmap #case .links>*, .roadmap #lab .links>* { font-size:13px }
+  .roadmap .testgrid .links { flex-wrap:wrap }
+  .roadmap .rmselect select { font-size:14px }
+}
+@media (max-width:780px) {
+  .roadmap #case .readgrid, .roadmap .testgrid { display:block }
+  .roadmap #case .readgrid aside, .roadmap .testgrid aside { margin-top:20px; padding:20px 0 0; border-left:none; border-top:var(--rule) }
+  .roadmap #case .readgrid h2, .roadmap .testgrid h2, .roadmap #chain h2 { font-size:clamp(35px,10.4vw,55px) }
+  .roadmap #case .readgrid .drawing, .roadmap .testgrid .drawing { height:47vw; max-height:250px }
+  .roadmap #case .readgrid .stand, .roadmap .testgrid .stand { font-size:17px }
+  .roadmap #case .options button, .roadmap #lab .options button, .roadmap #archive .options button { padding:8px 11px; font-size:12px }
+  .roadmap .kicker { gap:10px }
+  .roadmap .kicker button { font-size:12px }
+  .roadmap #case .options, .roadmap #lab .options, .roadmap #archive .options { gap:6px; flex-wrap:wrap }
+  .roadmap .mast .links { gap:8px 14px }
+  .roadmap .mast .links>* { font-size:13px }
+  .roadmap .mast h1 { font-size:32px }
+  .roadmap .rmselect select { font-size:14px; padding:10px 4px }
+  .roadmap .rmselect { gap:8px }
+  .roadmap .stage { font-size:12px }
+  .roadmap #lab .links>* { font-size:13px }
+  .roadmap .feature .drawing { height:135px }
+  .roadmap .four .step { flex-wrap:wrap }
+  .roadmap #invite .coverStory figcaption { font-size:12px }
+  .roadmap .entry>div:first-child { gap:8px }
+}
+@media (max-width:400px) {
+  .roadmap #case .options button, .roadmap #archive .options button { font-size:11px; padding:8px 7px }
+  .roadmap .mast .links>* { font-size:12px }
+  .roadmap .kicker small { font-size:10px }
+  .roadmap .step span { display:none }
+  .roadmap .mast .links { gap:8px 12px }
+}
+.roadmap #lab { display:block }
+.roadmap #lab aside p { text-align:left }
+.roadmap #lab aside p:not(.by) { font-size:16px }
+.roadmap #case .readgrid aside>.links:last-child button.pill { color:white }
+.roadmap #case .readgrid aside>.links:last-child button:not(.pill) { color:var(--b) }
+.roadmap #lab .drawing { height:clamp(195px,20vw,273px) }
+.roadmap #lab h2 { font-size:clamp(46px,5.55vw,82px) }
+@media (max-width:780px) {
+  .roadmap #lab h2 { font-size:clamp(35px,10.4vw,55px) }
+  .roadmap #lab .drawing { height:49vw; max-height:274px }
+}
+.roadmap #case .readgrid h2 { margin-bottom:5px }
+.roadmap #case .readgrid .drawing { height:clamp(195px,19.5vw,287px); margin:7px 0 2px }
+.roadmap .figrow, .roadmap .paths, .roadmap .topcmp, .roadmap .switchesRM { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+.roadmap .figrow { font-size:13px; border-top:var(--rule); padding:10px 0; color:var(--g) }
+.roadmap .figrow button { font-size:13px }
+.roadmap .paths { margin:28px 0 -12px; padding-top:18px; border-top:var(--rule) }
+.roadmap #case .paths .options { margin:0 }
+.roadmap .paths>button { font-size:14px }
+.roadmap #directions h2, .roadmap #review h2, .roadmap #matrix h2 { font-size:clamp(40px,4.7vw,68px); margin:16px 0 24px }
+.roadmap .tri { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:30px 0 }
+.roadmap .tri article { display:flex; flex-direction:column; padding:0 6%; border-left:var(--rule) }
+.roadmap .tri article:first-child { padding-left:0; border-left:none }
+.roadmap .tri article:last-child { padding-right:0 }
+.roadmap .tri .drawing { height:clamp(135px,14vw,200px); margin:20px auto }
+.roadmap .tri h3 { margin:0 0 14px }
+.roadmap .tri p { flex:1 }
+.roadmap .prereq { border-top:var(--rule); padding-top:12px; margin:17px 0 0; font-size:15px; min-height:110px }
+.roadmap .prereq b { display:block; color:var(--b); margin-bottom:4px }
+.roadmap .tri .links, .roadmap .panes .links, .roadmap #matrix>.links, .roadmap #review .links { margin-top:20px; gap:12px 19px }
+.roadmap #invite .idx b { max-width:62ch }
+.roadmap .topcmp { margin:14px 0 }
+.roadmap .topcmp .rmselect { width:min(100%,425px) }
+.roadmap #matrix .options, .roadmap #review .options, .roadmap .mapdialog .options { flex-wrap:wrap; gap:6px; margin:10px 0 14px }
+.roadmap .switchesRM .options button, .roadmap .mapdialog .options button, .roadmap #review .options button { padding:9px 14px; font-size:14px }
+.roadmap .panes { display:grid; grid-auto-flow:column; grid-auto-columns:max(242px,calc(100% / var(--cols))); overflow:auto; margin-top:12px; border-block:var(--rule); padding:26px 0; scroll-snap-type:x proximity }
+.roadmap .panes article { padding:0 21px; border-left:var(--rule); display:flex; flex-direction:column; scroll-snap-align:start }
+.roadmap .panes article:first-child { border:0; padding-left:0 }
+.roadmap .panes article:last-child { padding-right:0 }
+.roadmap .panes p { flex:1 }
+.roadmap .panes h3 { margin:12px 0 }
+.roadmap .panes small { font-size:10px }
+.roadmap .twocol { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center }
+.roadmap .twocol article { min-width:0 }
+.roadmap .twocol aside { padding-left:8%; border-left:var(--rule) }
+.roadmap .twocol .drawing { height:225px; margin:10px 0 18px }
+.roadmap .twocol select { display:block; border:var(--rule); font-size:17px; width:100%; margin:7px 0 15px; padding:12px; background:white }
+.roadmap .twocol label { font-weight:bold; font-size:14px }
+.roadmap .twocol .todo label { font-weight:450; font-size:16px }
+.roadmap #progress { margin-top:12px }
+.roadmap .mapdialog { width:min(94vw,800px) }
+.roadmap .bridgeMap { position:relative }
+.roadmap .bridgeMap img { height:auto; max-height:none }
+.roadmap .bridgeMap button { width:32px; height:32px; border-radius:50%; border:2px solid var(--b); background:white; position:absolute; transform:translate(-50%,-50%); text-align:center; box-shadow:0 0 0 3px #ffffffb0 }
+.roadmap .bridgeMap button[aria-pressed=true] { background:var(--b); color:white }
+.roadmap .mapdialog h3 { margin:10px 0 }
+.roadmap .picklist { max-height:160px; overflow:auto }
+.roadmap .picklist label { display:block; font-size:13px; padding:6px 0 }
+.roadmap .picklist input { margin-right:5px }
+.roadmap .idx, .roadmap .links, .roadmap #ask .options { flex-wrap:wrap }
+.roadmap .idx { gap:15px }
+.roadmap #review .links>*, .roadmap .tri .links>* { font-size:14px }
+.roadmap #ask .options button { font-size:14px }
+@media (min-width:781px) and (max-width:1050px) {
+  .roadmap .prereq { min-height:135px }
+  .roadmap .tri .links { gap:7px }
+  .roadmap .tri .links>* { font-size:13px }
+  .roadmap .twocol aside { padding-left:5% }
+  .roadmap .mast .links { gap:10px }
+  .roadmap .mast .links>* { font-size:13px }
+  .roadmap .panes { grid-auto-columns:max(230px,calc(100% / var(--cols))) }
+}
+@media (max-width:780px) {
+  .roadmap #case .readgrid .drawing { height:45vw; max-height:270px }
+  .roadmap .figrow, .roadmap .figrow button { font-size:11px }
+  .roadmap .paths { margin:22px 0 0; padding-top:15px }
+  .roadmap .paths small { width:100% }
+  .roadmap .paths>button { font-size:13px }
+  .roadmap #case .paths .options button { font-size:12px; padding:9px }
+  .roadmap .tri, .roadmap .twocol { display:block }
+  .roadmap .tri article, .roadmap .tri article:first-child, .roadmap .tri article:last-child { padding:20px 0; border:none; border-top:var(--rule); display:block }
+  .roadmap .tri { margin:14px 0 0 }
+  .roadmap .tri .drawing { height:40vw; max-height:225px }
+  .roadmap .prereq { min-height:0 }
+  .roadmap .twocol aside { border:0; border-top:var(--rule); padding:20px 0 0; margin-top:20px }
+  .roadmap .twocol .drawing { height:42vw; max-height:250px }
+  .roadmap #directions h2, .roadmap #matrix h2, .roadmap #review h2 { font-size:clamp(35px,10.4vw,55px); margin:16px 0 }
+  .roadmap .panes { grid-auto-columns:100%; grid-auto-flow:row; gap:18px; padding:13px 0 }
+  .roadmap .panes article { border:none; border-top:var(--rule); padding:16px 0 0 }
+  .roadmap .panes .links { margin-top:10px }
+  .roadmap .panes article:first-child { padding:0 }
+  .roadmap .switchesRM .options button, .roadmap #review .options button, .roadmap .mapdialog .options button, .roadmap #ask .options button { font-size:12px; padding:8px 10px }
+  .roadmap .switchesRM { gap:0 }
+  .roadmap #matrix .options { margin:5px 0 }
+  .roadmap .idx { gap:13px }
+  .roadmap #matrix>.links button, .roadmap .idx button { font-size:13px }
+  .roadmap #matrix>.links .pill { padding:10px 15px }
+  .roadmap .mapdialog .bridgeMap button { height:27px; width:27px; font-size:13px }
+  .roadmap .entry .links { flex-wrap:wrap }
+  .roadmap #invite .idx b { font-size:15px }
+  .roadmap #archive .entry .links button { font-size:13px }
+}
+/* Reader controls and the canonical planning transcript. */
+.roadmap { overflow-wrap:anywhere }
+.roadmap .mast, .roadmap .kicker { flex-wrap:wrap }
+.roadmap .mast .links, .roadmap select { max-width:100% }
+.roadmap .drawing img, .roadmap .bridgeMap img { margin:0 }
+.roadmap section, .roadmap #planning, .roadmap #planning [id] { scroll-margin-top:82px }
+.roadmap .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.roadmap .edit .excerpt { white-space:pre-wrap; max-height:30vh; overflow:auto }
+.roadmap .picklist { padding:5px }
+.roadmap .panes :focus-visible { outline-offset:-2px }
+.roadmap button:disabled { cursor:default }
+.roadmap #planning { padding:24px 0; overflow:auto }
+.roadmap summary { font-weight:700; cursor:pointer }
+.roadmap #planning :is(h2,h3,h4) { margin-top:1.5em }
+.roadmap #planning p { margin:1em 0 }
+.roadmap #planning .core-table { overflow:auto }
+.roadmap #planning table { border-collapse:collapse; font-size:15px }
+.roadmap #planning :is(th,td) { text-align:left; vertical-align:top; padding:10px; border-bottom:var(--rule) }
+.roadmap #planning th { background:var(--p) }
+@media (scripting:none) {
+  .roadmap section, .roadmap .mast nav { display:none }
+  .roadmap noscript { display:block; margin-top:1.5rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  .roadmap * { animation:none; transition:none; scroll-behavior:auto }
+}
+.roadmap .brief .drawing { height:145px; margin:14px auto }
+.roadmap .brief p { margin:10px 0 }
+.roadmap .brief .quote { margin-top:14px }
+.roadmap .brief .links { margin-top:16px }
+.roadmap #copyMessage:empty { margin:0 }
+.roadmap #case label, .roadmap #archive label, .roadmap .mapdialog label {
+  display:block; font-size:13px; font-weight:700; color:var(--g); margin:14px 0 19px
+}
+.roadmap #case select, .roadmap #archive select, .roadmap .mapdialog select {
+  display:block; width:100%; margin-top:5px; background:white;
+  padding:10px; font-size:16px; color:var(--k); border:var(--rule)
+}
+.roadmap .mapdialog .bridgeMap { margin:16px 0 }
+.roadmap .mapdialog h3 { margin-top:15px }
+.roadmap .mapdialog p { margin-bottom:9px }
+.roadmap .mapdialog .links { margin-top:16px }
+.roadmap .edit #copyMessage:not(:empty) {
+  position:sticky; bottom:0; background:var(--p); padding:10px; font-weight:700
+}
+.roadmap #planning summary { color:var(--b) }
+.roadmap #planning a { text-decoration:underline }
+.roadmap #planning td { min-width:10rem }
+.roadmap dialog { overscroll-behavior:contain }
+.roadmap dialog .close { min-width:32px; text-align:center }
+.roadmap .entry>*, .roadmap .readgrid>*, .roadmap .editgrid>* { min-width:0 }
+@media (max-width:780px) {
+  .roadmap .brief .drawing { height:122px }
+  .roadmap .mast h1 { width:auto }
+  .roadmap .mast .links { justify-content:flex-start; gap:9px 14px }
+}

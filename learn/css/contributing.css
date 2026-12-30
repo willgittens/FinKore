@@ -1,0 +1,600 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../fonts/dm-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+.contributing * { box-sizing:border-box; margin:0; padding:0 }
+.contributing { --b:#2025ff; --r:#ff3811; --k:#17181b; --g:#4b5465; --l:#cdd1dc; --p:#f3f5ff; --rule:1px solid var(--l); --bold:2px solid var(--k); color:var(--k); font:16px/1.53 Inter,Arial,sans-serif; background:white; scroll-padding-top:12px }
+.contributing { width:min(91.875%,1240px); margin:auto }
+.contributing img { display:block; width:100%; object-fit:contain }
+.contributing button, .contributing a, .contributing input, .contributing select, .contributing textarea { font:inherit; color:inherit }
+.contributing button, .contributing a { cursor:pointer; background:none; border:0; text-decoration:none; font-size:15px; line-height:1.35; letter-spacing:-.025em; font-weight:700; color:var(--b); text-align:left }
+.contributing button:hover, .contributing a:hover { text-decoration:underline; text-underline-offset:4px }
+.contributing button:disabled { opacity:.45 }
+.contributing em { color:var(--b); font-style:normal }
+.contributing b, .contributing strong { font-weight:700 }
+.contributing p { color:#333a46; letter-spacing:-.021em; text-wrap:pretty }
+.contributing h1, .contributing h2, .contributing h3 { font:700 clamp(38px,3.8vw,52px)/1.045 "DM Sans",Arial,sans-serif; letter-spacing:-.058em; text-wrap:pretty }
+.contributing h2 { font-size:clamp(34px,3.65vw,52px) }
+.contributing h3 { font-size:clamp(23px,2.25vw,32px); letter-spacing:-.048em; line-height:1.09 }
+.contributing .row, .contributing .links { display:flex; align-items:center; justify-content:space-between; gap:17px }
+.contributing .links { justify-content:flex-start; flex-wrap:wrap; gap:12px 25px }
+.contributing .pill { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:13px 22px; background:var(--b); color:white; border-radius:30px; font-weight:bold }
+.contributing .pill:hover { text-decoration:none; box-shadow:0 0 0 3px #2025ff30 }
+.contributing .mast { padding:21px 0 23px; border-bottom:var(--bold) }
+.contributing .mast a:first-child { color:var(--k) }
+.contributing small { font-size:11px; line-height:1.36; letter-spacing:.135em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--g); font-weight:700 }
+.contributing small:not(.plain):before { content:""; width:25px; height:2.5px; background:var(--r); flex-shrink:0 }
+.contributing section { padding:48px 0; border-bottom:var(--bold) }
+.contributing section>small+h2 { margin-top:14px }
+.contributing dialog { margin:auto; border:0; padding:26px 32px; width:min(580px,94vw); max-height:90dvh; color:var(--k) }
+.contributing dialog::backdrop { background:#121829a3 }
+.contributing dialog h2 { margin:16px 0; font-size:40px }
+.contributing dialog img { height:170px; margin:18px 0 }
+.contributing dialog p { margin-bottom:15px }
+.contributing dialog .close { font:32px/1 Inter; color:var(--k) }
+.contributing dialog select, .contributing dialog textarea { padding:10px; width:100%; border:1px solid #9399af }
+.contributing dialog textarea { font-size:14px; resize:vertical; margin-bottom:10px }
+.contributing dialog .links { gap:14px }
+@media (max-width:780px) {
+  .contributing { width:calc(100% - 40px); max-width:600px }
+  .contributing .mast { display:block; padding:16px 0 15px }
+  .contributing .mast h1 { font-size:clamp(27px,7.9vw,41px); margin-bottom:12px }
+  .contributing .mast .links { justify-content:space-between; gap:6px }
+  .contributing .mast .links>* { font-size:clamp(11px,3.25vw,15px) }
+  .contributing .links { gap:10px 16px }
+  .contributing a, .contributing button { font-size:14px }
+  .contributing small { font-size:10px; gap:8px; letter-spacing:.115em }
+  .contributing small:not(.plain):before { width:19px }
+  .contributing section { padding:28px 0 30px }
+}
+@media (max-width:370px) {
+  .contributing { width:calc(100% - 30px) }
+  .contributing .links a, .contributing .links button { font-size:12px }
+  .contributing .mast .links>* { font-size:11px }
+}
+.contributing :focus-visible { outline:3px solid #676bef; outline-offset:3px }
+.contributing section { padding:42px 0 }
+.contributing article, .contributing aside, .contributing div { min-width:0 }
+.contributing h2 { margin:13px 0 17px }
+.contributing p+h3 { margin-top:24px }
+.contributing p { line-height:1.55 }
+.contributing .invitation, .contributing #ask, .contributing .editgrid { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center }
+.contributing .invitation h2 { font-size:clamp(50px,6.1vw,80px); letter-spacing:-.064em; line-height:1.008; margin:17px 0 20px }
+.contributing .invitation p { font-size:clamp(17px,1.52vw,20px) }
+.contributing .drawing { position:relative; display:block; width:100%; margin:auto }
+.contributing .drawing img { height:100%; max-height:363px }
+.contributing .drawing:after { content:""; position:absolute; right:9px; bottom:9px; width:11px; height:11px; border:1.6px solid var(--b); border-radius:50%; opacity:.55 }
+.contributing .drawing:before { content:""; position:absolute; right:4px; bottom:7px; transform:rotate(45deg); width:7px; height:1.6px; background:var(--b); opacity:.55 }
+.contributing .drawing:hover { cursor:zoom-in }
+.contributing .drawing:hover:after, .contributing .drawing:hover:before { opacity:1 }
+.contributing .links { margin-top:20px }
+.contributing .mast .links { margin:0 }
+.contributing .invitation .links { margin-top:26px }
+.contributing .kicker { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.contributing .by, .contributing #wc { font-size:14px }
+.contributing .options { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 0 }
+.contributing .options button { border:var(--rule); border-radius:25px; color:var(--k); font-size:14px; padding:9px 15px }
+.contributing .options button[aria-pressed=true] { color:white; background:var(--b); border-color:var(--b) }
+.contributing .options button:hover { border-color:var(--b); text-decoration:none }
+.contributing .by { color:var(--g); margin:10px 0 14px; letter-spacing:-.02em }
+.contributing .by a { font-size:inherit }
+.contributing table { width:100%; border-collapse:collapse; font-size:15px; margin-bottom:18px }
+.contributing td, .contributing th { text-align:right; border-bottom:var(--rule); padding:10px 0 }
+.contributing td:first-child, .contributing th:first-child { text-align:left }
+.contributing .kicker { flex-wrap:wrap }
+.contributing .kicker h2 { margin:12px 0 5px }
+.contributing .edit label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:bold; color:var(--g) }
+.contributing select { background:white; border:var(--rule); border-radius:5px; max-width:76%; padding:7px 10px; color:var(--k); font-size:15px; font-weight:bold }
+.contributing #ask { grid-template-columns:.85fr 1fr; gap:8% }
+.contributing #ask .drawing { height:195px; margin-top:15px }
+.contributing #ask>div+div { padding-left:7%; border-left:var(--rule) }
+.contributing .edit, .contributing .zoom { width:min(94vw,880px); padding:29px 38px }
+.contributing .zoom img { height:auto; max-height:63vh }
+.contributing .edit { width:min(95vw,960px) }
+.contributing .editgrid { grid-template-columns:34% 1fr; align-items:start }
+.contributing .edit label { display:block; color:var(--k) }
+.contributing .edit textarea, .contributing .edit select { display:block; max-width:100%; font-weight:400; border-radius:4px; margin:6px 0 13px }
+.contributing .edit textarea { line-height:1.5 }
+.contributing .edit .by { margin-top:12px }
+@media (max-width:1000px) {
+  .contributing .mast .links { gap:13px }
+  .contributing .links { gap:14px }
+  .contributing .options button { padding:8px 11px }
+}
+@media (max-width:780px) {
+  .contributing .invitation, .contributing #ask, .contributing .editgrid { display:block }
+  .contributing .mast .links { gap:6px }
+  .contributing .invitation h2 { font-size:clamp(36px,11vw,57px); margin:15px 0 }
+  .contributing .invitation .drawing { margin-top:19px; max-height:235px; height:55vw }
+  .contributing .invitation .links { margin-top:18px }
+  .contributing .pill { padding:12px 17px }
+  .contributing .links { gap:10px 15px }
+  .contributing .options { gap:6px }
+  .contributing .options button { font-size:13px; padding:8px 11px }
+  .contributing section { padding:25px 0 }
+  .contributing #ask>div+div { padding:24px 0 0; border-left:none; border-top:var(--rule); margin-top:24px }
+  .contributing .kicker { gap:10px }
+  .contributing .kicker button { font-size:12px }
+  .contributing #ask .drawing { height:151px }
+  .contributing .edit, .contributing .zoom, .contributing dialog { padding:18px }
+  .contributing dialog h2 { font-size:31px }
+  .contributing .editgrid>div+div { margin-top:21px }
+  .contributing #out { height:240px }
+}
+@media (max-width:360px) {
+  .contributing { width:calc(100% - 30px) }
+  .contributing .options button { padding:7px 8px }
+  .contributing .invitation .links>* { font-size:13px }
+}
+.contributing #case { padding-top:32px }
+.contributing .invitation h2 { font-size:clamp(47px,5.64vw,76px) }
+.contributing .invitation .by { margin:18px 0 0 }
+.contributing .invitation .drawing img { max-height:350px }
+.contributing summary { cursor:pointer; list-style:none; font-size:15px; letter-spacing:-.025em; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px }
+.contributing summary:after { content:"+"; font:700 21px "DM Sans"; color:var(--b) }
+.contributing details[open] summary:after { content:"−" }
+.contributing details p { margin:11px 0 2px }
+.contributing #ask { grid-template-columns:39% 1fr; gap:5% }
+.contributing #ask .drawing { height:178px }
+.contributing .checks { display:flex; flex-wrap:wrap; gap:8px 15px; margin:15px 0 }
+.contributing .checks label, .contributing .edit .checks label { font-size:14px; cursor:pointer; font-weight:400 }
+.contributing .checks input { margin-right:6px; vertical-align:middle; accent-color:var(--b); width:16px; height:16px }
+.contributing .notice { background:var(--p); border-left:3px solid var(--b); font-size:14px; padding:11px; margin:10px 0 }
+.contributing .edit { width:min(95vw,960px); padding:24px 30px }
+.contributing .editgrid { grid-template-columns:36% 1fr }
+.contributing .edit .by { font-size:13px }
+.contributing .edit select { padding:8px 12px; margin:4px 0 9px }
+.contributing .edit .checks { margin:9px 0 }
+.contributing .edit .checks label { font-size:13px }
+.contributing .edit label { margin-top:4px }
+.contributing .edit #out { height:clamp(265px,44vh,480px) }
+.contributing .jump { display:none }
+.contributing .zoom p { margin-top:8px }
+@media (min-width:781px) and (max-width:1050px) {
+  .contributing .invitation h2 { font-size:5.7vw }
+}
+@media (max-width:780px) {
+  .contributing #case { padding-top:23px }
+  .contributing .invitation h2 { font-size:clamp(36px,10.5vw,56px) }
+  .contributing .invitation h2 { font-size:clamp(33px,10vw,54px) }
+  .contributing .invitation .drawing { height:51vw; margin-top:15px }
+  .contributing .invitation .by { font-size:13px }
+  .contributing .invitation .links { margin-top:16px }
+  .contributing .edit { padding:17px }
+  .contributing .edit #out { height:260px }
+  .contributing .jump { display:block }
+  .contributing .edit .checks label { font-size:12px }
+}
+.contributing #lab { padding-block:46px }
+.contributing #ask .checks, .contributing .editgrid .checks, .contributing .half { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px }
+.contributing .edit .checks label { font-size:12px; margin:0 }
+.contributing .edit .checks input { width:14px; height:14px }
+.contributing .half label { min-width:0 }
+.contributing .edit { width:min(1040px,96vw) }
+.contributing .editgrid { grid-template-columns:40% 1fr; gap:4% }
+.contributing .edit h2 { margin:14px 0 18px }
+.contributing .edit .preview { position:sticky; top:0; min-width:0 }
+.contributing .edit select { padding:8px; margin-bottom:6px; font-size:13px; text-overflow:ellipsis }
+.contributing .preview .notice { margin-top:0 }
+.contributing .edit #out { height:clamp(246px,38vh,510px) }
+.contributing .edit .links { margin-top:13px }
+.contributing .excerpt { overflow-wrap:anywhere; white-space:pre-wrap }
+.contributing #ask h2 { font-size:clamp(43px,4.65vw,66px) }
+.contributing #ask .options button { padding:8px 12px }
+.contributing .checks label { display:flex; align-items:center }
+.contributing .checks label input { flex-shrink:0 }
+.contributing .checks { margin-top:18px }
+@media (min-width:781px) and (max-width:1100px) {
+  .contributing #ask .checks { display:flex }
+  .contributing .edit .checks { display:flex }
+  .contributing .edit { padding:23px }
+}
+@media (max-width:780px) {
+  .contributing #lab { padding:25px 0 }
+  .contributing #ask h2 { font-size:clamp(33px,10.2vw,53px) }
+  .contributing #ask .checks, .contributing .editgrid .checks { display:flex }
+  .contributing .edit .preview { position:static }
+  .contributing .edit #out { height:290px }
+  .contributing .edit { padding:17px }
+  .contributing .zoom .kicker { gap:8px }
+  .contributing .zoom .kicker button { font-size:12px }
+  .contributing .edit .checks label { font-size:13px }
+}
+.contributing figure { margin:0 }
+.contributing figcaption { color:var(--g); font-size:13px; border-top:var(--rule); padding-top:12px; margin-top:12px }
+.contributing .readgrid { display:grid; align-items:center; gap:4%; grid-template-columns:1fr 1fr }
+.contributing .readgrid h2 { letter-spacing:-.061em; line-height:1.015; text-wrap:balance; font-size:clamp(43px,5vw,71px); margin:18px 0 }
+.contributing .stand { font-size:clamp(17px,1.52vw,22px) }
+.contributing .idx { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.contributing .idx { border-top:var(--rule); margin-top:33px; padding-top:23px }
+.contributing .idx p { max-width:62ch }
+.contributing .idx>*:not(p) { flex-shrink:0 }
+.contributing .idx button { font-size:16px }
+.contributing .readgrid { align-items:stretch; grid-template-columns:1.72fr 1fr }
+.contributing .readgrid aside { border-left:var(--rule); padding-left:8% }
+.contributing .readgrid h2 { font-size:clamp(39px,5vw,72px); margin-bottom:6px }
+.contributing .readgrid .drawing { height:clamp(235px,22vw,330px); margin-bottom:7px }
+.contributing .readgrid h3 { margin:22px 0 12px }
+.contributing .readgrid .by { margin-top:12px }
+.contributing .readgrid .options button { padding:9px 13px }
+.contributing .readgrid .by a { font-size:14px }
+.contributing .readgrid .links { gap:15px }
+@media (max-width:1050px) {
+  .contributing .readgrid { grid-template-columns:1.35fr 1fr }
+  .contributing .idx { flex-wrap:wrap }
+  .contributing .readgrid .options button { font-size:13px }
+}
+@media (max-width:780px) {
+  .contributing section { padding:27px 0 }
+  .contributing #case { padding-top:23px }
+  .contributing .readgrid { display:flex; flex-direction:column; align-items:stretch; gap:25px }
+  .contributing .readgrid h2 { font-size:clamp(32px,9vw,54px); margin:13px 0 14px; text-wrap:pretty }
+  .contributing .readgrid .drawing { height:55vw; max-height:308px }
+  .contributing .readgrid aside { border-left:0; border-top:var(--rule); padding:22px 0 0 }
+  .contributing .idx { align-items:flex-start; flex-direction:column; gap:16px }
+  .contributing .idx p { font-size:15px }
+  .contributing .readgrid .stand { font-size:17px }
+  .contributing .readgrid .links { flex-wrap:wrap }
+  .contributing .mast .links { gap:12px }
+  .contributing .mast .links>* { font-size:13px }
+}
+@media (max-width:370px) {
+  .contributing .mast .links>* { font-size:12px }
+  .contributing .readgrid .options button { padding:8px 11px }
+}
+.contributing .edit .checks label { justify-content:flex-start }
+.contributing .edit .checks label input { margin-right:8px }
+.contributing .edit .checks label { display:flex; align-items:center }
+.contributing .mast h1 { font-size:clamp(35px,3.54vw,51px) }
+.contributing .mast .links { flex-shrink:0 }
+.contributing #invite .invitation { grid-template-columns:1fr 1fr; gap:4% }
+.contributing #invite .invitation h2 { font-size:clamp(54px,5.75vw,77px); line-height:1.015; letter-spacing:-.062em; text-wrap:pretty }
+.contributing #invite .drawing { height:clamp(285px,29vw,412px) }
+.contributing #invite .drawing img { max-height:100% }
+.contributing #invite p, .contributing .writing .stand { max-width:48ch }
+.contributing #case .readgrid { grid-template-columns:1.64fr 1fr }
+.contributing #case .readgrid aside { padding-left:7% }
+.contributing #case .options { gap:6px }
+.contributing #case .options button { padding:9px 11px; font-size:13px }
+.contributing #case .drawing { height:clamp(250px,23.5vw,350px) }
+.contributing #case .readgrid h2 { font-size:clamp(43px,4.7vw,68px); margin-top:16px }
+.contributing .response { margin-top:18px; padding:12px 14px; font-size:15px; line-height:1.48; background:var(--p); border-left:3px solid var(--b) }
+.contributing #ways h2 { font-size:clamp(44px,4.8vw,68px) }
+.contributing .idx .options { margin:0 }
+.contributing .idx .options button { font-size:14px }
+.contributing .writing { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6% }
+.contributing .writing { grid-template-columns:1.04fr 1fr }
+.contributing .writing aside { border-left:var(--rule); padding-left:8% }
+.contributing .writing .drawing { height:234px; margin-top:12px }
+.contributing .writing h2 { font-size:clamp(52px,5.75vw,81px) }
+.contributing .writing label, .contributing .reviewchecks label { display:block; font-size:14px; font-weight:700; margin:14px 0 6px }
+.contributing .writing select, .contributing .writing textarea, .contributing #copyMessage textarea { font-size:15px; display:block; width:100%; padding:10px; border:var(--rule); background:white; line-height:1.5; margin:6px 0; resize:vertical }
+.contributing .writing textarea { border-left:3px solid var(--b); background:var(--p) }
+.contributing .writing .hint { font-size:15px; margin-top:11px }
+.contributing .writing .by { margin-top:13px }
+.contributing .writing .links { gap:15px }
+.contributing .writing .links button { font-size:14px }
+.contributing .writing .options button { padding:8px 13px }
+.contributing .writing .kicker, .contributing .writing .kicker button, .contributing #copyMessage { font-size:13px }
+.contributing .reviewchecks label { font-weight:400 }
+.contributing .reviewchecks input { accent-color:var(--b); margin-right:8px }
+.contributing #copyMessage { margin:12px 0 }
+.contributing .noteBody { background:var(--p); padding:17px; white-space:pre-wrap; overflow-wrap:anywhere; max-height:28vh; overflow:auto }
+.contributing .compareRow { border-top:var(--rule); padding:12px 0 }
+.contributing .compareRow p { margin:3px 0 7px; font-size:15px }
+.contributing #ask .guide { margin:20px 0 8px }
+.contributing #ask .drawing { margin-top:19px }
+.contributing #ask .options { gap:10px }
+.contributing .edit details .excerpt { max-height:190px; overflow:auto; white-space:pre-line; overflow-wrap:anywhere }
+.contributing .edit .checks { margin-top:14px }
+@media (min-width:781px) and (max-width:1050px) {
+  .contributing .mast h1 { font-size:30px }
+  .contributing .mast .links { gap:11px }
+  .contributing .mast .links>* { font-size:13px }
+  .contributing #case .readgrid { grid-template-columns:1.2fr 1fr }
+  .contributing .writing .options button { font-size:13px; padding:8px 10px }
+  .contributing #invite .invitation h2 { font-size:47px }
+  .contributing #invite .invitation { grid-template-columns:1.15fr 1fr }
+}
+@media (max-width:780px) {
+  .contributing .mast h1 { font-size:clamp(24px,6.65vw,37px) }
+  .contributing #case .readgrid h2, .contributing #ways h2 { font-size:clamp(31px,9vw,54px) }
+  .contributing #case .drawing, .contributing #invite .drawing { height:56vw; max-height:320px }
+  .contributing #invite .invitation h2, .contributing .writing h2 { font-size:clamp(38px,11vw,61px) }
+  .contributing .writing, .contributing #invite .invitation { display:flex; flex-direction:column; align-items:stretch; gap:23px }
+  .contributing .writing aside { border:0; border-top:var(--rule); padding:21px 0 0 }
+  .contributing .writing .drawing { height:42vw; max-height:224px }
+  .contributing #case .readgrid aside { padding-left:0 }
+  .contributing .idx .options button, .contributing #case .options button, .contributing .writing .options button { font-size:12px; padding:9px 11px }
+  .contributing .idx .options, .contributing .writing .options { gap:6px }
+  .contributing #ways .kicker { flex-wrap:wrap; gap:9px }
+  .contributing #ways .kicker button { font-size:13px }
+  .contributing #ways .idx { margin-top:4px }
+  .contributing .writing .idx { gap:10px }
+  .contributing #ask .options { gap:6px }
+  .contributing .writing .links button { font-size:13px }
+}
+@media (max-width:365px) {
+  .contributing #case .options button, .contributing .idx .options button, .contributing .writing .options button { font-size:11px; padding:8px 7px }
+  .contributing .writing .links { gap:10px }
+  .contributing .writing .pill { padding:10px 12px }
+}
+.contributing .introBox select, .contributing .introBox textarea { display:block; width:100%; margin:5px 0 12px; border:var(--rule); padding:10px; font:400 16px/1.48 Inter; resize:vertical; color:inherit; background:white }
+.contributing .introBox textarea { border-left:3px solid var(--b); background:var(--p) }
+.contributing #case .drawing { height:clamp(222px,23vw,324px); margin:0 }
+.contributing #case .readgrid aside { display:flex; flex-direction:column; justify-content:center }
+.contributing #case .response { min-height:84px }
+.contributing #case .readgrid aside>.links:last-child { padding-top:16px; border-top:var(--rule) }
+.contributing #case .readgrid aside>.links:last-child button { color:var(--k); font-size:14px }
+.contributing #invite .invitation h2 { font-size:clamp(47px,5.25vw,72px) }
+.contributing #invite .invitation p+p { margin-top:13px; font-size:17px }
+.contributing #invite figcaption { font-size:13px; text-align:center }
+.contributing #draftInput { min-height:183px }
+.contributing #ask .options { gap:6px }
+.contributing #ask .options button { padding:9px 13px; font-size:14px }
+.contributing .taskrows button { width:100%; display:flex; align-items:center; gap:15px; padding:11px 0; font-size:17px; border-bottom:var(--rule); color:var(--k) }
+.contributing .taskrows span { font-size:12px; color:var(--g) }
+.contributing .taskrows button[aria-pressed=true], .contributing .taskrows b { color:var(--b) }
+.contributing .taskrows b { margin-left:auto }
+.contributing #ask .drawing { height:210px }
+.contributing .compareRow .options { margin:13px 0; gap:6px }
+.contributing .compareRow .options button { font-size:14px; padding:8px 11px }
+.contributing :focus-visible { outline:2px solid var(--b); outline-offset:3px }
+@media (min-width:781px) and (max-width:1080px) {
+  .contributing #case .readgrid { grid-template-columns:1.22fr 1fr }
+  .contributing #case .options button { font-size:12px; padding:8px }
+  .contributing #case .links>* { font-size:14px }
+  .contributing #case .readgrid h2 { font-size:4.7vw }
+}
+@media (max-width:780px) {
+  .contributing #case .drawing { height:54vw; max-height:291px }
+  .contributing #invite .invitation h2 { font-size:clamp(34px,9vw,54px) }
+  .contributing #invite .invitation p+p { font-size:16px }
+  .contributing #case .response { min-height:0 }
+  .contributing #case .readgrid aside { display:block }
+  .contributing #ask .options button { font-size:13px; padding:8px 10px }
+  .contributing #ask .drawing { height:156px }
+  .contributing #draftInput { font-size:16px }
+}
+@media (max-width:359px) {
+  .contributing .compareRow .options button { font-size:12px; padding:8px 9px }
+  .contributing #case .readgrid h2 { font-size:8.7vw }
+}
+.contributing #invite .invitation { grid-template-columns:0.87fr 1.13fr; align-items:center }
+.contributing #invite .invitation h2 { font-size:clamp(54px,6.45vw,95px); line-height:1.02; text-wrap:balance }
+.contributing #invite .invitation h2 em { display:block }
+.contributing #invite .drawing { height:clamp(216px,26vw,350px) }
+.contributing #invite figcaption { font-size:13px; margin-top:12px }
+.contributing #case .readgrid { grid-template-columns:1.37fr 1fr }
+.contributing #case .readgrid h2 { font-size:clamp(46px,5.15vw,72px); line-height:1 }
+.contributing #case h2 em { display:block }
+.contributing #case .drawing { height:clamp(210px,20vw,288px) }
+.contributing .postal figcaption { display:flex; align-items:center; justify-content:space-evenly; border-block:var(--rule); padding:11px 0; font-size:15px; margin-bottom:16px }
+.contributing .postal figcaption b { font-size:19px; color:var(--b) }
+.contributing #case .readgrid aside { gap:0; justify-content:center }
+.contributing #case .readgrid h3 { margin:21px 0 0 }
+.contributing #case .options { margin:10px 0 22px; gap:8px }
+.contributing #case .options button { font-size:15px; padding:10px 17px }
+.contributing #case .labnode>b { font-size:17px }
+.contributing #case .summary { border-block:var(--rule); padding:14px 0; display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:600 }
+.contributing .summary strong { font:700 33px "DM Sans"; letter-spacing:-.05em; color:var(--b) }
+.contributing #case .response { margin:16px 0 0; min-height:70px }
+.contributing #case .links { gap:17px }
+.contributing #case .links>* { font-size:15px }
+.contributing #chain h2, .contributing #ways h2, .contributing #guide h2 { font-size:clamp(44px,5vw,71px); letter-spacing:-.063em; line-height:1.04; margin:16px 0 }
+.contributing .four { display:grid; grid-template-columns:repeat(4,1fr); margin:29px 0 21px }
+.contributing .four article { border-left:var(--rule); padding:0 7%; display:flex; flex-direction:column; justify-content:flex-start; min-width:0 }
+.contributing .four article:first-child { padding-left:0; border-left:0 }
+.contributing .four article:last-child { padding-right:0 }
+.contributing .four .drawing { height:clamp(128px,12.5vw,175px); margin:0 auto 17px }
+.contributing .four h3 { font-size:clamp(21px,2.1vw,30px); margin:13px 0 10px }
+.contributing .four p { font-size:16px; flex:1 }
+.contributing .four .links { gap:14px }
+.contributing .four .links button { font-size:14px }
+.contributing .four .links button+button { color:var(--k) }
+.contributing #chain .stand { max-width:70ch }
+.contributing .step { font:700 clamp(19px,1.8vw,27px) "DM Sans"; color:var(--k); display:flex; align-items:center; width:100%; gap:11px; padding:5px 0 11px; letter-spacing:-.043em; border-bottom:2px solid transparent }
+.contributing .step span { font:500 13px Inter; color:var(--g) }
+.contributing .step b { font-size:20px; margin-left:auto; color:var(--b) }
+.contributing .step[aria-pressed=true] { color:var(--b); border-color:var(--b) }
+.contributing .layer, .contributing #guide { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:6% }
+.contributing .layer { border-top:var(--rule); padding:24px 0 0; margin-top:24px }
+.contributing .layer aside, .contributing #guide aside { padding-left:7%; border-left:var(--rule) }
+.contributing .layer p { font-size:16px; margin-top:7px }
+.contributing .layer h3 { margin:11px 0 5px }
+.contributing .layer .links { margin-top:13px }
+.contributing .layer .links>* { font-size:14px }
+.contributing #draft .writing h2 { font-size:clamp(50px,5.5vw,80px) }
+.contributing .quote { border-left:3px solid var(--b); padding-left:16px; margin-top:24px }
+.contributing .quote p { margin-top:7px }
+.contributing #draft .writing .drawing { height:202px; margin:17px 0 0 }
+.contributing #draft .options { gap:6px; margin:16px 0 21px }
+.contributing #draft .options button { font-size:13px; padding:9px 12px }
+.contributing #draftInput { min-height:212px; font-size:16px }
+.contributing #guide details { border-bottom:var(--rule); padding:19px 0 }
+.contributing #guide summary { font-size:18px }
+.contributing #guide .drawing { height:146px; margin-top:22px }
+.contributing #guide .links>* { font-size:15px }
+.contributing #ask .options { margin:19px 0 }
+@media (min-width:781px) and (max-width:1100px) {
+  .contributing .step { gap:6px; font-size:17px }
+  .contributing .step span { font-size:11px }
+  .contributing .step b { font-size:15px }
+  .contributing .four article { padding:0 5% }
+  .contributing #case .readgrid { grid-template-columns:1.15fr 1fr }
+  .contributing #case .options button { padding:9px 11px; font-size:13px }
+  .contributing #case .readgrid h2 { font-size:5.2vw }
+  .contributing #case .links>* { font-size:13px }
+  .contributing #draft .options button { font-size:12px; padding:7px 8px }
+  .contributing #invite .invitation h2 { font-size:6.25vw }
+  .contributing .four .links { display:grid; gap:8px }
+}
+@media (max-width:780px) {
+  .contributing #case .readgrid h2, .contributing #invite .invitation h2, .contributing #chain h2, .contributing #ways h2, .contributing #draft .writing h2, .contributing #guide h2 { font-size:clamp(38px,10.8vw,57px) }
+  .contributing #invite .invitation { gap:10px }
+  .contributing #invite .drawing { height:49vw; max-height:251px }
+  .contributing #case .drawing { height:57vw; max-height:300px }
+  .contributing #case .options button { padding:9px 13px; font-size:14px }
+  .contributing .four { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 0 }
+  .contributing .four article:nth-child(odd) { padding:0 8% 0 0; border:none }
+  .contributing .four article:nth-child(even) { padding:0 0 0 8% }
+  .contributing .four .drawing { height:26vw; max-height:141px; margin-bottom:9px }
+  .contributing .step { font-size:clamp(16px,4.35vw,22px); gap:4px }
+  .contributing .step span { font-size:11px }
+  .contributing .step b { font-size:14px }
+  .contributing #ways .four, .contributing #guide, .contributing .layer { display:block }
+  .contributing #ways .four article { padding:17px 0; border-top:var(--rule); border-left:none; display:block }
+  .contributing #ways .four .drawing { float:right; width:36%; margin:0 0 10px 12px }
+  .contributing #ways .four .links { clear:both; margin-top:14px }
+  .contributing .four p { font-size:15px }
+  .contributing .layer aside, .contributing #guide aside { margin-top:18px; padding:18px 0 0; border:0; border-top:var(--rule) }
+  .contributing #chain .kicker { gap:10px; flex-wrap:wrap }
+  .contributing #chain .kicker button { font-size:13px }
+  .contributing #draft .writing .drawing { height:38vw; max-height:213px }
+  .contributing #draft .options button { font-size:12px; padding:8px 10px }
+  .contributing #invite .idx { gap:12px; justify-content:flex-start }
+  .contributing #invite .idx small { width:100% }
+  .contributing #invite .idx button { font-size:14px }
+}
+@media (max-width:390px) {
+  .contributing .step { font-size:16px }
+  .contributing .step b { display:none }
+  .contributing .four article .step span { font-size:10px }
+  .contributing #case .options button { font-size:13px; padding:8px 10px }
+  .contributing .mast .links>* { font-size:12px }
+  .contributing #case .links>* { font-size:13px }
+  .contributing .postal figcaption b { font-size:16px }
+}
+.contributing .postal figcaption { max-width:clamp(345px,34vw,480px); margin-inline:auto; justify-content:space-around }
+@media (max-width:780px) {
+  .contributing .postal figcaption { max-width:min(100%,440px) }
+}
+.contributing #case .sheet { position:relative; width:min(100%,clamp(355px,32vw,455px)); margin:6px auto 10px; aspect-ratio:3/2 }
+.contributing #case .sheet .drawing { height:100%; margin:0 }
+.contributing .sheet .person { position:absolute; transform:translate(-50%,-50%); border:1.5px solid var(--b); border-radius:100%; background:white; color:var(--b); font-size:13px; width:28px; height:28px; display:grid; place-items:center }
+.contributing .sheet .person:hover, .contributing .sheet .person:focus-visible { background:var(--b); color:white; text-decoration:none }
+.contributing #case .postal figcaption { max-width:clamp(355px,32vw,455px); padding:8px 0 }
+.contributing .postal figcaption button { color:var(--k); font-size:14px }
+.contributing .cash { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:11px 0 22px }
+.contributing .cash .more { font-size:14px; padding:8px 3px }
+.contributing #case .cash .options { margin:0 }
+.contributing #case aside>.links:last-child { gap:16px }
+.contributing #case aside>.links:last-child button { font-size:14px }
+.contributing #cashInput { width:100%; font-size:19px; border:var(--rule); padding:10px; margin:9px 0 }
+.contributing .bill, .contributing .line, .contributing .checksList label { display:flex; gap:15px; align-items:center; padding:11px 0 }
+.contributing .bill, .contributing .line { justify-content:space-between; border-top:var(--rule) }
+.contributing .bill strong { color:var(--b); font-size:19px }
+.contributing #lab { padding-block:46px }
+.contributing .testpage { display:grid; grid-template-columns:0.91fr 1.09fr; align-items:center; gap:5% }
+.contributing .testpage h2 { font-size:clamp(43px,4.7vw,68px); line-height:1.02; letter-spacing:-.06em; margin:19px 0 }
+.contributing .testpage h2 em { display:block }
+.contributing #lab .drawing { height:clamp(165px,17vw,244px); margin:16px 0 }
+.contributing .preset { border-top:var(--rule); padding-top:17px }
+.contributing #lab .links { gap:15px; margin-top:12px }
+.contributing #lab .links button, .contributing .line b { font-size:14px }
+.contributing .testpage aside { padding-left:7%; border-left:var(--rule); min-width:0 }
+.contributing .testpage .kicker { margin-bottom:20px }
+.contributing .testpage .kicker button { font-size:14px }
+.contributing .testpage .options { gap:5px; margin:0 }
+.contributing .testpage .options button { padding:8px 13px; font-size:13px }
+.contributing .results { width:100%; border-block:var(--rule); font-variant-numeric:tabular-nums; margin:4px 0 14px; border-collapse:collapse }
+.contributing .results th, .contributing .results td { font:500 15px Inter; color:var(--k); padding:10px 5px; text-align:right }
+.contributing .results th:first-child { text-align:left; padding-left:0 }
+.contributing .results thead th { border-bottom:var(--rule); font-weight:700; font-size:13px }
+.contributing .results td.diff { color:var(--b); font-weight:700; text-decoration:underline; text-underline-offset:4px }
+.contributing .checksList label { font-size:15px; gap:10px; cursor:pointer; padding:7px 0 }
+.contributing .checksList label span { margin-left:auto; font-size:14px; color:var(--g) }
+.contributing .checksList label:has(:checked) span { color:var(--b); font-weight:700 }
+.contributing .checksList input { width:16px; height:16px; margin:0; accent-color:var(--b) }
+.contributing #lab .response { margin:12px 0 18px; font-size:15px }
+.contributing #draftInput { min-height:274px }
+.contributing #draft .extra button { font-size:14px }
+.contributing #ask .options { gap:6px }
+.contributing #ask .options button { font-size:13px; padding:9px 13px }
+.contributing #ask .drawing { height:208px }
+.contributing .noteBody { white-space:pre-wrap }
+.contributing #draft .writing h2 { font-size:clamp(45px,5vw,71px) }
+.contributing #invite .invitation h2 { font-size:clamp(50px,5.7vw,79px) }
+.contributing #chain .layer aside { min-width:0 }
+.contributing .testpage .line { flex-wrap:wrap }
+@media (min-width:781px) and (max-width:1090px) {
+  .contributing #case .readgrid { grid-template-columns:1.1fr 1fr }
+  .contributing #case .postal figcaption { max-width:100% }
+  .contributing #case .sheet .drawing { max-height:none }
+  .contributing #case .options button { padding:8px 10px; font-size:13px }
+  .contributing #case .cash { gap:5px }
+  .contributing .cash .more, .contributing #case aside>.links:last-child button { font-size:12px }
+  .contributing .results td, .contributing .results th { font-size:13px; padding-inline:3px }
+  .contributing .testpage .options button { padding:7px 9px }
+  .contributing .testpage .line { gap:8px }
+}
+@media (max-width:780px) {
+  .contributing #case .sheet { width:min(100%,410px) }
+  .contributing #case .sheet .drawing { max-height:none }
+  .contributing #case .cash { margin:11px 0 17px }
+  .contributing .cash .more { font-size:13px }
+  .contributing #case .readgrid aside .options button { font-size:13px; padding:9px 12px }
+  .contributing #case .readgrid aside>.links:last-child button { font-size:13px }
+  .contributing .testpage { display:block }
+  .contributing .testpage aside { border:0; border-top:var(--rule); padding:22px 0 0; margin-top:22px }
+  .contributing #lab { padding-block:27px }
+  .contributing .testpage h2, .contributing #draft .writing h2, .contributing #invite .invitation h2 { font-size:clamp(37px,10.6vw,57px) }
+  .contributing #lab .drawing { height:44vw; max-height:238px }
+  .contributing .testpage .line { gap:8px }
+  .contributing .testpage .options button { padding:8px 11px; font-size:12px }
+  .contributing .results th, .contributing .results td, .contributing .results thead th { font-size:clamp(11px,3.3vw,15px); padding-inline:3px }
+  .contributing #draft .extra small { width:100% }
+  .contributing #draft .extra { gap:14px; justify-content:flex-start }
+  .contributing .testpage .links button { font-size:13px }
+  .contributing #case .postal figcaption { max-width:100% }
+}
+@media (max-width:380px) {
+  .contributing #case .cash { gap:3px }
+  .contributing #case .readgrid aside .options button { font-size:12px; padding:8px 9px }
+  .contributing .mast .links { gap:6px }
+  .contributing .mast .links>* { font-size:11px }
+  .contributing .results th, .contributing .results td, .contributing .results thead th { font-size:11px; padding-inline:1px }
+  .contributing .person { font-size:12px!important; width:25px!important; height:25px!important }
+  .contributing .cash .more { font-size:12px }
+}
+
+.contributing .mast h1 { max-width:none }
+.contributing .mast button { color:var(--k) }
+.contributing .sheet .person[data-value="0"] { left:23%; top:82% }
+.contributing .sheet .person[data-value="1"] { left:49%; top:78% }
+.contributing .sheet .person[data-value="2"] { left:74%; top:75% }
+.contributing .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.contributing section, .contributing section h2, .contribution-source { scroll-margin-top:82px }
+.contributing dialog { overscroll-behavior:contain; overflow-wrap:anywhere; background:#fff }
+.contributing dialog select { max-width:100% }
+.contributing dialog .excerpt { white-space:pre-wrap }
+.contributing #copyMessage:empty { display:none }
+.contributing #copyMessage:not(:empty) { padding:8px; background:var(--p) }
+.contributing button:disabled { cursor:default }
+.contributing .close { min-width:32px; text-align:center }
+.contributing .checks label { min-height:24px }
+.contributing :focus-visible, .contribution-source summary:focus-visible { outline:2px solid #2025ff; outline-offset:3px }
+.contributing .diff { text-decoration-thickness:2px }
+.contribution-source > summary { width:min(91.875%,1240px); margin:auto; padding:24px 0; cursor:pointer; font:700 1.1rem Inter,Arial,sans-serif; color:#2025ff }
+.contribution-source .core-reader-heading h2 { font-size:clamp(2rem,4vw,3rem) }
+@media (max-width:780px) {
+  .contributing dialog select, .contributing dialog textarea { font-size:16px }
+  .contributing .edit .preview { margin-top:1rem }
+}
+@media (max-width:410px), (min-width:781px) and (max-width:960px) {
+  .contributing .results.large td, .contributing .results.large th { font-size:clamp(10px,3vw,12px); padding-inline:1px }
+}

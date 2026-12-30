@@ -70,9 +70,16 @@ function validateMicrodata(doc,path) {
 
   }
 }
-export function validateLearnDiscovery(pages,{routes,sitemap,robots}) {
+export function validateLearnDiscovery(pages,{routes,sitemap,robots,directRoadmap=false}) {
   const expected=new Set(routes),titles=new Set(),descriptions=new Set(),docs=new Map(),edges=new Map()
   requireValue(expected.size===routes.length, 'duplicate registered route')
+  // Roadmap is a direct reader until its placement in global navigation is approved.
+  // Validate it like any other document, without using it to reach listed routes.
+  const roadmap='learn/roadmap.html'
+  if(directRoadmap){
+    requireValue(!expected.has(roadmap),'Roadmap registered twice')
+    expected.add(roadmap)
+  }
   requireValue(pages.size===expected.size&&[...pages.keys()].every(p=>expected.has(p)), 'unregistered or missing HTML output')
   for(const [path,html] of pages) {
     const doc=document(html),{nodes,text}=doc;docs.set(path,doc)
@@ -99,7 +106,9 @@ export function validateLearnDiscovery(pages,{routes,sitemap,robots}) {
     requireValue(meta('og:title')[0].attrs.content===title&&meta('og:description')[0].attrs.content===description,`${path}: inconsistent social metadata`)
     const refresh=nodes.filter(n=>n.tag==='meta'&&n.attrs['http-equiv']?.toLowerCase()==='refresh')
     if(alias){
-      requireValue(refresh.length===1&&refresh[0].attrs.content==='0; url='+alias,`${path}: invalid About compatibility redirect`)
+      // Governance retains About's canonical metadata and navigation, with a direct reader.
+      if(path==='learn/governance.html')requireValue(refresh.length===0,`${path}: unapproved redirect`)
+      else requireValue(refresh.length===1&&refresh[0].attrs.content==='0; url='+alias,`${path}: invalid About compatibility redirect`)
       requireValue(meta('robots').length===1&&meta('robots')[0].attrs.content==='noindex, follow',`${path}: invalid compatibility indexing directive`)
     }else requireValue(refresh.length===0,`${path}: unapproved redirect`)
     requireValue(nodes.every(n=>n.tag!=='meta'||!['robots','googlebot','bingbot'].includes(n.attrs.name?.toLowerCase())||(alias&&n.attrs.name==='robots'&&n.attrs.content==='noindex, follow')||!/(?:noindex|none|nosnippet)/i.test(n.attrs.content??'')),`${path}: unexpected indexing directive`)
@@ -122,7 +131,10 @@ export function validateLearnDiscovery(pages,{routes,sitemap,robots}) {
   }
   const reached=new Set(),queue=['learn/index.html']
   while(queue.length){const path=queue.pop();if(reached.has(path))continue;reached.add(path);queue.push(...(edges.get(path)??[]))}
-  requireValue([...expected].every(p=>reached.has(p)||ABOUT_ALIASES[p]),'orphan public HTML route')
+  if(directRoadmap){
+    requireValue(!reached.has(roadmap)&&edges.get(roadmap).has('learn/index.html')&&edges.get(roadmap).has('learn/releases.html'),'invalid direct Roadmap navigation')
+  }
+  requireValue(routes.every(p=>reached.has(p)||ABOUT_ALIASES[p]),'orphan public HTML route')
   const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>decode(m[1]))
   requireValue(/^<\?xml[^>]+>\s*<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">[\s\S]*<\/urlset>\s*$/.test(sitemap), 'invalid sitemap structure')
   const expectedURLs=routes.filter(p=>!ABOUT_ALIASES[p]).map(p=>'https://finkore.dev/'+(p==='learn/index.html'?'':p.slice(6)))

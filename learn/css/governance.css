@@ -1,0 +1,636 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../fonts/dm-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+.governance * { box-sizing:border-box; margin:0; padding:0 }
+.governance { --b:#2025ff; --r:#ff3811; --k:#17181b; --g:#4b5465; --l:#cdd1dc; --p:#f3f5ff; --rule:1px solid var(--l); --bold:2px solid var(--k); color:var(--k); font:16px/1.53 Inter,Arial,sans-serif; background:white; scroll-padding-top:12px }
+.governance { width:min(91.875%,1240px); margin:auto }
+.governance img { display:block; width:100%; object-fit:contain }
+.governance button, .governance a, .governance input, .governance select, .governance textarea { font:inherit; color:inherit }
+.governance button, .governance a { cursor:pointer; background:none; border:0; text-decoration:none; font-size:15px; line-height:1.35; letter-spacing:-.025em; font-weight:700; color:var(--b); text-align:left }
+.governance button:hover, .governance a:hover { text-decoration:underline; text-underline-offset:4px }
+.governance button:disabled { opacity:.45 }
+.governance em { color:var(--b); font-style:normal }
+.governance b, .governance strong { font-weight:700 }
+.governance p { color:#333a46; letter-spacing:-.021em; text-wrap:pretty }
+.governance h1, .governance h2, .governance h3 { font:700 clamp(38px,3.8vw,52px)/1.045 "DM Sans",Arial,sans-serif; letter-spacing:-.058em; text-wrap:pretty }
+.governance h2 { font-size:clamp(34px,3.65vw,52px) }
+.governance h3 { font-size:clamp(23px,2.25vw,32px); letter-spacing:-.048em; line-height:1.09 }
+.governance .row, .governance .links { display:flex; align-items:center; justify-content:space-between; gap:17px }
+.governance .links { justify-content:flex-start; flex-wrap:wrap; gap:12px 25px }
+.governance .pill { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:13px 22px; background:var(--b); color:white; border-radius:30px; font-weight:bold }
+.governance .pill:hover { text-decoration:none; box-shadow:0 0 0 3px #2025ff30 }
+.governance .mast { padding:21px 0 23px; border-bottom:var(--bold) }
+.governance .mast a:first-child { color:var(--k) }
+.governance small { font-size:11px; line-height:1.36; letter-spacing:.135em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--g); font-weight:700 }
+.governance small:not(.plain):before { content:""; width:25px; height:2.5px; background:var(--r); flex-shrink:0 }
+.governance section { padding:48px 0; border-bottom:var(--bold) }
+.governance section>small+h2 { margin-top:14px }
+.governance dialog { margin:auto; border:0; padding:26px 32px; width:min(580px,94vw); max-height:90dvh; color:var(--k) }
+.governance dialog::backdrop { background:#121829a3 }
+.governance dialog h2 { margin:16px 0; font-size:40px }
+.governance dialog img { height:170px; margin:18px 0 }
+.governance dialog p { margin-bottom:15px }
+.governance dialog .close { font:32px/1 Inter; color:var(--k) }
+.governance dialog select, .governance dialog textarea { padding:10px; width:100%; border:1px solid #9399af }
+.governance dialog textarea { font-size:14px; resize:vertical; margin-bottom:10px }
+.governance dialog .links { gap:14px }
+@media (max-width:780px) {
+  .governance { width:calc(100% - 40px); max-width:600px }
+  .governance .mast { display:block; padding:16px 0 15px }
+  .governance .mast h1 { font-size:clamp(27px,7.9vw,41px); margin-bottom:12px }
+  .governance .mast .links { justify-content:space-between; gap:6px }
+  .governance .mast .links>* { font-size:clamp(11px,3.25vw,15px) }
+  .governance .links { gap:10px 16px }
+  .governance a, .governance button { font-size:14px }
+  .governance small { font-size:10px; gap:8px; letter-spacing:.115em }
+  .governance small:not(.plain):before { width:19px }
+  .governance section { padding:28px 0 30px }
+}
+@media (max-width:370px) {
+  .governance { width:calc(100% - 30px) }
+  .governance .links a, .governance .links button { font-size:12px }
+  .governance .mast .links>* { font-size:11px }
+}
+.governance :focus-visible { outline:3px solid #676bef; outline-offset:3px }
+.governance section { padding:42px 0 }
+.governance article, .governance aside, .governance div { min-width:0 }
+.governance h2 { margin:13px 0 17px }
+.governance p+h3 { margin-top:24px }
+.governance p { line-height:1.55 }
+.governance #ask, .governance .editgrid { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center }
+.governance .drawing { position:relative; display:block; width:100%; margin:auto }
+.governance .drawing img { height:100%; max-height:363px }
+.governance .drawing:after { content:""; position:absolute; right:9px; bottom:9px; width:11px; height:11px; border:1.6px solid var(--b); border-radius:50%; opacity:.55 }
+.governance .drawing:before { content:""; position:absolute; right:4px; bottom:7px; transform:rotate(45deg); width:7px; height:1.6px; background:var(--b); opacity:.55 }
+.governance .drawing:hover { cursor:zoom-in }
+.governance .drawing:hover:after, .governance .drawing:hover:before { opacity:1 }
+.governance .links { margin-top:20px }
+.governance .mast .links { margin:0 }
+.governance .kicker { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.governance .by, .governance #wc { font-size:14px }
+.governance .options { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 0 }
+.governance .options button { border:var(--rule); border-radius:25px; color:var(--k); font-size:14px; padding:9px 15px }
+.governance .options button[aria-pressed=true] { color:white; background:var(--b); border-color:var(--b) }
+.governance .options button:hover { border-color:var(--b); text-decoration:none }
+.governance blockquote { font:700 clamp(28px,2.52vw,36px)/1.16 "DM Sans"; letter-spacing:-.044em; margin:19px 0 }
+.governance .by { color:var(--g); margin:10px 0 14px; letter-spacing:-.02em }
+.governance .by a { font-size:inherit }
+.governance table { width:100%; border-collapse:collapse; font-size:15px; margin-bottom:18px }
+.governance td, .governance th { text-align:right; border-bottom:var(--rule); padding:10px 0 }
+.governance td:first-child, .governance th:first-child { text-align:left }
+.governance .kicker { flex-wrap:wrap }
+.governance .kicker h2 { margin:12px 0 5px }
+.governance .edit label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:bold; color:var(--g) }
+.governance select { background:white; border:var(--rule); border-radius:5px; max-width:76%; padding:7px 10px; color:var(--k); font-size:15px; font-weight:bold }
+.governance #ask { grid-template-columns:.85fr 1fr; gap:8% }
+.governance #ask .drawing { height:195px; margin-top:15px }
+.governance #ask>div+div { padding-left:7%; border-left:var(--rule) }
+.governance .edit, .governance .zoom { width:min(94vw,880px); padding:29px 38px }
+.governance .zoom img { height:auto; max-height:63vh }
+.governance .edit { width:min(95vw,960px) }
+.governance .editgrid { grid-template-columns:34% 1fr; align-items:start }
+.governance .edit label { display:block; color:var(--k) }
+.governance .edit textarea, .governance .edit select { display:block; max-width:100%; font-weight:400; border-radius:4px; margin:6px 0 13px }
+.governance .edit textarea { line-height:1.5 }
+.governance .edit .by { margin-top:12px }
+@media (max-width:1000px) {
+  .governance .mast .links { gap:13px }
+  .governance .links { gap:14px }
+  .governance .options button { padding:8px 11px }
+}
+@media (max-width:780px) {
+  .governance #ask, .governance .editgrid { display:block }
+  .governance .mast .links { gap:6px }
+  .governance .pill { padding:12px 17px }
+  .governance .links { gap:10px 15px }
+  .governance .options { gap:6px }
+  .governance .options button { font-size:13px; padding:8px 11px }
+  .governance section { padding:25px 0 }
+  .governance #ask>div+div { padding:24px 0 0; border-left:none; border-top:var(--rule); margin-top:24px }
+  .governance .kicker { gap:10px }
+  .governance .kicker button { font-size:12px }
+  .governance #ask .drawing { height:151px }
+  .governance .edit, .governance .zoom, .governance dialog { padding:18px }
+  .governance dialog h2 { font-size:31px }
+  .governance .editgrid>div+div { margin-top:21px }
+  .governance #out { height:240px }
+}
+@media (max-width:360px) {
+  .governance { width:calc(100% - 30px) }
+  .governance .options button { padding:7px 8px }
+}
+.governance #chain { padding-top:32px }
+.governance summary { cursor:pointer; list-style:none; font-size:15px; letter-spacing:-.025em; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px }
+.governance summary:after { content:"+"; font:700 21px "DM Sans"; color:var(--b) }
+.governance details[open] summary:after { content:"−" }
+.governance details p { margin:11px 0 2px }
+.governance #ask { grid-template-columns:39% 1fr; gap:5% }
+.governance #ask .drawing { height:178px }
+.governance .checks { display:flex; flex-wrap:wrap; gap:8px 15px; margin:15px 0 }
+.governance .checks label, .governance .edit .checks label { font-size:14px; cursor:pointer; font-weight:400 }
+.governance .checks input { margin-right:6px; vertical-align:middle; accent-color:var(--b); width:16px; height:16px }
+.governance .notice { background:var(--p); border-left:3px solid var(--b); font-size:14px; padding:11px; margin:10px 0 }
+.governance .edit { width:min(95vw,960px); padding:24px 30px }
+.governance .editgrid { grid-template-columns:36% 1fr }
+.governance .edit .by { font-size:13px }
+.governance .edit select { padding:8px 12px; margin:4px 0 9px }
+.governance .edit .checks { margin:9px 0 }
+.governance .edit .checks label { font-size:13px }
+.governance .edit label { margin-top:4px }
+.governance .edit #out { height:clamp(265px,44vh,480px) }
+.governance .jump { display:none }
+.governance .zoom p { margin-top:8px }
+@media (max-width:780px) {
+  .governance #chain { padding-top:23px }
+  .governance .edit { padding:17px }
+  .governance .edit #out { height:260px }
+  .governance .jump { display:block }
+  .governance .edit .checks label { font-size:12px }
+}
+.governance #lab { padding-block:46px }
+.governance #ask .checks, .governance .editgrid .checks, .governance .half { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px }
+.governance .edit .checks label { font-size:12px; margin:0 }
+.governance .edit .checks input { width:14px; height:14px }
+.governance .half label { min-width:0 }
+.governance .edit { width:min(1040px,96vw) }
+.governance .editgrid { grid-template-columns:40% 1fr; gap:4% }
+.governance .edit h2 { margin:14px 0 18px }
+.governance .edit .preview { position:sticky; top:0; min-width:0 }
+.governance .edit select { padding:8px; margin-bottom:6px; font-size:13px; text-overflow:ellipsis }
+.governance .preview .notice { margin-top:0 }
+.governance .edit #out { height:clamp(246px,38vh,510px) }
+.governance .edit .links { margin-top:13px }
+.governance .excerpt, .governance .matrix h3 { overflow-wrap:anywhere; white-space:pre-wrap }
+.governance #ask h2 { font-size:clamp(43px,4.65vw,66px) }
+.governance #ask .options button { padding:8px 12px }
+.governance .checks label { display:flex; align-items:center }
+.governance .checks label input { flex-shrink:0 }
+.governance .checks { margin-top:18px }
+.governance .matrix>div { display:grid; grid-template-columns:39% 1fr; gap:5%; padding:22px 0; border-bottom:var(--rule) }
+.governance .matrix h3 { font-size:22px; margin:6px 0 }
+.governance .matrix p { margin:0 }
+@media (min-width:781px) and (max-width:1100px) {
+  .governance #ask .checks { display:flex }
+  .governance .edit .checks { display:flex }
+  .governance .edit { padding:23px }
+}
+@media (max-width:780px) {
+  .governance #lab { padding:25px 0 }
+  .governance #ask h2 { font-size:clamp(33px,10.2vw,53px) }
+  .governance #ask .checks, .governance .editgrid .checks { display:flex }
+  .governance .edit .preview { position:static }
+  .governance .edit #out { height:290px }
+  .governance .edit { padding:17px }
+  .governance .matrix>div { display:block }
+  .governance .matrix p { margin-top:10px }
+  .governance .matrix .options button { padding:8px 9px; font-size:12px }
+  .governance .zoom .kicker { gap:8px }
+  .governance .zoom .kicker button { font-size:12px }
+  .governance .edit .checks label { font-size:13px }
+}
+.governance figure { margin:0 }
+.governance figcaption { color:var(--g); font-size:13px; border-top:var(--rule); padding-top:12px; margin-top:12px }
+.governance .stand { font-size:clamp(17px,1.52vw,22px) }
+.governance .idx { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.governance .idx { border-top:var(--rule); margin-top:33px; padding-top:23px }
+.governance .idx p { max-width:62ch }
+.governance .idx>*:not(p) { flex-shrink:0 }
+.governance .idx button { font-size:16px }
+@media (max-width:1050px) {
+  .governance .idx { flex-wrap:wrap }
+}
+@media (max-width:780px) {
+  .governance section { padding:27px 0 }
+  .governance #chain { padding-top:23px }
+  .governance .idx { align-items:flex-start; flex-direction:column; gap:16px }
+  .governance .idx p { font-size:15px }
+  .governance .mast .links { gap:12px }
+  .governance .mast .links>* { font-size:13px }
+}
+@media (max-width:370px) {
+  .governance .mast .links>* { font-size:12px }
+}
+.governance .edit .checks label { justify-content:flex-start }
+.governance .edit .checks label input { margin-right:8px }
+.governance .edit .checks label { display:flex; align-items:center }
+.governance .mast h1 { font-size:clamp(35px,3.54vw,51px) }
+.governance .mast .links { flex-shrink:0 }
+.governance .idx .options { margin:0 }
+.governance .idx .options button { font-size:14px }
+.governance #copyMessage textarea { font-size:15px; display:block; width:100%; padding:10px; border:var(--rule); background:white; line-height:1.5; margin:6px 0; resize:vertical }
+.governance #copyMessage { font-size:13px }
+.governance #copyMessage { margin:12px 0 }
+.governance #ask .guide { margin:20px 0 8px }
+.governance #ask .drawing { margin-top:19px }
+.governance #ask .options { gap:10px }
+.governance .edit details .excerpt { max-height:190px; overflow:auto; white-space:pre-line; overflow-wrap:anywhere }
+.governance .edit .checks { margin-top:14px }
+@media (min-width:781px) and (max-width:1050px) {
+  .governance .mast h1 { font-size:30px }
+  .governance .mast .links { gap:11px }
+  .governance .mast .links>* { font-size:13px }
+}
+@media (max-width:780px) {
+  .governance .mast h1 { font-size:clamp(24px,6.65vw,37px) }
+  .governance .idx .options button { font-size:12px; padding:9px 11px }
+  .governance .idx .options { gap:6px }
+  .governance #ask .options { gap:6px }
+}
+@media (max-width:365px) {
+  .governance .idx .options button { font-size:11px; padding:8px 7px }
+}
+.governance #ask .options { gap:6px }
+.governance #ask .options button { padding:9px 13px; font-size:14px }
+.governance .taskrows button { width:100%; display:flex; align-items:center; gap:15px; padding:11px 0; font-size:17px; border-bottom:var(--rule); color:var(--k) }
+.governance .taskrows span { font-size:12px; color:var(--g) }
+.governance .taskrows button[aria-pressed=true], .governance .taskrows b { color:var(--b) }
+.governance .taskrows b { margin-left:auto }
+.governance #ask .drawing { height:210px }
+.governance :focus-visible { outline:2px solid var(--b); outline-offset:3px }
+@media (max-width:780px) {
+  .governance #ask .options button { font-size:13px; padding:8px 10px }
+  .governance #ask .drawing { height:156px }
+}
+.governance #chain h2, .governance #guide h2 { font-size:clamp(44px,5vw,71px); letter-spacing:-.063em; line-height:1.04; margin:16px 0 }
+.governance .four { display:grid; grid-template-columns:repeat(4,1fr); margin:29px 0 21px }
+.governance .four article { border-left:var(--rule); padding:0 7%; display:flex; flex-direction:column; justify-content:flex-start; min-width:0 }
+.governance .four article:first-child { padding-left:0; border-left:0 }
+.governance .four article:last-child { padding-right:0 }
+.governance .four .drawing { height:clamp(128px,12.5vw,175px); margin:0 auto 17px }
+.governance .four h3 { font-size:clamp(21px,2.1vw,30px); margin:13px 0 10px }
+.governance .four p { font-size:16px; flex:1 }
+.governance .four .links { gap:14px }
+.governance .four .links button { font-size:14px }
+.governance .four .links button+button { color:var(--k) }
+.governance #chain .stand { max-width:70ch }
+.governance .step { font:700 clamp(19px,1.8vw,27px) "DM Sans"; color:var(--k); display:flex; align-items:center; width:100%; gap:11px; padding:5px 0 11px; letter-spacing:-.043em; border-bottom:2px solid transparent }
+.governance .step span { font:500 13px Inter; color:var(--g) }
+.governance .step b { font-size:20px; margin-left:auto; color:var(--b) }
+.governance .step[aria-pressed=true] { color:var(--b); border-color:var(--b) }
+.governance .layer, .governance #guide { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:6% }
+.governance .layer { border-top:var(--rule); padding:24px 0 0; margin-top:24px }
+.governance .layer aside, .governance #guide aside { padding-left:7%; border-left:var(--rule) }
+.governance .layer p { font-size:16px; margin-top:7px }
+.governance .layer h3 { margin:11px 0 5px }
+.governance .layer .links { margin-top:13px }
+.governance .layer .links>* { font-size:14px }
+.governance #guide details { border-bottom:var(--rule); padding:19px 0 }
+.governance #guide summary { font-size:18px }
+.governance #guide .drawing { height:146px; margin-top:22px }
+.governance #guide .links>* { font-size:15px }
+.governance #ask .options { margin:19px 0 }
+@media (min-width:781px) and (max-width:1100px) {
+  .governance .step { gap:6px; font-size:17px }
+  .governance .step span { font-size:11px }
+  .governance .step b { font-size:15px }
+  .governance .four article { padding:0 5% }
+  .governance .four .links { display:grid; gap:8px }
+}
+@media (max-width:780px) {
+  .governance #chain h2, .governance #guide h2 { font-size:clamp(38px,10.8vw,57px) }
+  .governance .four { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 0 }
+  .governance .four article:nth-child(odd) { padding:0 8% 0 0; border:none }
+  .governance .four article:nth-child(even) { padding:0 0 0 8% }
+  .governance .four .drawing { height:26vw; max-height:141px; margin-bottom:9px }
+  .governance .step { font-size:clamp(16px,4.35vw,22px); gap:4px }
+  .governance .step span { font-size:11px }
+  .governance .step b { font-size:14px }
+  .governance #guide, .governance .layer { display:block }
+  .governance .four p { font-size:15px }
+  .governance .layer aside, .governance #guide aside { margin-top:18px; padding:18px 0 0; border:0; border-top:var(--rule) }
+  .governance #chain .kicker { gap:10px; flex-wrap:wrap }
+  .governance #chain .kicker button { font-size:13px }
+}
+@media (max-width:390px) {
+  .governance .step { font-size:16px }
+  .governance .step b { display:none }
+  .governance .four article .step span { font-size:10px }
+  .governance .mast .links>* { font-size:12px }
+}
+@media (max-width:780px) {
+  .governance .mast .links { flex-wrap:wrap; gap:12px }
+  .governance #chain h2 { max-width:14ch }
+}
+.governance #lab { display:grid; grid-template-columns:1.2fr 1fr; gap:6%; align-items:center }
+.governance #lab .drawing { height:clamp(190px,18vw,245px) }
+.governance #lab h2 { margin:15px 0 12px; font-size:clamp(42px,4.6vw,67px) }
+.governance #lab p:not(.by) { font-size:18px }
+.governance #lab .options { margin:22px 0 12px }
+.governance #lab aside p { text-align:center }
+.governance form input { padding:11px; width:100%; margin-top:6px; border:var(--rule) }
+.governance #ask .options { flex-wrap:wrap }
+.governance .excerpt { white-space:pre-line }
+.governance .edit .preview { align-self:start; position:sticky; top:0 }
+.governance #guide .drawing { height:215px }
+.governance #guide .links { margin-bottom:9px }
+@media (min-width:781px) and (max-width:1060px) {
+  .governance .mast .links { gap:12px }
+  .governance .mast .links>* { font-size:13px }
+  .governance .mast h1 { font-size:32px }
+}
+@media (max-width:780px) {
+  .governance #lab h2 { font-size:clamp(36px,10.6vw,55px) }
+  .governance #lab { display:block }
+  .governance #lab aside { margin-top:20px }
+  .governance #guide .drawing { height:162px }
+  .governance .edit .preview { position:static }
+}
+@media (max-width:390px) {
+  .governance .mast .links { gap:8px }
+  .governance .mast .links>* { font-size:12px }
+}
+@media (max-width:780px) {
+  .governance #ask .options { display:grid; grid-template-columns:repeat(3,1fr) }
+  .governance #ask .options button { text-align:center }
+}
+.governance .kicker button { font-size:14px }
+.governance .kicker { flex-wrap:wrap }
+.governance .step span { font-size:15px }
+.governance .step[aria-pressed=true] span { color:var(--b) }
+.governance #archive h2 { font-size:clamp(41px,5vw,68px); margin:16px 0 23px }
+.governance .entry { display:grid; grid-template-columns:15% 16% 1fr 15%; gap:3%; align-items:center; border-top:var(--rule); padding:20px 0 }
+.governance .entry .drawing { height:115px; margin:0 }
+.governance .entry p { font-size:15px; margin-top:6px }
+.governance .entry h3 { margin-top:7px }
+.governance .entry b { font:700 30px "DM Sans"; letter-spacing:-.05em }
+.governance .entry .links { display:grid; margin:0 }
+@media (min-width:781px) and (max-width:1070px) {
+  .governance .step { gap:5px; font-size:18px }
+  .governance .step span { font-size:12px }
+  .governance .entry { grid-template-columns:15% 13% 1fr 17% }
+  .governance .entry small { letter-spacing:.04em }
+  .governance .entry .links button { font-size:13px }
+}
+@media (max-width:780px) {
+  .governance .kicker button { font-size:13px }
+  .governance .step { gap:5px; font-size:clamp(16px,4.1vw,21px) }
+  .governance .step span { font-size:11px }
+  .governance .entry { display:grid; grid-template-columns:26% 1fr; gap:10px 6% }
+  .governance .entry>div:first-child, .governance .entry>small { grid-column:1/-1; display:flex; gap:18px; align-items:center }
+  .governance .entry .links, .governance .entry>button:not(.drawing) { grid-column:1/-1; display:flex; gap:14px }
+  .governance .entry button { font-size:14px }
+  .governance .entry .drawing { height:88px }
+  .governance .entry b { font-size:24px }
+  .governance .entry h3 { font-size:21px }
+  .governance #archive .idx { flex-wrap:wrap; gap:14px }
+  .governance #ask .options { display:flex }
+}
+@media (max-width:390px) {
+  .governance .step b { display:none }
+  .governance .mast .links { flex-wrap:wrap; gap:9px }
+  .governance .step { flex-wrap:wrap }
+}
+.governance dialog:not([open]) { display:none!important }
+.governance .feature { width:min(94vw,720px) }
+.governance .feature .drawing { height:170px; margin:12px auto }
+.governance .feature p { font-size:16px }
+.governance .testgrid { display:grid; grid-template-columns:1.04fr 1fr; gap:4%; align-items:center }
+.governance .testgrid aside { min-width:0; border-left:var(--rule); padding:16px 0 16px 7% }
+.governance .testgrid h2 { font-size:clamp(46px,5.55vw,82px); margin:16px 0 12px; line-height:1.01 }
+.governance .testgrid .drawing { height:clamp(205px,21vw,305px); margin:15px 0 }
+.governance .testgrid .stand { font-size:clamp(17px,1.52vw,22px); line-height:1.45; max-width:47ch }
+.governance .testgrid h3 { margin:8px 0 14px; font-size:clamp(29px,2.85vw,42px); line-height:1.065 }
+.governance #lab .options { flex-wrap:wrap; gap:6px; margin:18px 0 23px }
+.governance #lab .options button { padding:10px 15px; font-size:14px }
+.governance .stage { color:var(--b); font-weight:700; font-size:14px }
+.governance #lab .links { margin-top:20px; gap:14px }
+.governance #chain h2 { font-size:clamp(44px,4.6vw,68px) }
+.governance .stage { font-size:13px; letter-spacing:-.01em; margin-top:8px; color:var(--g) }
+.governance .step[aria-pressed=true]+.stage { color:var(--b) }
+.governance .testgrid h3 { margin-top:19px }
+.governance .decisions { margin:18px 0; border-top:var(--bold) }
+.governance .decisions button { display:flex; align-items:center; width:100%; padding:11px 6px; border-bottom:var(--rule); font-size:18px; gap:15px; color:var(--k) }
+.governance .decisions span { font-size:12px; color:var(--g) }
+.governance .decisions b { margin-left:auto; color:var(--b) }
+.governance .decisions button:hover { background:var(--p) }
+.governance #reaction { margin-top:16px; background:var(--p); padding:16px }
+.governance #reaction b { color:var(--b) }
+.governance #reaction h3 { font-size:25px }
+.governance #reaction p+p { margin-top:10px }
+.governance #lab .by { margin-top:14px; font-size:13px }
+.governance .rmselect { display:grid; grid-template-columns:1fr 1fr; gap:15px }
+.governance .rmselect label { font-size:13px; font-weight:bold }
+.governance .rmselect select { margin-top:5px; width:100%; display:block; padding:11px 9px; border:var(--rule); color:var(--k); font-size:16px; background:white }
+.governance #archive .options { margin:10px 0 23px; flex-wrap:wrap }
+.governance .kicker { flex-wrap:wrap }
+.governance .idx { flex-wrap:wrap }
+.governance .mast .links { flex-wrap:wrap }
+.governance .feature .drawing img { margin:0 }
+.governance .rmselect>* { min-width:0 }
+.governance .edit .rmselect select { font-size:14px }
+@media (min-width:781px) and (max-width:1120px) {
+  .governance #lab .options button { padding:8px 10px; font-size:12px }
+  .governance .step { flex-wrap:wrap }
+  .governance .mast .links { gap:12px }
+  .governance #lab .links>* { font-size:13px }
+  .governance .testgrid .links { flex-wrap:wrap }
+  .governance .rmselect select { font-size:14px }
+}
+@media (max-width:780px) {
+  .governance .testgrid { display:block }
+  .governance .testgrid aside { margin-top:20px; padding:20px 0 0; border-left:none; border-top:var(--rule) }
+  .governance .testgrid h2, .governance #chain h2 { font-size:clamp(35px,10.4vw,55px) }
+  .governance .testgrid .drawing { height:47vw; max-height:250px }
+  .governance .testgrid .stand { font-size:17px }
+  .governance #lab .options button, .governance #archive .options button { padding:8px 11px; font-size:12px }
+  .governance .kicker { gap:10px }
+  .governance .kicker button { font-size:12px }
+  .governance #lab .options, .governance #archive .options { gap:6px; flex-wrap:wrap }
+  .governance .mast .links { gap:8px 14px }
+  .governance .mast .links>* { font-size:13px }
+  .governance .mast h1 { font-size:32px }
+  .governance .rmselect select { font-size:14px; padding:10px 4px }
+  .governance .rmselect { gap:8px }
+  .governance .stage { font-size:12px }
+  .governance #lab .links>* { font-size:13px }
+  .governance .feature .drawing { height:135px }
+  .governance .four .step { flex-wrap:wrap }
+  .governance .entry>div:first-child { gap:8px }
+}
+@media (max-width:400px) {
+  .governance #archive .options button { font-size:11px; padding:8px 7px }
+  .governance .mast .links>* { font-size:12px }
+  .governance .kicker small { font-size:10px }
+  .governance .step span { display:none }
+  .governance .mast .links { gap:8px 12px }
+}
+.governance #lab { display:block }
+.governance #lab aside p { text-align:left }
+.governance #lab aside p:not(.by) { font-size:16px }
+.governance #lab .drawing { height:clamp(195px,20vw,273px) }
+.governance #lab h2 { font-size:clamp(46px,5.55vw,82px) }
+@media (max-width:780px) {
+  .governance #lab h2 { font-size:clamp(35px,10.4vw,55px) }
+  .governance #lab .drawing { height:49vw; max-height:274px }
+}
+.governance .gvstrip { border-top:var(--rule); margin-top:24px; padding-top:18px }
+.governance .gvstrip { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:-14px }
+.governance #lab .gvstrip .options { margin:0 }
+.governance #lab .testgrid h2 em { display:block }
+.governance #lab .testgrid h2 { font-size:clamp(48px,5.25vw,73px) }
+.governance #lab .stand { font-size:18px }
+.governance #lab .testgrid h3 { margin-top:18px }
+.governance #reaction button { margin-top:12px }
+.governance #lab #reaction h3 { font-size:24px }
+.governance #archive .entry { grid-template-columns:12% 18% 1fr 15% }
+.governance .moment { border-top:var(--rule); padding-top:14px }
+.governance .moment small { margin-bottom:9px }
+.governance .feature h3 { margin:15px 0 }
+.governance .feature p { margin-bottom:15px }
+.governance .kicker { gap:10px }
+.governance #ask .by { overflow-wrap:anywhere }
+@media (max-width:780px) {
+  .governance .gvstrip { gap:12px; margin-bottom:0 }
+  .governance .gvstrip small { width:100% }
+  .governance .gvstrip>button { font-size:13px }
+  .governance #lab .testgrid h2 { font-size:clamp(38px,10.5vw,58px) }
+  .governance #archive .entry { grid-template-columns:26% 1fr }
+  .governance #lab .stand { font-size:17px }
+  .governance .stage { font-size:12px }
+  .governance .gvstrip .options { gap:6px }
+  .governance #lab .by { font-size:12px }
+}
+@media (max-width:402px) {
+  .governance .mast .links { justify-content:flex-start }
+  .governance .mast h1 { font-size:30px }
+}
+.governance .twopage, .governance .extra { display:grid; grid-template-columns:1fr 1.05fr; gap:5%; align-items:center; margin-top:24px }
+.governance .twopage>* { min-width:0 }
+.governance .twopage aside, .governance .extra aside { border-left:var(--rule); padding:12px 0 12px 8% }
+.governance .extra { border-top:var(--rule); padding-top:22px }
+.governance .extra h3 { margin-top:10px }
+.governance .twopage h2, .governance .comphead h2, .governance .archiveTitle h2 { font-size:clamp(43px,4.7vw,72px); line-height:1.04; margin:0 0 20px }
+.governance .twopage h2 em, .governance .comphead em { display:block }
+.governance .twopage .drawing { height:clamp(235px,23vw,324px) }
+.governance .figline, .governance .comphead, .governance .chooseview, .governance .arcFilters, .governance .archiveTitle { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+.governance .figline { font-size:13px; border-top:var(--rule); padding-top:12px; margin:12px 0 }
+.governance .twopage p, .governance .extra p { font-size:17px; margin:14px 0 }
+.governance label { display:block; font-size:14px; font-weight:600; margin:12px 0 }
+.governance #fork select, .governance textarea, .governance .arcFilters select, .governance .arcFilters input[type=search] { display:block; border:var(--rule); background:white; font:400 16px/1.35 Inter; color:var(--k); width:100%; margin-top:6px; padding:12px; resize:vertical }
+.governance .arcFilters input[type=search] { flex:1; min-width:200px; margin:0 }
+.governance .arcFilters { align-items:center; gap:20px; margin-top:10px; border-block:var(--rule); padding:15px 0 }
+.governance .arcFilters select { width:auto; display:inline; margin:0 0 0 10px }
+.governance .arcFilters label { margin:0 }
+.governance .arcFilters input[type=checkbox] { accent-color:var(--b) }
+.governance .twopage table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.3; text-align:left }
+.governance .twopage caption { text-align:left; font-weight:bold; color:var(--b); margin:7px 0 }
+.governance .twopage td, .governance .twopage th { border-block:var(--rule); padding:9px 5px 9px 0 }
+.governance .twopage .by { font-size:13px }
+.governance dialog.gvguide { width:min(94vw,800px) }
+.governance .artguide { position:relative }
+.governance .artguide img { height:min(38vh,375px); width:100%; object-fit:contain }
+.governance .artguide button { position:absolute; background:white; border:2px solid var(--b); border-radius:100%; width:36px; height:36px; transform:translate(-50%,-50%); box-shadow:0 1px 5px #0023 }
+.governance .artguide button[aria-pressed=true] { color:white; background:var(--b) }
+.governance .gvguide .options { margin:15px 0 }
+.governance .comphead { margin:28px 0 0 }
+.governance .comphead .rmselect { min-width:0; max-width:100% }
+.governance .chooseview { padding-bottom:18px }
+.governance .setgrid { display:grid; grid-auto-flow:column; grid-auto-columns:max(260px,calc(100% / var(--n))); overflow-x:auto; border-block:var(--rule); margin:4px 0 22px; scroll-snap-type:x proximity }
+.governance .setgrid article { border-left:var(--rule); padding:24px; scroll-snap-align:start; display:flex; flex-direction:column; gap:13px }
+.governance .setgrid article:first-child { padding-left:0; border-left:none }
+.governance .setgrid .links { margin-top:auto }
+.governance .setgrid p { font-size:17px }
+.governance .archiveTitle .drawing { max-width:25%; margin:0; height:145px }
+.governance .archiveTitle h2 { margin:0 }
+.governance #entries .gvstrip { margin-bottom:20px; border:0; padding:0 }
+.governance #chain .gvstrip .options { margin:0 }
+.governance #archive .entry .links { gap:10px }
+.governance #ask .options button, .governance .chooseview .options button { padding:9px 12px; font-size:13px }
+.governance .edit .checks { flex-wrap:wrap }
+.governance .edit .rmselect { gap:8px }
+.governance .edit .rmselect select { font-size:14px }
+.governance .edit .checks label { font-size:13px }
+.governance .edit #context { white-space:pre-line }
+@media (max-width:780px) {
+  .governance .twopage, .governance .extra { display:block }
+  .governance .twopage aside, .governance .extra aside { border:0; padding:14px 0 0 }
+  .governance .twopage h2, .governance .comphead h2, .governance .archiveTitle h2 { font-size:clamp(36px,10.4vw,56px) }
+  .governance .twopage .drawing { height:51vw; max-height:271px }
+  .governance .archiveTitle .drawing { display:none }
+  .governance .archiveTitle { margin:22px 0 }
+  .governance .setgrid { display:block; overflow:visible }
+  .governance .setgrid article, .governance .setgrid article:first-child { padding:18px 0; border:none }
+  .governance .setgrid article+article { border-top:var(--rule) }
+  .governance .setgrid .links { margin-top:2px }
+  .governance .twopage table { font-size:13px }
+  .governance .arcFilters { gap:14px }
+  .governance .arcFilters input[type=search] { flex-basis:100% }
+  .governance .arcFilters select { max-width:72%; font-size:14px }
+  .governance .figline { font-size:12px }
+  .governance .chooseview { gap:2px }
+  .governance .artguide img { height:45vw }
+  .governance .artguide button { width:28px; height:28px }
+  .governance .comphead h2 { margin-bottom:4px }
+  .governance .twopage p, .governance .extra p { font-size:16px }
+  .governance .edit .rmselect { display:block }
+  .governance .gvstrip .options button, .governance #ask .options button, .governance .chooseview .options button { font-size:12px; padding:8px 10px }
+}
+
+/* Keep the enlarged drawing and the guide coordinates in the same box. */
+.governance .artguide { width:min(100%,calc(38dvh * var(--ratio))); margin:16px auto }
+.governance .artguide img { height:auto; margin:0; max-height:none }
+.governance .artguide button { text-align:center }
+.governance .drawing img { margin:0 }
+.governance { overflow-wrap:anywhere }
+.governance .mast, .governance .kicker, .governance .options { flex-wrap:wrap }
+.governance .mast .links, .governance select { max-width:100% }
+.governance .entry>*, .governance .testgrid>*, .governance .editgrid>*, .governance .rmselect>*, .governance .arcFilters label { min-width:0 }
+.governance .arcFilters label { max-width:100% }
+.governance .arcFilters select { max-width:min(26ch,65%) }
+.governance .entry [href] { font-size:14px }
+.governance .rmselect { width:min(100%,410px) }
+.governance .rmselect select { width:100% }
+.governance .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.governance section, .governance .sources [id], .governance :focus { scroll-margin-block:82px }
+.governance .setgrid :focus-visible { outline-offset:-2px }
+.governance .setgrid { overscroll-behavior-inline:contain }
+.governance button:disabled { cursor:default }
+.governance dialog:not([open]) { display:none!important }
+.governance dialog { overscroll-behavior:contain }
+.governance dialog .close { min-width:32px; text-align:center }
+.governance .edit .excerpt { white-space:pre-wrap; max-height:30vh; overflow:auto }
+.governance #copyMessage:not(:empty) { position:sticky; bottom:0; background:var(--p); padding:10px; font-weight:700 }
+.governance summary { color:var(--b); cursor:pointer; font-weight:700 }
+.governance .sources { padding:18px 0 42px }
+.governance .sources details { padding:16px 0; border-bottom:var(--rule) }
+.governance .sources :is(h2,h3) { margin-top:1em }
+.governance .sources p, .governance .sources .links { margin:1em 0 }
+.governance .sources ul { padding-left:1.5rem }
+.governance .sources li { margin-bottom:.75rem }
+.governance .sources a { text-decoration:underline }
+.governance .sources .drawing { height:150px; margin:20px auto }
+.governance .sources .core-table { overflow:auto }
+.governance .sources :is(th,td) { text-align:left; vertical-align:top; padding:9px; border-bottom:var(--rule) }
+.governance .sources th { background:var(--p) }
+@media (max-width:780px) {
+  .governance .artguide { width:100% }
+  .governance .mast .links { justify-content:flex-start; gap:9px }
+  .governance .entry .links { flex-wrap:wrap }
+  .governance .sources .core-table td:first-child { min-width:8rem }
+}
+@media (scripting:none) {
+  .governance section, .governance .mast nav, .governance .sources .drawing { display:none }
+  .governance noscript { display:block; margin-top:1.5rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  .governance * { animation:none; transition:none; scroll-behavior:auto }
+}
+/* Keep the exhibit compact on narrow screens, including the reading edition. */
+.governance table :is(th,td) { min-width:0; border-inline:none; background:white }
+.governance .sources table :is(th,td) { padding:8px 4px; overflow-wrap:anywhere }
+.governance h2 { max-width:none }

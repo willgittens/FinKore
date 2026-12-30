@@ -23,6 +23,12 @@ function fixture(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['docs/tools/learn-conformance.js', 'learn/js/conformance-cases.js',
     ...['edition','view','controller','prompts','experiment'].map(name=>'learn/js/report-'+name+'.js'),
+    ...['edition','model','prompts','view','controller'].map(name=>'learn/js/governance-'+name+'.js'),
+    ...['edition','model','prompts','view','controller'].map(name=>'learn/js/roadmap-'+name+'.js'),
+    ...['edition','model','prompts','view','controller'].map(name=>'learn/js/release-'+name+'.js'),
+    ...['edition','model','prompts','view','controller'].map(name=>'learn/js/implementation-'+name+'.js'),
+    'learn/js/contributing-edition.js', 'learn/js/contributing-model.js', 'learn/js/contributing-prompts.js', 'learn/js/contributing-view.js', 'learn/js/contributing-controller.js',
+    'learn/js/reviewer-edition.js', 'learn/js/reviewer-model.js', 'learn/js/reviewer-prompts.js', 'learn/js/reviewer-view.js', 'learn/js/reviewer-controller.js',
     'docs/tools/learn-expert-reviews.js', 'learn/js/reviews-edition.js', 'learn/js/reviews-view.js',
     'learn/js/reviews-experiments.js', 'learn/js/reviews-prompts.js', 'learn/js/reviews-controller.js',
     'docs/tools/learn-research-notes.js', 'learn/js/research-edition.js', 'learn/js/research-view.js',
@@ -132,6 +138,12 @@ test('each full build changes every page CSS URL, even with unchanged sources; c
       assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','documents','design','home','coredoc-edition',pages[i].slice(6,-5),'header','header-menus'].map(name => 'css/'+name+'.css'))
     } else if (LEARN_PAGES.some(p=>p.output===pages[i] && p.presentation==='review-report')) {
       assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','legacy','reviews','design','report','header','header-menus'].map(name => 'css/'+name+'.css'))
+    } else if (pages[i] === 'learn/releases.html') {
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','documents','design','release','header','header-menus'].map(name => 'css/'+name+'.css'))
+    } else if (pages[i] === 'learn/implementation-guide.html') {
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','documents','design','implementation','header','header-menus'].map(name => 'css/'+name+'.css'))
+    } else if (pages[i] === 'learn/contributing.html') {
+      assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','coredoc','documents','design','contributing','header','header-menus'].map(name => 'css/'+name+'.css'))
     } else if (pages[i] === 'learn/reviews.html') {
       assert.deepEqual(urls.map(url => url.split('?')[0]), ['styles','legacy','reviews','design','expert-reviews','header','header-menus'].map(name => 'css/'+name+'.css'))
     } else if (pages[i] === 'learn/research.html') {
@@ -205,7 +217,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   // against a complete selected snapshot, including its no-catalog control.
   for (const page of [...new Set(PORTAL_PATHS.concat('learn/privacy.html'))]) {
     if (['learn/index.html','learn/network.html'].includes(page)) continue
-    if(ABOUT_ALIASES[page]){
+    if(page!=='learn/governance.html'&&ABOUT_ALIASES[page]){
       writeFileSync(join(root,page),`<!doctype html><html lang="en"><head><title>Fixture compatibility destination</title><meta http-equiv="refresh" content="0; url=${ABOUT_ALIASES[page]}" /></head><body><h1>Continue to About</h1></body></html>`);continue
     }
     if(page==='learn/about.html'){

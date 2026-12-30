@@ -15,7 +15,8 @@ import { buildLearnCoreDoc, readerFromSource } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
 import {globalHeader} from './learn-header.js'
 import {searchPage} from './learn-search.js'
-import { renderNetwork, aboutContent, coreBody, academicBody, codeBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
+import { programBody } from '../../learn/js/reviewer-view.js'
+import { governanceContent, renderRoadmap, renderNetwork, aboutContent, coreBody, academicBody, codeBody, evidenceBody, publicationBody, shell } from './build-learn-portal.js'
 import { PORTAL_PATHS, PORTAL_PAGES, ABOUT_ALIASES } from './learn-portal-pages.js'
 import { editorialRoutes, publicEditorial, validatePublicEditorialSources } from './editorial-publications.js'
 import { codeEvidenceDestinations, loadLearnEvidence } from './learn-evidence.js'
@@ -204,7 +205,7 @@ function htmlAttributes(text, names) {
   return attributes
 }
 
-const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
+const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/roadmap.html', 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
 
 function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks, inHeader) {
   const destinations = {
@@ -236,6 +237,7 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/founder-cases.html': [`${GITHUB_PROJECT_URL}/discussions/29`],
     'learn/search.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/'],
     'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/issues`, 'https://www.linkedin.com/in/will-gittens/'],
+    'learn/expert-reviewer-program.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/'],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
     // Exact terminology references in the accepted architecture chapter only.
     'learn/architecture.html': [
@@ -327,11 +329,26 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   if (text.includes('id="hn"') && !text.includes(navigation)) return true
   const markup = text.replace(navigation, '').replace(/<!--[\s\S]*?-->/g, '')
   const refresh = [...markup.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).filter(tag=>htmlAttributes(tag,new Set(['http-equiv'])).some(v=>v.toLowerCase()==='refresh'))
-  const aboutAlias=ABOUT_ALIASES[path]
+  const aboutAlias=path==='learn/governance.html'?null:ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
+  if (path === 'learn/governance.html' && scripts.length) {
+    const page=PORTAL_PAGES.find(p=>p.path===path)
+    try {
+      return text!==shell(page,governanceContent(root),readLearnAssetVersion(root))
+    } catch {
+      return true
+    }
+  }
+  if (path === 'learn/roadmap.html') {
+    return !existsSync(join(root,'docs/institutional/relaunch/operating-model.md')) || text!==renderRoadmap(root)
+  }
+  if (path === 'learn/expert-reviewer-program.html' && scripts.length) {
+    const page = PORTAL_PAGES.find(p => p.path === path)
+    return text !== shell(page, programBody(), readLearnAssetVersion(root))
+  }
   const report = LEARN_PAGES.some(p=>p.output===path && p.presentation==='review-report')
-  if (report || (['learn/research.html','learn/reviews.html'].includes(path) && scripts.length) || path === 'learn/conformance.html' || path === 'learn/specification.html' || path === 'learn/architecture.html' || path === 'learn/agentic.html') {
+  if (report || (['learn/research.html','learn/reviews.html','learn/contributing.html','learn/implementation-guide.html','learn/releases.html'].includes(path) && scripts.length) || path === 'learn/conformance.html' || path === 'learn/specification.html' || path === 'learn/architecture.html' || path === 'learn/agentic.html') {
     const page = LEARN_PAGES.find(p => p.output === path)
     if (!existsSync(join(root,page.source))) return true
     try {

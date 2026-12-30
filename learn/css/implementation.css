@@ -1,0 +1,594 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("../fonts/dm-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+.implementation * { box-sizing:border-box; margin:0; padding:0 }
+.implementation { --b:#2025ff; --r:#ff3811; --k:#17181b; --g:#4b5465; --l:#cdd1dc; --p:#f3f5ff; --rule:1px solid var(--l); --bold:2px solid var(--k); color:var(--k); font:16px/1.53 Inter,Arial,sans-serif; background:white; scroll-padding-top:12px }
+.implementation { width:min(91.875%,1240px); margin:auto }
+.implementation img { display:block; width:100%; object-fit:contain }
+.implementation button, .implementation a, .implementation input, .implementation select, .implementation textarea { font:inherit; color:inherit }
+.implementation button, .implementation a { cursor:pointer; background:none; border:0; text-decoration:none; font-size:15px; line-height:1.35; letter-spacing:-.025em; font-weight:700; color:var(--b); text-align:left }
+.implementation button:hover, .implementation a:hover { text-decoration:underline; text-underline-offset:4px }
+.implementation button:disabled { opacity:.45 }
+.implementation em { color:var(--b); font-style:normal }
+.implementation b, .implementation strong { font-weight:700 }
+.implementation p { color:#333a46; letter-spacing:-.021em; text-wrap:pretty }
+.implementation h1, .implementation h2, .implementation h3 { font:700 clamp(38px,3.8vw,52px)/1.045 "DM Sans",Arial,sans-serif; letter-spacing:-.058em; text-wrap:pretty }
+.implementation h2 { font-size:clamp(34px,3.65vw,52px) }
+.implementation h3 { font-size:clamp(23px,2.25vw,32px); letter-spacing:-.048em; line-height:1.09 }
+.implementation .row, .implementation .links { display:flex; align-items:center; justify-content:space-between; gap:17px }
+.implementation .links { justify-content:flex-start; flex-wrap:wrap; gap:12px 25px }
+.implementation .pill { display:inline-flex; align-items:center; justify-content:center; text-align:center; padding:13px 22px; background:var(--b); color:white; border-radius:30px; font-weight:bold }
+.implementation .pill:hover { text-decoration:none; box-shadow:0 0 0 3px #2025ff30 }
+.implementation .mast { padding:21px 0 23px; border-bottom:var(--bold) }
+.implementation .mast a:first-child { color:var(--k) }
+.implementation small { font-size:11px; line-height:1.36; letter-spacing:.135em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--g); font-weight:700 }
+.implementation small:not(.plain):before { content:""; width:25px; height:2.5px; background:var(--r); flex-shrink:0 }
+.implementation section { padding:48px 0; border-bottom:var(--bold) }
+.implementation section>small+h2 { margin-top:14px }
+.implementation dialog { margin:auto; border:0; padding:26px 32px; width:min(580px,94vw); max-height:90dvh; color:var(--k) }
+.implementation dialog::backdrop { background:#121829a3 }
+.implementation dialog h2 { margin:16px 0; font-size:40px }
+.implementation dialog img { height:170px; margin:18px 0 }
+.implementation dialog p { margin-bottom:15px }
+.implementation dialog .close { font:32px/1 Inter; color:var(--k) }
+.implementation dialog select, .implementation dialog textarea { padding:10px; width:100%; border:1px solid #9399af }
+.implementation dialog textarea { font-size:14px; resize:vertical; margin-bottom:10px }
+.implementation dialog .links { gap:14px }
+@media (max-width:780px) {
+  .implementation { width:calc(100% - 40px); max-width:600px }
+  .implementation .mast { display:block; padding:16px 0 15px }
+  .implementation .mast h1 { font-size:clamp(27px,7.9vw,41px); margin-bottom:12px }
+  .implementation .mast .links { justify-content:space-between; gap:6px }
+  .implementation .mast .links>* { font-size:clamp(11px,3.25vw,15px) }
+  .implementation .links { gap:10px 16px }
+  .implementation a, .implementation button { font-size:14px }
+  .implementation small { font-size:10px; gap:8px; letter-spacing:.115em }
+  .implementation small:not(.plain):before { width:19px }
+  .implementation section { padding:28px 0 30px }
+}
+@media (max-width:370px) {
+  .implementation { width:calc(100% - 30px) }
+  .implementation .links a, .implementation .links button { font-size:12px }
+  .implementation .mast .links>* { font-size:11px }
+}
+.implementation :focus-visible { outline:3px solid #676bef; outline-offset:3px }
+.implementation section { padding:42px 0 }
+.implementation article, .implementation aside, .implementation div { min-width:0 }
+.implementation h2 { margin:13px 0 17px }
+.implementation p+h3 { margin-top:24px }
+.implementation p { line-height:1.55 }
+.implementation #ask, .implementation .editgrid { display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center }
+.implementation .drawing { position:relative; display:block; width:100%; margin:auto }
+.implementation .drawing img { height:100%; max-height:363px }
+.implementation .drawing:after { content:""; position:absolute; right:9px; bottom:9px; width:11px; height:11px; border:1.6px solid var(--b); border-radius:50%; opacity:.55 }
+.implementation .drawing:before { content:""; position:absolute; right:4px; bottom:7px; transform:rotate(45deg); width:7px; height:1.6px; background:var(--b); opacity:.55 }
+.implementation .drawing:hover { cursor:zoom-in }
+.implementation .drawing:hover:after, .implementation .drawing:hover:before { opacity:1 }
+.implementation .links { margin-top:20px }
+.implementation .mast .links { margin:0 }
+.implementation .strip, .implementation .kicker { display:flex; gap:18px; align-items:center; justify-content:space-between }
+.implementation .strip { margin-top:32px; padding-top:25px; border-top:var(--rule) }
+.implementation .by, .implementation #wc { font-size:14px }
+.implementation .options { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0 0 }
+.implementation .options button { border:var(--rule); border-radius:25px; color:var(--k); font-size:14px; padding:9px 15px }
+.implementation .options button[aria-pressed=true] { color:white; background:var(--b); border-color:var(--b) }
+.implementation .options button:hover { border-color:var(--b); text-decoration:none }
+.implementation .by { color:var(--g); margin:10px 0 14px; letter-spacing:-.02em }
+.implementation .by a { font-size:inherit }
+.implementation table { width:100%; border-collapse:collapse; font-size:15px; margin-bottom:18px }
+.implementation td, .implementation th { text-align:right; border-bottom:var(--rule); padding:10px 0 }
+.implementation td:first-child, .implementation th:first-child { text-align:left }
+.implementation .strip .links, .implementation .strip .options { margin:0 }
+.implementation .strip { flex-wrap:wrap }
+.implementation .strip>button { font-size:17px }
+.implementation .kicker { flex-wrap:wrap }
+.implementation .kicker h2 { margin:12px 0 5px }
+.implementation .edit label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:bold; color:var(--g) }
+.implementation select { background:white; border:var(--rule); border-radius:5px; max-width:76%; padding:7px 10px; color:var(--k); font-size:15px; font-weight:bold }
+.implementation #ask { grid-template-columns:.85fr 1fr; gap:8% }
+.implementation #ask .drawing { height:195px; margin-top:15px }
+.implementation #ask>div+div { padding-left:7%; border-left:var(--rule) }
+.implementation .edit, .implementation .zoom { width:min(94vw,880px); padding:29px 38px }
+.implementation .zoom img { height:auto; max-height:63vh }
+.implementation .edit { width:min(95vw,960px) }
+.implementation .editgrid { grid-template-columns:34% 1fr; align-items:start }
+.implementation .edit label { display:block; color:var(--k) }
+.implementation .edit textarea, .implementation .edit select { display:block; max-width:100%; font-weight:400; border-radius:4px; margin:6px 0 13px }
+.implementation .edit textarea { line-height:1.5 }
+.implementation .edit .by { margin-top:12px }
+@media (max-width:1000px) {
+  .implementation .mast .links { gap:13px }
+  .implementation .links { gap:14px }
+  .implementation .options button { padding:8px 11px }
+}
+@media (max-width:780px) {
+  .implementation #ask, .implementation .editgrid { display:block }
+  .implementation .mast .links { gap:6px }
+  .implementation .pill { padding:12px 17px }
+  .implementation .links { gap:10px 15px }
+  .implementation .options { gap:6px }
+  .implementation .options button { font-size:13px; padding:8px 11px }
+  .implementation section { padding:25px 0 }
+  .implementation .strip { margin-top:22px; padding-top:20px }
+  .implementation #ask>div+div { padding:24px 0 0; border-left:none; border-top:var(--rule); margin-top:24px }
+  .implementation .strip { gap:13px }
+  .implementation .strip small { width:100% }
+  .implementation .strip>button { font-size:15px }
+  .implementation .kicker { gap:10px }
+  .implementation .kicker button { font-size:12px }
+  .implementation #ask .drawing { height:151px }
+  .implementation .edit, .implementation .zoom, .implementation dialog { padding:18px }
+  .implementation dialog h2 { font-size:31px }
+  .implementation .editgrid>div+div { margin-top:21px }
+  .implementation #out { height:240px }
+}
+@media (max-width:360px) {
+  .implementation { width:calc(100% - 30px) }
+  .implementation .options button { padding:7px 8px }
+}
+.implementation #case { padding-top:32px }
+.implementation summary { cursor:pointer; list-style:none; font-size:15px; letter-spacing:-.025em; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px }
+.implementation summary:after { content:"+"; font:700 21px "DM Sans"; color:var(--b) }
+.implementation details[open] summary:after { content:"−" }
+.implementation details p { margin:11px 0 2px }
+.implementation #ask { grid-template-columns:39% 1fr; gap:5% }
+.implementation #ask .drawing { height:178px }
+.implementation .checks { display:flex; flex-wrap:wrap; gap:8px 15px; margin:15px 0 }
+.implementation .checks label, .implementation .edit .checks label { font-size:14px; cursor:pointer; font-weight:400 }
+.implementation .checks input { margin-right:6px; vertical-align:middle; accent-color:var(--b); width:16px; height:16px }
+.implementation .notice { background:var(--p); border-left:3px solid var(--b); font-size:14px; padding:11px; margin:10px 0 }
+.implementation .edit { width:min(95vw,960px); padding:24px 30px }
+.implementation .editgrid { grid-template-columns:36% 1fr }
+.implementation .edit .by { font-size:13px }
+.implementation .edit select { padding:8px 12px; margin:4px 0 9px }
+.implementation .edit .checks { margin:9px 0 }
+.implementation .edit .checks label { font-size:13px }
+.implementation .edit label { margin-top:4px }
+.implementation .edit #out { height:clamp(265px,44vh,480px) }
+.implementation .jump { display:none }
+.implementation .zoom p { margin-top:8px }
+@media (max-width:780px) {
+  .implementation #case { padding-top:23px }
+  .implementation .edit { padding:17px }
+  .implementation .edit #out { height:260px }
+  .implementation .jump { display:block }
+  .implementation .edit .checks label { font-size:12px }
+}
+.implementation #lab { padding-block:46px }
+.implementation #ask .checks, .implementation .editgrid .checks, .implementation .half { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px }
+.implementation .edit .checks label { font-size:12px; margin:0 }
+.implementation .edit .checks input { width:14px; height:14px }
+.implementation .half label { min-width:0 }
+.implementation .edit { width:min(1040px,96vw) }
+.implementation .editgrid { grid-template-columns:40% 1fr; gap:4% }
+.implementation .edit h2 { margin:14px 0 18px }
+.implementation .edit .preview { position:sticky; top:0; min-width:0 }
+.implementation .edit select { padding:8px; margin-bottom:6px; font-size:13px; text-overflow:ellipsis }
+.implementation .preview .notice { margin-top:0 }
+.implementation .edit #out { height:clamp(246px,38vh,510px) }
+.implementation .edit .links { margin-top:13px }
+.implementation .excerpt { overflow-wrap:anywhere; white-space:pre-wrap }
+.implementation #ask h2 { font-size:clamp(43px,4.65vw,66px) }
+.implementation #ask .options button { padding:8px 12px }
+.implementation .checks label { display:flex; align-items:center }
+.implementation .checks label input { flex-shrink:0 }
+.implementation .checks { margin-top:18px }
+@media (min-width:781px) and (max-width:1100px) {
+  .implementation #ask .checks { display:flex }
+  .implementation .edit .checks { display:flex }
+  .implementation .edit { padding:23px }
+}
+@media (max-width:780px) {
+  .implementation #lab { padding:25px 0 }
+  .implementation #ask h2 { font-size:clamp(33px,10.2vw,53px) }
+  .implementation #ask .checks, .implementation .editgrid .checks { display:flex }
+  .implementation .edit .preview { position:static }
+  .implementation .edit #out { height:290px }
+  .implementation .edit { padding:17px }
+  .implementation .zoom .kicker { gap:8px }
+  .implementation .zoom .kicker button { font-size:12px }
+  .implementation .edit .checks label { font-size:13px }
+}
+.implementation figure { margin:0 }
+.implementation figcaption { color:var(--g); font-size:13px; border-top:var(--rule); padding-top:12px; margin-top:12px }
+.implementation .readgrid { display:grid; align-items:center; gap:4%; grid-template-columns:1fr 1fr }
+.implementation .readgrid h2 { letter-spacing:-.061em; line-height:1.015; text-wrap:balance; font-size:clamp(43px,5vw,71px); margin:18px 0 }
+.implementation .stand { font-size:clamp(17px,1.52vw,22px) }
+.implementation .idx { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.implementation .idx { border-top:var(--rule); margin-top:33px; padding-top:23px }
+.implementation .idx p { max-width:62ch }
+.implementation .idx>*:not(p) { flex-shrink:0 }
+.implementation .idx button { font-size:16px }
+.implementation .readgrid { align-items:stretch; grid-template-columns:1.72fr 1fr }
+.implementation .readgrid aside { border-left:var(--rule); padding-left:8% }
+.implementation .readgrid h2 { font-size:clamp(39px,5vw,72px); margin-bottom:6px }
+.implementation .readgrid .drawing { height:clamp(235px,22vw,330px); margin-bottom:7px }
+.implementation .readgrid h3 { margin:22px 0 12px }
+.implementation .readgrid .by { margin-top:12px }
+.implementation .readgrid .options button { padding:9px 13px }
+.implementation .readgrid .by a { font-size:14px }
+.implementation .readgrid .links { gap:15px }
+.implementation #query { display:block; width:100%; margin:12px 0; padding:12px; border:var(--rule) }
+@media (max-width:1050px) {
+  .implementation .readgrid { grid-template-columns:1.35fr 1fr }
+  .implementation .idx { flex-wrap:wrap }
+  .implementation .readgrid .options button { font-size:13px }
+}
+@media (max-width:780px) {
+  .implementation section { padding:27px 0 }
+  .implementation #case { padding-top:23px }
+  .implementation .readgrid { display:flex; flex-direction:column; align-items:stretch; gap:25px }
+  .implementation .readgrid h2 { font-size:clamp(32px,9vw,54px); margin:13px 0 14px; text-wrap:pretty }
+  .implementation .readgrid .drawing { height:55vw; max-height:308px }
+  .implementation .readgrid aside { border-left:0; border-top:var(--rule); padding:22px 0 0 }
+  .implementation .idx { align-items:flex-start; flex-direction:column; gap:16px }
+  .implementation .idx p { font-size:15px }
+  .implementation .readgrid .stand { font-size:17px }
+  .implementation .readgrid .links { flex-wrap:wrap }
+  .implementation .mast .links { gap:12px }
+  .implementation .mast .links>* { font-size:13px }
+}
+@media (max-width:370px) {
+  .implementation .mast .links>* { font-size:12px }
+  .implementation .readgrid .options button { padding:8px 11px }
+}
+.implementation .edit .checks label { justify-content:flex-start }
+.implementation .edit .checks label input { margin-right:8px }
+.implementation .edit .checks label { display:flex; align-items:center }
+.implementation .mast h1 { font-size:clamp(35px,3.54vw,51px) }
+.implementation .mast .links { flex-shrink:0 }
+.implementation #case .readgrid { grid-template-columns:1.64fr 1fr }
+.implementation #case .readgrid aside { padding-left:7% }
+.implementation #case .options { gap:6px }
+.implementation #case .options button { padding:9px 11px; font-size:13px }
+.implementation #case .drawing { height:clamp(250px,23.5vw,350px) }
+.implementation #case .readgrid h2 { font-size:clamp(43px,4.7vw,68px); margin-top:16px }
+.implementation .response { margin-top:18px; padding:12px 14px; font-size:15px; line-height:1.48; background:var(--p); border-left:3px solid var(--b) }
+.implementation .idx .options { margin:0 }
+.implementation .idx .options button { font-size:14px }
+.implementation .reviewchecks label { display:block; font-size:14px; font-weight:700; margin:14px 0 6px }
+.implementation #query, .implementation #copyMessage textarea { font-size:15px; display:block; width:100%; padding:10px; border:var(--rule); background:white; line-height:1.5; margin:6px 0; resize:vertical }
+.implementation #copyMessage { font-size:13px }
+.implementation .reviewchecks label { font-weight:400 }
+.implementation .reviewchecks input { accent-color:var(--b); margin-right:8px }
+.implementation #copyMessage { margin:12px 0 }
+.implementation .noteBody { background:var(--p); padding:17px; white-space:pre-wrap; overflow-wrap:anywhere; max-height:28vh; overflow:auto }
+.implementation .compareRow { border-top:var(--rule); padding:12px 0 }
+.implementation .compareRow p { margin:3px 0 7px; font-size:15px }
+.implementation #ask .guide { margin:20px 0 8px }
+.implementation #ask .drawing { margin-top:19px }
+.implementation #ask .options { gap:10px }
+.implementation .edit details .excerpt { max-height:190px; overflow:auto; white-space:pre-line; overflow-wrap:anywhere }
+.implementation .edit .checks { margin-top:14px }
+@media (min-width:781px) and (max-width:1050px) {
+  .implementation .mast h1 { font-size:30px }
+  .implementation .mast .links { gap:11px }
+  .implementation .mast .links>* { font-size:13px }
+  .implementation #case .readgrid { grid-template-columns:1.2fr 1fr }
+}
+@media (max-width:780px) {
+  .implementation .mast h1 { font-size:clamp(24px,6.65vw,37px) }
+  .implementation #case .readgrid h2 { font-size:clamp(31px,9vw,54px) }
+  .implementation #case .drawing { height:56vw; max-height:320px }
+  .implementation #case .readgrid aside { padding-left:0 }
+  .implementation .idx .options button, .implementation #case .options button { font-size:12px; padding:9px 11px }
+  .implementation .idx .options { gap:6px }
+  .implementation #ask .options { gap:6px }
+}
+@media (max-width:365px) {
+  .implementation #case .options button, .implementation .idx .options button { font-size:11px; padding:8px 7px }
+}
+.implementation #case .drawing { height:clamp(222px,23vw,324px); margin:0 }
+.implementation .pin { position:absolute; transform:translate(-50%,-50%); border:1.5px solid var(--b); background:#fff; font-size:13px; width:28px; height:28px; border-radius:50%; box-shadow:0 0 0 5px #282fff0d; color:var(--b); text-align:center; display:grid; place-items:center }
+.implementation .pin:hover, .implementation .pin[aria-pressed=true] { color:white; background:var(--b); text-decoration:none }
+.implementation #case .readgrid aside { display:flex; flex-direction:column; justify-content:center }
+.implementation #case .response { min-height:84px }
+.implementation #case .readgrid aside>.links:last-child { padding-top:16px; border-top:var(--rule) }
+.implementation #case .readgrid aside>.links:last-child button { color:var(--k); font-size:14px }
+.implementation #ask .options { gap:6px }
+.implementation #ask .options button { padding:9px 13px; font-size:14px }
+.implementation .taskrows button { width:100%; display:flex; align-items:center; gap:15px; padding:11px 0; font-size:17px; border-bottom:var(--rule); color:var(--k) }
+.implementation .taskrows span { font-size:12px; color:var(--g) }
+.implementation .taskrows button[aria-pressed=true], .implementation .taskrows b { color:var(--b) }
+.implementation .taskrows b { margin-left:auto }
+.implementation #ask .drawing { height:210px }
+.implementation .compareRow .options { margin:13px 0; gap:6px }
+.implementation .compareRow .options button { font-size:14px; padding:8px 11px }
+.implementation :focus-visible { outline:2px solid var(--b); outline-offset:3px }
+@media (min-width:781px) and (max-width:1080px) {
+  .implementation #case .readgrid { grid-template-columns:1.22fr 1fr }
+  .implementation #case .options button { font-size:12px; padding:8px }
+  .implementation #case .links>* { font-size:14px }
+  .implementation #case .readgrid h2 { font-size:4.7vw }
+}
+@media (max-width:780px) {
+  .implementation #case .drawing { height:54vw; max-height:291px }
+  .implementation .pin { width:26px; height:26px; font-size:12px }
+  .implementation #case .response { min-height:0 }
+  .implementation #case .readgrid aside { display:block }
+  .implementation #ask .options button { font-size:13px; padding:8px 10px }
+  .implementation #ask .drawing { height:156px }
+}
+@media (max-width:359px) {
+  .implementation .compareRow .options button { font-size:12px; padding:8px 9px }
+  .implementation #case .readgrid h2 { font-size:8.7vw }
+}
+.implementation #case .readgrid { grid-template-columns:1.37fr 1fr }
+.implementation #case .readgrid h2 { font-size:clamp(46px,5.15vw,72px); line-height:1 }
+.implementation #case h2 em { display:block }
+.implementation #case .drawing { height:clamp(210px,20vw,288px) }
+.implementation .postal figcaption { display:flex; align-items:center; justify-content:space-evenly; border-block:var(--rule); padding:11px 0; font-size:15px; margin-bottom:16px }
+.implementation .postal figcaption b { font-size:19px; color:var(--b) }
+.implementation #case .readgrid aside { gap:0; justify-content:center }
+.implementation #case .readgrid h3 { margin:21px 0 0 }
+.implementation #case .options { margin:10px 0 22px; gap:8px }
+.implementation #case .options button { font-size:15px; padding:10px 17px }
+.implementation #case .summary { border-block:var(--rule); padding:14px 0; display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:600 }
+.implementation .summary strong { font:700 33px "DM Sans"; letter-spacing:-.05em; color:var(--b) }
+.implementation #case .response { margin:16px 0 0; min-height:70px }
+.implementation #case .links { gap:17px }
+.implementation #case .links>* { font-size:15px }
+.implementation #chain h2, .implementation #guide h2 { font-size:clamp(44px,5vw,71px); letter-spacing:-.063em; line-height:1.04; margin:16px 0 }
+.implementation .four { display:grid; grid-template-columns:repeat(4,1fr); margin:29px 0 21px }
+.implementation .four article { border-left:var(--rule); padding:0 7%; display:flex; flex-direction:column; justify-content:flex-start; min-width:0 }
+.implementation .four article:first-child { padding-left:0; border-left:0 }
+.implementation .four article:last-child { padding-right:0 }
+.implementation .four .drawing { height:clamp(128px,12.5vw,175px); margin:0 auto 17px }
+.implementation .four h3 { font-size:clamp(21px,2.1vw,30px); margin:13px 0 10px }
+.implementation .four p { font-size:16px; flex:1 }
+.implementation .four .links { gap:14px }
+.implementation .four .links button { font-size:14px }
+.implementation .four .links button+button { color:var(--k) }
+.implementation #chain .stand { max-width:70ch }
+.implementation .step { font:700 clamp(19px,1.8vw,27px) "DM Sans"; color:var(--k); display:flex; align-items:center; width:100%; gap:11px; padding:5px 0 11px; letter-spacing:-.043em; border-bottom:2px solid transparent }
+.implementation .step span { font:500 13px Inter; color:var(--g) }
+.implementation .step b { font-size:20px; margin-left:auto; color:var(--b) }
+.implementation .step[aria-pressed=true] { color:var(--b); border-color:var(--b) }
+.implementation .layer, .implementation #guide { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:6% }
+.implementation .layer { border-top:var(--rule); padding:24px 0 0; margin-top:24px }
+.implementation .layer aside, .implementation #guide aside { padding-left:7%; border-left:var(--rule) }
+.implementation .layer p { font-size:16px; margin-top:7px }
+.implementation .layer h3 { margin:11px 0 5px }
+.implementation .layer .links { margin-top:13px }
+.implementation .layer .links>* { font-size:14px }
+.implementation #draft .options { gap:6px; margin:16px 0 21px }
+.implementation #draft .options button { font-size:13px; padding:9px 12px }
+.implementation #guide details { border-bottom:var(--rule); padding:19px 0 }
+.implementation #guide summary { font-size:18px }
+.implementation #guide .drawing { height:146px; margin-top:22px }
+.implementation #guide .links>* { font-size:15px }
+.implementation #ask .options { margin:19px 0 }
+@media (min-width:781px) and (max-width:1100px) {
+  .implementation .step { gap:6px; font-size:17px }
+  .implementation .step span { font-size:11px }
+  .implementation .step b { font-size:15px }
+  .implementation .four article { padding:0 5% }
+  .implementation #case .readgrid { grid-template-columns:1.15fr 1fr }
+  .implementation #case .options button { padding:9px 11px; font-size:13px }
+  .implementation #case .readgrid h2 { font-size:5.2vw }
+  .implementation #case .links>* { font-size:13px }
+  .implementation #draft .options button { font-size:12px; padding:7px 8px }
+  .implementation .four .links { display:grid; gap:8px }
+}
+@media (max-width:780px) {
+  .implementation #case .readgrid h2, .implementation #chain h2, .implementation #guide h2 { font-size:clamp(38px,10.8vw,57px) }
+  .implementation #case .drawing { height:57vw; max-height:300px }
+  .implementation #case .options button { padding:9px 13px; font-size:14px }
+  .implementation .four { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 0 }
+  .implementation .four article:nth-child(odd) { padding:0 8% 0 0; border:none }
+  .implementation .four article:nth-child(even) { padding:0 0 0 8% }
+  .implementation .four .drawing { height:26vw; max-height:141px; margin-bottom:9px }
+  .implementation .step { font-size:clamp(16px,4.35vw,22px); gap:4px }
+  .implementation .step span { font-size:11px }
+  .implementation .step b { font-size:14px }
+  .implementation #guide, .implementation .layer { display:block }
+  .implementation .four p { font-size:15px }
+  .implementation .layer aside, .implementation #guide aside { margin-top:18px; padding:18px 0 0; border:0; border-top:var(--rule) }
+  .implementation #chain .kicker { gap:10px; flex-wrap:wrap }
+  .implementation #chain .kicker button { font-size:13px }
+  .implementation #draft .options button { font-size:12px; padding:8px 10px }
+}
+@media (max-width:390px) {
+  .implementation .step { font-size:16px }
+  .implementation .step b { display:none }
+  .implementation .four article .step span { font-size:10px }
+  .implementation #case .options button { font-size:13px; padding:8px 10px }
+  .implementation .mast .links>* { font-size:12px }
+  .implementation #case .links>* { font-size:13px }
+  .implementation .postal figcaption b { font-size:16px }
+}
+.implementation .postal figcaption { max-width:clamp(345px,34vw,480px); margin-inline:auto; justify-content:space-around }
+@media (max-width:780px) {
+  .implementation .postal figcaption { max-width:min(100%,440px) }
+}
+.implementation .delta { width:100%; border-collapse:collapse; font-size:16px; text-align:left }
+.implementation .delta th, .implementation .delta td { padding:10px 0; border-bottom:var(--rule) }
+.implementation .delta th { font-weight:600 }
+.implementation .delta td:last-child, .implementation .delta th:last-child { text-align:right }
+.implementation .wrong { color:#c02e12; font-weight:650 }
+.implementation #draft .response { margin:16px 0 0; min-height:80px }
+.implementation #draft .links>* { font-size:15px }
+.implementation #draft aside .by { margin-top:14px }
+.implementation #draft .options { margin:10px 0 15px }
+.implementation #case .rule { font-size:17px }
+.implementation #case .options button { padding:9px 13px; font-size:14px }
+.implementation #query { font:inherit; border:var(--rule); padding:10px; width:100% }
+.implementation .noteBody { white-space:pre-line }
+.implementation #case .postal figcaption { gap:7px; flex-wrap:wrap }
+@media (max-width:780px) {
+  .implementation #case .postal figcaption span { display:flex; flex-direction:column; font-size:13px }
+  .implementation .delta { font-size:14px }
+  .implementation #case .options button { font-size:13px; padding:8px 10px }
+  .implementation .mast .links { flex-wrap:wrap; gap:12px }
+  .implementation #chain h2 { max-width:14ch }
+}
+.implementation #case .figlinks, .implementation .strip, .implementation .selector { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap }
+.implementation #case .figlinks { max-width:460px; margin:12px auto 0 }
+.implementation #case .figlinks button { font-size:14px }
+.implementation #case .readgrid { grid-template-columns:1.26fr 1fr }
+.implementation #case .readgrid h2 { font-size:clamp(44px,5.1vw,70px) }
+.implementation #case .drawing { height:clamp(245px,23vw,324px) }
+.implementation #case .stand { font-size:19px; line-height:1.42; font-weight:600; letter-spacing:-.03em }
+.implementation #case .rule { margin-top:10px; font-size:16px }
+.implementation #case .kicker { margin:17px 0 0; flex-wrap:wrap; gap:5px }
+.implementation #case .kicker h3 { margin:0; font-size:24px }
+.implementation #case .kicker button { font-size:14px }
+.implementation #case .links .pill { padding:13px 17px }
+.implementation #case .options { margin-bottom:16px }
+.implementation #paths { padding:21px 0 }
+.implementation #paths .idx { margin:0; padding:0; border:none; gap:15px; display:flex; flex-wrap:wrap; justify-content:space-between }
+.implementation #paths button { font-size:15px; color:var(--k) }
+.implementation #paths span { margin-right:5px; color:var(--b); font-size:12px }
+.implementation #lab, .implementation .diagnose { display:grid; grid-template-columns:1.2fr 1fr; gap:6%; align-items:center }
+.implementation #lab .drawing { height:clamp(190px,18vw,245px) }
+.implementation #lab h2, .implementation #draft h2 { margin:15px 0 12px; font-size:clamp(42px,4.6vw,67px) }
+.implementation #lab p:not(.by) { font-size:18px }
+.implementation #lab .options { margin:22px 0 12px }
+.implementation #lab aside p { text-align:center }
+.implementation .roster { display:grid; grid-template-columns:repeat(3,1fr); margin:7px 0 13px; border-top:var(--rule) }
+.implementation .roster button { display:flex; gap:17px; padding:20px 14px; border-bottom:3px solid transparent; color:var(--k); font-size:19px; text-decoration:none }
+.implementation .roster button strong { color:var(--g); font:700 33px/1 "DM Sans" }
+.implementation .roster button i { display:block; color:var(--g); font:400 15px/1.45 Inter; margin-top:3px }
+.implementation .roster button[aria-pressed=true] { border-color:var(--b); color:var(--b); background:var(--p) }
+.implementation .roster button[aria-pressed=true] strong { color:var(--b) }
+.implementation #draft .stand { max-width:65ch }
+.implementation #draft .kicker { flex-wrap:wrap }
+.implementation #draft .selector { margin-top:14px }
+.implementation #draft .delta { font-variant-numeric:tabular-nums }
+.implementation #draft .delta td, .implementation #draft .delta thead th:not(:first-child) { text-align:right }
+.implementation .wide caption { text-align:left; font-size:15px; padding:14px 0 6px; color:var(--g) }
+.implementation .tablewrap { overflow-x:auto }
+.implementation .tablewrap .delta { min-width:540px; font-size:18px }
+.implementation .tablewrap .delta td, .implementation .tablewrap .delta th { padding:12px 10px }
+.implementation .tablewrap thead { border-bottom:var(--bold) }
+.implementation .tablewrap th:first-child { text-align:left; position:sticky; left:0; background:white; z-index:1 }
+.implementation .tablewrap .delta .wrong { background:#fff5ee }
+.implementation .strip { padding:20px 0 }
+.implementation #draft .diagnose { padding:26px 0; border-top:var(--rule); grid-template-columns:1fr 1fr }
+.implementation .diagnose h3 { margin:13px 0 }
+.implementation #draft .idx { margin-top:4px }
+.implementation #draft .response { min-height:0 }
+.implementation .entries input { padding:11px; width:100%; margin-top:6px; border:var(--rule) }
+.implementation #error { color:#b52f10; margin:12px 0 }
+.implementation .diagram { position:relative; max-width:410px; margin:18px auto }
+.implementation .inspect .options { margin:16px 0 }
+.implementation .inspect .pin { font-size:15px; width:33px; height:33px }
+.implementation #ask .options { flex-wrap:wrap }
+.implementation .excerpt { white-space:pre-line }
+.implementation .edit .preview { align-self:start; position:sticky; top:0 }
+.implementation #guide .drawing { height:215px }
+.implementation #guide .links { margin-bottom:9px }
+@media (min-width:781px) and (max-width:1060px) {
+  .implementation #case .readgrid { grid-template-columns:1.02fr 1fr }
+  .implementation #case .options button { padding:8px 11px; font-size:13px }
+  .implementation #case .readgrid h2 { font-size:5vw }
+  .implementation #case .links>* { font-size:14px }
+  .implementation .roster button { padding:14px 9px; gap:10px; font-size:17px }
+  .implementation .mast .links { gap:12px }
+  .implementation .mast .links>* { font-size:13px }
+  .implementation .mast h1 { font-size:32px }
+  .implementation #case .stand { font-size:17px }
+}
+@media (max-width:780px) {
+  .implementation #case .readgrid h2, .implementation #draft h2, .implementation #lab h2 { font-size:clamp(36px,10.6vw,55px) }
+  .implementation #case .drawing { height:54vw; max-height:300px }
+  .implementation #case .stand { font-size:17px }
+  .implementation #case .figlinks button { font-size:12px }
+  .implementation #case .readgrid aside { margin-top:8px }
+  .implementation #case .links>* { font-size:14px }
+  .implementation #lab, .implementation .diagnose, .implementation #draft .diagnose { display:block }
+  .implementation #lab aside { margin-top:20px }
+  .implementation .diagnose aside { padding-top:27px }
+  .implementation .roster { display:block }
+  .implementation .roster button { width:100%; padding:12px 10px; gap:13px; border-bottom:var(--rule); border-left:3px solid transparent; font-size:17px }
+  .implementation .roster button strong { font-size:25px }
+  .implementation .roster button i { font-size:14px }
+  .implementation #draft .selector { gap:0 }
+  .implementation #draft .options { margin:6px 0 }
+  .implementation #draft .selector .options button { font-size:13px }
+  .implementation #draft .idx { gap:16px; justify-content:flex-start; flex-wrap:wrap }
+  .implementation #paths .idx { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+  .implementation #paths .idx small { grid-column:1/-1 }
+  .implementation #paths .idx > button { font-size:14px }
+  .implementation .tablewrap .delta { font-size:14px; min-width:380px }
+  .implementation .tablewrap .delta td, .implementation .tablewrap .delta th { padding:10px 6px; white-space:nowrap }
+  .implementation #draft .kicker button { font-size:13px }
+  .implementation .tablewrap:before { content:"Swipe to compare all fields →"; font-size:12px; color:var(--g) }
+  .implementation #guide .drawing { height:162px }
+  .implementation .edit .preview { position:static }
+  .implementation .inspect .options button { padding:8px; font-size:14px }
+  .implementation #case .links .pill { padding:11px 14px }
+}
+@media (max-width:390px) {
+  .implementation #paths .idx > button { font-size:13px }
+  .implementation #paths span { margin-right:0 }
+  .implementation #case .links>* { font-size:13px }
+  .implementation .mast .links { gap:8px }
+  .implementation .mast .links>* { font-size:12px }
+  .implementation #case .options button { padding:8px 10px; font-size:13px }
+  .implementation #draft .diagnose .delta button { font-size:12px }
+}
+@media (max-width:780px) {
+  .implementation .tablewrap .delta { min-width:100%; font-size:13px }
+  .implementation .tablewrap .delta th, .implementation .tablewrap .delta td { padding:10px 4px }
+  .implementation .acct { display:none }
+  .implementation .tablewrap:before { display:none }
+  .implementation .tablewrap:has(.wide th:nth-child(6)):before { display:block }
+  .implementation #ask .options { display:grid; grid-template-columns:repeat(3,1fr) }
+  .implementation #ask .options button { text-align:center }
+}
+.implementation .tablewrap.scrolling:before { display:block }
+@media (max-width:780px) {
+  .implementation .tablewrap:not(.scrolling):before { display:none }
+  .implementation .tablewrap.scrolling:before { display:block }
+}
+
+.implementation .mast h1 { max-width:none }
+.implementation .mast button { color:var(--k) }
+.implementation #paths small button { font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit }
+.implementation section, .implementation section h2, .implementation-source, .implementation-source :is(h2,h3,h4) { scroll-margin-top:82px }
+.implementation .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.implementation dialog { overscroll-behavior:contain; overflow-wrap:anywhere; background:white }
+.implementation .diagram { width:min(100%,255px) }
+.implementation dialog .diagram img { margin:0; height:auto }
+.implementation dialog select { max-width:100% }
+.implementation .entries label { display:block; margin-top:12px }
+.implementation #copyMessage:not(:empty) { padding:8px; background:var(--p) }
+.implementation .close { min-width:32px; text-align:center }
+.implementation .checks label { min-height:24px }
+.implementation :focus-visible, .implementation-source summary:focus-visible { outline:2px solid #2025ff; outline-offset:3px }
+.implementation .tablewrap { max-width:100% }
+.implementation .tablewrap.scrolling::before { content:"Scroll to compare all fields →"; color:var(--g); font-size:12px; position:sticky; left:0; width:fit-content }
+.implementation-source > summary { width:min(91.875%,1240px); margin:auto; padding:24px 0; cursor:pointer; font:700 1.1rem Inter,Arial,sans-serif; color:#2025ff }
+.implementation-source .core-reader-heading h2 { font-size:clamp(2rem,4vw,3rem) }
+.implementation-source .technical-chapter { border-top:1px solid #cdd1dc; margin:0 }
+.implementation-source .technical-chapter summary { cursor:pointer; padding:1.2rem 0 }
+.implementation-source .technical-chapter summary h2 { display:inline; margin:0; border:none; padding:0; font-size:clamp(1.25rem,2vw,1.75rem) }
+.implementation-source .technical-chapter[open] { padding-bottom:1.5rem }
+@media (max-width:780px) {
+  .implementation dialog select, .implementation dialog textarea { font-size:16px }
+  .implementation .edit .preview { margin-top:1rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  .implementation * { animation:none; transition:none; scroll-behavior:auto }
+}
+.implementation .roster button:hover { text-decoration:underline; text-underline-offset:4px }
+.implementation #paths small button { min-height:24px }
+.implementation #paths small button:hover { color:var(--b) }
+.implementation button:disabled { cursor:default }
+.implementation-source .core-table caption { text-align:left; font-weight:600; padding-block:8px }

@@ -14,12 +14,12 @@ const ROOT=resolve(import.meta.dirname,'../../..'),read=path=>readFileSync(resol
 function fixture(){
  const editorial=publicEditorial(ROOT)
  const routes=[...new Set([...LEARN_PAGES.map(p=>p.output),...PORTAL_PATHS,'learn/coredoc.html','learn/privacy.html',...editorial.publications.filter(p=>p.format==='article').map(p=>'learn/'+p.href),...editorial.topics.filter(t=>editorial.publications.some(p=>p.topics.includes(t.id))).map(t=>'learn/topic-'+t.id+'.html')])]
- return {pages:new Map(readdirSync(resolve(ROOT,'learn')).filter(p=>p.endsWith('.html')).map(p=>['learn/'+p,read('learn/'+p)])),options:{routes,sitemap:read('learn/sitemap.xml'),robots:read('learn/robots.txt')}}
+ return {pages:new Map(readdirSync(resolve(ROOT,'learn')).filter(p=>p.endsWith('.html')).map(p=>['learn/'+p,read('learn/'+p)])),options:{routes,directRoadmap:true,sitemap:read('learn/sitemap.xml'),robots:read('learn/robots.txt')}}
 }
 const validate=f=>validateLearnDiscovery(f.pages,f.options)
 const mutate=(f,path,change)=>f.pages.set(path,change(f.pages.get(path)))
-test('all registered generator families satisfy discovery metadata and are reachable',()=>{
- const f=fixture(),result=validate(f);assert.equal(result.pages,f.options.routes.length);assert.equal(result.reachable,result.pages-Object.keys(ABOUT_ALIASES).length)
+test('all generator families satisfy metadata and all listed routes remain reachable',()=>{
+ const f=fixture(),result=validate(f);assert.equal(result.pages,f.options.routes.length+1);assert.equal(result.reachable,f.options.routes.length-Object.keys(ABOUT_ALIASES).length)
 })
 
 test('architecture is discoverable as a WebPage without article dates and with its isolated local module',()=>{
@@ -50,14 +50,24 @@ test('all pages omit breadcrumbs and expose at most one consistent recommendatio
  const breadcrumb=fixture();mutate(breadcrumb,'learn/core.html',html=>html.replace('</main>','<nav aria-label="Breadcrumb"></nav></main>'));assert.throws(()=>validate(breadcrumb),/removed breadcrumb/)
 })
 
-test('current public routes are reachable within three links and Applied knowledge stays contextual',()=>{
+test('the direct Roadmap reader is required and validates all links without changing global navigation',()=>{
+ const path='learn/roadmap.html'
+ const missing=fixture();missing.pages.delete(path)
+ assert.throws(()=>validate(missing),/missing HTML output/)
+ const broken=fixture();mutate(broken,path,s=>s.replace('href="#chain"','href="#missing"'))
+ assert.throws(()=>validate(broken),/missing fragment/)
+ const listed=fixture();mutate(listed,'learn/index.html',s=>s.replace('</main>','<a href="roadmap.html">Roadmap</a></main>'))
+ assert.throws(()=>validate(listed),/direct Roadmap navigation/)
+})
+test('current listed routes are reachable within three links and Applied knowledge stays contextual',()=>{
  const f=fixture(),distance=new Map([['learn/index.html',0]]),queue=['learn/index.html']
  for(let i=0;i<queue.length;i++)for(const match of f.pages.get(queue[i]).matchAll(/<a\b[^>]*href="([^"]+)"/g)){
   if(!/^[a-z0-9-]+\.html(?:#[^" ]+)?$/.test(match[1]))continue
   const path='learn/'+match[1].split('#')[0]
   if(f.pages.has(path)&&!distance.has(path)){distance.set(path,distance.get(queue[i])+1);queue.push(path)}
  }
- assert.equal(distance.size,f.pages.size-Object.keys(ABOUT_ALIASES).length)
+ assert.equal(distance.has('learn/roadmap.html'),false)
+ assert.equal(distance.size,f.options.routes.length-Object.keys(ABOUT_ALIASES).length)
  for(const [path,hops] of distance)assert.ok(hops<=3,`${path}: ${hops} links`)
  assert.doesNotMatch(f.pages.get('learn/publications.html'),/id="recommended-reading"/)
  for(const path of ['learn/core.html','learn/evidence.html']){
@@ -70,7 +80,7 @@ test('current public routes are reachable within three links and Applied knowled
  }
 })
 test('missing metadata in every current generator family is rejected',()=>{
- for(const path of ['learn/index.html','learn/spec-money-rounding.html','learn/coredoc.html','learn/privacy.html','learn/topic-money.html','learn/article-rounding-boundaries.html']){
+ for(const path of ['learn/roadmap.html','learn/index.html','learn/spec-money-rounding.html','learn/coredoc.html','learn/privacy.html','learn/topic-money.html','learn/article-rounding-boundaries.html']){
   const f=fixture();mutate(f,path,s=>s.replace(/<link rel="canonical"[^>]+>/,''));assert.throws(()=>validate(f),/expected one canonical/,path)
  }
 })
@@ -151,13 +161,14 @@ test('public article dates follow actual source records and About uses accepted 
  assert.ok([...f.pages.values()].every(s=>!s.includes('content="FinKore — Define once. Build many times."')))
 })
 
-test('only the three explicit About aliases can redirect or use compatibility indexing',()=>{
+test('About compatibility metadata is preserved and the Governance reader cannot redirect',()=>{
  const f=fixture();validate(f)
  for(const [path,target]of Object.entries(ABOUT_ALIASES)){
-  assert.ok(f.pages.get(path).includes('content="0; url='+target+'"'))
+  const reader=path==='learn/governance.html'
+  assert.equal(f.pages.get(path).includes('content="0; url='+target+'"'),!reader)
   assert.equal(hasUnsupportedLearnInteraction(path,f.pages.get(path)),false)
   assert.ok(!f.options.sitemap.includes('https://finkore.dev/'+path.slice(6)))
-  for(const change of [s=>s.replace('0; url='+target,'0; url=https://unapproved.example/'),s=>s.replace('noindex, follow','index, follow'),s=>s.replace('href="https://finkore.dev/about.html"','href="https://finkore.dev/'+path.slice(6)+'"')]){
+  for(const change of [reader?s=>s.replace('</head>','<meta http-equiv="refresh" content="0; url='+target+'" /></head>'):s=>s.replace('0; url='+target,'0; url=https://unapproved.example/'),s=>s.replace('noindex, follow','index, follow'),s=>s.replace('href="https://finkore.dev/about.html"','href="https://finkore.dev/'+path.slice(6)+'"')]){
    const bad=fixture();mutate(bad,path,change);assert.throws(()=>validate(bad),/redirect|indexing|canonical/)
   }
  }
