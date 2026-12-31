@@ -205,7 +205,7 @@ function htmlAttributes(text, names) {
   return attributes
 }
 
-const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/roadmap.html', 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
+const baseNavigationPages = new Set([...LEARN_EDITORIAL_PAGES, ...PORTAL_PATHS, 'learn/privacy.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output)])
 
 function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeLinks, inHeader) {
   const destinations = {
@@ -238,6 +238,7 @@ function isAllowedExternalLink(path, tag, href, codeLinks, editorial, knowledgeL
     'learn/search.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/'],
     'learn/network.html': [`${GITHUB_PROJECT_URL}/discussions`, `${GITHUB_PROJECT_URL}/issues`, 'https://www.linkedin.com/in/will-gittens/'],
     'learn/expert-reviewer-program.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/'],
+    'learn/roadmap.html': [`${GITHUB_PROJECT_URL}/discussions`, 'https://www.linkedin.com/in/will-gittens/'],
     'learn/reviews.html': [`${GITHUB_PROJECT_URL}/discussions`],
     // Exact terminology references in the accepted architecture chapter only.
     'learn/architecture.html': [
@@ -329,7 +330,7 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   if (text.includes('id="hn"') && !text.includes(navigation)) return true
   const markup = text.replace(navigation, '').replace(/<!--[\s\S]*?-->/g, '')
   const refresh = [...markup.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).filter(tag=>htmlAttributes(tag,new Set(['http-equiv'])).some(v=>v.toLowerCase()==='refresh'))
-  const aboutAlias=path==='learn/governance.html'?null:ABOUT_ALIASES[path]
+  const aboutAlias=ABOUT_ALIASES[path]
   if(aboutAlias?refresh.length!==1||refresh[0]!==`<meta http-equiv="refresh" content="0; url=${aboutAlias}" />`:refresh.length!==0)return true
   const scripts = [...markup.matchAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi)]
   if (path === 'learn/governance.html' && scripts.length) {

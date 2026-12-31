@@ -13,6 +13,12 @@ import { SPECIFICATION_PAGES } from '../learn-specifications.js'
 const repository = resolve(import.meta.dirname, '../../..')
 const relevanceFixture = JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures/search-relevance.json'), 'utf8'))
 const exactJavaQueries = new Set(['idempotency', 'idempotency key', 'duplicate charge'])
+const projectQueries = [
+  ['Governance', 'governance.html'],
+  ['Roadmap', 'roadmap.html'],
+  ...['Expert reviewer', 'Reviewer program', 'Become a reviewer', 'Financial expert',
+    'Review financial software', 'Participate in FinKore'].map(query => [query, 'expert-reviewer-program.html']),
+]
 const client = () => readFileSync(join(repository, 'learn/js/search.js'), 'utf8')
 let temporaryRoot, generated, index
 before(() => {
@@ -92,6 +98,16 @@ test('exact architectural definitions and full reader title precede general ment
   ]) assert.equal(visitor.search(query)[0]?.href, href, query)
   const broad = visitor.search('financial software architecture')
   assert.ok(broad.slice(0, 5).some(entry => entry.href === 'architecture.html'), JSON.stringify(broad.slice(0, 5)))
+})
+
+test('project decisions, priorities and reviewer participation lead to the independent readers', async () => {
+  const visitor = browser()
+  await visitor.load(index)
+  for (const [query, href] of projectQueries) {
+    assertTarget(href)
+    assert.equal(visitor.search(query)[0]?.href, href, query)
+    assert.equal(visitor.search(query, 'Institutional')[0]?.href, href, query)
+  }
 })
 
 test('exact financial identifiers lead to their defining fragment with original requirement text', async () => {
@@ -356,6 +372,67 @@ test('Search paths and pairings resolve public sources and every published vecto
   assert.ok(!ids.has('money.allocate.ratio.early-residual-positions-001'))
 })
 
+test('Chrome finds project readers in both search views and only includes queries by consent', {skip:!process.env.FINKORE_TEST_CHROME}, async t=>{
+  const {previewServer}=await import('../preview-learn.js')
+  const {withLiveLearnBrowser}=await import('../live-learn-browser.js')
+  const server=previewServer(join(repository,'learn'))
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  t.after(()=>server.close())
+  await withLiveLearnBrowser('http://127.0.0.1:'+server.address().port,process.env.FINKORE_TEST_CHROME,async browser=>{
+    assert.ok(await browser.navigate('/index.html'))
+    assert.ok(await browser.waitFor(()=>!!document.querySelector('#hn[data-ready]')))
+    await browser.evaluate(()=>document.querySelector('.hn-mast [data-hn-open=search]').click())
+    assert.ok(await browser.waitFor(()=>!!document.querySelector('#hn [data-hit="0"]')))
+    const instant=await browser.evaluate(queries=>{
+      const field=document.querySelector('#hn input[name=q]')
+      return queries.map(([query])=>{
+        field.value=query
+        field.dispatchEvent(new Event('input',{bubbles:true}))
+        return document.querySelector('#hn [data-hit="0"]')?.getAttribute('href')
+      })
+    },projectQueries)
+    assert.deepEqual(instant,projectQueries.map(([,href])=>href))
+
+    assert.ok(await browser.navigate('/search.html'))
+    assert.ok(await browser.waitFor(()=>!!document.querySelector('#archive[data-loaded]')))
+    const report=await browser.evaluate(queries=>{
+      const q=selector=>document.querySelector(selector)
+      const search=value=>{
+        q('#search-query').value=value
+        q('#search-form').requestSubmit()
+        return q('#search-results article h2 a')?.getAttribute('href')
+      }
+      const results=queries.map(([query],i)=>{
+        const href=search(query)
+        if(i<2)q('#search-results article [data-do=select]').click()
+        return href
+      })
+      search('PRIVATE_SEARCH_TERM')
+      q('#ask [data-do=quick]').click()
+      q('#ask [data-do=edit]').click()
+      const option=q('[data-option=query]'),draft=q('#draft')
+      const initial=draft.value
+      option.click()
+      const optedIn=draft.value
+      option.click()
+      const optedOut=draft.value
+      q('#order [data-do=drop]').click()
+      const remaining=draft.value
+      q('#panel [data-do=restart]').click()
+      return {results,initial,optedIn,optedOut,remaining,reset:q('#draft').value,copied:globalThis.finkoreProbeWrites}
+    },projectQueries)
+    assert.deepEqual(report.results,instant)
+    assert.match(report.initial,/https:\/\/finkore\.dev\/governance\.html/)
+    assert.doesNotMatch(report.initial,/PRIVATE_SEARCH_TERM|Search context:/)
+    assert.deepEqual(report.copied,[report.initial])
+    assert.match(report.optedIn,/Search context: PRIVATE_SEARCH_TERM/)
+    assert.equal(report.optedOut,report.initial)
+    assert.doesNotMatch(report.remaining,/governance\.html|PRIVATE_SEARCH_TERM/)
+    assert.match(report.remaining,/https:\/\/finkore\.dev\/roadmap\.html/)
+    assert.equal(report.reset,report.initial)
+  },['/index.html','/search.html'])
+})
+
 test('Search in Chrome keeps the notebook independent of temporary cross-source prompts', {skip:!process.env.FINKORE_TEST_CHROME}, async t=>{
   const {previewServer}=await import('../preview-learn.js')
   const {withLiveLearnBrowser}=await import('../live-learn-browser.js')
@@ -394,5 +471,26 @@ test('Search in Chrome keeps the notebook independent of temporary cross-source 
     assert.equal(result.restored,'Local draft')
     assert.equal(result.count,'2')
     assert.equal(result.url,'?q=money.allocate.ratio.declared-order-001')
+    const consent=await browser.evaluate(async()=>{
+      const q=selector=>document.querySelector(selector)
+      const dialog=q('#archive dialog')
+      const close=()=>new Promise(resolve=>{
+        dialog.addEventListener('close',()=>resolve(),{once:true})
+        dialog.close()
+      })
+      await close()
+      const pair=async (query,optIn=false)=>{
+        q('#search-query').value=query
+        q('#search-form').requestSubmit()
+        q('[data-do=pair]').click()
+        const option=q('[data-option=query]')
+        if(optIn)option.click()
+        const report=[option.checked,q('#draft').value.includes(query)]
+        await close()
+        return report
+      }
+      return [await pair('PRIVATE_ALPHA',true),await pair('PRIVATE_BRAVO'),await pair('PRIVATE_ALPHA')]
+    })
+    assert.deepEqual(consent,[[true,true],[false,false],[true,true]])
   },['/search.html'])
 })

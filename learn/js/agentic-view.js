@@ -58,7 +58,7 @@ export function briefView(i){
 export function flowView({op,stage,reverse}){
   const x=operations[op]
   const [title,text]=flow(op,reverse)[stage]
-  const links=[link('#operations','Review intent'),link(record(op),'Operation record'),specLink(op),link('implementation-guide.html','Implementation guide')]
+  const links=[link('#operations','Review intent'),link(record(op),'Operation record'),specLink(op),link('implementation-guide.html','Implementation Guide')]
   return bar('From verb <span>to verification</span>',pick('direction',['Forward','Trace back'],+reverse))+
     `<div class="track">${(reverse?[3,2,1,0]:[0,1,2,3]).map((i,n)=>node('stage',i,stage,
       `<small>0${n+1} / ${stages[i]}</small><b>${[x.intent,x.label,x.specLabel,'Verify'][i]}</b>`)).join('<span aria-hidden="true">→</span>')}</div>`+

@@ -325,10 +325,10 @@ function readerView(guideData,lab,prompts,{action,escape:e,tag}) {
   const bar=(title,actions)=>`<div class="bar rule"><h2>${title}</h2>${actions}</div>`
   const tabs=(labels,key,active)=>`<div class="row tabs">${segments(labels,key,active,'')}</div>`
   const json=value=>`<pre tabindex="0">${e(pretty(value))}</pre>`
-  const picture=(name,alt='',size='(max-width:700px) 72vw, (max-width:1280px) 37vw, 464px')=>{
+  const picture=(name,alt='',size='(max-width:700px) 72vw, (max-width:1280px) 37vw, 464px',loading='lazy')=>{
     const small=name==='articles/research'
     return `<img src="img/${name}.webp"${small?'':` srcset="img/${name}-384.webp 384w, img/${name}.webp 768w" sizes="${size}"`}
-      width="${small?384:768}" height="${small?256:name==='specifications/manuals'?472:512}" alt="${e(alt)}" decoding="async">`
+      width="${small?384:768}" height="${small?256:name==='specifications/manuals'?472:512}" alt="${e(alt)}" loading="${loading}" decoding="async">`
   }
   const illustration=c=>picture('conformance/'+c.art,c.alt)
   const requirements=c=>`<details><summary>${c.record.requirements.length} traced requirements</summary>
@@ -355,7 +355,7 @@ function readerView(guideData,lab,prompts,{action,escape:e,tag}) {
       const attrs=step===undefined?'':` type="button" data-action="step" data-value="${i}" aria-pressed="${step===i}"`
       return `<${element} class="scene"${attrs}>
         <span class="rubric">0${i+1}　 /　 ${labels[i]}</span>
-        ${picture(visuals[i],i===1?'A hand crank feeds a test slip through a machine.':'','(max-width:700px) 110px, (max-width:1280px) 26vw, 330px')}
+        ${picture(visuals[i],i===1?'A hand crank feeds a test slip through a machine.':'','(max-width:700px) 110px, (max-width:1280px) 26vw, 330px','eager')}
         <strong>${title}.</strong><span>${lines[i]}</span></${element}>`
     }).join('')
   }

@@ -22,8 +22,12 @@ Home canonicalizes to `https://finkore.dev/`; other existing routes retain their
 paths and fragments. The root/index alias and www canonical signals are not HTTP
 redirect claims. There is no pagination requirement for the current unpaginated site.
 The sitemap contains exactly eligible implemented routes once each. Public HTML must
-be reachable from Home; internal HTML paths and fragments resolve. Unregistered,
-nested rogue and permission-held article outputs must fail rather than be indexed.
+be reachable within three links from Home. Internal HTML paths and fragments
+resolve. Only Founder and Initiative redirect to About. Governance, Roadmap and
+the Expert Reviewer Program use their own URLs. Search uses their project
+descriptions so fictional exercises do not compete with financial references.
+Generation rejects unregistered HTML, nested rogue outputs and articles on
+permission hold.
 
 `docs/tools/learn-discovery.js` validates the complete candidate tree during ordinary
 portal generation and check mode. It is a domain-neutral, offline module, not a

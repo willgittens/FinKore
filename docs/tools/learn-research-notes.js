@@ -117,7 +117,7 @@ function directory() {
       <p class="credit">${works[key].by} · ${list.map(id=>notes[id].loc).join(' / ')}</p>
       <div class="links">${list.map(id=>readNote(id,notes[id].label+' →')).join('')}</div></article>`).join('')}</div>
     <div class="archive-links"><p>These editorial examples are separate from the official counts. The collection below includes preliminary findings and open questions.</p>
-    <div class="links"><a href="#findings">Full research collection ↓</a><a href="academic.html">Academic Evidence →</a><a href="code-evidence.html">Code Evidence →</a></div></div></section>`
+    <div class="links"><a href="#findings">Full research collection ↓</a><a href="finding-precision.html">Precision finding →</a><a href="academic.html">Academic Evidence →</a><a href="code-evidence.html">Code Evidence →</a></div></div></section>`
 }
 
 export function researchFeature() {

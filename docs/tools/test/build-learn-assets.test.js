@@ -11,6 +11,7 @@ import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnMarkdown } from '../buil
 import { globalHeader } from '../learn-header.js'
 import { PORTAL_PATHS, ABOUT_ALIASES } from '../learn-portal-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from '../build-learn-assets.js'
+import { renderRoadmap } from '../build-learn-portal.js'
 import { comparisonFingerprint } from '../build-learn-evidence.js'
 import { approvalFingerprint } from '../editorial-publications.js'
 import { readKnowledge, KNOWLEDGE_SELECTION } from '../learn-knowledge.js'
@@ -22,6 +23,7 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['docs/tools/learn-conformance.js', 'learn/js/conformance-cases.js',
+    'learn/img/FinkoreConcept.mp4',
     ...['edition','view','controller','prompts','experiment'].map(name=>'learn/js/report-'+name+'.js'),
     ...['edition','model','prompts','view','controller'].map(name=>'learn/js/governance-'+name+'.js'),
     ...['edition','model','prompts','view','controller'].map(name=>'learn/js/roadmap-'+name+'.js'),
@@ -217,7 +219,7 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   // against a complete selected snapshot, including its no-catalog control.
   for (const page of [...new Set(PORTAL_PATHS.concat('learn/privacy.html'))]) {
     if (['learn/index.html','learn/network.html'].includes(page)) continue
-    if(page!=='learn/governance.html'&&ABOUT_ALIASES[page]){
+    if(ABOUT_ALIASES[page]){
       writeFileSync(join(root,page),`<!doctype html><html lang="en"><head><title>Fixture compatibility destination</title><meta http-equiv="refresh" content="0; url=${ABOUT_ALIASES[page]}" /></head><body><h1>Continue to About</h1></body></html>`);continue
     }
     if(page==='learn/about.html'){
@@ -240,6 +242,8 @@ test('deployment gates reject stale readers, broken HTML links and unpublished e
   fixtureMetadata.scripts['learn:check']=fixtureMetadata.scripts['learn:check'].replace(' && node docs/tools/build-learn-portal.js --check','')
   writeFileSync(fixturePackage,JSON.stringify(fixtureMetadata))
   run(root, 'learn:build')
+  // Roadmap has a route-specific interaction profile. Exercise its exact reader.
+  writeFileSync(join(root, 'learn/roadmap.html'), renderRoadmap(root))
   const search = readFileSync(new URL('learn/search.html', repository), 'utf8')
   writeFileSync(join(root, 'learn/search.html'), versionLearnStylesheets(search, readLearnAssetVersion(root)))
   // The architectural reader's four public articles link further public articles

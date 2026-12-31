@@ -123,7 +123,10 @@ or explicitly reloading Search resets it. The header remembers up to five
 recent queries of at most 160 characters in local storage when opening a
 result or continuing to Search. Readers can remove one or all recent queries.
 Blocked storage leaves the current page usable.
-Clipboard and text downloads require a reader action.
+Clipboard and text downloads require a reader action. Search text and
+filters enter a prompt only when the reader selects that option. Keep
+consent and edits separate for each query, filter set, ordering and source
+selection, including temporary comparisons and reading paths.
 
 `docs/tools/learn-search.js` supplies the exact Search shell content, reading
 paths and comparison pairs. Its archive metadata extends the existing index
@@ -215,9 +218,11 @@ release reader openings use `where-to-start.jpg`, `about.jpg`, `licensing.jpg`,
 `implementation-guide.jpg` and `releases.jpg`, respectively. They are converted
 from `OPT5.png`, `OPT4.png`, `OPT3.png`, `OPT1.png` and `OPT2.png` onto the same
 1402 × 1122 pixel canvas, with transparency composited on white and no cropping.
-The Governance, Methodology and Transparency openings use `governance.jpg`,
-`methodology.jpg` and `transparency.jpg`, converted from `FIN03.png`, `FIN01.png`
-and `FIN02.png` with the same dimensions, proportional fit and white background.
+The earlier Governance artwork `governance.jpg` and the Methodology and
+Transparency openings `methodology.jpg` and `transparency.jpg` were converted
+from `FIN03.png`, `FIN01.png` and `FIN02.png` with the same dimensions,
+proportional fit and white background. The Governance reader selects its
+illustrations through `learn/js/governance-edition.js`.
 Individual specification readers share `specification.jpg` from `A1.png`.
 The Specifications index pre-renders its illustrated opening and grouped reader links
 with `learn/js/spec-view.js`, using `learn/img/specifications` and existing local artwork.
@@ -297,9 +302,11 @@ The Home script in `learn/js/transfer.js` prepares the MP4 and its first-frame
 poster within 600 px after the cover loads. Direct arrivals can start immediately.
 With scripting disabled, the browser selects the MP4 source natively. Check
 muted inline autoplay, pause, unmute and seeking on desktop and mobile.
-Keep the MP4 index before the media payload. When replacing either asset,
-update its 12-character SHA-256 query key in `learn-home.js` and rebuild with
-`npm run website:build`. The preview streams single byte ranges for MP4 and
+Check the accessible video description against the visible captions and
+story whenever the cut changes. Keep the MP4 index before the media payload. After replacing either asset,
+run `npm run website:build`. The Home renderer derives independent 12-character
+SHA-256 query keys from the video and poster bytes on every build.
+The preview streams single byte ranges for MP4 and
 caches versioned video privately for one hour.
 The optimized video is a derivative without the original C2PA manifest. Retain
 the source with its provenance metadata separately and do not transfer provenance claims to a new cut.
@@ -362,8 +369,9 @@ Keep the portfolio and professional contact visible before the narrative.
 The portfolio uses the eligibility filter shared with the Home and Publications
 investigations and keeps both the named headings and the original case anchors.
 Use native details for deeper career/repository material and preserve
-What/Who/How and old source fragments. Internal navigation goes directly to About;
-the three exact legacy routes in `ABOUT_ALIASES` provide static refresh/fallback
+What/Who/How and old source fragments. Point readers seeking a short review
+summary to `about.html#how` and readers seeking policy and decisions to
+`governance.html`. The two exact legacy routes in `ABOUT_ALIASES` provide static refresh/fallback
 only and cannot authorize new redirect destinations or client scripts. Keep them
 out of search/sitemap while validating their callable targets. CSS changes require
 the complete `learn:build`, followed by deterministic checks and mobile/keyboard/no-JS
@@ -501,8 +509,13 @@ and archive sections use the shared section and heading spacing in
 `design.css`. The first portal section following an opening uses the
 opening's bottom spacing. Nested components retain their own insets.
 
-`renderLearnFooter()` in `learn-presentation.js` owns the internal footer for the
-portal, document readers, archives and CoreDoc. Its grid lives in `design.css`.
+`renderLearnFooter()` in `learn-presentation.js` keeps the compact resource
+directory for technical readers and institutional pages in `design.css`.
+The edition footer in `learn-home.js` and `home.css` adds reading paths and
+participation channels on editorial pages. Keep its external links within
+each reader's release policy. Both use `renderFooterIdentity()` and
+`projectDirection` for the brand, website and Core versions, Governance
+and Roadmap. Update the website status only at the corresponding release.
 Keep source, contribution and return links in the reader or archive template
 that owns them.
 

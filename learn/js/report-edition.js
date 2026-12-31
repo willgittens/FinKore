@@ -378,4 +378,3 @@ export function startReading(report) {
     editor:{ids:[...ids],task:ids.length>1?1:0,attach:[],angle:ai.challenges[0],claim:'',ask:'',
       language:ai.languages[0],audience:ai.audiences[0],depth:'Standard',format:ai.tasks[ids.length>1?1:0].defaultFormat,flags:ai.flags.slice(0,3)}}
 }
-

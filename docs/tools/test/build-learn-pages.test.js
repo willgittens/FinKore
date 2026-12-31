@@ -171,7 +171,7 @@ test('Research retains attributable findings, scope limits and a separate follow
   const html = render(markdown)
   assert.equal([...html.matchAll(/class="research-finding"/g)].length, 23)
   assert.equal([...html.matchAll(/class="research-topic"/g)].length, 6)
-  assert.match(html, /<a href="research.html" aria-current="page">Research<\/a>/)
+  assert.match(html.replace(globalHeader(page.output), ''), /<a href="research.html" aria-current="page">Research Notes<\/a>/)
   assert.match(html, /14 considerations need more evidence; 1 is not recommended for reuse/)
   assert.match(html, /id="rev-0001"[\s\S]*Higher accuracy may be used for internal calculations\./)
   assert.match(html, /Mikhaylov Bogdan; Omorov Akzholbek; Izripov Iusup/)
@@ -253,7 +253,7 @@ test('Experts groups three independent collections and Reviews preserves the exi
   assert.match(collections, /id="expert-review"/)
   assert.doesNotMatch(network, /Five initiatives|class="section expert-review"/)
   const reviews = readFileSync(join(root, 'learn/reviews.html'), 'utf8')
-  assert.match(reviews, /<a href="reviews.html" aria-current="page">Reviews<\/a>/)
+  assert.match(reviews.replace(globalHeader('learn/reviews.html'), ''), /<a href="reviews.html" aria-current="page">Expert Reviews<\/a>/)
   for (let id = 32; id <= 39; id++) assert.ok(reviews.includes(`href="https://github.com/willgittens/FinKore/discussions/${id}"`))
   assert.match(reviews, /does not automatically constitute normative approval/)
 })
@@ -434,7 +434,7 @@ test('publication accepts synchronized release history but rejects changed histo
   // This small fixture lacks the full release tree; inspect the relevant diagnostics.
   assert.doesNotMatch(diagnostics(), /learn\/releases.html:.*(?:stale|retired|unfinished)/)
   assert.doesNotMatch(diagnostics(), /HTML link must name a local destination/)
-  const page = LEARN_PAGES.find(p => p.label === 'Release notes')
+  const page = LEARN_PAGES.find(p => p.label === 'Release Notes')
   const html = readFileSync(join(root, page.output), 'utf8')
   const directoryLink = html.match(/<a href="https:\/\/github.com\/willgittens\/FinKore\/discussions"[^>]*>[^<]+<\/a>/)[0]
   writeFileSync(join(root, page.output), html.replace('</main>', directoryLink+'</main>'))

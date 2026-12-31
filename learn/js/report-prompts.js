@@ -78,4 +78,3 @@ export function promptState(s) {
   const edited=!error && s.drafts.has(key)
   return {key,context,error,edited,instruction:tailored,text:edited?s.drafts.get(key).text:text}
 }
-

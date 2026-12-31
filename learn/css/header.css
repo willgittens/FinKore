@@ -2,6 +2,13 @@
 /* The same local faces are available on readers without the Home stylesheet. */
 @font-face {font-family:Inter;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face {font-family:"DM Sans";src:url(../fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+/* Keep the opening quote and allocation question wrapped while DM Sans loads. */
+@font-face {
+  font-family: "DM Sans fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold");
+  font-weight: 700;
+  size-adjust: 103.5%;
+}
 @font-face {font-family:"DM Mono";src:url(../fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
 /* Keep the #top fragment at the start of the document while the fixed strip is visible. */
 #top:has(#hn[data-ready]) { position:relative; z-index:30; pointer-events:none }

@@ -24,6 +24,10 @@ test('Release Notes keeps the original history, anchors and exact interaction pr
   assert.equal(hasUnsupportedLearnInteraction(path,html),false)
   assert.equal(hasUnsupportedLearnInteraction(path,html.replace('</main>','<input></main>')),true)
   assert.equal(html.match(/<h1\b/g).length,1)
+  const draft=records.find(n=>n.id==='unreleased')
+  assert.ok(draft.draft && !draft.date)
+  assert.match(draft.text,/FinKore 3\.0.*2\.4\.0.*FinKore Core 2\.1\.0 remains the stable financial contract/)
+  assert.match(draft.body,/id="finkore-240-discovery-simplification"/)
   assert.equal(records.length,md.match(/^## /gm).length)
   for(const n of records){
     assert.ok(html.includes('id="'+n.id+'"'))

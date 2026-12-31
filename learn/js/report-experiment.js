@@ -33,4 +33,3 @@ export function runSummary(run) {
 }
 export const runsText=s=>[policy,'Run A (saved). '+runSummary(s.A),'Run B (current). '+runSummary(s.B),differences(s)].join('\n')
 export const logText=s=>['Run B',...eventLog(s.B).map(row=>row.join(' · ')),runSummary(s.B),'The later lookup cannot change the decision time.'].join('\n')
-

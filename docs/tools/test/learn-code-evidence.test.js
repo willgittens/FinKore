@@ -33,6 +33,19 @@ test('Allocation reader keeps sellers, independent trials and prompt drafts in c
   await withLiveLearnBrowser('http://127.0.0.1:'+server.address().port,process.env.FINKORE_TEST_CHROME,async browser=>{
     assert.ok(await browser.navigate('/code-evidence.html'))
     assert.ok(await browser.waitFor(()=>!!document.querySelector('.ce.ready')))
+    const layout = await browser.evaluate(async()=>{
+      await document.fonts.ready
+      const root=document.querySelector('.ce')
+      const positions=()=>['#lab','#sides','.face','.tint'].map(selector=>root.querySelector(selector).offsetTop)
+      const ready=positions()
+      root.classList.remove('ready')
+      const initial=positions()
+      const visibility=getComputedStyle(root.querySelector('#pick0')).visibility
+      root.classList.add('ready')
+      return {ready,initial,visibility}
+    })
+    assert.deepEqual(layout.initial,layout.ready)
+    assert.equal(layout.visibility,'hidden')
     const initial = await browser.evaluate(()=>{
       const directory = document.querySelector('#software-editions')
       const row = directory.querySelector('tbody tr')

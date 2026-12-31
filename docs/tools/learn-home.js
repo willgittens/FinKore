@@ -4,8 +4,11 @@
  * without changing them and writes nothing. The static example does not define
  * or execute financial behavior.
  */
+import { readFileSync } from 'node:fs'
 import { GITHUB_PROJECT_URL, escapeHtml } from './build-learn-pages.js'
+import { editorialPath, sha256 } from './editorial-publications.js'
 import { eligibleInvestigations, eligibleReadings } from './learn-portal-pages.js'
+import { projectDirection, renderFooterIdentity } from './learn-presentation.js'
 
 const cover = {
   lead: {
@@ -26,9 +29,9 @@ const cover = {
   ]
 }
 const questions = [
-  ['Code observations', 'Does every library split €10 the same way?', 'code-evidence.html', 'Compare implementations'],
-  ['Academic publications', 'How do small rounding errors add up?', 'academic.html', 'Browse publications'],
-  ['Expert reviews', 'What should an audit trail tell us about a payment?', 'reviews.html', 'Explore expert reviews']
+  ['Code Evidence', 'Does every library split €10 the same way?', 'code-evidence.html', 'Compare implementations'],
+  ['Academic Evidence', 'How do small rounding errors add up?', 'academic.html', 'Browse publications'],
+  ['Expert Reviews', 'What should an audit trail tell us about a payment?', 'reviews.html', 'Explore expert reviews']
 ]
 const interviews = [
   { id: 'PUB-0005', number: '001', art: 'elaine',
@@ -38,7 +41,6 @@ const interviews = [
     quote: 'At just 16 or 17 years old, we were already working with COBOL and Assembler in a major Brazilian bank.' }
 ]
 
-export const homeLogo = '<img src="img/home/logo.webp" alt="FinKore" width="1013" height="226" />'
 function art(name, loading = 'lazy') {
   const size = ['transfer', 'research', 'elaine'].includes(name) ? 'width="768" height="512"' : 'width="384" height="256"'
   const source = `img/home/${name}`
@@ -210,10 +212,14 @@ function core(article) {
 }
 
 // Use independent content keys so a new cut does not invalidate shared styles.
-const teaser = 'img/FinkoreConcept.mp4?v=a67c12294d75'
-const poster = 'img/home/concept.webp?v=7f2ba0df3af6'
+function mediaUrl(root, path) {
+  const bytes = readFileSync(editorialPath(root, 'learn/' + path))
+  return path + '?v=' + sha256(bytes).slice(0, 12)
+}
 
-export function renderHome(publications, readReader, compatibility) {
+export function renderHome(publications, readReader, compatibility, root) {
+  const teaser = mediaUrl(root, 'img/FinkoreConcept.mp4')
+  const poster = mediaUrl(root, 'img/home/concept.webp')
   const accounts = eligibleReadings(publications).filter(p => p.type === 'legacy_interview' && p.format === 'existing_reader')
   const records = new Map([...eligibleInvestigations(publications), ...accounts].map(p => [p.id, p]))
   for (const { id } of interviews) {
@@ -224,10 +230,11 @@ export function renderHome(publications, readReader, compatibility) {
       <p>Independent research, interviews and verifiable rules for financial software.</p></div>
     ${renderCover(records)}
     <section id="concept-video" aria-label="FinKore concept">
-      <video width="1280" height="720" autoplay muted loop playsinline controls preload="auto" data-poster="${poster}" aria-label="FinKore concept">
+      <video width="1280" height="720" autoplay muted loop playsinline controls preload="auto" data-poster="${poster}" aria-label="FinKore concept" aria-describedby="concept-description">
         <source src="${teaser}" type="video/mp4" media="not all and (scripting: enabled)" />
         <a href="${teaser}">Watch the FinKore concept video</a>
       </video>
+      <p hidden id="concept-description">A traveller hears stories about financial software. One customer clicked once and was charged twice. In the 1980s, overnight processing had to account for every cent across millions of transactions. An approval needed to identify exactly what was approved. When three people split ten euros, who gets the last cent? The same questions recur decades later. The traveller is asked what he would consider when designing a financial system. The FinKore logo appears.</p>
     </section>
     ${research()}
     ${legacy(records, readReader)}
@@ -240,12 +247,10 @@ export function homeFooter() {
   return `<footer class="edition-footer">
     <div class="footer-columns">
       <div id="founder">
-        <a href="#top" aria-label="FinKore home">${homeLogo}</a>
-        <p>Independent research into financial software and the people who build it.</p>
-        <p>Maintained by <strong>Will Gittens</strong></p>
+        ${renderFooterIdentity()}
       </div>
       <nav aria-label="Read"><h2 class="rubric">Read</h2>
-        <a href="publications.html">Publications</a>
+        <a href="publications.html">Articles</a>
         <a href="evidence.html">Research &amp; Evidence</a>
         <a href="legacy.html">Legacy Archive</a>
         <a href="core.html">FinKore Core</a>
@@ -253,9 +258,11 @@ export function homeFooter() {
       <nav aria-label="About"><h2 class="rubric">About</h2>
         <a href="about.html">About FinKore</a>
         <a href="about.html#who">Meet the maintainer</a>
-        <a href="network.html">Contributor network</a>
+        ${projectDirection}
       </nav>
       <nav aria-label="Participate"><h2 class="rubric">Participate</h2>
+        <a href="network.html">Network</a>
+        <a href="expert-reviewer-program.html">Expert Reviewer Program</a>
         <a href="legacy.html#share-your-story">Share your story</a>
         <a href="network.html#scoped-review">Review a rule</a>
         <a href="${GITHUB_PROJECT_URL}/discussions"${newTab}>GitHub Discussions ↗</a>

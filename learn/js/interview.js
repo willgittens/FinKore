@@ -305,4 +305,3 @@ if (typeof document !== 'undefined') {
   const root=document.querySelector('.interview[data-guide]')
   if (root) setup(root)
 }
-

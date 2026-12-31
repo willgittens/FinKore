@@ -155,6 +155,8 @@ test('Conformance can open from disk and keeps an illustrated reader before scri
     assert.ok(opening.includes('img/conformance/'+name+'.webp'))
   for(const id of ['walkthrough','challenge','check','trace','investigate','ask'])
     assert.match(opening.split('id="'+id+'"')[1].split('</section>')[0],/<h2>/)
+  assert.equal(opening.match(/loading="eager"/g)?.length,3)
+  assert.match(opening.split('id="investigate"')[1],/<img [^>]+loading="lazy"/)
   const comparison=edition.view.comparison([], [0,1], pair)
   for(const side of ['A','B']) assert.ok(comparison.includes('data-side="'+side+'"'))
 })

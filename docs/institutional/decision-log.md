@@ -988,6 +988,13 @@ membership are preserved. The whole-file source receipt for PUB-0004 and
 PUB-0021 is `b2d6411684640c6a3e012a8f78e60fa6edfd2df81f7f734f1e63f0fb62543cd6`. The derived
 PUB-0021 fingerprint is `f4cd0e1338657188fe4b131f46de85fe67946415401ba4effc1c634b027e4236`.
 
+The FinKore 3.0 website draft changes only Unreleased. The entire dated
+history, including both selected Core sections, is byte-identical. The
+whole-file receipt for PUB-0004 and PUB-0021 is `5555dd3c5e6b6595896b6cb360ff4180e31dc5c21156a35373e5bfdd5209129e`.
+The derived PUB-0021 fingerprint is `9068d000193b2c7d145d30149cd7738d7833ea59e2cadf28dfe1f40f14005e46`.
+This records source maintenance only. The existing approvals, publication
+events and permissions are unchanged.
+
 ## Knowledge Explorer selection approval
 
 **Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit

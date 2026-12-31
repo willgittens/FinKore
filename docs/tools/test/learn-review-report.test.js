@@ -116,4 +116,3 @@ test('Interview anchors, independent runs and notes work in the live reader',
     assert.doesNotMatch(result[1],/Question for later/)
   },[path])
 })
-

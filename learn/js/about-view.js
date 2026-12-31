@@ -136,6 +136,7 @@ export function aboutPage({identity,profile,governance,repository,includeStudy})
     <div id="workings">${bar('How we work',ask('Map the project','work',12))}
       ${picker('work')}${readingsView('work')}
     </div>
+    <div class="links">${link('governance.html','Governance')}${link('roadmap.html','Roadmap')}</div>
     <details><summary>Mission, governance &amp; review</summary>${identity}${governance}</details>
   </section>
   <section id="who">

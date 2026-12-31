@@ -208,7 +208,7 @@ export function interviewReader(page, markdown, pages, {introduction,portrait,bo
       <a href="legacy.html#share-your-story"><div>${tag('Legacy Archive')}<h2>What do you remember about the systems you helped build?</h2>Share your story →</div><img src="img/home/research.webp" width="768" height="512" loading="lazy" alt="" /></a>
     </div>
     <details class="resources"><summary id="legacy-welcome-title">New to FinKore?</summary>
-      <a href="legacy.html#interviews">All interviews</a> <a href="where-to-start.html">Where to start</a>
+      <a href="evidence.html#engineering-questions">Related evidence</a> <a href="legacy.html#interviews">All interviews</a> <a href="where-to-start.html">Where to start</a>
       <a href="${GITHUB_FILE_BASE_URL}${page.source}" target="_blank" rel="noopener noreferrer">View Markdown source ↗</a>
       <a href="methodology.html">Methodology</a> <a href="about.html#how">Review process</a>
       <a href="transparency.html">Transparency</a> <a href="contributing.html">Contributing</a>
@@ -219,4 +219,3 @@ export function interviewReader(page, markdown, pages, {introduction,portrait,bo
     ${dialogs(options,pairSelects)}
   </div>`
 }
-

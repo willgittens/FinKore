@@ -27,8 +27,14 @@
   letter-spacing: .14em;
 }
 .legacy-index { width: min(73.5rem,100% - var(--gutter)*2); margin: auto; }
-.legacy-index [hidden][hidden], .legacy-index:not([data-ready]) [data-js],
+.legacy-index [hidden][hidden],
 .legacy-index[data-comparable=false] :is([data-compare],#edit) { display: none; }
+/* Reserve the controls' actual responsive layout until their handlers are ready.
+   Static readers need neither the controls nor the space they would occupy. */
+.legacy-index:not([data-ready]) [data-js] { visibility: hidden; }
+@media not (scripting: enabled) {
+  .legacy-index:not([data-ready]) [data-js] { display: none; }
+}
 .legacy-index :is(section,article,div,figure,nav,aside,label,details,button,fieldset) { min-width: 0; }
 .legacy-index :is(h1,h2,h3,blockquote) {
   font: 710 clamp(1.8rem,3vw,2.25rem)/1.1 var(--headline);
@@ -66,7 +72,7 @@
 #hero { grid-template-columns: 41% 54%; gap: 5%; align-items: center; padding: 2rem 0 1.25rem; }
 .zoom { display: block; position: relative; cursor: zoom-in; }
 .zoom::after { content: "⤢"; position: absolute; bottom: .4rem; right: .4rem; background: white; padding: .2rem .4rem; }
-#hero blockquote { margin: 1.25rem 0; font-size: clamp(2rem,4.9vw,3.8rem); line-height: 1.06; letter-spacing: -.052em; text-wrap: balance; }
+#hero blockquote { margin: 1.25rem 0; font-family: "DM Sans", "DM Sans fallback", var(--font-sans); font-size: clamp(2rem,4.9vw,3.8rem); line-height: 1.06; letter-spacing: -.052em; text-wrap: balance; }
 #hero.long blockquote { font-size: clamp(1.85rem,3.8vw,3rem); }
 #hero.extended blockquote { font-size: clamp(1.65rem,3.1vw,2.5rem); }
 .credit { display: flex; flex-wrap: wrap; gap: .25rem .975rem; align-items: center; margin-bottom: .6rem; }

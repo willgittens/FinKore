@@ -11,6 +11,27 @@ import {previewServer} from '../preview-learn.js'
 import {withLiveLearnBrowser} from '../live-learn-browser.js'
 
 const site = resolve(import.meta.dirname, '../../../learn')
+const destinations = [
+  ['Governance', 'governance', 'about'],
+  ['Roadmap', 'roadmap', 'about'],
+  ['Expert Reviewer Program', 'expert-reviewer-program', 'evidence'],
+  ['Academic Evidence', 'academic', 'evidence'],
+  ['Code Evidence', 'code-evidence', 'evidence'],
+  ['Expert Reviews', 'reviews', 'evidence'],
+  ['Research Notes', 'research', 'evidence'],
+  ['Implementation Guide', 'implementation-guide', 'core'],
+  ['Release Notes', 'releases', 'core']
+]
+
+test('the directory marks the current reader and its parent without expanding the primary menu', () => {
+  for (const [label,slug,parent] of destinations) {
+    const header = globalHeader('learn/'+slug+'.html')
+    assert.equal(header.match(/data-section="/g)?.length,6)
+    assert.ok(header.includes('href="'+parent+'.html" aria-current="true"'),slug)
+    assert.ok(header.includes('href="'+slug+'.html" aria-current="page">'+label+'</a>'),slug)
+  }
+})
+
 test('every public reader has exactly its own header, skip link and primary navigation', () => {
   for (const file of readdirSync(site).filter(name => name.endsWith('.html'))) {
     const html = readFileSync(resolve(site,file),'utf8')
@@ -53,6 +74,10 @@ test('All sections opens with its illustrations and direct links when scripts ar
       return groups.length===4 && groups.every(group=>
         group.querySelector('img').naturalWidth && group.querySelector('li a[href]').offsetWidth)
     }))
+    assert.ok(await browser.evaluate(rows=>rows.every(([label,slug])=>{
+      const link=document.querySelector('.hn-group li a[href="'+slug+'.html"]')
+      return link?.offsetWidth && link.textContent===label
+    }),destinations))
     assert.ok(await browser.evaluate(()=>{
       document.querySelector('[data-hn-close]').click()
       return !document.querySelector('#hn-dialog').matches(':popover-open')
@@ -92,6 +117,18 @@ test('editorial panels, search facets, sources and compact navigation in Chrome'
         document.querySelector('[data-hn-expanded]').offsetHeight===(mobile?115:151) &&
         document.querySelector('[data-hn-bottom]').offsetHeight===(mobile?60:0)
     }))
+    for (const [mode,slug] of [['research','expert-reviewer-program'],['about','governance'],['about','roadmap'],['core','releases']]) {
+      const trigger='.hn-mast [data-hn-open=sections]'
+      await click(trigger)
+      await click('.hn-group [data-hn-mode='+mode+']')
+      await wait('.hn-editorial a[href="'+slug+'.html"]')
+      assert.ok(await browser.evaluate(selector=>{
+        const dialog=document.querySelector('#hn-dialog')
+        dialog.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))
+        return !dialog.open && document.activeElement===document.querySelector(selector) &&
+          document.activeElement.getAttribute('aria-expanded')==='false'
+      },trigger),slug)
+    }
     await click('.hn-mast [data-hn-open=sections]')
     await wait('.hn-group a[href="publications.html"]')
     assert.equal(await browser.evaluate(()=>document.querySelectorAll('.hn-group img').length),4)

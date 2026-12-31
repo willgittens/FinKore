@@ -752,7 +752,7 @@ const readings = {
   'finkore-core-091-release-candidate': ['Candidates','Time','Comparing|timestamps.','The candidate defines a portable timestamp profile.','The entry specifies exact comparison at nanosecond precision.','Where could an integration lose precision?','investigate'],
   'finkore-core-09-release-candidate': ['Candidates','Freeze','What did the|freeze cover?','The candidate freezes a baseline for five domains.','The entry lists narrow grounds for corrections before 1.0.','Which identifiers were covered?','research'],
   'finkore-core-08': ['Core','Scope','Five domains,|one baseline.','Core brings Money, Workflow, Audit, Approvals and Financial Entities together.','The entry identifies compatibility and conformance boundaries.','What was the scope of a conformance claim?','postings'],
-  unreleased: ['Draft','Draft','Discovery and|simplification.','The draft describes search, investigations and mobile navigation.','Scope and publication can still change.','Which changes will appear in a finalized note?','journal']
+  unreleased: ['Draft','Draft','FinKore 3.0|for readers.','The website connects investigations, reviews and financial rules. Core 2.1.0 remains stable.','Scope and publication can still change.','Which changes will appear in a finalized note?','journal']
 }
 const plain = html => html.replace(/<[^>]+>/g,' ').replaceAll('&lt;','<').replaceAll('&gt;','>')
   .replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&').replace(/\s+/g,' ').trim()
@@ -1063,7 +1063,7 @@ function archive(s){
     ${tabs('topic',s.topics,s.topic)}${button(s.oldest?'Oldest first ↑':'Newest first ↓','order')}</div>
     <div class="filters">${check('onlyRange','Selected interval only',s.onlyRange)}${check('onlySaved','Reading list only',s.onlySaved)}${button('Clear filters','clear')}</div>
     <div class="results">${archiveRows(s)}</div>
-    <div class="idx">${tag('Verify at source')}${anchor('Original notes','history')}${link('Repository',repo)}${link('Markdown',markdown)}<a href="#top">Back to top ↑</a></div>`
+    <div class="idx"><a href="roadmap.html">Roadmap →</a>${tag('Verify at source')}${anchor('Original notes','history')}${link('Repository',repo)}${link('Markdown',markdown)}<a href="#top">Back to top ↑</a></div>`
 }
 function ask(s){
   const group=ai.groups.findIndex(([,ids])=>ids.includes(s.task))
@@ -1080,7 +1080,7 @@ function releaseBody(id,html){
   const s=newReader(releaseCatalog(html))
   configure(s,s.editions.length>1?5:1)
   return `<div class="release-notes"><div class="row mast"><h1 id="${id}">Release <em>Notes</em></h1>
-    <nav class="links" aria-label="Release notes">${anchor('Compare','case')}${anchor('Timeline','chain')}${anchor('Impact','draft')}${anchor('Archive','archive')}${button('Ask your AI ↗','editor')}</nav></div>
+    <nav class="links" aria-label="Release Notes">${anchor('Compare','case')}${anchor('Timeline','chain')}${anchor('Impact','draft')}${anchor('Archive','archive')}${button('Ask your AI ↗','editor')}</nav></div>
     <noscript>Read the complete history and source below. Interactive comparisons need JavaScript. ${anchor('Read notes','history')}</noscript>
     ${Object.entries(sections).map(([name,render])=>`<section id="${name}" tabindex="-1" aria-label="${({case:'Comparison',invite:'Cover story',chain:'Timeline',matrix:'Version matrix',draft:'Impact review',lab:'Split exercise',archive:'Release archive',ask:'Ask your AI'})[name]}">${render(s)}</section>`).join('\n')}
     <div class="announcement" role="status"></div>

@@ -47,6 +47,37 @@ test('permits the observed participation and historical release destinations on 
  assert.match(run(root).error,/HTML link must name a local destination/)
 })
 
+test('Roadmap permits only the two exact footer destinations with protected new tabs', t => {
+  const root = fixture(t)
+  const link = href => `<a href="${href}" target="_blank" rel="noopener noreferrer">Read</a>`
+  const path = 'learn/roadmap.html'
+  const rejected = /learn\/roadmap\.html: HTML link must name a local destination/
+  for (const href of ['https://github.com/willgittens/FinKore/discussions', 'https://www.linkedin.com/in/will-gittens/']) {
+    const page = '<h1>Roadmap</h1><footer>' + link(href) + '</footer>'
+    put(root, path, page)
+    // This small link fixture omits the generated reader. Its separate
+    // interaction diagnostic must not mask external destination checks.
+    assert.doesNotMatch(run(root).error, rejected)
+    for (const invalid of [
+      ...['new', '/42', '?redirect=other', '#other'].map(suffix => page.replace(href, href + suffix)),
+      page.replace('https:', 'http:'),
+      page.replace('.com/', '.com.example.org/'),
+      page.replace(href, 'https://example.org/'),
+      page.replace('target="_blank"', 'target="_self"'),
+      page.replace('target="_blank"', ''),
+      page.replace('noopener noreferrer', 'noopener'),
+      page.replace('noopener noreferrer', 'noreferrer'),
+      page.replace('target="_blank"', `target="_blank" href="${href}"`),
+      page.replace('<a href=', '<img src='),
+    ]) {
+      put(root, path, invalid)
+      assert.match(run(root).error, rejected)
+    }
+    put(root, 'learn/other.html', page)
+    assert.match(run(root).error, /learn\/other\.html: HTML link must name a local destination/)
+  }
+})
+
 test('release check binds search to the exact script and index bytes', t => {
   const root = fixture(t)
   const script = '// Test search client'

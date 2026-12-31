@@ -337,10 +337,10 @@ html { scroll-padding-top: 1rem; }
 #founder img { width: 11.5rem; }
 #founder a { display: block; width: fit-content; }
 #founder p { color: var(--muted); max-width: 18em; font-size: 1.0625rem; margin-top: 1.125rem; }
-#founder p + p { font-size: .875rem; }
+#founder p + p { font-size: .875rem; max-width: none; margin-top: .625rem; }
 .footer-columns nav { display: flex; flex-direction: column; align-items: flex-start; gap: .625rem; padding-top: .375rem; }
 .footer-columns .rubric { margin-bottom: .5rem; }
-.edition-footer a { font-size: .9375rem; font-weight: 680; }
+.edition-footer a { display: inline-flex; align-items: center; min-height: 1.5rem; font-size: .9375rem; font-weight: 680; }
 .footer-columns a[target], .colophon > a { color: var(--blue); }
 .footer-columns .rubric::before { flex-basis: 1.25rem; height: 2px; }
 .colophon { padding-block: 1.1875rem 1.4375rem; }

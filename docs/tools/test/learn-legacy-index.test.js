@@ -2,7 +2,10 @@
 /** Checks archive discovery, publication boundaries and local prompts without financial execution. */
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
+import {resolve} from 'node:path'
 import test from 'node:test'
+import {previewServer} from '../preview-learn.js'
+import {withLiveLearnBrowser} from '../live-learn-browser.js'
 import {LEARN_PAGES} from '../build-learn-pages.js'
 import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
 import {archiveModel} from '../learn-legacy-index.js'
@@ -33,6 +36,37 @@ test('only the registered archive carries the exact listing, dialog and script',
     const p=archive.profiles.find(p=>p.id===q.interview)
     assert.ok(read('learn/'+p.href).includes('id="'+q.fragment+'"'))
   }
+})
+
+test('Archive controls reserve their space before activation and compare the visible passages',
+  {skip:!process.env.FINKORE_TEST_CHROME},async t=>{
+  const server=previewServer(resolve('learn'))
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  t.after(()=>server.close())
+  const path='/legacy.html'
+  await withLiveLearnBrowser('http://127.0.0.1:'+server.address().port,process.env.FINKORE_TEST_CHROME,async browser=>{
+    assert.ok(await browser.navigate(path))
+    const result=await browser.evaluate(async()=>{
+      await document.fonts.ready
+      const root=document.querySelector('.legacy-index[data-ready]')
+      const get=selector=>root.querySelector(selector)
+      const positions=()=>['#hero','.slides','#interviews','#results'].map(selector=>get(selector).offsetTop)
+      const ready=positions()
+      root.removeAttribute('data-ready')
+      const initial=positions()
+      const visibility=getComputedStyle(get('#edit')).visibility
+      root.dataset.ready=''
+      get('[data-flip]').click()
+      const passages=[...root.querySelectorAll('#results blockquote')].map(q=>q.textContent)
+      get('#compare-visible').click()
+      return {ready,initial,visibility,passages,prompt:get('#draft').value,open:get('#builder').open}
+    })
+    assert.deepEqual(result.initial,result.ready)
+    assert.equal(result.visibility,'hidden')
+    assert.ok(result.open)
+    assert.equal(result.passages.length,2)
+    for (const quote of result.passages) assert.ok(result.prompt.includes(quote))
+  },[path])
 })
 
 test('rejects altered, missing, duplicate and unapproved source selections',()=>{
@@ -125,4 +159,3 @@ test('fragments, order, options and context boundaries produce distinct prompts'
       }
   assert.equal(prompts.size,5760)
 })
-

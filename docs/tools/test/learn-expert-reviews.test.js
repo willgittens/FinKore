@@ -91,4 +91,3 @@ test('Expert Reviews synchronizes the evidence, mandate and payment trail in Chr
     assert.deepEqual(result.trail,['The customer has a stamped receipt.','The account shows a debit.','An outgoing instruction exists.','Awaiting confirmation','The amount matches. The reference differs.','A matching credit is confirmed.'])
   },['/reviews.html'])
 })
-

@@ -11,7 +11,19 @@ current execution evidence.
 
 ## Unreleased
 
-### FinKore 2.4.0 — Discovery & Simplification
+### FinKore 3.0 — Investigating financial software
+
+<a id="finkore-240-discovery-simplification"></a>
+
+The work previously planned for 2.4.0 (Discovery & Simplification) is part
+of this unreleased website edition. FinKore 3.0 connects articles, interviews,
+research and expert reviews with the rules and cases readers can check.
+
+- Compare sources and illustrative scenarios, then edit a question locally
+  with Ask your AI. Review what you choose to copy or export.
+- Follow [Governance](../../learn/governance.html) to the
+  [Roadmap](../../learn/roadmap.html) or explore the
+  [Expert Reviewer Program](../../learn/expert-reviewer-program.html).
 
 - Search with financial terms and questions in English or Portuguese. Exact
   requirement identifiers still open their defining sections directly.

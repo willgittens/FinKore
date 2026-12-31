@@ -90,13 +90,20 @@ preserve the earlier details, portrait, attribution and fragments. Search uses
 the institutional source text independently of the changing reading selections
 so the article and interview entries retain their own search terms.
 
-`founder.html`, `governance.html` and `initiative.html` are finite static compatibility
-routes, with exact HTML refresh destinations to `about.html#who`, `#how` and `#what`,
-canonical About URLs, noindex/follow and native fallback links. No server redirect
-or JavaScript is required. They stay callable but are excluded from sitemap and
-search; Who/How/What search entries point to About fragments. Discovery and release
-checks reject redirects outside those exact three routes/destinations. Stable
-Organization/Person identities, selected career wording, source credit and
+`founder.html` and `initiative.html` are static compatibility routes. They
+refresh to `about.html#who` and `about.html#what` respectively, with an About
+canonical, noindex/follow and native fallback links. Discovery and release
+checks restrict redirects to these two destinations. The aliases stay callable
+and are excluded from the sitemap and search. About retains Who, How and What
+search entries, including the review summary at `about.html#how`.
+
+Governance, Roadmap and the Expert Reviewer Program have independent canonical
+URLs, sitemap entries and search records. Governance explains how decisions
+are made. Roadmap links priorities to the operating model and readers can
+compare them with Release Notes. Expert Reviews, the individual report, Network
+and Contributing lead to the reviewer program. Illustrative cases remain
+separate from project decisions, commitments and professional assessments.
+Stable Organization/Person identities, selected career wording, source credit and
 publication/validation limits remain separate from this presentation change.
 
 ## Selected relationship Explorer (FK22-M08)
@@ -167,9 +174,9 @@ governance, transparency, contribution, licensing and privacy.
 | Engineering prompts | `engineering-prompts.html` presents three applied prompts with explicit copy actions, manual selection, technical references and the experimental local rounding pilot. Home links to it from the four retained exploration prompts. All seven texts come from the [canonical library](prompt-library.md). |
 | Evidence discovery | `evidence.html`, `code-evidence.html`, `academic.html`: questions, scoped project editions and selected attributed research. |
 | Finding | `finding-allocation.html`, `finding-precision.html`, `finding-freshness.html`: question, original selected content, authorship, stable ID, source access, review status, limits and related reading. |
-| Professional archive | Existing `legacy.html`, two interview readers, `reviews.html` and existing specialist report. Original narratives and approval boundaries remain. |
+| Professional archive | Existing `legacy.html`, two interview readers, `reviews.html`, the specialist report and `expert-reviewer-program.html`. Original narratives and approval boundaries remain. |
 | Technical foundation | `core.html`, `coredoc.html`, `specification.html`, 46 individual specification readers, `conformance.html`, `agentic.html`, existing starting/implementation guidance and `releases.html`. |
-| Institutional reference | `about.html#what` / `#who` / `#how`, `methodology.html`, `transparency.html`, `network.html`, contribution and licensing readers. The three superseded institutional URLs remain compatibility routes. |
+| Institutional reference | `about.html#what` / `#who` / `#how`, `governance.html`, `roadmap.html`, `methodology.html`, `transparency.html`, `network.html`, contribution and licensing readers. Founder and Initiative retain their compatibility routes. |
 | Founder | `about.html#who` has the approved first-person introduction, professional contact and deeper career material. `founder-cases.html` leads with eligible investigations, then the six engineering cases. |
 | Discovery and site information | `publications.html`, `search.html`, `privacy.html`; `feed.xml`, `sitemap.xml`, `robots.txt`, public search and publication JSON. |
 
@@ -197,7 +204,8 @@ implementation guidance remains available.
 | Metrics | M05 `learn/data/metrics.json` and explicit history index, without recalculation from raw sources. All 64 metric definitions remain inspectable. |
 | Founder | About uses the accepted biographies and selected contribution IDs. The [portfolio source](../founder/engineering-portfolio.md) introduces eligible investigations with attribution and keeps the [six original case records](../founder/case-studies.md) as the evidence behind the decisions. Professional-opportunity drafts and unrelated personal material are excluded. |
 | Engineering prompts | The [prompt library](prompt-library.md) owns all seven texts and revisions. The reader presents the three applied texts with copy controls, source links and scenario context. [Prompt maintenance](prompt-maintenance.md) records fidelity and permission checks. |
-| Governance | Accepted `docs/governance/README.md` sections; detailed policies remain linked. Roles do not imply staffed departments or independent assurance. |
+| Governance | The policy in `docs/governance/README.md` and selected records from the institutional decision log. Roles do not imply staffed departments or independent assurance. |
+| Roadmap | The evaluation windows, improvement backlog and recognition review sections of `docs/institutional/relaunch/operating-model.md`. These priorities make no delivery promises. |
 | Interviews and reviews | Existing explicitly registered canonical Markdown and original approval controls. The Home selections below link each quoted sentence to the full interview. Further reuse needs separate review. |
 
 The saved projection contains whitelisted public fields, not entire source

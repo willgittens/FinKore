@@ -680,7 +680,7 @@
       const list=saved.length?[...saved]:ids(suggestions())
       const question=goal===1&&list.includes('PUB-0023')&&list.includes('source-PUB-0023')?'An error came back. What can we prove about the transfer?':
         goal===1&&list.length===1?'What does this source establish, and what would a second need to show?':
-        input.value.trim()?goals[goal][1]+' Consider “'+input.value.trim()+'”.':goals[goal][1]
+        goals[goal][1]
       return ['main',list,goal,question]
     }
     function renderAsk(){
@@ -720,7 +720,9 @@
       return out.join('\n\n')
     }
 
-    const draftKey=config=>JSON.stringify(config)
+    // Keep consent and edits local to this query and its filters, including
+    // temporary pair, single-source and reading-path drafts.
+    const draftKey=config=>JSON.stringify([config,input.value.trim(),active(),sort.value])
     function draft(config){
       const key=draftKey(config)
       if(!drafts.has(key))drafts.set(key,defaults(...config.slice(1)))

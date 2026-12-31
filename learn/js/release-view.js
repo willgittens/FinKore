@@ -155,7 +155,7 @@ function archive(s){
     ${tabs('topic',s.topics,s.topic)}${button(s.oldest?'Oldest first ↑':'Newest first ↓','order')}</div>
     <div class="filters">${check('onlyRange','Selected interval only',s.onlyRange)}${check('onlySaved','Reading list only',s.onlySaved)}${button('Clear filters','clear')}</div>
     <div class="results">${archiveRows(s)}</div>
-    <div class="idx">${tag('Verify at source')}${anchor('Original notes','history')}${link('Repository',repo)}${link('Markdown',markdown)}<a href="#top">Back to top ↑</a></div>`
+    <div class="idx"><a href="roadmap.html">Roadmap →</a>${tag('Verify at source')}${anchor('Original notes','history')}${link('Repository',repo)}${link('Markdown',markdown)}<a href="#top">Back to top ↑</a></div>`
 }
 function ask(s){
   const group=ai.groups.findIndex(([,ids])=>ids.includes(s.task))
@@ -172,7 +172,7 @@ export function releaseBody(id,html){
   const s=newReader(releaseCatalog(html))
   configure(s,s.editions.length>1?5:1)
   return `<div class="release-notes"><div class="row mast"><h1 id="${id}">Release <em>Notes</em></h1>
-    <nav class="links" aria-label="Release notes">${anchor('Compare','case')}${anchor('Timeline','chain')}${anchor('Impact','draft')}${anchor('Archive','archive')}${button('Ask your AI ↗','editor')}</nav></div>
+    <nav class="links" aria-label="Release Notes">${anchor('Compare','case')}${anchor('Timeline','chain')}${anchor('Impact','draft')}${anchor('Archive','archive')}${button('Ask your AI ↗','editor')}</nav></div>
     <noscript>Read the complete history and source below. Interactive comparisons need JavaScript. ${anchor('Read notes','history')}</noscript>
     ${Object.entries(sections).map(([name,render])=>`<section id="${name}" tabindex="-1" aria-label="${({case:'Comparison',invite:'Cover story',chain:'Timeline',matrix:'Version matrix',draft:'Impact review',lab:'Split exercise',archive:'Release archive',ask:'Ask your AI'})[name]}">${render(s)}</section>`).join('\n')}
     <div class="announcement" role="status"></div>

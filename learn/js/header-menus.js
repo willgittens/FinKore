@@ -11,14 +11,25 @@ export const primary = [
 
 const [articles, legacy, research, core, about, network] = primary
 const project = 'https://github.com/willgittens/FinKore'
-const collections = [research, ['Research papers', 'academic.html'], ['Code observations', 'code-evidence.html'], ['Expert reviews', 'reviews.html']]
-const foundation = [core, ['CoreDoc', 'coredoc.html'], ['Specifications', 'specification.html'], ['Conformance', 'conformance.html'], ['Architecture', 'architecture.html'], ['Agentic', 'agentic.html']]
-const community = [['About FinKore', about[1]], network, ['Discussions', project + '/discussions'], ['Contributing', 'contributing.html']]
+const collections = [
+  research, ['Code Evidence', 'code-evidence.html'], ['Academic Evidence', 'academic.html'],
+  ['Research Notes', 'research.html'], ['Expert Reviews', 'reviews.html'],
+  ['Expert Reviewer Program', 'expert-reviewer-program.html']
+]
+const foundation = [
+  core, ['CoreDoc', 'coredoc.html'], ['Specifications', 'specification.html'],
+  ['Conformance', 'conformance.html'], ['Architecture', 'architecture.html'], ['Agentic', 'agentic.html'],
+  ['Implementation Guide', 'implementation-guide.html'], ['Release Notes', 'releases.html']
+]
+const community = [
+  ['About FinKore', about[1]], ['Governance', 'governance.html'], ['Roadmap', 'roadmap.html'],
+  network, ['Contributing', 'contributing.html'], ['Discussions', project + '/discussions']
+]
 const groups = [
   ['Publications', 'publications', [articles, legacy]],
-  ['Research', 'research', collections.slice(0,3), 'research'],
+  ['Research', 'research', collections, 'research'],
   ['Core', 'core', foundation, 'core'],
-  ['Community', 'community', community.slice(0,3), 'about']
+  ['Community', 'community', community, 'about']
 ]
 const domains = ['Money','Audit','Workflow','Approvals','Entities']
 const topicArt = {

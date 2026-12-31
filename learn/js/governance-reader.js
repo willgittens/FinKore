@@ -1482,7 +1482,7 @@ function governanceBody(policy,log){
     <dialog aria-labelledby="dialogtag"><div class="row"><small id="dialogtag"></small><button aria-label="Close" data-action="close" class="close">×</button></div>
     <div class="panel"></div><div id="copyMessage" role="status"></div></dialog>
     <div class="sources"><details id="how"><summary>Official governance policy and sources</summary>
-      ${links('<a href="about.html#how">Continue to About FinKore ↗</a>',link('Governance source',repo+'/blob/main/docs/governance/README.md'),link('Full decision log',logUrl))}
+      ${links('<a href="roadmap.html">Roadmap →</a>','<a href="about.html#how">Continue to About FinKore ↗</a>',link('Governance source',repo+'/blob/main/docs/governance/README.md'),link('Full decision log',logUrl))}
       ${policy}</details>
       <details id="project-decisions"><summary>Selected project decisions</summary><p>Governance, website and architecture decisions from the institutional log. ${link('Read the full history',logUrl)}</p>
       ${documents.map(n=>`<details id="${n.id}"><summary>${n.id} · ${esc(n.name)}</summary>${recordBody(n)}</details>`).join('')}</details>

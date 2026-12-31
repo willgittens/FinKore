@@ -13,6 +13,10 @@ together with a language-independent financial contract. Use its rules and
 portable acceptance cases to design, implement and review software that handles
 money, approvals, state changes and financial history.
 
+[FinKore 3.0](./docs/releases/README.md#unreleased) is the unreleased website
+edition. It connects investigations and expert reviews with the rules and
+acceptance cases of the stable FinKore Core 2.1.0 contract.
+
 [Explore evidence](#explore-the-knowledge) · [Read the contract](#the-finkore-core) ·
 [Start building](#start-reading-or-building) · [Work with AI](#experimenting-with-ai-assisted-financial-engineering) ·
 [Contribute](#contributing)
@@ -40,7 +44,7 @@ FinKore helps engineers understand those decisions and preserve their meaning.
   perspectives on financial controls.
 
 <!-- BEGIN GENERATED FINKORE METRICS -->
-Source snapshot `b7e89930d523` (content fingerprint; no financial execution).
+Source snapshot `f23afb29edbd` (content fingerprint; no financial execution).
 
 **475** [recorded implementation observations](docs/institutional/metrics/metric-definitions.md#code-observations) · **447** [specification requirements](docs/institutional/metrics/metric-definitions.md#spec-requirements) · **1,874** [published portable acceptance vectors](docs/institutional/metrics/metric-definitions.md#conformance-vectors).
 

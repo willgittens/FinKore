@@ -1516,7 +1516,7 @@ function roadmapBody(markdown,original){
   configure(s,1)
   return `<div class="roadmap" data-planning="${attr(markdown)}"><div class="row mast"><h1>Road<em>map</em></h1>
     <nav class="links" aria-label="Roadmap">${anchor('Evolution','chain')}${anchor('Up next','directions')}${anchor('Try it','lab')}${anchor('Compare','matrix')}${anchor('Contribute','archive')}${button('Ask your AI ↗','editor')}</nav></div>
-    ${plan.length?'':'<p>No current project records are available. Only fictional studies are shown.</p>'}
+${plan.length?'':'<p>No current project records are available. Only fictional studies are shown.</p>'}
     <noscript>Read project priorities and sources below. Interactive studies require JavaScript.</noscript>
     ${Object.entries(sections).map(([id,render],i)=>`<section id="${id}" aria-label="${titles[i]}" tabindex="-1">${render(s)}</section>`).join('\n')}
     <div class="announcement" role="status"></div>
@@ -1524,7 +1524,7 @@ function roadmapBody(markdown,original){
       <div class="panel"></div><div id="copyMessage" role="status"></div></dialog>
     <details id="planning"><summary>Official priorities, evaluation windows and sources</summary>
       <p>The operating model records opportunities and conditions for review. The financial studies above are fictional. ${link('Read the complete operating model',planUrl)}</p>
-      ${original}
+${original}
       <h3>Milestone links</h3>${s.topics.map(t=>`<h4>${esc(t.title)}${t.example?' · Fictional study':''}</h4>
         ${t.notes.map(n=>`<p id="${n.id}"><a href="#${n.id}">${esc(n.short)}</a> · ${esc(n.phase)} · ${esc(n.body)}</p>`).join('')}`).join('')}
       <a href="releases.html">Release Notes ↗</a></details></div>`

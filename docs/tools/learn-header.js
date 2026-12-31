@@ -5,7 +5,7 @@
  */
 import {primary,sectionDirectory} from '../../learn/js/header-menus.js'
 import {ABOUT_ALIASES} from './learn-portal-pages.js'
-import {homeLogo} from './learn-home.js'
+import {homeLogo} from './learn-presentation.js'
 import {GITHUB_PROJECT_URL,escapeHtml} from './build-learn-pages.js'
 
 export const headerStyle = '<link rel="stylesheet" href="css/header.css" /><link rel="stylesheet" href="css/header-menus.css" />'
@@ -24,9 +24,9 @@ const trigger = (mode,label,body) => `<button type="button" ${control(mode)} ari
 function section(file) {
   if (/^(article-|topic-|applied-)/.test(file)) return 'publications.html'
   if (file.startsWith('legacy-')) return 'legacy.html'
-  if (/^(research|academic|code-evidence|finding-|knowledge|methodology|review)/.test(file)) return 'evidence.html'
+  if (/^(research|academic|code-evidence|finding-|knowledge|methodology|review|expert-reviewer-program)/.test(file)) return 'evidence.html'
   if (/^(core|spec|architecture|agentic|conformance|implementation|where-to-start|engineering-prompts|releases|responsibilities)/.test(file)) return 'core.html'
-  if (/^(founder|governance|initiative|transparency|licensing|privacy)/.test(file)) return 'about.html'
+  if (/^(founder|governance|roadmap|initiative|transparency|licensing|privacy)/.test(file)) return 'about.html'
   if (file==='contributing.html') return 'network.html'
   return file
 }
@@ -42,7 +42,7 @@ export function primaryNavigation(path) {
 
 export function globalHeader(path) {
   const home=path==='learn/index.html', search=path==='learn/search.html'
-  const logo=`<a href="index.html" class="hn-logo" aria-label="FinKore home">${homeLogo}</a>`
+  const logo=`<a href="index.html" class="hn-logo" aria-label="FinKore home">${homeLogo()}</a>`
   const github=`<a class="hn-github" href="${GITHUB_PROJECT_URL}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>`
   const find=`<a href="search.html" aria-label="Search" ${control('search')}${search?' aria-current="page"':''}>${icon('search')}<span>Search</span></a>`
   const sections=trigger('sections','All sections',icon('menu')+'<span>All sections</span>')

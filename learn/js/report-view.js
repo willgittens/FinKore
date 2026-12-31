@@ -195,7 +195,6 @@ export function pageView(s,titleId) {
     <section id="report-index"><small>${esc(r.id)} / Complete report</small><h2>In this <em>report.</em></h2>
     ${r.all.length?`<label>Find a passage<input type="search" id="query" placeholder="Topic, finding ID or passage text"></label>
     <p role="status" id="matches"></p><div class="srcs">${r.all.map(id=>`<div data-finding="${esc(id)}">${btn('finding',id.split('-').at(-1).toUpperCase()+' · '+r.points[id].title,id)}${source(id)}</div>`).join('')}</div>`:''}
-    <div class="links">${link('original-report','Read the report ↓')}${r.interview?link('interview','Read the complete interview ↓'):''}</div></section>
+    <div class="links">${link('original-report','Read the report ↓')}<a href="expert-reviewer-program.html">Expert Reviewer Program →</a>${r.interview?link('interview','Read the complete interview ↓'):''}</div></section>
     <dialog aria-labelledby="modal-title"></dialog><div class="announce" role="status"></div></div>`
 }
-

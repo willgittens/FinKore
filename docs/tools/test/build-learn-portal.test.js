@@ -44,11 +44,20 @@ test('internal readers and the editorial archive each reuse their global footer'
  }
  const internalPage=PORTAL_PAGES.find(p=>p.kind==='academic')
  const expected=footer(shell(internalPage,'',version))
- assert.equal((expected.match(/<a href="/g)??[]).length,6)
+ assert.deepEqual([...expected.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),[
+  'index.html','methodology.html','governance.html','roadmap.html','transparency.html',
+  'contributing.html','releases.html','licensing.html','privacy.html'
+ ])
  const archive=LEARN_PAGES.find(p=>p.presentation==='legacy-archive')
  const rendered=renderLearnPage(archive,read(ROOT,archive.source),version)
  const edition=html=>html.match(/<footer class="edition-footer">[\s\S]*?<\/footer>/g)
  assert.equal(edition(rendered).length,1)
+ for(const html of [expected,edition(rendered)[0]]){
+  assert.match(html,/<img [^>]+loading="lazy"/)
+  assert.match(html,/FinKore 3\.0 \(Unreleased\) · Core 2\.1\.0 stable/)
+  assert.match(html,/Maintained by <strong>Will Gittens<\/strong>/)
+  for(const name of ['Governance','Roadmap'])assert.ok(html.includes('href="'+name.toLowerCase()+'.html">'+name+'</a>'))
+ }
  assert.deepEqual(edition(rendered),edition(read(ROOT,'learn/index.html')))
  assert.deepEqual(edition(read(ROOT,'learn/core.html')),edition(rendered))
  const document=LEARN_PAGES.find(p=>p.output==='learn/where-to-start.html')
@@ -65,6 +74,8 @@ test('Home follows the editorial order, preserves deep links and renders the two
  assert.match(html,/src="img\/home\/transfer.webp"[^>]+fetchpriority="high"/)
  const teaser=html.match(/<section id="concept-video"[\s\S]*?<\/section>/)[0]
  assert.equal((teaser.match(/<video\b/g)??[]).length,1)
+ assert.match(teaser,/aria-describedby="concept-description"/)
+ assert.match(teaser,/<p hidden id="concept-description">[^<]+charged twice[^<]+last cent\?/)
  assert.match(teaser,/<video width="1280" height="720" autoplay muted loop playsinline controls preload="auto"/)
  assert.doesNotMatch(teaser,/<video[^>]*\ssrc=/)
  assert.equal((teaser.match(/<source\b/g)??[]).length,1)
@@ -415,7 +426,7 @@ test('featured investigations reuse approved case records and keep article fragm
  const paths=['article-kofbank-case-study.html','article-java-payment-core-case-study.html']
  const featuredInvestigations=records=>paths.filter(path=>eligibleInvestigations(records).some(p=>p.href===path))
  const featured=featuredInvestigations(publications)
- const homeEdition=records=>renderHome(records,href=>read(ROOT,'learn/'+href),'')
+ const homeEdition=records=>renderHome(records,href=>read(ROOT,'learn/'+href),'',ROOT)
  const edition=homeEdition(publications)
  assert.equal(edition,homeEdition([...publications].reverse()))
  for(const id of ['PUB-0005','PUB-0006']){
@@ -482,6 +493,26 @@ test('publication metadata derives the canonical release and does not invent fin
  assert.match(result.outputs.get('learn/feed.xml'),new RegExp(release.id.replace('core-','finkore-core-')))
  assert.doesNotMatch(result.outputs.get('learn/feed.xml'),/<pubDate>/)
 })
+test('Home recalculates independent video and poster keys after replacing media in the same tree',t=>{
+ const root=mkdtempSync(join(tmpdir(),'finkore-media-'))
+ t.after(()=>rmSync(root,{recursive:true,force:true}))
+ mkdirSync(join(root,'learn/img/home'),{recursive:true})
+ const publications=json(ROOT,'docs/institutional/editorial/publications.json').publications
+ const video=join(root,'learn/img/FinkoreConcept.mp4'),poster=join(root,'learn/img/home/concept.webp')
+ const render=()=>renderHome(publications,href=>read(ROOT,'learn/'+href),'',root)
+ const key=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,12)
+ writeFileSync(video,'first cut')
+ writeFileSync(poster,'first frame')
+ const first=render()
+ assert.equal(first.split('img/FinkoreConcept.mp4?v='+key('first cut')).length-1,2)
+ assert.ok(first.includes('data-poster="img/home/concept.webp?v='+key('first frame')+'"'))
+ writeFileSync(video,'second cut')
+ const second=render()
+ assert.equal(second,first.replaceAll(key('first cut'),key('second cut')))
+ writeFileSync(poster,'new frame')
+ assert.equal(render(),second.replace(key('first frame'),key('new frame')))
+})
+
 test('Home teaser keeps the MP4 index before the media payload',()=>{
  const bytes=readFileSync(join(ROOT,'learn/img/FinkoreConcept.mp4'))
  const boxes=[]
@@ -688,5 +719,11 @@ test('About owns What/Who/How while Home ends with the navigation footer',t=>{
  assert.ok(home.includes('id="partners"'));assert.ok(about.includes('savoiabarker.com'))
  const entries=JSON.parse(out.get('learn/data/search-index.json')).entries
  assert.ok(entries.some(e=>e.href==='about.html#who'&&e.collection==='Founder'))
- assert.ok(entries.every(e=>!['founder.html','governance.html','initiative.html'].includes(e.href)))
+ assert.ok(entries.every(e=>!['founder.html','initiative.html'].includes(e.href)))
+ for(const href of ['about.html#how','governance.html','roadmap.html','expert-reviewer-program.html']){
+  const records=entries.filter(e=>e.href===href)
+  assert.equal(records.length,1,href)
+  assert.equal(records[0].collection,'Institutional')
+  assert.deepEqual(records[0].identifiers,[])
+ }
 })

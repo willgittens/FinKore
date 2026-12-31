@@ -215,4 +215,3 @@
   .interview [data-js], #tray, #selection, .art::after, .edition-header, .edition-footer { display: none; }
   .row, .profile { break-inside: avoid; }
 }
-
