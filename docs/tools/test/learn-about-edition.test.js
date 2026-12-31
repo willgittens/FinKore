@@ -10,10 +10,7 @@ import {hasUnsupportedLearnInteraction} from '../check-release-content.js'
 import {specificationData} from '../learn-spec-index.js'
 import {art,readings,topics,objectives,formats,angles,languages,sections,sample,vector} from '../../../learn/js/about-guide.js'
 import {compileFunction} from 'node:vm'
-import {execFileSync} from 'node:child_process'
-import {mkdtempSync,rmSync} from 'node:fs'
-import {tmpdir} from 'node:os'
-import {join} from 'node:path'
+import {withLiveLearnBrowser} from '../live-learn-browser.js'
 import * as guide from '../../../learn/js/about-guide.js'
 
 const prompts=readFileSync('learn/js/about-prompts.js','utf8')
@@ -43,15 +40,24 @@ test('About has an exclusive interaction profile and complete static reading pat
 })
 
 const chrome=process.env.FINKORE_TEST_CHROME
-test('Opening the About HTML directly initializes selectors and the editor', {skip:!chrome},t=>{
-  const profile=mkdtempSync(join(tmpdir(),'finkore-about-'))
-  t.after(()=>rmSync(profile,{recursive:true,force:true,maxRetries:3}))
-  const page=new URL('../../../learn/about.html',import.meta.url)
-  const rendered=execFileSync(chrome,['--headless','--disable-background-networking','--disable-dev-shm-usage',
-    '--no-first-run','--user-data-dir='+profile,'--dump-dom',page.href],{encoding:'utf8',timeout:30000})
-  assert.match(rendered,/<div id="about"[^>]+data-ready=/)
-  assert.match(rendered,/<textarea id="draft"/)
-  assert.equal(rendered.match(/data-select="chapter"/g).length,4)
+test('Opening the About HTML directly initializes selectors and the editor', {skip:!chrome},async()=>{
+  const directory=new URL('../../../learn/',import.meta.url)
+  await withLiveLearnBrowser(directory.href,chrome,async browser=>{
+    assert.ok(await browser.navigate('about.html'),'Chrome did not load the local About file')
+    assert.ok(await browser.waitFor(()=>!!document.querySelector('#about[data-ready]')),'About did not initialize')
+    const state=await browser.evaluate(()=>{
+      const chapters=[...document.querySelectorAll('#about [data-select="chapter"]')]
+      chapters[1]?.click()
+      document.querySelector('[data-readings="chapter"] .current [data-ask="chapter"]')?.click()
+      return {
+        protocol:location.protocol, count:chapters.length,
+        selected:chapters.map(b=>b.getAttribute('aria-pressed')),
+        editor:!!document.querySelector('dialog[open] textarea#draft:enabled')?.value,
+        error:globalThis.finkoreScriptError,
+      }
+    })
+    assert.deepEqual(state,{protocol:'file:',count:4,selected:['false','true','false','false'],editor:true,error:false})
+  },[])
 })
 
 test('All twenty readings retain their own question, passage, topics and CTA context',()=>{

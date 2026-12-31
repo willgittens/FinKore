@@ -54,7 +54,8 @@ test('internal readers and the editorial archive each reuse their global footer'
  assert.equal(edition(rendered).length,1)
  for(const html of [expected,edition(rendered)[0]]){
   assert.match(html,/<img [^>]+loading="lazy"/)
-  assert.match(html,/FinKore 3\.0 \(Unreleased\) · Core 2\.1\.0 stable/)
+  assert.match(html,/<p>FinKore 3\.0 · Core 2\.1\.0 stable<\/p>/)
+  assert.doesNotMatch(html,/Unreleased/i)
   assert.match(html,/Maintained by <strong>Will Gittens<\/strong>/)
   for(const name of ['Governance','Roadmap'])assert.ok(html.includes('href="'+name.toLowerCase()+'.html">'+name+'</a>'))
  }

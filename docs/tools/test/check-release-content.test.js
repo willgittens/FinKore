@@ -629,6 +629,25 @@ test('permits the official GitHub project link only on known Learn pages with sa
   assert.match(run(root).error, /learn\/other.html: HTML link must name a local destination/)
 })
 
+test('repeated fragment checks detect same-size edits and removed targets on each validation', t => {
+  const root = fixture(t)
+  const html = '<h1 id="first">First</h1><a name="second">Second</a>'
+  put(root, 'learn/reader.html', html)
+  put(root, 'learn/links.html', '<a href="reader.html#first">First</a><a href="reader.html#second">Second</a>')
+  assert.equal(run(root).status, 0)
+  put(root, 'learn/reader.html', html.replace('second', 'absent'))
+  put(root, 'spec/README.md', stable.replace('Contract', 'Contrary'))
+  const changed = run(root)
+  assert.match(changed.error, /missing HTML link fragment: reader\.html#second/)
+  assert.match(changed.error, /missing HTML link fragment: .*spec\/README\.md#contract/)
+  assert.doesNotMatch(changed.error, /missing HTML link fragment: reader\.html#first/)
+  put(root, 'spec/README.md', stable)
+  rmSync(join(root, 'learn/reader.html'))
+  assert.match(run(root).error, /broken or escaping HTML link: reader\.html#first/)
+  put(root, 'learn/reader.html', html)
+  assert.equal(run(root).status, 0)
+})
+
 test('validates official GitHub file links and fragments against the local tree', t => {
   const root = fixture(t)
   const url = 'https://github.com/willgittens/FinKore/blob/main/spec/README.md#contract'

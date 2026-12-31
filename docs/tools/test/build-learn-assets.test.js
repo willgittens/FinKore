@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import test from 'node:test'
-import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnMarkdown } from '../build-learn-pages.js'
+import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, buildLearnPages, renderLearnMarkdown } from '../build-learn-pages.js'
 import { globalHeader } from '../learn-header.js'
 import { PORTAL_PATHS, ABOUT_ALIASES } from '../learn-portal-pages.js'
 import { readLearnAssetVersion, versionLearnStylesheets } from '../build-learn-assets.js'
@@ -19,7 +19,8 @@ import { readKnowledge, KNOWLEDGE_SELECTION } from '../learn-knowledge.js'
 const repository = new URL('../../../', import.meta.url)
 const releaseNegative = JSON.parse(readFileSync(new URL('docs/tools/test/fixtures/release-content-negative.json', repository), 'utf8'))
 const pages = ['learn/index.html', 'learn/coredoc.html', ...LEARN_PAGES.map(page => page.output), ...LEARN_EDITORIAL_PAGES.filter(page => page !== 'learn/index.html')]
-function fixture(t) {
+const deploymentDirectories = ['docs', 'spec', 'conformance', 'agentic', 'experts', 'learn/css', 'learn/fonts', 'learn/img', 'learn/js', 'learn/data']
+function fixture(t, { deployment = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'finkore-learn-assets-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const sources = ['docs/tools/learn-conformance.js', 'learn/js/conformance-cases.js',
@@ -42,13 +43,17 @@ function fixture(t) {
     'learn/js/conformance-controller.js','learn/js/doc-prompts.js',
     'package.json', 'README.md', ...LEARN_EDITORIAL_PAGES, 'docs/coreDoc/core-doc.md', 'learn/related-evidence.json', 'learn/js/prompts.js', 'learn/js/transfer.js', 'learn/js/search.js', ...LEARN_PAGES.map(page => page.source),
     'docs/tools/build-learn-evidence.js', 'docs/tools/build-learn-assets.js', 'docs/tools/build-learn-coredoc.js', 'docs/tools/learn-coredoc-edition.js', 'docs/tools/build-learn-pages.js', 'docs/tools/learn-architecture.js', 'docs/tools/learn-evidence.js', 'docs/tools/code-evidence-publication.js', 'docs/tools/learn-specifications.js', 'docs/tools/learn-spec-index.js', 'docs/tools/learn-portal-pages.js', 'docs/tools/build-learn-portal.js', 'docs/tools/learn-discovery.js', 'docs/tools/learn-home.js', 'docs/tools/learn-header.js', 'learn/js/header-menus.js', 'docs/tools/learn-interviews.js', 'docs/tools/learn-core.js', 'docs/tools/learn-network.js', 'docs/tools/learn-search.js', 'learn/js/network-guide.js', 'learn/js/about-guide.js', 'learn/js/about-view.js', 'learn/js/agentic-model.js', 'learn/js/agentic-guide.js', 'learn/js/agentic-view.js', 'learn/js/architecture-model.js', 'learn/js/architecture-guide.js', 'learn/js/architecture-view.js', 'learn/js/spec-view.js', 'learn/js/spec-guide.js', 'learn/js/spec-lab.js', 'learn/js/doc-lab.js', 'learn/js/core-view.js', 'learn/js/core-guide.js', 'docs/tools/learn-code-evidence.js', 'learn/js/code-readings.js', 'docs/tools/learn-research.js', 'learn/js/evidence-prompts.js', 'docs/tools/learn-article-index.js', 'learn/js/article-collection.js', 'docs/tools/learn-legacy-index.js', 'learn/js/legacy-index.js', 'docs/tools/learn-knowledge.js', 'docs/tools/learn-prompts.js', 'docs/tools/editorial-publications.js', 'docs/tools/render-editorial.js', 'docs/tools/article-reader.js', 'learn/js/article.js', 'docs/tools/learn-presentation.js', 'docs/tools/check-doc-links.js']
+  const directories = deployment ? deploymentDirectories :
+    ['docs/institutional','docs/governance','conformance','agentic','learn/data','learn/img/legacy','learn/img/interviews','learn/img/home','learn/img/articles','learn/img/article-index']
   for (const path of sources) {
+    // The deployment fixture stages its complete directories below.
+    if (directories.some(directory => path.startsWith(directory + '/'))) continue
     mkdirSync(dirname(join(root, path)), { recursive: true })
     writeFileSync(join(root, path), readFileSync(new URL(path, repository)))
   }
   // Public portal rendering uses explicitly selected documents and a saved public
   // projection. Raw optional catalogs remain outside normative verification.
-  for (const path of ['docs/institutional','docs/governance','conformance','agentic','learn/data','learn/img/legacy','learn/img/interviews','learn/img/home','learn/img/articles','learn/img/article-index']) {
+  if (!deployment) for (const path of directories) {
     cpSync(new URL(path, repository), join(root,path), {recursive:true})
   }
   symlinkSync(new URL('node_modules', repository), join(root, 'node_modules'), 'dir')
@@ -168,8 +173,17 @@ test('checks reject absent, malformed and mixed CSS versions without modifying o
   const built = snapshot(root)
   for (const [i, before] of built.entries()) {
     const changed = before.replace(`?v=${version}`, '')
+    assert.notEqual(changed, before, pages[i])
     writeFileSync(join(root, pages[i]), changed)
-    assert.throws(() => run(root, 'learn:check'), /CSS build version|out of date/, pages[i])
+    // Keep the CLI path for Home, CoreDoc, Network and a registered reader.
+    // Exercise every other reader separately through the same read-only
+    // validator, without starting npm and the CoreDoc process per mutation.
+    if (pages[i] === 'learn/coredoc.html' || pages[i] === LEARN_PAGES[0].output || LEARN_EDITORIAL_PAGES.includes(pages[i])) {
+      assert.throws(() => run(root, 'learn:check'), /CSS build version|out of date/, pages[i])
+    } else {
+      assert.throws(() => buildLearnPages(root, { check: true }),
+        error => error.message.startsWith(`Learn pages are out of date: ${pages[i]}.`), pages[i])
+    }
     assert.equal(readFileSync(join(root, pages[i]), 'utf8'), changed)
     writeFileSync(join(root, pages[i]), before)
   }
@@ -184,12 +198,11 @@ test('checks reject absent, malformed and mixed CSS versions without modifying o
 })
 
 test('deployment gates reject stale readers, broken HTML links and unpublished evidence selections without rebuilding', t => {
-  const root = fixture(t)
+  const root = fixture(t, { deployment: true })
   // Exercise the actual publication checks with published sources and their
   // destinations, keeping optional catalogs out of normative verification.
   for (const path of ['AGENTS.md', 'LICENSE', 'SECURITY.md', 'TRADEMARKS.md', 'THIRD_PARTY_LICENSES.md',
-    'docs', 'spec', 'conformance', 'agentic', '.github', '.agents', 'experts',
-    'learn/css', 'learn/fonts', 'learn/img', 'learn/js', 'learn/data']) {
+    '.github', '.agents', ...deploymentDirectories]) {
     cpSync(new URL(path, repository), join(root, path), { recursive: true,
       // Stage publication content independently of active development plans.
       // The publication gate still rejects plans in the actual proposed tree.

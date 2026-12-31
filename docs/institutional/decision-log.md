@@ -995,6 +995,12 @@ The derived PUB-0021 fingerprint is `9068d000193b2c7d145d30149cd7738d7833ea59e2c
 This records source maintenance only. The existing approvals, publication
 events and permissions are unchanged.
 
+The expanded Unreleased notes for the website retain all earlier release
+sections byte for byte. The whole-file receipt for PUB-0004 and PUB-0021
+is `bbdf60732fe7e95d91a76c151162c4a7dc6c45f34ec3bff989e0ed0e6d872958`.
+The derived PUB-0021 fingerprint is `5b63d6a4e04cd84b7734eff6c2b0846a31e113bbb2847657825eb7410ea7e03b`.
+Approvals, publication events and permissions remain unchanged.
+
 ## Knowledge Explorer selection approval
 
 **Accepted on 2026-12-01 (Europe/Berlin).** Source: the maintainer’s explicit

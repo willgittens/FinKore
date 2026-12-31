@@ -4,14 +4,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { extname, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { brotliCompressSync, constants as zlibConstants } from 'node:zlib'
-import { withLiveLearnBrowser } from '../live-learn-browser.js'
-import { fetchLiveLearnAssets, inspectLiveLearnBrowser, readLiveLearnContract } from '../check-live-learn.js'
+import { LiveLearnBrowserError, withLiveLearnBrowser } from '../live-learn-browser.js'
+import { fetchLiveLearnAssets, inspectLiveLearnBrowser, probePrompt, readLiveLearnContract } from '../check-live-learn.js'
 
 const origin = 'http://127.0.0.1:8765'
 const entries = [
@@ -66,6 +67,7 @@ test('live verification rejects stale HTML and scripts, an incompatible index an
     [searchClient, { body: 'old search script' }, 'REVISION_MISMATCH'],
     [promptClient, { body: 'old prompt script' }, 'REVISION_MISMATCH'],
     [index, { body: '{"different":true}' }, 'INDEX_INCOMPATIBLE'],
+    [index, { body: '{"schema_version":"1.0.0","entries":[]}' }, 'INDEX_INCOMPATIBLE'],
     [searchClient, { type: 'text/html', body: '<html>Error</html>' }, 'CONTENT_TYPE'],
     [index, { type: 'text/html', body: '<html>Error</html>' }, 'CONTENT_TYPE'],
     [searchClient, { type: 'application/x-javascript', body: '<html>Error</html>' }, 'REVISION_MISMATCH'],
@@ -146,7 +148,7 @@ function browserFixture({ ready = true, searchPass = true, prompt = {} } = {}) {
     },
     waitFor: async () => ready,
     evaluate: async (_method, input) => {
-      if (Array.isArray(input)) return input.map(() => ({ passed: searchPass }))
+      if (Array.isArray(input)) return input.map(row => ({ ...row, rank: 1, passed: searchPass }))
       const result = {
         visible: true,
         writes: [input.home ? 'home prompt' : 'applied prompt'],
@@ -193,6 +195,56 @@ test('a single miss on a mandatory first-ranked query fails the full corpus gate
     { code: 'SEARCH_RELEVANCE', path: searchPage })
 })
 
+test('bounded search batches preserve every row and catch a final misdirected identifier', async () => {
+  const { fixture, exact } = readLiveLearnContract(repository)
+  const browser = browserFixture()
+  const seen = []
+  const evaluate = browser.evaluate
+  browser.evaluate = async (probe, batch, remaining) => {
+    assert.ok(batch.length <= 16)
+    assert.ok(remaining > 0 && remaining <= 60_000)
+    seen.push(...batch)
+    const rows = await evaluate(probe, batch)
+    if (batch.at(-1) === exact.at(-1)) rows.at(-1).passed = false
+    return rows
+  }
+  await assert.rejects(inspectLiveLearnBrowser(browser, { ...interactionContract, fixture, exact }, { full: true }),
+    { code: 'SEARCH_RELEVANCE', path: searchPage, message: /canonical identifier/ })
+  assert.deepEqual(seen.slice(4), [...fixture, ...exact])
+})
+
+test('search reports the affected batch on a timeout or incomplete or reordered results', async () => {
+  const { fixture, exact } = readLiveLearnContract(repository)
+  for (const [fail, reason] of [
+    [() => { throw new LiveLearnBrowserError('Chrome command timed out (Runtime.evaluate).') }, /timed out/],
+    [rows => rows.slice(1), /Missing/],
+    [rows => rows.reverse(), /out-of-order/],
+  ]) {
+    const browser = browserFixture()
+    const evaluate = browser.evaluate
+    browser.evaluate = async (probe, batch) => {
+      const rows = await evaluate(probe, batch)
+      return batch[0] === fixture[16] ? fail(rows) : rows
+    }
+    await assert.rejects(inspectLiveLearnBrowser(browser, { ...interactionContract, fixture, exact }, { full: true }),
+      error => {
+        assert.equal(error.code, 'SEARCH_RELEVANCE')
+        assert.equal(error.path, searchPage)
+        assert.match(error.message, /Corpus rows 17–32 of 109/)
+        assert.match(error.message, reason)
+        return true
+      })
+  }
+})
+
+test('Chrome bounds a stalled interaction by the remaining probe budget', { skip: !chrome }, async () => {
+  await withLiveLearnBrowser(origin, chrome, async browser => {
+    await assert.rejects(browser.evaluate(() => new Promise(resolve => setTimeout(resolve, 30_000)), null, 100),
+      /Chrome command timed out \(Runtime\.evaluate\)/)
+    assert.equal(await browser.evaluate(() => true), true)
+  }, [])
+})
+
 async function localSite(t, intercept = () => false) {
   const contract = readLiveLearnContract(repository)
   const types = { '': 'text/html', '.html': 'text/html', '.js': 'application/x-javascript', '.json': 'application/json' }
@@ -226,7 +278,8 @@ async function runVerifier(t, site, args = [], { actions = true, env = {} } = {}
     cwd: repository,
     env: { ...process.env, GITHUB_ACTIONS: String(actions), GITHUB_SHA: commit,
       GITHUB_STEP_SUMMARY: summaryPath, FINKORE_LEARN_TRANSFER: 'success', ...env },
-    timeout: 35000,
+    // Full search has a 60-second budget, plus local startup, copy and cleanup.
+    timeout: args.includes('--full') ? 75_000 : 35_000,
   }
   const argv = ['docs/tools/check-live-learn.js', site, ...args]
   const { code = 0, stdout, stderr } = await runFile(process.execPath, argv, options).catch(error => {
@@ -337,6 +390,87 @@ test('an unresponsive Chrome fails after exact HTTP verification and cleans up i
   assert.deepEqual(await readdir(profiles), [])
   assert.ok(performance.now() - start < 23_000, 'cleanup should not wait for a second full CDP command deadline')
 })
+
+test('direct-file Chrome navigation rejects files outside the test directory, including symlinks',
+  { skip: !chrome }, async t => {
+    const root = await mkdtemp(join(tmpdir(), 'finkore-local-browser-'))
+    t.after(() => rm(root, { recursive: true, force: true }))
+    const directory = join(root, 'reader')
+    await mkdir(directory)
+    await writeFile(join(directory, 'inside.html'), '<title>Reader</title>')
+    await writeFile(join(root, 'outside.html'), '<title>External fixture</title>')
+    await symlink('../outside.html', join(directory, 'link.html'))
+    await withLiveLearnBrowser(pathToFileURL(directory + '/').href, chrome, async browser => {
+      assert.ok(await browser.navigate('inside.html'))
+      assert.equal(await browser.navigate('../outside.html'), false)
+      assert.equal(await browser.navigate('link.html'), false)
+    }, [])
+  })
+
+test('Chrome waits for delayed Home initialization and repeated fragment selection before copying',
+  { skip: !chrome }, async t => {
+    const { assets, promptClient, prompts } = readLiveLearnContract(repository)
+    // Load the actual client only after the first fragment change. Controls
+    // remain in their original, uninitialized HTML state until it runs.
+    const delayed = assets.get('/').toString().replace(
+      `<script src="${promptClient.slice(1)}" defer></script>`,
+      `<script>addEventListener('hashchange', () => {
+        const client = document.createElement('script')
+        client.src = '${promptClient}'
+        document.head.append(client)
+      }, {once: true})</script>`)
+    assert.ok(delayed.includes('document.head.append(client)'))
+    const site = await localSite(t, (path, request, response) => {
+      if (path !== '/') return false
+      response.writeHead(200, { 'Content-Type': 'text/html' }).end(delayed)
+      return true
+    })
+    await withLiveLearnBrowser(site, chrome, async browser => {
+      assert.ok(await browser.navigate('/'))
+      assert.ok(await browser.evaluate(() => document.querySelector('.prompt-categories').hidden))
+      for (const i of [1, 2, 1]) {
+        const { id, heading, text } = prompts[i]
+        const result = await browser.evaluate(probePrompt, { home: true, label: heading, panel: id.toLowerCase() })
+        assert.ok(result.visible && result.accessible)
+        assert.deepEqual(result.writes, [text])
+        await browser.evaluate(() => new Promise(resolve => {
+          addEventListener('hashchange', () => resolve(true), { once: true })
+          location.hash = 'prompt-core'
+        }))
+      }
+      const manual = await browser.evaluate(async () => {
+        navigator.clipboard.writeText = async () => { throw new Error('Denied') }
+        document.querySelector('#prompt-core .prompt-copy').click()
+        await Promise.resolve()
+        return [getSelection().toString().trim(), document.querySelector('#prompt-library .prompt-status').textContent]
+      })
+      assert.equal(manual[0], prompts[0].text)
+      assert.match(manual[1], /^Copy unavailable/)
+    }, [])
+  })
+
+test('Chrome refuses hidden panels, disabled copy controls and incorrect category state',
+  { skip: !chrome }, async t => {
+    const site = await localSite(t)
+    const { id, heading } = readLiveLearnContract(repository).prompts[1]
+    await withLiveLearnBrowser(site, chrome, async browser => {
+      for (const reason of ['hidden', 'disabled', 'category']) {
+        assert.ok(await browser.navigate('/'))
+        await browser.evaluate(reason => {
+          const tab = document.querySelector('[aria-controls="prompt-rules"]')
+          tab.addEventListener('click', () => {
+            const panel = document.getElementById('prompt-rules')
+            if (reason === 'hidden') panel.hidden = true
+            if (reason === 'disabled') panel.querySelector('.prompt-copy').disabled = true
+            if (reason === 'category') tab.setAttribute('aria-pressed', 'false')
+          })
+        }, reason)
+        const result = await browser.evaluate(probePrompt, { home: true, label: heading, panel: id.toLowerCase() })
+        assert.equal(result.visible, false, reason)
+        assert.equal(await browser.evaluate(() => globalThis.finkoreProbeWrites.length), 0)
+      }
+    }, [])
+  })
 
 test('Chrome rejects denied public Home access even when direct index and HTTP root are correct',
   { skip: !chrome }, async t => {

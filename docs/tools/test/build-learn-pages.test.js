@@ -431,51 +431,61 @@ test('publication accepts synchronized release history but rejects changed histo
   const diagnostics = () => {
     try { validateReleaseContent(root); return '' } catch (error) { return error.message }
   }
+  // Collect all diagnostics for each individual mutation in one validation.
+  // Restore the exact input before changing another page.
+  const changedDiagnostics = (path, original, changed) => {
+    assert.notEqual(changed, original, path)
+    writeFileSync(path, changed)
+    try {
+      const result = diagnostics()
+      assert.equal(readFileSync(path, 'utf8'), changed)
+      return result
+    } finally {
+      writeFileSync(path, original)
+    }
+  }
   // This small fixture lacks the full release tree; inspect the relevant diagnostics.
-  assert.doesNotMatch(diagnostics(), /learn\/releases.html:.*(?:stale|retired|unfinished)/)
-  assert.doesNotMatch(diagnostics(), /HTML link must name a local destination/)
+  const initial = diagnostics()
+  assert.doesNotMatch(initial, /learn\/releases.html:.*(?:stale|retired|unfinished)/)
+  assert.doesNotMatch(initial, /HTML link must name a local destination/)
   const page = LEARN_PAGES.find(p => p.label === 'Release Notes')
   const html = readFileSync(join(root, page.output), 'utf8')
   const directoryLink = html.match(/<a href="https:\/\/github.com\/willgittens\/FinKore\/discussions"[^>]*>[^<]+<\/a>/)[0]
-  writeFileSync(join(root, page.output), html.replace('</main>', directoryLink+'</main>'))
-  assert.match(diagnostics(), /learn\/releases.html: HTML link must name a local destination: .*\/discussions/)
-  writeFileSync(join(root, page.output), html.replace(page.description, 'Changed release history.'))
-  assert.match(diagnostics(), /Learn pages are out of date/)
-  assert.match(diagnostics(), /learn\/releases.html: stale or contradictory/)
-  writeFileSync(join(root, page.output), html)
+  const link = changedDiagnostics(join(root, page.output), html, html.replace('</main>', directoryLink+'</main>'))
+  assert.match(link, /learn\/releases.html: HTML link must name a local destination: .*\/discussions/)
+  const history = changedDiagnostics(join(root, page.output), html, html.replace(page.description, 'Changed release history.'))
+  assert.match(history, /Learn pages are out of date/)
+  assert.match(history, /learn\/releases.html: stale or contradictory/)
   // About is now portal-owned; retain its actual output for external-link checks.
   put(root, 'README.md', readFileSync(new URL('README.md', repository), 'utf8'))
   put(root, 'learn/about.html', readFileSync(new URL('learn/about.html', repository), 'utf8'))
   const aboutPath = join(root, 'learn/about.html')
   const about = readFileSync(aboutPath, 'utf8')
+  const current = diagnostics()
+  assert.doesNotMatch(current, /learn\/legacy[^:]*: HTML link must name a local destination/)
+  assert.doesNotMatch(current, /learn\/research.html: unfinished or ambiguous HTML content/)
+  assert.doesNotMatch(current, /learn\/research.html: HTML link must name a local destination/)
+  assert.doesNotMatch(current, /learn\/reviews.html: HTML link must name a local destination/)
   for (const changed of [about.replace('href="https://finkore.dev"', 'href="https://example.org"'), about.replace('target="_blank"', 'target="_self"')]) {
-    writeFileSync(aboutPath, changed)
-    assert.match(diagnostics(), /learn\/about.html: HTML link must name a local destination/)
+    assert.match(changedDiagnostics(aboutPath, about, changed), /learn\/about.html: HTML link must name a local destination/)
   }
-  assert.doesNotMatch(diagnostics(), /learn\/legacy[^:]*: HTML link must name a local destination/)
   const interviewPath = join(root, 'learn/legacy-001-elaine-richardson.html')
   const interview = readFileSync(interviewPath, 'utf8')
   for (const changed of [
     interview.replace('href="https://www.linkedin.com/in/elainecrichardson/"', 'href="https://example.org/"'),
     interview.replace('target="_blank"', 'target="_self"'),
   ]) {
-    writeFileSync(interviewPath, changed)
-    assert.match(diagnostics(), /learn\/legacy-001-elaine-richardson.html: HTML link must name a local destination/)
+    assert.match(changedDiagnostics(interviewPath, interview, changed), /learn\/legacy-001-elaine-richardson.html: HTML link must name a local destination/)
   }
   const researchPath = join(root, 'learn/research.html')
   const research = readFileSync(researchPath, 'utf8')
-  assert.doesNotMatch(diagnostics(), /learn\/research.html: unfinished or ambiguous HTML content/)
-  assert.doesNotMatch(diagnostics(), /learn\/research.html: HTML link must name a local destination/)
-  assert.doesNotMatch(diagnostics(), /learn\/reviews.html: HTML link must name a local destination/)
   for (const changed of [
     research.replace('href="https://ppublishing.org/media/uploads/journals/article/EJT-4-26_p82-90.pdf"', 'href="https://example.org/unreviewed-study.pdf"'),
     research.replace('target="_blank"', 'target="_self"'),
   ]) {
-    writeFileSync(researchPath, changed)
-    assert.match(diagnostics(), /learn\/research.html: HTML link must name a local destination/)
+    assert.match(changedDiagnostics(researchPath, research, changed), /learn\/research.html: HTML link must name a local destination/)
   }
-  writeFileSync(researchPath, research + '<p>Version 0.1.0</p>')
-  assert.match(diagnostics(), /learn\/research.html: unfinished or ambiguous HTML content/)
+  assert.match(changedDiagnostics(researchPath, research, research + '<p>Version 0.1.0</p>'), /learn\/research.html: unfinished or ambiguous HTML content/)
 })
 
 

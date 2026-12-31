@@ -12,7 +12,7 @@ export function renderFooterIdentity(backToTop = false) {
   return `<a href="${backToTop ? '#top' : 'index.html'}" aria-label="${backToTop ? 'Back to top' : 'FinKore home'}">${homeLogo({lazy:true})}</a>
         <p>Independent research into financial software and the people who build it.</p>
         <p>Maintained by <strong>Will Gittens</strong></p>
-        <p>FinKore 3.0 (Unreleased) · Core 2.1.0 stable</p>`
+        <p>FinKore 3.0 · Core 2.1.0 stable</p>`
 }
 
 export const projectDirection = `<a href="governance.html">Governance</a>

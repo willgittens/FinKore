@@ -168,11 +168,15 @@ const smoke = [
   { query: 'qzxv-no-public-match-97531', expected: [], maxRank: 0 },
 ]
 const mandatoryJavaQueries = ['idempotency', 'idempotency key', 'duplicate charge']
+// Each submission renders the reader, moves focus and scrolls the results.
+// Bound both work per CDP command and total time across all three groups.
+const searchBatchSize = 16
+const searchBudgetMs = 60_000
 
 function runQueries(tests) {
   const input = document.getElementById('search-query')
   const collection = document.getElementById('search-collection')
-  const form = document.getElementById('search-form')
+  const submit = document.querySelector('#search-form button[type=submit]')
   const results = document.getElementById('search-results')
   const status = document.getElementById('search-status')
   return tests.map(test => {
@@ -181,7 +185,7 @@ function runQueries(tests) {
     const previous = results.firstElementChild
     input.value = test.query
     collection.value = filter
-    form.querySelector('button').click()
+    submit.click()
     const match = /^(\d+) matching results?\b/i.exec(status.textContent.trim())
     const total = match && previous !== results.firstElementChild ? Number(match[1]) : null
     const hrefs = [...results.querySelectorAll('article h2 a, article h3 a')].map(a => a.getAttribute('href'))
@@ -206,43 +210,66 @@ function queryScores(rows) {
   }))
 }
 
-async function probePrompt({ home, label, anchor }) {
+export async function probePrompt({ home, label, anchor, panel }) {
+  // Share one deadline across the transition, selection and copy. Never
+  // repeat a click while waiting for the result of that action.
+  const deadline = performance.now() + 4000
+  const until = async ready => {
+    do {
+      if (ready()) return true
+      await new Promise(requestAnimationFrame)
+    } while (performance.now() < deadline)
+    return false
+  }
+  const visible = element => element && !element.matches(':disabled') &&
+    !element.closest('[hidden], [inert], [aria-hidden=true]') &&
+    element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+    [...element.getClientRects()].some(rect => rect.width && rect.height)
   const library = document.getElementById('prompt-library')
-  const visible = element => element && !element.hidden && !element.disabled &&
-    element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && element.getClientRects().length > 0
-  let card
+  const card = document.getElementById(anchor ?? panel)
+  let tab
   if (home) {
-    location.hash = 'prompt-library'
-    const tab = [...(library?.querySelectorAll('.prompt-category') ?? [])].find(button => button.textContent.trim() === label)
-    if (!visible(tab)) return { visible: false }
+    // The page's hashchange handler selects the default category. Wait for
+    // that handler before clicking another category, even if :target matches.
+    let settled = location.hash === '#prompt-library'
+    if (!settled) {
+      addEventListener('hashchange', () => { settled = true }, { once: true })
+      location.hash = 'prompt-library'
+    }
+    tab = [...(library?.querySelectorAll('.prompt-category') ?? [])].find(button => button.textContent.trim() === label)
+    if (!await until(() => settled && library?.matches(':target') && visible(tab) &&
+      tab.getAttribute('aria-controls') === panel && library.contains(card))) return { visible: false }
     tab.click()
-    card = document.getElementById(tab.getAttribute('aria-controls'))
-  } else card = document.getElementById(anchor)
+  }
   const button = card?.querySelector('.prompt-copy')
-  if (!visible(button)) return { visible: false }
+  const selected = () => visible(card) && visible(button) && (!home ||
+    (visible(tab) && tab.getAttribute('aria-pressed') === 'true' &&
+      library.querySelectorAll('.prompt-category[aria-pressed=true]').length === 1))
+  if (!await until(selected)) return { visible: false }
+  const status = (home ? library : card).querySelector('.prompt-status')
+  // A stale success message cannot acknowledge a new clipboard write.
+  if (status?.textContent.trim()) return { visible: true, writes: [], accessible: false }
   globalThis.finkoreProbeWrites.length = 0
   button.click()
-  // The intercepted clipboard resolves successfully. Observe the accessible
-  // announcement after it resolves instead of granting host clipboard access.
-  await Promise.resolve()
-  const status = (home ? library : card).querySelector('.prompt-status')
+  const announced = await until(() => visible(status) && /^Prompt copied\b/.test(status.textContent.trim()) &&
+    status.getAttribute('role') === 'status' && status.getAttribute('aria-live') === 'polite')
   return {
-    visible: true, writes: globalThis.finkoreProbeWrites, status: status?.textContent.trim(),
-    accessible: status?.getAttribute('role') === 'status' && status.getAttribute('aria-live') === 'polite',
+    visible: !!selected(), writes: globalThis.finkoreProbeWrites, status: status?.textContent.trim(),
+    accessible: announced,
   }
 }
 
-function browserFailure(error, code, path) {
+function browserFailure(error, code, path, context = '') {
   if (error instanceof DeliveryError) return error
-  return new DeliveryError(code, path, error instanceof LiveLearnBrowserError
-    ? error.message : 'Chrome check did not complete.')
+  const detail = error instanceof LiveLearnBrowserError ? error.message : 'Chrome check did not complete.'
+  return new DeliveryError(code, path, context + detail)
 }
 
-async function browserCheck(code, path, operation) {
+async function browserCheck(code, path, operation, context) {
   try {
     return await operation()
   } catch (error) {
-    throw browserFailure(error, code, path)
+    throw browserFailure(error, code, path, context)
   }
 }
 
@@ -264,27 +291,40 @@ export async function inspectLiveLearnBrowser(browser, contract, { full = false,
   phase('search')
   require(await browserCheck('SEARCH_INITIALIZATION', searchPage, () => browser.waitFor(() => {
     const status = document.getElementById('search-status')
-    const form = document.getElementById('search-form')
-    if (!form || !status) return false
-    document.getElementById('search-query').value = 'CORE-002.3'
-    form.querySelector('button').click()
-    return /^\d+ matching results?\b/.test(status.textContent)
+    return !!document.querySelector('#archive[data-loaded] #search-form button[type=submit]:enabled') &&
+      /^\d+ matching results?\b/.test(status?.textContent)
   })), 'SEARCH_INITIALIZATION', searchPage, 'Search did not initialize.')
-  const evaluateQueries = tests => browserCheck('SEARCH_RELEVANCE', searchPage, () => browser.evaluate(runQueries, tests))
-  const checks = await evaluateQueries(smoke)
+  const deadline = performance.now() + searchBudgetMs
+  const evaluateQueries = async (group, tests) => {
+    const rows = []
+    for (let start = 0; start < tests.length; start += searchBatchSize) {
+      const batch = tests.slice(start, start + searchBatchSize)
+      const context = `${group} rows ${start + 1}–${start + batch.length} of ${tests.length}: `
+      const remaining = Math.ceil(deadline - performance.now())
+      require(remaining > 0, 'SEARCH_RELEVANCE', searchPage, context + 'Search time budget exhausted.')
+      const observed = await browserCheck('SEARCH_RELEVANCE', searchPage,
+        () => browser.evaluate(runQueries, batch, remaining), context)
+      const complete = Array.isArray(observed) && observed.length === batch.length &&
+        observed.every((row, i) => row?.query === batch[i].query)
+      require(complete, 'SEARCH_RELEVANCE', searchPage, context + 'Missing or out-of-order results.')
+      rows.push(...observed)
+    }
+    return rows
+  }
+  const checks = await evaluateQueries('Smoke', smoke)
   require(checks?.length === smoke.length && checks.every(row => row.passed),
     'SEARCH_RELEVANCE', searchPage, 'A mandatory search or result destination failed.')
 
   let results, scores, canonical
   if (full) {
-    results = await evaluateQueries(fixture)
+    results = await evaluateQueries('Corpus', fixture)
     require(results?.length === 109, 'SEARCH_RELEVANCE', searchPage, 'The 109-case corpus did not run.')
     require(mandatoryJavaQueries.every(query => results.some(row => row.query === query && row.passed && row.rank === 1)),
       'SEARCH_RELEVANCE', searchPage, 'A required exact Java Payment Core result did not rank first.')
     scores = queryScores(results)
     require(scores.all[0] >= 108 && scores.general[0] >= 90 && scores.natural[0] >= 33 &&
       scores.negative[0] === 13 && scores.identifiers[0] === 5, 'SEARCH_RELEVANCE', searchPage, 'Full search acceptance thresholds failed.')
-    const exactRows = await evaluateQueries(exact)
+    const exactRows = await evaluateQueries('Canonical', exact)
     canonical = [exactRows?.filter(row => row.passed).length ?? 0, exact.length]
     require(canonical[0] === canonical[1] && canonical[1] === 466, 'SEARCH_RELEVANCE', searchPage, 'A canonical identifier did not resolve first.')
   }
@@ -301,7 +341,7 @@ export async function inspectLiveLearnBrowser(browser, contract, { full = false,
     phase('prompts')
     for (const { id, heading, anchor, text, copyText } of records) {
       const probe = await browserCheck('CLIPBOARD_VERIFICATION', path,
-        () => browser.evaluate(probePrompt, { home: !anchor, label: heading, anchor }))
+        () => browser.evaluate(probePrompt, { home: !anchor, label: heading, anchor, panel: id.toLowerCase() }))
       require(probe?.visible, 'PROMPT_VISIBILITY', path, `Copy control is not visible or enabled for ${id}.`)
       require(probe.writes?.length === 1 && probe.writes[0] === (copyText ?? text),
         'CLIPBOARD_VERIFICATION', path, `Exact clipboard text did not match for ${id}.`)

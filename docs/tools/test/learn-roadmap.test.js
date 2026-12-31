@@ -165,6 +165,34 @@ test('Live Roadmap links the bridge, saved comparison and prompt editor',
   const path='/roadmap.html'
   await withLiveLearnBrowser('http://127.0.0.1:'+server.address().port,process.env.FINKORE_TEST_CHROME,async browser=>{
     assert.ok(await browser.navigate(path))
+    // Chrome sizes the native text differently, so also guard the containment
+    // that keeps WebKit's long selected option out of the page scroll area.
+    const widths=[320,600,601,1280]
+    const sizes=await browser.evaluate(async widths=>{
+      const frame=document.createElement('iframe')
+      frame.style.border='0'
+      frame.src=location.href
+      await new Promise(resolve=>{
+        frame.onload=resolve
+        document.body.append(frame)
+      })
+      const page=frame.contentDocument,root=page.documentElement
+      await page.fonts.ready
+      const controls=[...page.querySelectorAll('#matrix .rmselect select')]
+      const sizes=widths.map(width=>{
+        frame.style.width=width+'px'
+        const [from,to]=controls.map(el=>el.getBoundingClientRect())
+        const contained=controls.every(el=>getComputedStyle(el).contain==='paint')
+        return [frame.contentWindow.innerWidth,root.scrollWidth<=root.clientWidth,contained,to.top>=from.bottom]
+      })
+      frame.remove()
+      return sizes
+    },widths)
+    assert.deepEqual(sizes.map(([width])=>width),widths)
+    for(const [width,fits,contained,stacked] of sizes){
+      assert.ok(fits&&contained,`Roadmap controls overflow or lost containment at ${width}px`)
+      assert.equal(stacked,width<=600)
+    }
     const result=await browser.evaluate(()=>{
       const get=sel=>document.querySelector('.roadmap '+sel)
       get('[data-action=track][data-value="2"]').click()

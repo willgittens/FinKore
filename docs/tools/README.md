@@ -235,6 +235,24 @@ publish or certify consumer implementations.
 Repository settings and the single-maintainer merge policy are documented in
 [Contributing](../../CONTRIBUTING.md#manual-github-configuration).
 
+### Local Learn delivery checks
+
+Set `FINKORE_TEST_CHROME` to the Chrome executable when running `npm run verify`
+to include browser tests. For a delivery rehearsal, start `npm run website:preview`
+and run `node docs/tools/check-live-learn.js http://127.0.0.1:8765/ --full`
+against the same working tree. Use the port printed by the preview server.
+The default is one attempt. Preserve the first failure when investigating
+intermittent results.
+
+The verifier waits for the search form to initialize and submits queries
+through its controls. The smoke checks, full corpus and canonical identifiers
+share a 60-second search budget. Each Chrome command handles at most 16
+queries with a 12-second ceiling. For a timeout, use the reported group and
+row range to distinguish a slow batch from a page that never initialized.
+The full check also verifies seven prompt copies with an isolated clipboard
+and accessible feedback. Follow the [deployment procedure](../../.github/DEPLOYMENT.md)
+to verify the actual delivered revision after transfer.
+
 ## Optional unified Experts traceability
 
 The [global Experts index](../../experts/traceability.md#by-rule) combines

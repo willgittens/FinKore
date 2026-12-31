@@ -19,12 +19,18 @@ The work previously planned for 2.4.0 (Discovery & Simplification) is part
 of this unreleased website edition. FinKore 3.0 connects articles, interviews,
 research and expert reviews with the rules and cases readers can check.
 
-- Compare sources and illustrative scenarios, then edit a question locally
-  with Ask your AI. Review what you choose to copy or export.
+- Start with [Research & Evidence](../../learn/evidence.html). Compare
+  observations from Code Evidence with studies in Academic Evidence, then
+  follow Research Notes, Expert Reviews and interviews in the Legacy Archive.
+- Try an interactive experiment, then use [Challenge our findings](../../learn/evidence.html#challenge)
+  to question an assumption. With Ask your AI, edit a question locally and
+  review what you choose to copy or export.
+- Trace a principle from [CoreDoc](../../learn/coredoc.html) to the
+  [Specifications](../../learn/specification.html) and inspect the
+  [Conformance](../../learn/conformance.html) cases for your own implementation.
 - Follow [Governance](../../learn/governance.html) to the
   [Roadmap](../../learn/roadmap.html) or explore the
   [Expert Reviewer Program](../../learn/expert-reviewer-program.html).
-
 - Search with financial terms and questions in English or Portuguese. Exact
   requirement identifiers still open their defining sections directly.
 - Find practical investigations and financial questions from the [FinKore home
@@ -38,8 +44,9 @@ research and expert reviews with the rules and cases readers can check.
 - Use [applied engineering prompts](../../learn/engineering-prompts.html) with
   linked sources and copyable text. The experimental Money rounding review
   Skill retains its pinned scope and awaits human review of its trial outcomes.
-- Browse a shorter homepage on mobile with lightweight responsive images and
-  direct links to rules, evidence and prompts.
+- Navigate a shorter mobile homepage by keyboard, with responsive images and
+  a text description of the opening video. The Legacy Archive reserves space
+  for its controls as the page loads.
 
 FinKore Core 2.1.0 remains the stable financial contract. The specification,
 portable acceptance cases, and Agentic operation semantics are unchanged.

@@ -515,7 +515,14 @@ The edition footer in `learn-home.js` and `home.css` adds reading paths and
 participation channels on editorial pages. Keep its external links within
 each reader's release policy. Both use `renderFooterIdentity()` and
 `projectDirection` for the brand, website and Core versions, Governance
-and Roadmap. Update the website status only at the corresponding release.
+and Roadmap. The footer names the website edition and labels the stable Core
+contract separately. Keep the website entry under Unreleased until the
+maintainer confirms publication and public verification of the deployed commit.
+Then update the [release notes](../../releases/README.md) and the project
+README with the confirmed website event. Preserve incoming anchors, review
+the release source receipts, rebuild the readers and repeat the publication
+checks. A website release leaves the Core declaration and Core feed entries
+unchanged.
 Keep source, contribution and return links in the reader or archive template
 that owns them.
 

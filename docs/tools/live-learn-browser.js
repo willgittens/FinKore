@@ -1,21 +1,25 @@
 // SPDX-License-Identifier: MPL-2.0
 /**
  * Drives a temporary Chrome session for the public Learn developer tool.
- * It reads public HTTP resources, writes only a disposable browser profile,
+ * It reads public HTTP resources or local test files, writes only a disposable browser profile,
  * does not change repository or remote content, and does not define financial behavior.
  */
 import { spawn } from 'node:child_process'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 // Only fixed diagnostics and verifier-owned CDP method names cross into CI logs.
 export class LiveLearnBrowserError extends Error {}
 
 const maxResourceBytes = 2_000_000
+const commandTimeoutMs = 12000
 
 export async function withLiveLearnBrowser(origin, chrome, evaluateSite, paths) {
+  // Direct-file tests opt into one local directory. File URLs have opaque
+  // origins, so comparing their origin strings cannot enforce this boundary.
+  const localRoot = origin.startsWith('file:') ? await realpath(new URL(origin)) + sep : null
   const profile = await mkdtemp(join(tmpdir(), 'finkore-live-chrome-'))
   const child = spawn(chrome, [
     '--headless', '--disable-dev-shm-usage', '--disable-background-networking',
@@ -48,7 +52,7 @@ export async function withLiveLearnBrowser(origin, chrome, evaluateSite, paths) 
     failPending('Chrome exited.')
     resolve()
   }))
-  function send(method, params = {}, session, timeoutMs = 12000) {
+  function send(method, params = {}, session, timeoutMs = commandTimeoutMs) {
     if (browserError) return Promise.reject(new LiveLearnBrowserError(browserError))
     const id = ++sequence
     return new Promise((resolve, reject) => {
@@ -102,7 +106,11 @@ export async function withLiveLearnBrowser(origin, chrome, evaluateSite, paths) 
     }
   })
   async function resumeRequest({ request, requestId, networkId, frameId: requestFrame, resourceType, responseStatusCode, responseErrorReason }) {
-    const safe = new URL(request.url).origin === origin && ['GET', 'HEAD'].includes(request.method)
+    const url = new URL(request.url)
+    const allowed = localRoot
+      ? url.protocol === 'file:' && await realpath(url).then(path => path.startsWith(localRoot), () => false)
+      : url.origin === origin
+    const safe = allowed && ['GET', 'HEAD'].includes(request.method)
     if (!safe) {
       await send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' }, sessionId)
       return
@@ -136,16 +144,22 @@ export async function withLiveLearnBrowser(origin, chrome, evaluateSite, paths) 
     await command('Network.setCacheDisabled', { cacheDisabled: true })
     await command('Fetch.enable')
     await command('Page.addScriptToEvaluateOnNewDocument', { source: `
+      if (location.protocol === 'file:') {
+        globalThis.finkoreScriptError = false;
+        const recordError = () => { globalThis.finkoreScriptError = true; };
+        addEventListener('error', recordError);
+        addEventListener('unhandledrejection', recordError);
+      }
       globalThis.finkoreProbeWrites = [];
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
         value: { writeText: async text => { globalThis.finkoreProbeWrites.push(text); } }
       });
     ` })
-    const evaluate = async (fn, input) => {
-      const { result, exceptionDetails } = await command('Runtime.evaluate', {
+    const evaluate = async (fn, input, remainingMs = commandTimeoutMs) => {
+      const { result, exceptionDetails } = await send('Runtime.evaluate', {
         expression: `(${fn.toString()})(${JSON.stringify(input)})`, returnByValue: true, awaitPromise: true,
-      })
+      }, sessionId, Math.min(remainingMs, commandTimeoutMs))
       if (exceptionDetails) throw new LiveLearnBrowserError('Chrome could not evaluate the interaction probe.')
       return result.value
     }

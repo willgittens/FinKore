@@ -10,7 +10,7 @@ import { dirname, extname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
-import { markdownAnchors } from './check-doc-links.js'
+import { markdownAnchorsFromText } from './check-doc-links.js'
 import { buildLearnCoreDoc, readerFromSource } from './build-learn-coredoc.js'
 import { LEARN_PAGES, LEARN_EDITORIAL_PAGES, renderLearnPage, buildLearnPages, GITHUB_PROJECT_URL, GITHUB_FILE_BASE_URL } from './build-learn-pages.js'
 import {globalHeader} from './learn-header.js'
@@ -479,7 +479,28 @@ export function hasUnsupportedLearnInteraction(path,text,articleBody,root=proces
   return /<(?:script|form|input|button|select|textarea)\b/i.test(unsupported) || /\son\w+\s*=/i.test(markup)
 }
 
-function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial, knowledgeLinks } = {}) {
+// A release can link to hundreds of fragments of one reader. Share parsing
+// only within this validation, and only while the target bytes still match.
+function fragmentReader() {
+  const parsed = new Map()
+  return (target, fragment, github) => {
+    const bytes = readFileSync(target)
+    const markdown = extname(target) === '.md'
+    let entry = parsed.get(target)
+    if (!entry?.bytes.equals(bytes)) {
+      const text = bytes.toString('utf8')
+      const anchors = markdown ? markdownAnchorsFromText(text) : new Set(htmlAttributes(text, new Set(['id', 'name'])))
+      entry = { bytes, anchors }
+      if (markdown || /\.html?$/i.test(target)) parsed.set(target, entry)
+    }
+    if (entry.anchors.has(fragment)) return true
+    if (!markdown || !github) return false
+    entry.spaced ??= markdownAnchorsFromText(bytes.toString('utf8'), { preserveSpacing: true })
+    return entry.spaced.has(fragment)
+  }
+}
+
+function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLinks, editorial, knowledgeLinks, hasFragment } = {}) {
   // Only the declared CoreDoc, search, Publications, Home, interview, article and prompt profiles are allowed.
   // Keep inline/other scripts and unrelated controls outside these profiles.
   const markup = text.replace(/<!--[\s\S]*?-->/g, '')
@@ -543,14 +564,8 @@ function checkHtml(root, path, text, errors, { verifiedResearch = false, codeLin
       errors.push(`${path}: HTML link escapes the Learn site root: ${href}`)
       continue
     }
-    if (fragment) {
-      const markdown = extname(target) === '.md'
-      const anchors = markdown ? markdownAnchors(target) :
-        new Set(htmlAttributes(readFileSync(target, 'utf8'), new Set(['id', 'name'])))
-      if (!anchors.has(fragment) && !(markdown && href.startsWith(GITHUB_FILE_BASE_URL) &&
-          markdownAnchors(target, { preserveSpacing: true }).has(fragment))) {
-        errors.push(`${path}: missing HTML link fragment: ${href}`)
-      }
+    if (fragment && !hasFragment(target, fragment, href.startsWith(GITHUB_FILE_BASE_URL))) {
+      errors.push(`${path}: missing HTML link fragment: ${href}`)
     }
   }
   return count
@@ -698,6 +713,7 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
   for (const path of [...REQUIRED, ...DOMAINS.map((domain) => `spec/${domain}/README.md`)]) {
     if (!files.has(path)) errors.push(`${path}: required publication document is missing`)
   }
+  const hasFragment = fragmentReader()
   for (const [path, text] of files) {
     // Only explicit adversarial fixture data is exempt; test/tool source is scanned.
     if (path === NEGATIVE_FIXTURE) continue
@@ -714,7 +730,7 @@ export function validateReleaseContent(repositoryRoot = process.cwd()) {
     }
     const freezeText = sourcePath === 'docs/releases/README.md' ? paragraphs.filter((p) => !retirementNote(p)).join('\n\n') : policyText
     if (FREEZE_REFERENCE.test(freezeText)) errors.push(`${path}: retired freeze definition or reference is forbidden`)
-    if (/\.html?$/i.test(path)) htmlLinkCount += checkHtml(root, path, text, errors, { codeLinks, editorial, knowledgeLinks, verifiedResearch: path === 'learn/research.html' && synchronizedPages.get(path) === 'learn/research.md' })
+    if (/\.html?$/i.test(path)) htmlLinkCount += checkHtml(root, path, text, errors, { codeLinks, editorial, knowledgeLinks, hasFragment, verifiedResearch: path === 'learn/research.html' && synchronizedPages.get(path) === 'learn/research.md' })
     if (!currentDocument(sourcePath)) continue
     const current = path.startsWith('docs/coreDoc/') ? text.split('\n').filter((line) =>
       !/^\*\*(?:Introduced|Last updated|Last updated on):\*\*/.test(line)).join('\n') :

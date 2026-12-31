@@ -239,7 +239,10 @@ function githubSlug(value, preserveSpacing) {
 }
 
 export function markdownAnchors(path, { preserveSpacing = false } = {}) {
-  const text = readFileSync(path, 'utf8')
+  return markdownAnchorsFromText(readFileSync(path, 'utf8'), { preserveSpacing })
+}
+
+export function markdownAnchorsFromText(text, { preserveSpacing = false } = {}) {
   const anchors = new Set()
   const counts = new Map()
   for (const line of text.split('\n')) {

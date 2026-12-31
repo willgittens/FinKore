@@ -683,6 +683,11 @@
 .roadmap #invite .idx b { max-width:62ch }
 .roadmap .topcmp { margin:14px 0 }
 .roadmap .topcmp .rmselect { width:min(100%,425px) }
+/* WebKit can propagate the selected option's width beyond the native control. */
+.roadmap .topcmp .rmselect select { contain:paint; text-overflow:ellipsis }
+@media (max-width:600px) {
+  .roadmap .topcmp .rmselect { grid-template-columns:minmax(0,1fr) }
+}
 .roadmap #matrix .options, .roadmap #review .options, .roadmap .mapdialog .options { flex-wrap:wrap; gap:6px; margin:10px 0 14px }
 .roadmap .switchesRM .options button, .roadmap .mapdialog .options button, .roadmap #review .options button { padding:9px 14px; font-size:14px }
 .roadmap .panes { display:grid; grid-auto-flow:column; grid-auto-columns:max(242px,calc(100% / var(--cols))); overflow:auto; margin-top:12px; border-block:var(--rule); padding:26px 0; scroll-snap-type:x proximity }
